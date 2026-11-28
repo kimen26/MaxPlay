@@ -37,9 +37,15 @@ const ONLY = onlyIdx > -1 ? process.argv[onlyIdx + 1].split(',').map(s => s.trim
 // (« id introuvable: funfact », exit 1 après coup). Corrigé 2026-07-20.
 // Même piège pour --ref <chemin> : sa valeur ne commence pas par -- et serait prise pour un id.
 const refValIdx = process.argv.indexOf('--ref');
+// --pose "<texte>" : posture et angle imposés à la scène générée. Lancé avec --only <une scène>,
+// il donne à chaque image sa propre pose (PY 2026-11-28 : « pose, posture et visuel différents
+// à chaque fois »). Sans lui, la référence jointe tire toutes les scènes vers la même attitude.
+const poseIdx = process.argv.indexOf('--pose');
+const POSE = poseIdx > -1 ? process.argv[poseIdx + 1] : null;
 const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--')
   && (onlyIdx === -1 || i + 2 !== onlyIdx + 1)
-  && (refValIdx === -1 || i + 2 !== refValIdx + 1));
+  && (refValIdx === -1 || i + 2 !== refValIdx + 1)
+  && (poseIdx === -1 || i + 2 !== poseIdx + 1));
 
 
 
@@ -195,6 +201,7 @@ RÔLE : illustrateur de paléoart documentaire réaliste, rigoureux sur l'anatom
     `OBJECTIF : ${obj}`,
     `${TERME(d)} :\n${sectionDino(d, id)}`,
     scene,
+    ...(POSE ? [`POSE ET ANGLE DE CETTE IMAGE (prioritaire sur les indications d'angle ci-dessus) : ${POSE}`] : []),
     STYLE,
   ].join('\n\n');
 }

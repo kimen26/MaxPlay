@@ -4,6 +4,7 @@
 
 ## 2026-11
 
+- Le Kosmocératops a sa vraie tête partout : gros plan refait d'après la peinture scientifique, puis image principale, repas, point d'eau, « le savais-tu », les deux combats, le coloriage et la tête du jeu redessinés avec ses crochets rabattus vers l'avant, chaque fois dans une pose différente. Sa galerie montre aussi le schéma de ses 15 cornes et une version « pour de faux » aux crochets dressés.
 - Nouveau dinosaure : le Kosmocératops de l'Utah, « la face à cornes décorée », la tête la plus ornée de tous les dinosaures connus avec 15 cornes et pointes. Fiche parlée en français et en anglais, son nom dit dans 12 langues. Le nom du Pentacératops a été réentendu dans toutes les langues : en français, italien, japonais et arabe il est maintenant dit correctement.
 
 - 2 nouveaux dinosaures : le Deinocheirus, « la terrible main », aux bras de 2,40 m et au bec de canard, et le Tsintaosaure de Chine, longtemps dessiné avec une corne de licorne alors qu'il portait une grande crête arrondie. Fiche parlée, nom dit dans les jeux, images, coloriage, ombre, bébé et combats pour chacun. Le Titanosaure s'appelle désormais Patagotitan, son vrai nom, « le titan de Patagonie ».

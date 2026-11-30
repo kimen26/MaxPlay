@@ -70,6 +70,9 @@ const MORPHO = {
   // « momie » d'E. regalis décrite par Bell et al. 2014 (Current Biology) : crête de chair,
   // sans os, comme celle d'un coq. Un seul spécimen la montre ; on la dessine discrète.
   edmontosaurus: "très grand dinosaure herbivore à BEC DE CANARD (hadrosaure) d'environ 12 m de long et 3,5 m à la hanche, long museau plat et large terminé par un bec de canard, AUCUNE crête osseuse. SIGNATURE (crucial) : une PETITE CRÊTE MOLLE DE CHAIR posée sur le DESSUS DU CRÂNE, au-dessus et un peu en arrière des yeux, BASSE, plate et ondulée comme la crête d'un coq, de la même peau que la tête, un peu plus foncée ou rosée ; elle est molle et discrète, ce n'est NI un casque, NI un tube, NI une corne. Corps massif, marche à quatre pattes ou se redresse sur deux, longue queue épaisse et raide tenue à l'horizontale, peau couverte de fines écailles polygonales, couleurs naturelles brun-gris",
+  // Retour Papa Yann 2026-11-30 : sans signature, le gros plan lui donnait un long cou dressé de
+  // sauropode et les scènes un stégosaure générique, toujours de profil.
+  kentrosaurus: "stégosaure (dinosaure à plaques et à piques) d'environ 4,5 m de long, quadrupède bas et trapu, plus petit que le Stégosaure. TÊTE PETITE, longue, étroite et BASSE, terminée par un petit bec corné, portée près du sol au bout d'un COU COURT tenu vers l'avant et vers le bas. Pattes ARRIÈRE BIEN PLUS LONGUES que les pattes avant : le point le plus haut du corps est la HANCHE, le dos monte en pente depuis les épaules. ORNEMENTS EN DEUX RANGÉES le long du dos : sur le cou et l'avant du dos, de PETITES PLAQUES plates et triangulaires ; à partir du milieu du dos elles deviennent de LONGUES PIQUES fines et pointues, de plus en plus longues sur les hanches et toute la queue, les dernières pointant vers l'arrière. Une LONGUE PIQUE de chaque côté sur l'ÉPAULE, pointée vers l'arrière et vers le bas. Queue longue tenue à l'horizontale",
   moschops: "gros herbivore préhistorique quadrupède trapu d'environ 2,7 m, corps massif en tonneau au dos qui monte haut sur les épaules puis descend vers l'arrière, tête LARGE et courte à museau arrondi rappelant celle d'un veau, sommet du crâne très ÉPAISSI et bombé formant un casque osseux (son trait unique), pattes avant écartées et pattes arrière plus droites, queue courte, peau nue",
 };
 
@@ -155,7 +158,9 @@ function descPhysique(d) {
 }
 // hauteur préférée : la fiche ("~3 m à l'épaule/au bassin") prime sur la data si présente.
 function hauteurFiche(d) {
-  const m = (ficheBlock(d) || '').match(/(\d+(?:[.,]\d+)?)\s*m\*?\*?\s*(?:à l['’]épaule|au bassin|au garrot|de haut)/i);
+  // Seule la puce Taille fait foi : ailleurs dans la fiche, « X m de haut » peut être la hauteur
+  // atteinte dressé sur les pattes arrière (Kentrosaure : 3,3 m envoyés au lieu de 1,8 m, 2026-11-30).
+  const m = fichePuce(d, 'Taille').match(/(\d+(?:[.,]\d+)?)\s*m\*?\*?\s*(?:à l['’]épaule|au bassin|au garrot|de haut)/i);
   return m ? m[1].replace('.', ',') : '';
 }
 // ce que le dino mangeait (flore/proies) et avec qui il vivait — pour étoffer le DÉCOR.

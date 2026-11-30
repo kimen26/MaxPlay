@@ -209,3 +209,11 @@ encore « gate | tail » suivi d'un envoi (ajout noté au TODO transverse).
 **Cause** : l'image avait été comparée à la description écrite (le nombre et la direction des 15 ornements), jamais à une photo du fossile. Les mots « longs et fins », « comme des cornes de bison » de la signature MORPHO ont été poussés à l'extrême par le modèle, et l'image fausse est ensuite devenue la référence des autres scènes.
 
 **Règle** : avant de faire d'une image la référence anatomique d'une série, la poser à côté d'une photo ou d'un dessin scientifique du vrai crâne. Pour les dinos à ornements, joindre de préférence le dessin scientifique lui-même comme référence.
+
+## L-D-96 — Séries d'images sans pose imposée ni signature : le même animal, toujours de profil, trop petit (2026-11-30)
+
+**Symptôme** : PY sur l'Invictibellatrix et le Kentrosaure : « tous ont la même gueule et la même pose, on le voit mal », et des images au look décalé, comme venues d'une autre collection. Les 5 scènes montraient le même profil marchant vers la gauche. Les combats étaient pris de si loin que l'animal faisait un point. Le gros plan du Kentrosaure lui donnait un long cou dressé de sauropode. Le gros plan de l'Invictibellatrix et sa tête du jeu montraient deux têtes différentes.
+
+**Cause** : trois causes. Le Kentrosaure n'avait aucune signature MORPHO, donc le modèle dessinait un stégosaure ou un cou générique. Aucune pose n'était imposée par scène, et le modèle recopie le profil du hero. La caméra des combats (150 à 300 m, chaque animal au plus un tiers de l'image) était pensée pour les géants : pour un animal de 3,5 m, il ne reste qu'un point. S'y ajoute une hauteur fausse envoyée au dessinateur : `hauteurFiche` prenait le premier « X m de haut » de la fiche, ici la hauteur atteinte dressé (3,3 m au lieu de 1,8 m).
+
+**Règle** : une série se refait dans cet ordre. D'abord le gros plan, validé contre l'anatomie. Ensuite chaque scène avec ce gros plan en référence (`--ref`) et sa propre pose (`--pose`). Pour un combat entre animaux de 8 m ou moins, la caméra est rapprochée. La hauteur envoyée au modèle vient seulement de la puce Taille.

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinomino arcade : ma troupe de dinos</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f4efe6;color:#1f1d1a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
+/* Un seul écran, sans défilement, toujours en paysage (paysage.js, PY 2026-12-05). Le pupitre est la matrice : une
+   colonne par caractère sur toute la hauteur ; la scène prend le reste. */
+main{display:grid;gap:8px;padding:8px;height:100dvh;grid-template-columns:minmax(0,1fr) auto}
+.scene{position:relative;min-height:0;overflow:hidden}
+#stage{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:16px;background:#d9eef6;touch-action:manipulation}
+.panel{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+button{font:inherit;font-weight:700;border:2px solid #3b3a36;background:#fff;color:#1f1d1a;border-radius:12px;padding:2px;cursor:pointer}
+button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
+button canvas{display:block;width:100%;height:100%;pointer-events:none}
+.sw{display:block;margin:auto;width:70%;aspect-ratio:1;border-radius:50%;border:3px solid #3b3a36;pointer-events:none}
+.on{background:#fff2b8;border-color:#1f1d1a;border-width:4px}
+/* La matrice : cases carrées à la taille du bloc (--cell et --cols, calculées) */
+#pick{display:grid;grid-template-columns:repeat(var(--cols,4),var(--cell,44px));grid-auto-rows:var(--cell,44px);gap:4px}
+#pick button{width:100%;height:100%;border-radius:10px}
+/* Les boutons d'action passent dans la scène, en haut à droite */
+.acts{position:absolute;top:6px;right:6px;display:flex;gap:6px}
+.acts button{min-width:48px;height:48px;font-size:1.2rem}
+.dice{background:#ffe07a}
+.add{background:#bfe6a8}
+.go{background:#2f7d32;color:#fff;border-color:#1f5a22;min-width:56px}
+.acts button:disabled{background:#d9d4ca;color:#4a4640;border-color:#8a857c;cursor:default}
+</style>
+</head>
+<body>
+<main>
+  <div class="scene">
+    <canvas id="stage" aria-label="Le parc : ta troupe se promène. Touche un dino pour qu'il saute. Le grand dino est celui que tu fabriques."></canvas>
+    <div class="acts">
+      <button type="button" class="dice" id="b-dice" aria-label="Un dino au hasard">🎲</button>
+      <button type="button" class="add" id="b-add" aria-label="Ajouter ce dino à la troupe">＋</button>
+      <button type="button" class="dice" id="b-all" aria-label="Toute la troupe au hasard">🎲🎲</button>
+      <button type="button" class="go" id="b-go" aria-label="C'est parti" disabled>▶</button>
+    </div>
+  </div>
+  <div class="panel">
+    <div id="pick"></div>
+  </div>
+</main>
+<script>
+(function () {
+'use strict';
+/*ENGINE*/
+/*INCLUDE:teinte.js*/
+/*INCLUDE:parc.js*/
+/*INCLUDE:troupe.js*/
+/*INCLUDE:paysage.js*/
+
+// ---------- Écran « ma troupe » (maquette 1 v5) ----------
+var me = { head: 0, body: 0, feet: 'nus', color: 0 }, GAP = 4, CELL_MAX = 72;
+var rolling = null, meHop = 0, leaving = 0, parc = null, layout = null;
+
+function get(p) { return traitIndex(me, p); }
+function set(p, i) { if (p === 'feet') me.feet = PIEDS[i]; else me[p] = i; }
+function optName(p, i) {
+  return p === 'head' ? 'Tête de ' + KIT.heads[i].name : p === 'body' ? 'Corps de ' + KIT.bodies[i].name : p === 'feet' ? FEET_NAME[PIEDS[i]] : COLORS[i].name;
+}
+// ----- Vignettes : la pièce rognée (pieceBox, troupe.js), dans la couleur choisie -----
+function fillThumb(el, p, i) {
+  if (p === 'color') { el.innerHTML = '<span class="sw" style="background:' + COLORS[i].swatch + '"></span>'; return; }
+  var cv = el.querySelector('canvas') || el.appendChild(document.createElement('canvas'));
+  var dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 44, H = cv.clientHeight || 40;
+  cv.width = W * dpr; cv.height = H * dpr;
+  var c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  var d = { head: p === 'head' ? i : me.head, body: p === 'body' ? i : me.body, color: me.color };
+  withColor(d, function () {
+    var o = p === 'head' ? KIT.heads[i] : p === 'body' ? KIT.bodies[i] : feetPiece(PIEDS[i]);
+    var b = pieceBox(o.img), s = Math.min(W / b[2], H / b[3]) * 0.92;
+    c.drawImage(o.img, b[0], b[1], b[2], b[3], (W - b[2] * s) / 2, (H - b[3] * s) / 2, b[2] * s, b[3] * s);
+  });
+}
+function opt(p, i) {
+  var b = document.createElement('button'); b.type = 'button'; b.dataset.p = p; b.dataset.i = i;
+  b.setAttribute('aria-label', optName(p, i)); b.onclick = function () { choose(p, i); }; return b;
+}
+
+// ----- Le pupitre : la matrice, une colonne par caractère (têtes, corps, pieds, couleurs) -----
+function buildPanel() {
+  var root = document.getElementById('pick'); root.innerHTML = '';
+  TRAITS.forEach(function (p, col) {
+    for (var i = 0; i < count(p); i++) {
+      var b = opt(p, i); b.style.gridRow = i + 1; b.style.gridColumn = col + 1; root.appendChild(b);
+    }
+  });
+}
+// Cases carrées, les plus grandes qui tiennent sur la hauteur (8 cases par colonne).
+function sizeCells() {
+  var r = document.querySelector('.panel').getBoundingClientRect(), n = Math.max(8, PIEDS.length);
+  var st = document.documentElement.style;
+  st.setProperty('--cell', Math.floor(Math.min((r.height - (n - 1) * GAP) / n, CELL_MAX)) + 'px'); st.setProperty('--cols', TRAITS.length);
+}
+function refresh() {
+  document.querySelectorAll('#pick [data-i]').forEach(function (el) {
+    var p = el.dataset.p, i = +el.dataset.i; fillThumb(el, p, i); el.classList.toggle('on', get(p) === i);
+  });
+  var n = parc ? parc.dinos.length : 0;
+  document.getElementById('b-add').disabled = n >= MAX_TROUPE;
+  document.getElementById('b-all').disabled = n >= MAX_TROUPE;
+  document.getElementById('b-go').disabled = n === 0;
+}
+function choose(p, i) {
+  if (rolling || leaving) return;
+  set(p, i); blip(560 + i * 40); refresh(); meHop = NOW(); say(optName(p, i));
+}
+
+// Le dé : les quatre caractères défilent comme une machine à sous et s'arrêtent l'un après l'autre
+function roll(done) {
+  if (rolling || leaving) return;
+  var d = randomDino(troupe()), target = { head: d.head, body: d.body, feet: traitIndex(d, 'feet'), color: d.color };
+  var t0 = NOW(), stops = { color: 0.5, head: 0.75, body: 1.0, feet: 1.25 }, last = 0;
+  rolling = function () {
+    var t = NOW() - t0;
+    if (t - last > 0.05 + t * 0.12) {
+      last = t;
+      TRAITS.forEach(function (p) { set(p, t < stops[p] ? (get(p) + 1) % count(p) : target[p]); });
+      blip(400 + rnd(400), 0.05); refresh();
+    }
+    if (t >= stops.feet) {
+      TRAITS.forEach(function (p) { set(p, target[p]); });
+      rolling = null; refresh(); meHop = NOW(); blip(880, 0.25);
+      if (done) done(); else say(nameOf(me) + ' !');
+    }
+  };
+}
+function troupe() { return parc ? parc.dinos.map(function (m) { return m.d; }) : []; }
+function add() {
+  if (!parc || parc.dinos.length >= MAX_TROUPE || rolling || leaving) return;
+  // Deux fois le même dino : refusé, c'est celui de la troupe qui saute pour se montrer
+  var twin = parc.dinos.filter(function (m) { return dinoKey(m.d) === dinoKey(me); })[0];
+  if (twin) { twin.hop = NOW(); blip(220, 0.25); say('Il est déjà dans la troupe !'); return; }
+  var b = layout.big, m = parc.add({ head: me.head, body: me.body, feet: me.feet, color: me.color }, b.x, b.y);
+  m.hop = NOW(); blip(990, 0.2); say(nameOf(me) + ' rejoint la troupe !'); refresh();
+}
+function fillAll() {
+  if (rolling || leaving || !parc || parc.dinos.length >= MAX_TROUPE) return;
+  roll(function () { add(); if (parc.dinos.length < MAX_TROUPE) setTimeout(fillAll, 300); });
+}
+function go() {
+  if (!parc || !parc.dinos.length || leaving) return;
+  leaving = NOW(); parc.exit = true; say('En route, la troupe !'); blip(660); setTimeout(function () { blip(990, 0.3); }, 150);
+}
+
+// ----- La scène : le parc où la troupe se promène, le dino en cours en grand -----
+function place(W, Hh) {
+  return {
+    big: { x: W * 0.74, y: Hh * 0.86, H: Hh * 0.34 },
+    zone: { x0: W * 0.06, x1: W * 0.5, y0: Hh * 0.66, y1: Hh * 0.95 },
+    small: Hh * 0.15
+  };
+}
+function scenery(c, W, Hh) {
+  c.fillStyle = '#d9eef6'; c.fillRect(0, 0, W, Hh);
+  c.fillStyle = '#b9dc8f';
+  c.beginPath(); c.moveTo(0, Hh * 0.58); c.quadraticCurveTo(W * 0.3, Hh * 0.5, W, Hh * 0.66);
+  c.lineTo(W, Hh); c.lineTo(0, Hh); c.closePath(); c.fill();
+}
+function stageTap(ev) {
+  var r = ev.currentTarget.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  var m = parc.hit(x, y);
+  if (m) { m.hop = NOW(); say(nameOf(m.d)); blip(300 + m.d.head * 70, 0.18); return; }
+  var b = layout.big;
+  if (Math.abs(x - b.x) > b.H * 0.9 || y < b.y - b.H * 1.25 || y > b.y + 10) return;
+  var fy = (y - (b.y - b.H * 1.25)) / (b.H * 1.25), p = fy < 0.45 ? 'head' : fy < 0.72 ? 'body' : 'feet';
+  choose(p, (get(p) + 1) % count(p));
+}
+
+document.getElementById('b-dice').onclick = function () { roll(); };
+document.getElementById('b-add').onclick = add;
+document.getElementById('b-all').onclick = fillAll;
+document.getElementById('b-go').onclick = go;
+
+loadKit().then(function () {
+  me.head = rnd(count('head')); me.body = me.head; me.color = rnd(count('color'));
+  var cv = document.getElementById('stage'), st = fitBox(cv);
+  layout = place(st.w, st.h); parc = new Parc(layout.zone, layout.small);
+  cv.addEventListener('click', stageTap);
+  window.addEventListener('resize', function () { st = fitBox(cv); layout = place(st.w, st.h); parc.resize(layout.zone, layout.small); buildPanel(); sizeCells(); refresh(); });
+  buildPanel(); sizeCells(); refresh();
+  var last = NOW();
+  (function loop() {
+    var t = NOW(), dt = Math.min(0.05, t - last), c = st.c, W = st.w, Hh = st.h; last = t;
+    if (rolling) rolling();
+    scenery(c, W, Hh);
+    parc.update(dt, W); parc.draw(c, t);
+    var b = layout.big, hop = Math.max(0, 1 - (t - meHop) / 0.35);
+    if (!leaving) {
+      withColor(me, function () { state.head = me.head; state.body = me.body; drawDino(c, b.x, b.y - Math.sin(hop * Math.PI) * Hh * 0.06, b.H, t * 1.1, me.feet, 1); });
+      c.font = '800 ' + Math.round(Math.max(16, Math.min(24, W * 0.04))) + 'px system-ui, sans-serif';
+      c.textAlign = 'center'; c.fillStyle = '#5e3b28'; c.fillText(nameOf(me), b.x, 82); c.textAlign = 'start';
+    }
+    if (leaving && parc.dinos.every(function (m) { return m.x > W + layout.small; })) {
+      leaving = 0; location.href = 'pont-demo.html#t=' + encodeTroupe(troupe());
+    }
+    requestAnimationFrame(loop);
+  })();
+  window.__choix = { me: me, parc: parc, roll: roll, add: add, fillAll: fillAll, troupe: troupe, pieds: PIEDS, engine: { FEET: FEET, drawDino: drawDino, withColor: withColor, state: state }, ready: true };
+});
+})();
+</script>
+</body>
+</html>

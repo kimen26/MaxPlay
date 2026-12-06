@@ -212,3 +212,106 @@ Mesuré : D-036 faisait attendre 2,3 s entre le toucher d'une case et le départ
 
 ### D-041 – 2026-11-25 · Nid v5 : trois nids construits caillou par caillou, des cadeaux qui alternent (remplace le modèle NID v4 du 2026-07-30)
 Constat de Papa Yann (2026-11-22) : Max, après 3 semaines sans jouer, enchaîne des sans-faute et ne reçoit rien pendant 3 parties ; cadeau à la 4e seulement, une icône dans une petite boîte. Cause déduite du code : l'anti-farm « jeu à 3 étoiles = rien » (EP-129, que PY avait déjà désavoué en septembre sans que la règle soit retirée) plus un pile ou face œuf/accessoire. Trois tours de proposition (`docs/handoffs/nid-v5/proposition-nid-v5.html`), « Go » de PY le 2026-11-25 sur la version 3. Retenu : (1) **trois nids côte à côte** dans un même décor, un œuf par nid ; au départ rien, le premier cadeau est un tas de cailloux qui fait le nid 1, puis les cailloux arrivent par petites poignées pour les nids 2 et 3 ; un œuf n'arrive que dans un nid libre. (2) **Ordre imposé par le tirage** : cailloux, œuf, lit (brindilles, fougère, mousse, plumes ; pas de paille, « ça ne fait pas dino »), puis 2 habits (bonnet, écharpe, cape) ; un œuf éclot avec son lit et 2 habits ; jamais 3 fois le même habit sur un œuf. Le nid et son lit restent après l'éclosion. (3) **Cadeaux pas obligatoires** (PY : « cadeau tout le temps c'est pas une bonne idée ») : environ une partie sur deux, jamais 3 parties de suite sans rien, le sans-faute augmente la chance et donne une variante rare (drapeau Brésil ou France, bonnet loup ou bus, plume dorée, caillou peint) ; rarement deux cadeaux d'un coup, jamais deux fois de suite. Fin de l'anti-farm. (4) **Sac de 3 places, on ne jette rien** : PY proposait de jeter, contre-avis accepté (une perte vécue comme une punition à 4 ans, D-002) ; sac plein, le cadeau devient un caillou posé directement. (5) Les 3 nids finis, les cailloux deviennent des cailloux peints de décoration. (6) Scène en rangée de 3 qui tient téléphone tenu droit (360 px) et s'élargit en paysage, jamais de rotation forcée. Brief : `docs/handoffs/HO-MJ-25-nid-v5.md`. Tickets EP-158 à EP-160.
+
+### D-042
+2026-11-26, Papa Yann (« ok pour ta proposition ») : les cailloux peints du nid deviennent des galets que Max peint lui-même. Le cadeau apporte un galet blanc ; Max le peint dans l'atelier coloriage (mj-32) ; le galet peint part décorer un de ses nids. Écarté : galets à peindre à volonté dans l'atelier, qui retirait au galet peint sa valeur de cadeau. Les 5 galets déjà peints (planche ChatGPT) restent en place jusqu'à la livraison. Ticket EP-162.
+
+### D-043 – 2026-11-29 · Dinomino : dans la coquille d'œuf, la queue repose sur le bord et retombe dehors, dessinée par espèce
+
+Retour PY : queues coupées net au bord de l'œuf, puis « n'importe quoi » sur le Diplodocus et le Parasaurolophus après deux corrections par le code. Avis demandé à ChatGPT (sur la demande de PY) : la queue part du corps, passe par-dessus le bord arrière de la coquille et retombe doucement le long de l'extérieur, sans toucher les roues ; courbure propre à chaque espèce. Retenu. Méthode : une pose d'espèce `sources/lego/<espèce>-corps-oeuf.webp`, le corps de l'espèce redessiné par ChatGPT (projet « Dinosaure ») avec seulement la queue changée, d'après sa propre planche modèle. `assemble.py` en garde l'arrière (à gauche de `POSE_CUT`) cousu en fondu sur le corps au repos, recalé sur la bande de couture ; `page.html` laisse voir sous le bord tout ce qui est derrière le flanc arrière de l'œuf. Prompt : `dino-mix/PROMPTS.md` § Pose dans l'œuf. Reste imparfait : léger flou à la couture de l'éventail du Raptor.
+
+### D-044 – 2026-12-03 · Dinomino arcade : un seul écran en paysage, 8 couleurs, troupe en vignettes recollées
+
+Retour PY sur la maquette 1 : il manque les couleurs, l'écran doit être plus compact (« tout tient en 1 écran,
+les dinos arrivent tout petits »), et une question sur le sens du téléphone. Retenu :
+(1) **Paysage par défaut** pour toute l'arcade : les genres d'action demandés défilent en largeur. L'écran de choix
+tient aussi en portrait (scène en haut, pupitre dessous), sans défilement dans les deux sens. La hauteur utile
+devient la contrainte : elle se vérifie à 300 px en paysage (téléphone avec la barre du navigateur).
+(2) **Quatre traits avec le même pupitre** ◀ vignette ▶ : tête, corps, pieds, couleur. **8 couleurs, autant que de
+têtes et de corps** (demande PY) : vert, bleu, rose, jaune, violet, orange, rouge, turquoise. La couleur ne
+change que la teinte des pixels verts du dessin (ventre crème, joues, trait et accessoires intacts).
+(3) La troupe attend en petit sur la colline. Chaque petit dino est dessiné une fois par image d'allure puis
+recollé : le dessin en direct de 7 dinos tombait à 8 images par seconde, recollé on remonte à 38-61.
+(4) Les premiers niveaux durent 30 secondes (PY).
+Ouvert : nombre de pieds (11, à ramener à 8 ?) et le sens de « playgroup ».
+Amendement du même jour (retour PY) : au repos, les petits dinos sont posés au sol (transport arrêté) ; ils ne
+l'utilisent qu'en se déplaçant. La scène devient le « parc » (le playground demandé par PY) : la troupe s'y
+promène seule, toucher un dino le fait sauter, dire son nom et faire son son. Trois propositions de pupitre sont
+dans la maquette (boutons 1, 2, 3), à trancher par PY : flèches, onglets + cases, matrice.
+Second amendement du même jour (PY : « on met de côté, on ne supprime pas, actif ou pas ») : l'arcade garde
+8 transports, autant que de têtes, de corps et de couleurs. Les autres sont **mis de côté**, pas supprimés : ils
+restent dans le kit et dans Dinomino ; l'arcade les saute via `PIEDS_INACTIFS` dans `arcade/choix.html` (remettre
+un transport = l'enlever de la liste). Mis de côté : nuage de cendre (même nuage que le nuage magique, en gris),
+baskets et rollers. Pourquoi ces trois : la planche des 11 transports dessinés à 45 px (taille d'un petit dino)
+montre qu'à l'arrêt baskets, rollers, ressorts et bottes-fusées sont quatre petits pieds colorés quasi
+identiques ; ressorts et fusées se distinguent en mouvement (rebond, flammes et vol), baskets et rollers non.
+Skate et parapluie-hélice, proposés au retrait par PY, sont parmi les plus lisibles en petit (planche, roues,
+parapluie au poing) : ils restent. Avec 8 pieds, la matrice tient en 8 × 4 cases sans défilement.
+Troisième amendement du même jour (PY : « le 3 sans hésiter », « bottes-fusées désactivées, on fera un jeu avec
+que ça ») : le pupitre est la **matrice** (flèches et onglets retirés de la maquette). Elle forme un bloc d'une
+moitié d'écran en paysage et d'un quart de hauteur en portrait ; ses cases sont carrées, les plus grandes qui
+tiennent dans le bloc. Les quatre boutons d'action (dé, ajouter, troupe au hasard, c'est parti) passent dans la
+scène, en haut à droite. Les bottes-fusées sont mises de côté elles aussi (7 transports actifs), réservées à leur
+propre jeu (mode « le ciel des fusées »). Écart assumé à la règle des 48 px, à juger sur l'appareil : mesuré à
+43 px en paysage 780 × 330, 38 px en portrait 360 × 660, 29 px à 320 × 520, mais 59 à 61 px sur tablette.
+Quatrième amendement du même jour (retours PY) : les rollers reviennent (8 transports actifs, la ligne des pieds
+avait un trou). Le turquoise, trop proche du bleu, devient **gris** : un enfant de 4 ans dit « gris », pas
+« turquoise », et les niveaux de logique annonceront les couleurs à voix haute. En paysage, la matrice passe **en
+colonnes** (une colonne par caractère, 8 cases de haut) : le pupitre ne prend plus que 150 px de large et la scène
+gagne la place ; les cases font 35 px en 780 × 330 (43 px en lignes), le prix de ce gain. Le portrait garde les
+lignes. Une troupe n'a **jamais deux fois le même dino** : ajouter un dino identique est refusé (celui de la
+troupe saute pour se montrer), et le dé tire toujours un dino absent de la troupe.
+
+Cinquième amendement (PY 2026-12-05) : palette revue. Le gris « fait triste » : le turquoise revient, et le bleu
+devient un bleu roi pastel (teinte 225°, à 50° du turquoise), le vert un vert herbe-sapin plus franc que le vert du
+dessin (teinte 125°). **Tout l'arcade est en paysage** : sur écran tactile, le premier toucher passe en plein écran
+et verrouille le paysage (Android) ; là où le verrou n'existe pas, un écran « Tourne l'écran » couvre le jeu tant
+que l'appareil est en portrait (`arcade/paysage.js`). Le pupitre en portrait est retiré.
+
+### D-045 – 2026-12-03 · Le pont des dinos : un secret qui ne bloque jamais
+
+Deux ponts au-dessus de la rivière. Un pont aime une valeur d'un seul caractère (« les dinos rouges »), l'autre
+prend **tous les autres** : chaque dino passe toujours par exactement un pont, on ne peut jamais rester bloqué,
+quelle que soit la troupe. Le secret est tiré **dans la troupe elle-même**, parmi les valeurs que portent certains
+dinos mais pas tous, pour que les deux ponts servent (vérifié sur 2000 troupes au hasard de 2 à 6 dinos : jamais
+un pont inutile). Comme deux dinos de la troupe diffèrent toujours d'au moins un caractère, un tel secret existe
+toujours. Ordre des secrets d'une partie à l'autre : couleur, tête, pieds, corps ; si le caractère prévu est le
+même chez tous, on prend le suivant. Un geste : toucher un pont (toute sa moitié de rivière), le dino en tête y
+va ; toucher un dino le met en tête. Refusé : le pont tremble, le dino revient en rebondissant, aucune pénalité ni
+limite (différence voulue avec le jeu de référence, zéro pénalité du standard MJ). Deux refus pour le même dino :
+le bon pont brille pour lui. À la fin, le secret est dit à voix haute et affiché à l'entrée du pont. La troupe
+vient de l'écran « ma troupe » par l'adresse (`#t=`) ; sans troupe valide, une troupe au hasard.
+
+Amendement 2026-12-05 (PY : « t'as juste interdit le premier passage », un secret tiré au hasard parmi toutes les
+valeurs tombait souvent sur une valeur portée par un seul dino). Nouveau tirage : pour chaque caractère et chaque
+valeur, on compte les dinos de la troupe qui la portent (en gardant celles que certains portent mais pas tous), on
+garde les **5 plus partagées** et on en tire une ; une valeur portée par un seul dino ne sert que s'il n'y a rien de
+mieux. Le secret de la partie d'avant est écarté au « ↻ ». Le pont qui aime le secret est **toujours celui du haut**,
+tous les autres passent en bas. Mesuré sur 2000 troupes tirées au hasard : jamais de pont inutile ; troupe de 6 :
+2 dinos en haut dans 78 % des cas, 3 dans 19 %, 4 dans 3 %. La rivière se divise vers la droite : les dinos passés
+en haut restent sur l'île du haut, ceux du bas sur la rive du bas, et s'y promènent sans en sortir (le parc de
+l'écran « ma troupe », un par rive). Quatre décors proposés, même plan (`arcade/decors-pont.js`, boutons 1 à 4) :
+la vallée verte (pont de planches), la jungle des fougères et son volcan (pont de rondins et lianes), la gorge aux
+falaises (pont suspendu), le soir aux nénuphars (pont de pierre), à trancher par PY.
+
+Second amendement 2026-12-05 (PY : « génère avec ChatGPT, c'est quoi cette merde ») : les décors dessinés au canvas
+sont abandonnés pour le jeu. Les quatre décors sont des **peintures ChatGPT** (outil `gpt-gen.mjs` du skill
+`dino-images-lunii`, avec une référence) : on dessine d'abord le PLAN de la scène en formes simples (page
+`pont-demo.html?plan=N`), ChatGPT le repeint en décor peint à la main en gardant la composition, puis on mesure les
+ponts sur l'image (calage dans `PEINTS`, `decors-pont.js`). La scène vit dans un monde fixe de 1536 × 1024 (le
+format des peintures), recadré « cover » dans l'écran : un téléphone en paysage en montre la bande centrale (19 %
+à 81 % de la hauteur), où tient tout le jeu. Le pont peint ne tremble plus : un refus fait des ronds dans l'eau
+sous le pont, l'indice entoure le bon pont d'un halo. Les images (webp, environ 280 Ko chacune) sont intégrées dans
+la maquette, qui reste un seul fichier.
+
+Troisième amendement 2026-12-05 (PY : « le pont doit rejeter, ça peut être lui-même avec le vent ou des crocos ») :
+un refus se voit. Un **croco gardien** (peint par ChatGPT dans le style des dinos, `arcade/decors/croco.webp`) surgit
+de l'eau sous le pont avec une éclaboussure, tourné vers le dino, fait non du doigt et de la tête, puis replonge
+(1,5 s). Le dino s'arrête net 0,6 s face à lui, puis revient à sa place. Voix : « Le croco dit non ! Essaie l'autre
+pont. » Le croco reste gentil : il sourit, jamais de dents ni de morsure. Choisi plutôt que le vent : un personnage
+qui dit non se comprend sans mot, et il marche sur les quatre décors.
+
+Quatrième amendement 2026-12-05 (PY : « un croco moche qui sort de nulle part, c'est horrible ») : le croco est
+rejeté. Le refus doit venir d'un gardien original et surprenant qui fait partie du monde (le pont lui-même ou le
+décor). Cinq idées peintes sont proposées, PY choisit ; le croco reste dans le code en attendant (L-178).
+

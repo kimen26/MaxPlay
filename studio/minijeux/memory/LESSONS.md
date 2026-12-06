@@ -273,6 +273,31 @@ Porte : `buildRows`/`buildCols` dans `site/js/armoire.js` ; captures zoomées 36
 **Cause** : (1) pour être « seule », ChatGPT referme le cou par un trait qui n'existe pas sur le dino entier ; (2) une pièce tournée en secteur tranche tout ce qui chevauche la jointure ; (3) avec deux images jointes, ChatGPT peut prendre le corps de la mauvaise, et le script prend une image encore floue pour finie.
 **Règle** : (1) garder de la tête seule ce que le dessin entier montre (pixels qui concordent, à 3 px près) ; (2) faire fléchir une queue ornée, jamais tourner un secteur ; (3) écrire « le corps est celui de l'image 1, PAS de l'image 2 », ouvrir chaque dessin avant de l'assembler, et attendre la fin du rendu entre deux demandes.
 
+### L-167 – ChatGPT ne garde pas un corps : ce qui doit être commun se partage par construction
+**Constat** : 2026-11-04 et 05, PY : têtes de tailles disproportionnées (Tricératops énorme, Spinosaure petit), puis « des corps pas à la même place », mains toutes différentes. Chaque prompt disait pourtant « garde EXACTEMENT le corps de l'image 1 ».
+**Cause** : à chaque espèce ChatGPT redessine tout : la tête à sa guise, l'épaule déplacée de 10 à 20 px, un bras neuf. Le recalage par le ventre aligne les ventres, pas les épaules ni les visages.
+**Règle** : ce qui doit être identique pour tous (tronc, épaule, bras, échelle du visage) est UNE pièce partagée ou une mesure imposée par le code (même rayon d'œil, épaule du tronc), jamais une consigne au dessinateur. Le dessin de l'espèce ne fournit que ce qui la distingue.
+
+### L-168 – Une épaisseur de trait se mesure à l'aire, pas aux colonnes
+**Constat** : 2026-11-04, jambes réencrées au « trait du corps » : contour deux fois trop épais (7 px au lieu de 4,8), vu au zoom.
+**Cause** : la mesure comptait les pixels sombres consécutifs par colonne ; un trait pris en biais paraît bien plus épais qu'il n'est.
+**Règle** : épaisseur = aire des pixels sombres près du bord / longueur du bord (`build.py`, `body_line`), et toujours comparer en gros plan corps et pièce réencrée côte à côte.
+
+### L-169 – Le trait de référence est celui que l'œil compare, et une petite pièce se dimensionne à son trait
+**Constat** : 2026-11-08, PY : « les traits gras ne rendent pas bien, et c'est pas mis partout… les têtes sont sans » et « les bras semblent démembrés ». Corps 4,9 px de trait, têtes 3,7 px ; jambes et bras réencrés à 4,9 ; le bras faisait 25 px de large, trait compris.
+**Cause** : la référence de trait était prise sur le corps, la pièce la plus grasse, alors que les têtes (réduites au même rayon d'œil) avaient maigri ; et le bras était taillé au bras d'origine du dessin sans regarder ce que son trait laissait de vert.
+**Règle** : un trait commun se prend sur la pièce la plus fine que l'œil voit à côté (ici la médiane des têtes) et les autres s'y ramènent (`build.py`, `thin`, `ink`). Une pièce rapportée se dimensionne pour que son trait reste une bordure : regarder en gros plan, et monter la taille (`ARM_K`) jusqu'à ce que la couleur domine.
+
+### L-170 – Un bras rapporté ne remplace pas un bras dessiné dans le corps
+**Constat** : 2026-11-08, PY : « les bras c'est toujours une catastrophe… ils étaient bien il y a 10-15 sessions, c'est quand on a voulu tout séparer en objets que ça ne va plus ». Bras en pièce qui tourne à l'épaule : refusé deux fois (tige collée, puis bras grossi 1,7x). Les bras validés (2026-10-28) étaient dessinés par ChatGPT dans le corps, une pose par allure (`surf`, `up`, `vol`).
+**Cause** : un bras posé sur le corps n'a ni l'épaule, ni l'ombre, ni le trait ouvert qui le lient au corps ; un dessinateur les met, un calque tournant ne les a pas. La séparation servait le code (un bras, toutes les poses), pas le rendu.
+**Règle** : une partie du corps qui doit paraître attachée se dessine dans le corps, une pose par geste ; on ne sépare en pièce que ce qui se détache vraiment (objets, jambes sous le ventre). Avant de remplacer un rendu validé par une mécanique plus générique, la comparer côte à côte avec la version validée.
+
+### L-171 – Une suite de prompts ChatGPT vise l'adresse du chat, jamais « l'onglet courant »
+**Constat** : 2026-11-09, génération Dinomino en trois étapes par espèce (`gpt-gen.mjs`) : l'étape 1 n'est pas partie (prompt resté dans le champ de la page projet), les étapes 2 et 3 sont parties quand même, dans le premier onglet ChatGPT de Brave, et ont rapporté des paléo-arts d'une autre conversation (une autre session travaillait sur l'encyclopédie dans le même Brave).
+**Cause** : sans `--new` ni `--url`, `gpt-gen.mjs` prend le premier onglet chatgpt.com ; le script enchaînait les étapes sans vérifier que la précédente avait produit son image. Et Entrée ne part pas toujours tant que le téléversement de la référence traîne.
+**Règle** : étape 1 avec `--new`, puis lire l'adresse de CE chat et passer `--url` aux étapes suivantes ; arrêter l'espèce dès qu'une étape n'a pas d'image. `gpt-gen.mjs` clique « Envoyer » tant que le champ n'est pas vide, et attend 8 s après `--url` (images déjà là). Regarder chaque image rapportée avant de l'installer.
+
 ### L-172 – Un déploiement raté se diagnostique dans son journal, pas dans la taille du site
 **Constat** : 2026-11-25, mise en ligne du nid v5 refusée deux fois ; j'ai conclu à la limite de taille de GitHub Pages (site à 1 048 Mo) et proposé de réencoder les sons des dinos. PY a refusé. Le journal disait autre chose : envoi réussi (« successfully uploaded »), puis la publication ne trouvait pas l'envoi (« Found 0 artifact(s) »). Une mise en ligne neuve est passée sans rien changer.
 **Cause** : j'ai lu le message d'erreur final et comparé deux tailles, sans lire l'étape d'envoi ligne à ligne ; une coïncidence de chiffres a fait office de preuve.
@@ -282,3 +307,48 @@ Porte : `buildRows`/`buildCols` dans `site/js/armoire.js` ; captures zoomées 36
 **Constat** : 2026-11-26, deux lignes indexées à la main (`update-index --cacheinfo`) pour ne pas prendre le travail d'une autre session ; `git commit -m … -- TODO.md LESSONS.md` a quand même embarqué les leçons L-167 à L-171 de l'autre session. Rattrapé par un commit correctif avant tout envoi (le retour en arrière de branche est bloqué par `garde-git-add`).
 **Cause** : avec des chemins, `git commit` prend leur contenu sur le disque et ignore ce qui a été indexé.
 **Règle** : après une indexation partielle, `git commit -m …` SANS chemins, et `git show --stat HEAD` avant d'envoyer.
+
+### L-174 – Dinomino : un rognage droit au bord d'un objet coupe la queue de tous les dinos qui dépassent
+**Constat** : 2026-11-29, PY : « beaucoup de queues sont tronquées, c'est pas beau ». Dans la coquille d'œuf, la queue du Raptor, du Spinosaure, de l'Ankylosaure et du Stégosaure s'arrêtait net sur une ligne verticale. Les pièces dessinées étaient entières (vérifié par planche dessin entier / tête + corps) ; la coupe venait d'un `clip` rectangulaire posé exprès au bord gauche de la coquille, pour « qu'une longue queue ne dépasse pas en l'air derrière ».
+**Cause** : on a réglé le cas d'un seul dino (la longue queue) par une coupe géométrique au lieu de donner à la queue une place dans la scène ; la planche de contrôle n'a jamais été faite pour la coquille sur les 8 corps.
+**Règle** : ne jamais cacher une partie du dessin par un rognage droit hors d'un objet qui la recouvre vraiment. Toute modification d'un transport se vérifie sur `oeuf.mjs` / `combos.mjs` (8 corps + mélanges).
+**Suite (même jour, PY : « t'as fait n'importe quoi le diplo et le parasaurolophus »)** : soulever la queue d'un bloc la laissait flotter à l'horizontale ; la plier en décalant des bandes du dessin l'étirait en aiguille et striait massue et pointes. Un dessin fixe ne se plie pas de 90° par le code. ChatGPT, consulté avec la planche, a proposé la bonne image (la queue repose sur le bord arrière et retombe le long de l'œuf) et l'a dessinée. Règle : quand une pose change la forme d'une partie, la faire DESSINER (pose d'espèce `<espèce>-corps-oeuf`, D-043), le code ne fait que recaler. Recaler une pose sur la bande où on la coud, jamais par le ventre (une queue qui pend devient le point le plus bas).
+
+### L-175 – 2026-12-03 · Dinomino : recolorer un dessin aquarelle, c'est aussi ses bords et toutes ses pièces
+
+**Constat** : PY, sur la maquette arcade en couleurs : « des traces vertes sur tous les contours, et certains bras qui
+bougent sont tout verts ».
+**Cause** : la teinte ne prenait que le vert franc (62-175°). Les pixels de bord, mélange de vert avec le trait brun
+(olive sombre, 46-55°) ou avec le ventre crème (55-62°), restaient verts. Et les bras dessinés par-dessus la tête
+(`KIT.over`, poses skate, parapluie, vol) ne figuraient pas dans la liste des pièces à teinter.
+**Règle** : avant de recolorer, mesurer les teintes réellement présentes sur une pièce (histogramme des pixels non
+pris) et prendre les bords de mélange. La liste des pièces à teinter se fait depuis TOUT ce que `drawDino` dessine
+(tête, corps et poses, `over`, jambes, chaussées), jamais de mémoire. Contrôle : un dino recoloré en gros plan,
+dans une pose à bras (skate, parapluie).
+
+### L-176 – 2026-12-05 · Dinomino : un secret de pont tiré parmi toutes les valeurs tombe sur un seul dino
+**Symptôme** : au pont des dinos, PY a cru que le jeu « interdisait juste le premier passage ». **Cause** : le
+secret était tiré au hasard parmi toutes les valeurs présentes dans la troupe ; une troupe variée en a beaucoup qui
+ne concernent qu'un dino, donc le plus souvent un seul dino passait en haut et la règle ne se voyait pas.
+**Règle** : une règle à deviner doit concerner un groupe : tirer parmi les valeurs les plus partagées, mesurer la
+répartition sur un grand nombre de tirages avant de livrer, pas seulement « aucun blocage ».
+
+### L-177 – 2026-12-05 · Un décor « soigné, beau » se peint avec ChatGPT, pas au canvas
+**Symptôme** : quatre décors du pont dessinés en code (dégradés, ronds, sinus) ; PY : « génère avec ChatGPT, c'est
+quoi cette merde ». **Cause** : demande d'un rendu « beau, Ghibli, soigné » traitée avec l'outil du code, alors que
+le projet a déjà une chaîne d'images ChatGPT pilotée (`gpt-gen.mjs`, Brave sur le port 9222) qui fait ce rendu.
+**Règle** : pour une illustration (décor, fond, ambiance), chercher d'abord la chaîne d'images existante. Le code
+dessine le plan (géométrie du jeu), ChatGPT le repeint avec ce plan en référence, puis on cale le jeu sur l'image.
+
+
+### L-178
+**Symptôme** : refus du pont montré par un croco qui surgit de l'eau ; PY : « un croco moche qui sort de nulle part,
+c'est horrible ». **Cause** : un personnage plaqué par-dessus le décor, sans lien avec la scène, pris comme premier
+gardien venu, sans proposer plusieurs pistes. **Règle** : ce qui bloque un passage fait partie du monde (le pont
+lui-même, un élément du décor) et doit surprendre ; proposer plusieurs idées peintes avant d'en coder une. Original :
+jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoombinis est la référence, pas le modèle).
+
+## L-179 — Idée pas actée = pas de code (2026-12-06)
+- **Symptôme** : PY demande « un truc simple, pas méchant, ça passe pas » ; je code une barrière, je rebuild, je teste sans qu'il ait choisi. Colère : « je veux des idées, on valide le plan d'abord ».
+- **Cause** : j'ai pris une description de besoin pour un feu vert.
+- **Règle** : tant que PY n'a pas dit « go » sur UNE idée, on reste en texte (idées courtes, une reco). Zéro code, zéro build, zéro image générée avant validation.

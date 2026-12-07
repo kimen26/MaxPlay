@@ -1,0 +1,15 @@
+paleoart/Kosmoceratops.webp	A_REFAIRE	ECHELLE	Heros : l'enfant est presque aussi haut que l'epaule du dino, trop grand pour 4,5 m. Corne du nez absente sur le museau. Decor, crochets et cornes des yeux corrects.
+paleoart/Kosmoceratops_coloriage.webp	OK	-	Coloriage noir sur blanc, collerette a crochets, cornes au-dessus des yeux et joues visibles, dessin enfantin lisible.
+paleoart/Kosmoceratops_ecosysteme.webp	OK	-	Ceratopsiens pres d'un marais de cyprès et fougeres, un juvenile au milieu, decor juste pour l'Utah du Cretace.
+paleoart/Kosmoceratops_ennemi.webp	OK	-	Kosmoceratops tete basse face a un tyrannosauridé dans un marais de cyprès, sans sang. Museau du predateur un peu long, doute, animaux lisibles.
+paleoart/Kosmoceratops_funfact.webp	A_REFAIRE	MORPHO	Savais-tu des 15 cornes : collerette et cornes des yeux visibles, mais corne du nez non visible sur le museau. Le fait n'est pas illustre en entier. A recaler.
+paleoart/Kosmoceratops_headshot.webp	A_REFAIRE	MORPHO	Gros plan de tete : corne du nez absente sur le museau, crochets de collerette qui se dressent vers le haut au lieu de retomber vers l'avant. Peau et oeil bien rendus.
+paleoart/Kosmoceratops_hypo-dresses.webp	SUPPRIMER	CLONE	Meme gros plan de profil que le headshot, memes defauts (corne du nez absente, crochets dresses). Doublon inutile dont l'absence ne casse rien.
+paleoart/Kosmoceratops_hypo-schema.webp	OK	-	Schema numerote des 15 cornes et crochets : huit crochets, deux coins, deux cornes au-dessus des yeux, deux joues, une corne du nez. Conforme a la fiche.
+paleoart/Kosmoceratops_manger.webp	OK	-	Kosmoceratops qui broute fougeres et plantes basses au bord d'une mare, coniferes derriere : repas herbivore reel, taille coherente.
+paleoart/Kosmoceratops_paris.webp	SUPPRIMER	ECHELLE	Kosmoceratops dans une rue de Paris : il paraît environ aussi long qu'un bus de 12 m, alors qu'il mesure 4,5 m. Fausse echelle, illustration non indispensable.
+paleoart/Kosmoceratops_rival.webp	OK	-	Deux Kosmoceratops de taille egale face a face dans un marais, parade sans blessure. Animaux petits mais lisibles, decor coherent avec l'ennemi.
+bebes/Kosmoceratops_bebe.webp	OK	-	Bebe dans sa coquille, collerette courte bordee de petites pointes et cornes naissantes, tons roux : reconnaissable comme bebe de cette espece.
+sprites/Kosmoceratops_sprite.webp	OK	-	Sprite en pied bien decoupe, collerette et cornes lisibles, queue longue. Corne du nez non verifiable a cette taille.
+sprites/Kosmoceratops_tete.webp	A_REFAIRE	TECHNIQUE	Tete decoupee mais le corps, une patte et la collerette sont coupes au bord droit : detourage tronque. Corne du nez absente aussi. A refaire en tete seule.
+ombres/Kosmoceratops_ombre.png	OK	-	Silhouette nette : collerette a pointes, deux cornes au-dessus des yeux, cornes de joue et longue queue. Reconnaissable comme ceratopsien.

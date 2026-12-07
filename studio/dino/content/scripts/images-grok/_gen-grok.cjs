@@ -43,7 +43,8 @@ const VUE = {
   chasse:'Sa vie', // legacy lot Grok mai 2026 (= broutage/action, pas prédateur)
 };
 
-const files = fs.readdirSync(DIR).filter(f=>/\.(jpg|png|jpeg|webp)$/i.test(f)).sort();
+// Dossier absent = plus aucune image Grok (toutes retirées par la revue du 2026-12-07).
+const files = (fs.existsSync(DIR) ? fs.readdirSync(DIR) : []).filter(f=>/\.(jpg|png|jpeg|webp)$/i.test(f)).sort();
 const map = {};
 let skipped=0;
 for (const f of files) {

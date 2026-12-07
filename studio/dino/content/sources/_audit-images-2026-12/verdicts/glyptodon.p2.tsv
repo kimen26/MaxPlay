@@ -1,0 +1,13 @@
+paleoart/Glyptodon.webp	A_REFAIRE	MORPHO	Héros : carapace en dôme bien rendue, enfant pour l'échelle, mais la queue se termine par une boule-massue. La fiche dit explicitement : pas de massue, c'est le Doedicurus qui en avait une.
+paleoart/Glyptodon_coloriage.webp	A_REFAIRE	IDENTITE	Coloriage qui ressemble à une tortue : tête ronde de tortue, grands yeux, carapace en hexagones, aucun trait de tatou (museau, oreilles). Signature absente.
+paleoart/Glyptodon_ecosysteme.webp	OK	-	Plusieurs animaux blindés dans une plaine enneigée près d'une mare, montagnes en fond ; décor de l'âge de glace plausible, sans flore moderne.
+paleoart/Glyptodon_ennemi.webp	A_REFAIRE	IDENTITE	Le prédateur est un félin générique à corps fin et pattes longues, sans dents de sabre visibles : ce n'est pas clairement un Smilodon. Le Glyptodon, dôme blindé, est juste.
+paleoart/Glyptodon_funfact.webp	OK	-	Gros plan du dôme à écailles et plaques, deuxième animal au loin, coucher de soleil sur la steppe : illustre bien la carapace annoncée.
+paleoart/Glyptodon_headshot.webp	OK	-	Gros plan de tête : casque d'os à petites pointes sur le haut du crâne, peau plissée. Doute mineur sur la forme des pointes, pas de défaut net.
+paleoart/Glyptodon_manger.webp	OK	-	Glyptodon qui broute des herbes sèches dans une plaine enneigée, un autre au loin : repas herbivore juste.
+paleoart/Glyptodon_paris.webp	OK	-	Glyptodon traversant une rue près d'un bus : taille cohérente avec 3 m de long et 1,5 m de haut, enfants au loin, pas de défaut net.
+paleoart/Glyptodon_rival.webp	OK	-	Arctotherium dressé sur ses pattes arrière face à un Glyptodon à carapace fermée : adversaire lisible, rapport de taille honnête.
+bebes/Glyptodon_bebe.webp	OK	-	Bébé à carapace claire en dôme, museau et oreilles de tatou, installé dans la paille : reconnaissable comme bébé de cette espèce.
+sprites/Glyptodon_sprite.webp	A_REFAIRE	MORPHO	Sprite propre, mais la queue finit par une boule-massue, contraire à la fiche qui dit pas de massue pour le Glyptodon.
+sprites/Glyptodon_tete.webp	A_REFAIRE	TECHNIQUE	Tête bien détaillée, mais une fumée grise parasite reste sur le côté gauche et sous la tête : résidu de fond, découpe à refaire.
+ombres/Glyptodon_ombre.png	A_REFAIRE	MORPHO	Silhouette à dôme reconnaissable, mais la queue est dentelée en pointes : ressemble à une queue de massue ou de stégosaure, pas à celle d'un Glyptodon.

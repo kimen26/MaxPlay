@@ -1,0 +1,47 @@
+scutellosaurus	paleoart/Scutellosaurus_coloriage.webp	A_REFAIRE	MORPHO	Vérifié : posé sur quatre pattes, bras aussi longs que les jambes ; signature bipède. Coloriage indispensable, à refaire.
+scutellosaurus	paleoart/Scutellosaurus_ennemi.webp	OK	-	Écart d'échelle dépendant de la profondeur de champ, non mesurable avec certitude ; scène lisible. Doute = OK.
+scutellosaurus	paleoart/Scutellosaurus_headshot.webp	A_REFAIRE	MORPHO	Vérifié : long cou fin dressé et tête allongée de prosauropode, pas petite tête basse sur cou court.
+scutellosaurus	sprites/Scutellosaurus_tete.webp	OK	-	Tête et épaules lisibles ; un bout de corps au cadrage ne gêne pas l'usage. Doute = OK.
+scutellosaurus	ombres/Scutellosaurus_ombre.png	OK	-	Silhouette bipède petite tête longue queue, conforme ; absence de relief normale pour une ombre. Doute = OK.
+shonisaurus	paleoart/Shonisaurus_manger.webp	A_REFAIRE	MORPHO	Vérifié : mâchoire garnie de dents bien visibles tenant un calmar ; Shonisaurus adulte édenté. Défaut net sur le sujet.
+shonisaurus	paleoart/Shonisaurus_paris.webp	A_REFAIRE	ECHELLE	Longueur mesurée par p1 contre la voiture voisine au même plan, environ double des 14 m ; défaut localisé crédible.
+shonisaurus	paleoart/Shonisaurus_proie.webp	OK	-	Proies petites mais présentes selon p1 ; absence alléguée non certaine. Doute = OK.
+smilodon	paleoart/Smilodon_headshot.webp	OK	-	Canines longues visibles, pelage fauve ; style photo réaliste n'est pas un défaut de fond. Doute = OK.
+smilodon	traces/Smilodon_trace.png	OK	-	Empreinte de félin quatre doigts sans griffes, juste ; style simple acceptable pour une trace.
+stegosaurus	paleoart/Stegosaurus_funfact.webp	A_REFAIRE	CONTENU	Image n'illustre ni petit cerveau ni coup de queue sur l'Allosaure ; image de fait à remplacer.
+stegosaurus	traces/Stegosaurus_trace.png	OK	-	Trois orteils et talon, lisible ; style plat accepté pour les traces.
+tarbosaurus	paleoart/Tarbosaurus_paris.webp	A_REFAIRE	ECHELLE	Vérifié : le Tarbosaure dépasse nettement le bus en hauteur et longueur alors qu'ils font tous deux 12 m.
+tarbosaurus	paleoart/Tarbosaurus_proie.webp	A_REFAIRE	MORPHO	Crête du Saurolophe en crochet avant au lieu du pic dirigé vers l'arrière ; défaut précis localisé par p1.
+therizinosaurus	paleoart/Therizinosaurus_manger.webp	A_REFAIRE	MORPHO	Cou court et silhouette de paresseux décrits précisément ; Thérizinosaure attendu à long cou. Scène repas à refaire.
+therizinosaurus	paleoart/Therizinosaurus_paris.webp	A_REFAIRE	ECHELLE	Tête vers 7,5 m mesurée contre bus de 3 m, fiche 5 m ; écart chiffré crédible.
+titanis	paleoart/Titanis_ecosysteme.webp	SUPPRIMER	ENVIRONNEMENT	Deux voix : paysage enneigé faux pour la Floride pliocène chaude ; galerie, absence sans perte.
+torosaurus	paleoart/Torosaurus.webp	OK	-	Vérifié : grande fenêtre ovale bien visible dans la collerette, trois cornes, enfant à bonne échelle.
+torosaurus	paleoart/Torosaurus_paris.webp	SUPPRIMER	ECHELLE	Deux voix : garrot au-dessus du toit du bus, presque double ; galerie, absence sans perte.
+torosaurus	paleoart/Torosaurus_rival.webp	A_REFAIRE	MORPHO	Collerettes pleines à crochets sans fenêtres selon p1, ressemble à Kosmoceratops ; scène rival à refaire.
+triceratops	grok/triceratops_lot2_1_taille.jpg	SUPPRIMER	STYLE	Lot Grok ancienne génération sombre, enfant silhouette ; remplacé par la paléoart, galerie.
+triceratops	grok/triceratops_lot2_2_taille.jpg	SUPPRIMER	STYLE	Même lot Grok ancien, anatomie lourde, quasi clone du précédent ; galerie.
+triceratops	grok/triceratops_lot2_1_environnement.jpg	SUPPRIMER	STYLE	Vérifié : illustration ancienne génération, jungle à lianes tropicale fausse pour Hell Creek ; galerie.
+triceratops	grok/triceratops_lot2_2_environnement.jpg	SUPPRIMER	CLONE	Même pose frontale et cadrage que lot2_1_environnement ; galerie.
+triceratops	grok/triceratops_lot2_1_sa_vie.jpg	SUPPRIMER	STYLE	Même série Grok sombre ancienne, jungle à palmiers ; galerie remplaçable.
+triceratops	grok/triceratops_lot2_2_sa_vie.jpg	SUPPRIMER	STYLE	Série Grok ancienne et sombre ; galerie remplaçable.
+triceratops	grok/triceratops_inbox2_3_qui_le_chasse.jpg	SUPPRIMER	STYLE	Rendu IA ancien, feuillus modernes ; scènes paléoart couvrent le combat.
+triceratops	grok/triceratops_inbox2_4_qui_le_chasse.jpg	SUPPRIMER	CLONE	Quasi identique à inbox2_3, seul le ciel change ; galerie.
+triceratops	wiki/triceratops-4.jpg	OK	-	Reconstitution lisible, trois cornes ; épines discutables mais pas trompeuses. Doute = OK.
+troodon	paleoart/Troodon.webp	A_REFAIRE	ECHELLE	Vérifié : du museau à la queue environ quatre fois la taille de l'enfant, soit plus de 4 m pour 2,2 m.
+tsintaosaurus	paleoart/Tsintaosaurus.webp	OK	-	Crête arrondie au-dessus du museau, conforme à la reconstitution actuelle ; échelle juste.
+tsintaosaurus	paleoart/Tsintaosaurus_ecosysteme.webp	OK	-	Vérifié sur le gros plan de la série : crête naît sur le museau devant l'œil, pas à l'arrière.
+tsintaosaurus	paleoart/Tsintaosaurus_funfact.webp	OK	-	Illustre la crête restituée à partir du crâne ; placement de crête acceptable.
+tsintaosaurus	paleoart/Tsintaosaurus_headshot.webp	OK	-	Vérifié : grande crête arrondie partant des naseaux au-dessus de l'œil, bec plat ; conforme.
+tsintaosaurus	paleoart/Tsintaosaurus_manger.webp	OK	-	Même crête que le gros plan, conforme ; repas juste.
+tsintaosaurus	paleoart/Tsintaosaurus_paris.webp	A_REFAIRE	ECHELLE	Plus de deux fois le bus selon p1 alors que 8,5 m contre 12 m ; crête elle-même correcte.
+tsintaosaurus	paleoart/Tsintaosaurus_rival.webp	A_REFAIRE	MORPHO	Deux voix : petites crêtes en pointe au lieu de la grande crête arrondie, cœur de la dispute.
+tsintaosaurus	sprites/Tsintaosaurus_sprite.webp	OK	-	Crête de la série conforme ; silhouette et détourage corrects.
+tsintaosaurus	sprites/Tsintaosaurus_tete.webp	OK	-	Crête conforme ; bout de corps au bord droit ne gêne pas. Doute = OK.
+utahraptor	paleoart/Utahraptor_ecosysteme.webp	SUPPRIMER	ENVIRONNEMENT	Deux voix fautives : jungle brumeuse humide, raptors écailleux sans plumes ; galerie remplaçable.
+utahraptor	paleoart/Utahraptor_manger.webp	OK	-	Vérifié : la proie a bec et pieds d'iguanodontien, pas de griffe-faucille ; scène juste.
+utahraptor	paleoart/Utahraptor_paris.webp	SUPPRIMER	ECHELLE	Deux voix : raptor aussi long que le bus de 12 m pour 6 m ; galerie.
+utahraptor	paleoart/Utahraptor_proie.webp	OK	-	Proie décrite iguanodontienne par p1, confusion avec raptor non établie. Doute = OK.
+utahraptor	wiki/utahraptor-2.png	OK	-	Comparaison de taille claire et fidèle ; utile pour le parent.
+utahraptor	wiki/utahraptor-1.svg	SUPPRIMER	CLONE	Silhouette minuscule dans grand cadre, doublon de utahraptor-2 plus lisible ; galerie.
+velociraptor	paleoart/Velociraptor_ecosysteme.webp	SUPPRIMER	ENVIRONNEMENT	Deux voix : mare et forêt de conifères, faux pour le Gobi aride ; galerie remplaçable.
+velociraptor	wiki/velociraptor-2.svg	SUPPRIMER	CLONE	Doublon de la comparaison précédente, sujet minuscule illisible ; galerie.

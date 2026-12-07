@@ -1,0 +1,13 @@
+paleoart/Megatherium.webp	A_REFAIRE	ENVIRONNEMENT	Heros : paysage enneige a touffes seches, alors que la fiche decrit une foret claire. Enfant de bonne taille et animal debout correct, decor a refaire.
+paleoart/Megatherium_coloriage.webp	OK	-	Coloriage noir sur blanc, corps trapu, poils en traits, griffes visibles, queue epaisse : lisible pour un enfant.
+paleoart/Megatherium_ecosysteme.webp	OK	-	Megatherium dresse contre un arbre, tatou geant au sol et oiseaux dans une savane boisee coherente. Griffes visibles.
+paleoart/Megatherium_ennemi.webp	OK	-	Smilodon qui approche d'un jeune Megatherium pendant que l'adulte se dresse. Animaux lisibles, decor andin coherent. Proportion du Smilodon a surveiller.
+paleoart/Megatherium_funfact.webp	A_REFAIRE	ECHELLE	Savais-tu : plus haut que deux papas. L'animal dresse ne depasse qu'un homme et demi, environ 2,8 m au lieu de 3,5 m. Recaler la taille.
+paleoart/Megatherium_headshot.webp	OK	-	Gros plan de tete a museau large et poils longs, une feuille dans la gueule. Tete un peu courte et ronde, mais plausible.
+paleoart/Megatherium_manger.webp	OK	-	Megatherium assis qui tire une branche feuillue avec ses griffes, savane boisee : vrai repas de feuilles et de branches.
+paleoart/Megatherium_paris.webp	SUPPRIMER	ECHELLE	Megatherium dresse dans une rue de Paris, nettement plus haut qu'un bus de 3 m (environ 5 m debout). Taille fausse, illustration non indispensable.
+paleoart/Megatherium_rival.webp	OK	-	Deux Megatherium dresses contre un meme arbre, face a face, tailles proches : animaux un peu petits mais lisibles, decor coherent.
+bebes/Megatherium_bebe.webp	A_REFAIRE	IDENTITE	Bebe blotti dans un nid de paille : visage et griffes d'un paresseux des arbres actuel, pas d'un geant terrestre. A refaire avec les proportions du Megatherium.
+sprites/Megatherium_sprite.webp	A_REFAIRE	MORPHO	Sprite bien decoupe, corps et queue corrects, mais griffes avant courtes, loin des griffes de 30 cm annoncees : signature absente. Recaler les griffes.
+sprites/Megatherium_tete.webp	A_REFAIRE	MORPHO	Tete a museau noir court et large, petite oreille, allure de lama ou d'ours : pas le crane allonge d'un paresseux geant. Tete fausse, a refaire.
+ombres/Megatherium_ombre.png	OK	-	Silhouette dressee avec griffes et queue epaisse en trepied : reconnaissable comme grand paresseux terrestre.

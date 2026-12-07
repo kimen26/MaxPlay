@@ -217,3 +217,11 @@ encore « gate | tail » suivi d'un envoi (ajout noté au TODO transverse).
 **Cause** : trois causes. Le Kentrosaure n'avait aucune signature MORPHO, donc le modèle dessinait un stégosaure ou un cou générique. Aucune pose n'était imposée par scène, et le modèle recopie le profil du hero. La caméra des combats (150 à 300 m, chaque animal au plus un tiers de l'image) était pensée pour les géants : pour un animal de 3,5 m, il ne reste qu'un point. S'y ajoute une hauteur fausse envoyée au dessinateur : `hauteurFiche` prenait le premier « X m de haut » de la fiche, ici la hauteur atteinte dressé (3,3 m au lieu de 1,8 m).
 
 **Règle** : une série se refait dans cet ordre. D'abord le gros plan, validé contre l'anatomie. Ensuite chaque scène avec ce gros plan en référence (`--ref`) et sa propre pose (`--pose`). Pour un combat entre animaux de 8 m ou moins, la caméra est rapprochée. La hauteur envoyée au modèle vient seulement de la puce Taille.
+
+## L-D-97 — Rendu SVG rogné : les relecteurs ont condamné des schémas justes (2026-12-07)
+
+**Symptôme** : pendant la revue des images, 14 schémas Wikimedia (Ankylosaure, Apatosaure, Iguanodon, Parasaurolophus…) ont été jugés « tronqués » par les deux relecteurs, qui demandaient de les retirer.
+
+**Cause** : les SVG avaient été rendus en image dans une fenêtre fixe de 1200 × 900 : un schéma plus large que la fenêtre sortait coupé. Les relecteurs jugeaient le rendu, pas le fichier. Deux relecteurs d'accord sur une même erreur d'entrée ne valent pas une preuve.
+
+**Règle** : un SVG se rend ajusté à sa propre taille (`viewBox`, page HTML locale puis capture de l'élément, voir `_audit-images-2026-12/_outils/svg2.cjs`). Avant de retirer une image pour un défaut technique (coupée, floue, vide), l'orchestrateur ouvre lui-même le fichier source.

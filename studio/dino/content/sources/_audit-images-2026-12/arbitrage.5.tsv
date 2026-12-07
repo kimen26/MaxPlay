@@ -1,0 +1,34 @@
+aenocyon	sprites/Aenocyon_tete.webp	OK	-	Tête de loup robuste crédible ; aucune livrée imposée par la fiche, couleur non vérifiable comme défaut.
+albertosaurus	paleoart/Albertosaurus_proie.webp	OK	-	Cératopsien un peu petit mais écart modéré et lecture de profondeur ambiguë ; doute donc OK.
+allosaurus	paleoart/Allosaurus_headshot.webp	A_REFAIRE	MORPHO	Crêtes sus-oculaires en grandes plaques dressées comme des oreilles, bien trop hautes ; défaut net au centre du gros plan.
+allosaurus	paleoart/Allosaurus_paris.webp	A_REFAIRE	ECHELLE	Bus 3 m de haut : hanche vers 4,4 m mais longueur proche de 18 m, presque double des 9,5 m de la fiche.
+allosaurus	sprites/Allosaurus_tete.webp	A_REFAIRE	MORPHO	Même tête que le headshot : crêtes en plaques géantes au lieu de petites cornes osseuses.
+amargasaurus	paleoart/Amargasaurus_ecosysteme.webp	OK	-	Épines du cou bien visibles, rangée nette ; un peu courtes mais signature lisible.
+amargasaurus	paleoart/Amargasaurus_paris.webp	OK	-	Bus en retrait, perspective ambiguë ; proportions dino/bus plausibles, doute donc OK.
+apatosaurus	paleoart/Apatosaurus_coloriage.webp	OK	-	Coloriage cartoon de sauropode lisible ; cou fin acceptable en style enfant.
+apatosaurus	paleoart/Apatosaurus_paris.webp	A_REFAIRE	ECHELLE	Pattes et corps dominent le bus de très loin : hanche plusieurs fois la hauteur du bus, bien au-delà des 4,5 m.
+archaeopteryx	paleoart/Archaeopteryx_proie.webp	OK	-	Petit lézard bien visible sur la grève sous l'oiseau ; proie présente.
+archaeopteryx	bebes/Archaeopteryx_bebe.webp	OK	-	Poussin à griffes aux ailes et longue queue emplumée ; dents non visibles mais reconnaissable.
+archelon	paleoart/Archelon_coloriage.webp	A_REFAIRE	MORPHO	Carapace dessinée en roue à rayons avec moyeu central : se lit comme une roue de vélo.
+arcovenator	sprites/Arcovenator_tete.webp	A_REFAIRE	TECHNIQUE	Tête non isolée : corps et bras coupés au bord droit, bout de patte en bas à droite.
+arcovenator	ombres/Arcovenator_ombre.png	A_REFAIRE	MORPHO	Bras longs à grandes griffes, impossibles chez un abélisauridé aux bras atrophiés.
+paraceratherium	paleoart/Paraceratherium_coloriage.webp	OK	-	Fiche : long cou vertical façon girafe, sans corne ; coloriage conforme.
+paraceratherium	paleoart/Paraceratherium_headshot.webp	OK	-	Aucune livrée imposée par la fiche ; tête sans corne à lèvre musculeuse, propre.
+paraceratherium	paleoart/Paraceratherium_paris.webp	OK	-	Fiche décrit un cou de girafe ; épaule vers 4-5 m face au bus, échelle crédible.
+paraceratherium	bebes/Paraceratherium_bebe.webp	OK	-	Petit au long cou sans corne, cohérent avec la fiche ; nid de paille discutable mais mineur.
+paraceratherium	sprites/Paraceratherium_sprite.webp	OK	-	Corps massif à pattes-piliers, long cou de girafe sans corne, conforme à la morpho de la fiche ; détourage propre.
+paraceratherium	sprites/Paraceratherium_tete.webp	OK	-	Aucune livrée imposée par la fiche ; tête propre, sans corne, découpe nette.
+paraceratherium	ombres/Paraceratherium_ombre.png	OK	-	Silhouette girafe-rhino voulue par la fiche (cou vertical façon girafe) ; reconnaissable.
+parasaurolophus	paleoart/Parasaurolophus_ecosysteme.webp	A_REFAIRE	MORPHO	Rangée de pointes dentelées nette sur dos et cou des hadrosaures, anatomiquement fausse ; reste de la scène juste.
+parasaurolophus	sprites/Parasaurolophus_sprite.webp	OK	-	Longue crête recourbée bien visible, proportions d'hadrosaure correctes ; défauts allégués non vérifiés.
+parasaurolophus	traces/Parasaurolophus_trace.png	OK	-	Trace trilobée stylisée compatible avec une empreinte d'hadrosaure ; doute donc OK.
+patagotitan	paleoart/Patagotitan_manger.webp	A_REFAIRE	IDENTITE	Cou court et tête à bec d'iguanodonte : ne se lit pas comme un titanosaure au très long cou.
+patagotitan	paleoart/Patagotitan_paris.webp	A_REFAIRE	ECHELLE	Bus et pieds au même plan : dos vers 16 m pour 3 m de bus, au lieu de 6,5 m.
+pentaceratops	ombres/Pentaceratops_ombre.png	OK	-	Silhouette de cératopsien à grandes cornes et collerette lisible ; cornes de joue invisibles en ombre, doute donc OK.
+pentaceratops	grok/pentaceratops_lot2_1_environnement.jpg	SUPPRIMER	MORPHO	Collerette fendue en deux ailes de papillon, cornes plantées sur ses bords ; galerie grok, absence sans perte.
+protoceratops	paleoart/Protoceratops_manger.webp	A_REFAIRE	ENVIRONNEMENT	Forêt d'araucarias, cycas et lac verdoyants, loin du désert de dunes de Mongolie ; animaux corrects.
+protoceratops	sprites/Protoceratops_sprite.webp	OK	-	Halo clair léger autour de la collerette et des pattes, discret à taille d'usage ; sprite net.
+protoceratops	wiki/protoceratops-1.jpg	OK	-	Schéma d'échelle simple, animal face à une fille, lisible ; texte anglais court sans gêne.
+protoceratops	wiki/protoceratops-2.png	SUPPRIMER	STYLE	Deux espèces superposées en jaune et rouge, plumes hypothétiques, légende latine : confus pour 4 ans ; galerie wiki, absence sans perte.
+saurolophus	paleoart/Saurolophus.webp	OK	-	Enfant au premier plan, plus près que le dino : sa taille apparente sous-estime l'animal ; doute donc OK.
+saurolophus	paleoart/Saurolophus_coloriage.webp	A_REFAIRE	MORPHO	Crête en tige posée sur le crâne, détachée du museau, façon Parasaurolophe ; la fiche veut une pente continue du bec à l'éperon.

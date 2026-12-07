@@ -1,0 +1,23 @@
+paleoart/Allosaurus.webp	OK	-	Allosaure de profil avec petites crêtes au-dessus des yeux, enfant au premier plan, forêt de conifères et fougères du Jurassique ; juste.
+paleoart/Allosaurus_coloriage.webp	OK	-	Trait noir sur blanc net, petit allosaure mignon avec deux petites cornes au-dessus des yeux et pointes dorsales ; pas de gris.
+paleoart/Allosaurus_ecosysteme.webp	OK	-	Allosaure près d'une mare avec sauropodes au fond, conifères et fougères ; décor semi-aride de la formation Morrison crédible.
+paleoart/Allosaurus_ennemi.webp	OK	-	Allosaure face à un Cératosaure plus petit, corne nasale et plaques dorsales visibles ; rapport de taille d'environ 1,5 respecté.
+paleoart/Allosaurus_funfact.webp	OK	-	Allosaure au milieu d'une plaine jonchée d'ossements, plusieurs congénères au loin : illustre bien les centaines d'os d'un même site.
+paleoart/Allosaurus_headshot.webp	A_REFAIRE	MORPHO	Gros plan correct mais les deux crêtes au-dessus des yeux sont de grandes plaques évasées en oreilles, bien trop hautes pour de petites crêtes osseuses ; cou épais de sauropode.
+paleoart/Allosaurus_manger.webp	A_REFAIRE	CONTENU	Allosaure le museau contre un tas pâle au sol : on ne distingue pas de carcasse, cela ressemble à un rocher ; le repas est illisible pour un enfant.
+paleoart/Allosaurus_paris.webp	A_REFAIRE	ECHELLE	Allosaure traversant une rue devant un bus : comparé à la hauteur du bus il mesure environ 17 m de long et plus de 5 m à la hanche, au lieu de 9,5 m et 4 m.
+paleoart/Allosaurus_proie.webp	OK	-	Allosaure attaquant par le flanc un Stégosaure aux plaques et quatre piques de queue, longueurs proches ; décor Morrison correct.
+bebes/Allosaurus_bebe.webp	OK	-	Bébé dans sa coquille avec petites cornes au-dessus des yeux, même livrée brun-roux ; reconnaissable comme jeune Allosaure.
+sprites/Allosaurus_sprite.webp	A_REFAIRE	TECHNIQUE	Allosaure de profil, mais détourage bavé : queue qui se dissout en traînées floues, pattes avant et arrière avec franges transparentes.
+sprites/Allosaurus_tete.webp	A_REFAIRE	MORPHO	Tête détourée proprement mais crêtes sus-oculaires démesurées, en grandes plaques en éventail comme un Dilophosaure, au lieu de petites crêtes.
+ombres/Allosaurus_ombre.png	OK	-	Silhouette noire de gros théropode bipède, gueule ouverte, petites crêtes de tête, bras courts, longue queue ; reconnaissable.
+grok/allosaurus_lot1_1_taille.jpg	SUPPRIMER	STYLE	Illustration ancienne génération, dessin lissé façon album : dinosaure gris massif à tête de tyrannosaure et enfant en t-shirt rouge, anatomie approximative.
+grok/allosaurus_lot2_1_taille.jpg	SUPPRIMER	STYLE	Dessin grossier d'un dinosaure brun à tête de tyrannosaure, gueule ouverte, enfant blanc découpé raide à côté ; style IA ancien, proportions fausses.
+grok/allosaurus_lot3_1_taille.jpg	SUPPRIMER	STYLE	Dinosaure vert cartoon à tête de tyrannosaure, enfant au chapeau aux traits d'adulte miniature ; style clip-art ancien, échelle non fiable.
+grok/allosaurus_lot1_2_environnement.jpg	SUPPRIMER	STYLE	Dinosaure gris trapu à tête de tyrannosaure dans une forêt de fougères, pieds et mains grossiers ; dessin ancien loin de la paléoart actuelle.
+grok/allosaurus_lot2_2_environnement.jpg	SUPPRIMER	STYLE	Grand théropode brun à tête de T-rex, pattes déformées, forêt de conifères ; rendu pictural ancien et approximatif.
+grok/allosaurus_lot3_2_environnement.jpg	SUPPRIMER	STYLE	Théropode gris aux rayures sur la queue, tête tyrannosauridé, jambes et mains approximatives ; style illustration ancienne génération.
+grok/allosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Scène cartoon : dinosaure à gueule grande ouverte face à un Stégosaure à plaques brunes, visages caricaturaux, dessin grossier.
+grok/allosaurus_lot2_3_chasse.jpg	SUPPRIMER	CONTENU	Dinosaure vert à tête de T-rex face à un Tricératops, animal du Crétacé absent du Jurassique ; en plus le dessin est grossier et ancien.
+grok/allosaurus_lot3_3_chasse.jpg	SUPPRIMER	STYLE	Dinosaure grognant face à un Stégosaure aux plaques brunes, dessin cartoon ancien, queue de l'allosaure en crochet fantaisiste.
+wiki/allosaurus-3.jpg	SUPPRIMER	TECHNIQUE	Allosaure rosé dressé en kangourou à queue recourbée, fond noir en blocs en escalier : détourage cassé, pose datée.

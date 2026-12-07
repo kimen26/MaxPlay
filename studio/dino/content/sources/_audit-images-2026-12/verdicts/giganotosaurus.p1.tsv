@@ -1,0 +1,21 @@
+paleoart/Giganotosaurus.webp	OK	-	Giganotosaure de profil, crâne long et bas, bras réduits, enfant au loin; conifères et fougères de Patagonie plausibles.
+paleoart/Giganotosaurus_coloriage.webp	OK	-	Trait noir sur blanc, giganotosaure souriant à tête longue, crête de petits bosses sur le dos; contours propres, sans gris.
+paleoart/Giganotosaurus_ecosysteme.webp	OK	-	Giganotosaure au bord d'un marais, sauropodes au fond, crocodilien au premier plan; conifères et fougères justes.
+paleoart/Giganotosaurus_ennemi.webp	OK	-	Deux giganotosaures de taille presque égale se font face près d'une rivière, falaises rouges, végétation clairsemée; décor semi-aride juste.
+paleoart/Giganotosaurus_funfact.webp	OK	-	Vue basse et frontale du giganotosaure massif, grandes griffes et patte énorme; illustre sa grande taille. Décor aride de Patagonie.
+paleoart/Giganotosaurus_headshot.webp	OK	-	Gros plan de la tête longue et basse aux dents en lame dentelées, écailles fines sans plumes; conforme à la fiche.
+paleoart/Giganotosaurus_manger.webp	A_REFAIRE	CONTENU	Trois giganotosaures attaquent ensemble un grand sauropode: la fiche dit plutôt solitaire, et on ne voit pas de repas (nourriture), seulement une poursuite poussiéreuse.
+paleoart/Giganotosaurus_paris.webp	A_REFAIRE	ECHELLE	Le giganotosaure, sur la même chaussée que le bus de 12 m, mesure environ deux fois et demie sa longueur (plus de 30 m au lieu de 13 m); hanche au niveau du deuxième étage.
+paleoart/Giganotosaurus_proie.webp	OK	-	Giganotosaure suit un andesaurus au long cou et un petit; proie plus grande que lui (13 contre 18 m), conforme au rapport; désert de Patagonie juste.
+bebes/Giganotosaurus_bebe.webp	OK	-	Bébé giganotosaure dans sa coquille, tête allongée et bosses sur le museau; reconnaissable comme petit théropode du même type.
+sprites/Giganotosaurus_sprite.webp	OK	-	Giganotosaure de profil détouré sur fond gris, crâne long et bas, bras courts, queue rayée; découpe propre.
+sprites/Giganotosaurus_tete.webp	A_REFAIRE	TECHNIQUE	Découpe déchiquetée au cou (rayures et pointes qui s'effilochent sur le bord gauche) et livrée rouge et crème striée très différente du sprite brun; tête sinon juste.
+ombres/Giganotosaurus_ombre.png	OK	-	Silhouette noire de théropode à crâne long et queue effilée, bras courts; reconnaissable, bouche ouverte.
+traces/Giganotosaurus_trace.png	OK	-	Empreinte à trois doigts avec griffes, style cartoon à contour; lisible, orteils un peu ronds.
+grok/giganotosaurus_lot1_1_taille.jpg	SUPPRIMER	STYLE	Dessin BD ancienne génération: giganotosaure dressé presque debout, peau jaune verte, enfant dessiné; pose de kangourou périmée et style naïf.
+grok/giganotosaurus_lot2_1_taille.jpg	SUPPRIMER	STYLE	Dessin BD ancienne génération: théropode dressé quasi vertical, tête courte et haute de tyrannosaure; style naïf, pose périmée.
+grok/giganotosaurus_lot3_1_taille.jpg	SUPPRIMER	STYLE	Dessin BD ancienne génération: théropode debout à tête de tyrannosaure, enfant dessiné; pose dressée périmée, style grossier.
+grok/giganotosaurus_inbox2_1_environnement.jpg	SUPPRIMER	STYLE	Rendu 3D simple sur fond brun uni, peau grise rayée, pose bizarre à pattes écartées; ancienne génération, sans décor.
+grok/giganotosaurus_lot1_2_environnement.jpg	SUPPRIMER	STYLE	Dessin BD sombre: théropode trapu aux pattes arrière tordues, tête courte; style ancien et anatomie approximative.
+grok/giganotosaurus_lot2_2_environnement.jpg	SUPPRIMER	STYLE	Dessin BD: théropode trapu dans une prairie d'herbe moderne (faux pour le Crétacé), petits dinosaures au fond; style ancien.
+grok/giganotosaurus_lot4_3_chasse.jpg	SUPPRIMER	ECHELLE	Dessin BD: giganotosaure face à un petit herbivore brun de sa taille alors que l'andesaurus fait 18 m; proie fausse et style naïf.

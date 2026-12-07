@@ -1,0 +1,26 @@
+paleoart/Triceratops.webp	OK	-	Tricératops brun-vert, 3 cornes et collerette pleine, enfant à hauteur de ventre (échelle juste), forêt de conifères et fougères cohérente.
+paleoart/Triceratops_coloriage.webp	OK	-	Trait noir sur blanc, 3 cornes, collerette et bec crochu, version mignonne et lisible, pas d aplat noir.
+paleoart/Triceratops_ecosysteme.webp	OK	-	Tricératops au bord d une mare avec d autres dinos au loin ; flore crétacée plausible, animal petit mais lisible.
+paleoart/Triceratops_ennemi.webp	OK	-	Tricératops face à un T-Rex, rapport de taille environ 1,5 conforme, lumière de coucher de soleil, aucune blessure.
+paleoart/Triceratops_funfact.webp	OK	-	Tricératops cornes baissées face au T-Rex : illustre bien le combat du savais-tu, trois cornes visibles, décor crétacé.
+paleoart/Triceratops_headshot.webp	OK	-	Gros plan net : 2 grandes cornes frontales, corne nasale courte, collerette pleine et bec de perroquet corrects.
+paleoart/Triceratops_manger.webp	OK	-	Tricératops tête baissée dans fougères et plantes basses, repas herbivore juste, anatomie correcte.
+paleoart/Triceratops_paris.webp	OK	-	Tricératops dans une rue de Paris devant un bus : hauteur au dos proche de celle du bus (3 m), échelle plausible.
+paleoart/Triceratops_rival.webp	OK	-	Deux Tricératops front contre front dans la boue, tailles égales, bonne anatomie, décor Hell Creek cohérent.
+bebes/Triceratops_bebe.webp	OK	-	Bébé dans sa coquille, trois cornes et petite collerette, reconnaissable comme bébé Tricératops, découpe propre.
+sprites/Triceratops_sprite.webp	OK	-	Sprite de profil net, 3 cornes, collerette, queue courte, pas de décor résiduel.
+sprites/Triceratops_tete.webp	OK	-	Tête découpée proprement : cornes frontales longues, corne nasale, bec crochu, collerette ronde.
+ombres/Triceratops_ombre.png	OK	-	Silhouette reconnaissable (cornes et collerette) ; mince filet blanc ondulé sur la collerette, défaut mineur de découpe.
+traces/Triceratops_trace.png	A_REFAIRE	MORPHO	Empreinte en icône plate avec seulement 3 orteils ronds ; le Tricératops a 4 à 5 doigts à sabots larges, style clip-art qui jure avec la paléoart.
+grok/triceratops_inbox2_1_taille.jpg	SUPPRIMER	STYLE	Illustration de livre ancien, pattes épaisses façon éléphant, collerette verte brillante, enfant dessiné en cartoon : style ancienne génération qui jure avec la paléoart.
+grok/triceratops_lot2_1_taille.jpg	SUPPRIMER	STYLE	Vue de face sombre, pattes d éléphant, enfant réduit à une silhouette noire minuscule ; style ancienne génération, quasi clone du lot2_2.
+grok/triceratops_lot2_2_taille.jpg	SUPPRIMER	STYLE	Vue de face sombre, anatomie approximative (pattes massives), enfant dessiné en cartoon ; ancienne génération, clone de pose avec lot2_1.
+grok/triceratops_lot2_1_environnement.jpg	SUPPRIMER	STYLE	Portrait de face très sombre, jungle de lianes tropicales fausse pour Hell Creek, pattes d éléphant ; ancienne génération.
+grok/triceratops_lot2_2_environnement.jpg	SUPPRIMER	CLONE	Même pose frontale et même cadrage que lot2_1_environnement, jungle à lianes tropicales ; ancienne génération sombre.
+grok/triceratops_inbox2_2_sa_vie.jpg	SUPPRIMER	STYLE	Troupeau dessiné à l encre, pattes en colonnes d éléphant, feuillus modernes ; plus soigné que les autres mais style ancien face à la paléoart.
+grok/triceratops_lot2_1_sa_vie.jpg	SUPPRIMER	STYLE	Tricératops frontal sombre en jungle à palmiers, anatomie lourde et approximative ; ancienne génération.
+grok/triceratops_lot2_2_sa_vie.jpg	SUPPRIMER	STYLE	Famille de Tricératops sombre en sous-bois de fougères, silhouettes pesantes, style ancien et sombre.
+grok/triceratops_inbox2_1_qui_le_chasse.jpg	SUPPRIMER	ECHELLE	T-Rex dessiné plus bas et petit que le Tricératops, style bande dessinée ancien ; le T-Rex doit être 1,5 fois plus long.
+grok/triceratops_inbox2_3_qui_le_chasse.jpg	SUPPRIMER	STYLE	Tricératops sombre chargeant le T-Rex en forêt de feuillus modernes, rendu IA ancien ; remplacé par les scènes paléoart.
+grok/triceratops_inbox2_4_qui_le_chasse.jpg	SUPPRIMER	CLONE	Quasi identique à inbox2_3 (même charge, même T-Rex), seul le ciel change ; ancienne génération.
+wiki/triceratops-4.jpg	OK	-	Reconstitution scientifique de profil, 3 cornes, collerette orange, piquants de queue discutables mais lisible pour un enfant.

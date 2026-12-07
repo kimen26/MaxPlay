@@ -1,0 +1,16 @@
+paleoart/Protoceratops.webp	A_REFAIRE	ENVIRONNEMENT	Héros : forêt de conifères et fougères, alors que le décor attendu est un désert de dunes ; le dos paraît trop bas par rapport à l'enfant, échelle à vérifier.
+paleoart/Protoceratops_coloriage.webp	OK	-	Trait noir sur blanc, collerette à fenêtres et petit bec de perroquet lisibles ; cartoon propre.
+paleoart/Protoceratops_ecosysteme.webp	OK	-	Groupe dans des dunes au coucher de soleil, nids d'œufs au sol ; désert, plantes sèches et petit format cohérents.
+paleoart/Protoceratops_ennemi.webp	OK	-	Protocératops et Vélociraptor dans un désert avec lacs et rochers ; taille du Protocératops respectée, décor juste.
+paleoart/Protoceratops_funfact.webp	OK	-	Protocératops mordant le bras d'un Vélociraptor dans une tempête de sable, fait illustré juste ; conifères discrets au fond.
+paleoart/Protoceratops_headshot.webp	OK	-	Gros plan : collerette à motifs, bec de perroquet, petite corne nasale ; animal juste et net.
+paleoart/Protoceratops_manger.webp	SUPPRIMER	ENVIRONNEMENT	Forêt de conifères et cycas au bord d'une mare : décor trop verdoyant pour un désert de dunes. Galerie, absence sans perte.
+paleoart/Protoceratops_paris.webp	OK	-	Protocératops traversant une rue parisienne devant un bus : petit format, à peu près 0,7 m au garrot, enfant et adultes proportionnés.
+paleoart/Protoceratops_rival.webp	OK	-	Deux protocératops face à face dans un oued à lacs de dunes ; pose de poussée bec contre bec lisible, pas de clone.
+bebes/Protoceratops_bebe.webp	OK	-	Bébé dans une coquille, collerette et bec reconnaissables ; détourage propre.
+sprites/Protoceratops_sprite.webp	A_REFAIRE	TECHNIQUE	Sprite de profil bien posé, mais halo gris parasite autour de la collerette et sous les pattes arrière : découpe à reprendre.
+sprites/Protoceratops_tete.webp	OK	-	Tête découpée proprement, collerette et bec justes ; animal reconnaissable.
+ombres/Protoceratops_ombre.png	OK	-	Silhouette quadrupède trapue avec collerette ronde et bec ; reconnaissable, queue épaisse.
+grok/protoceratops_lot2_1_sa_vie.jpg	SUPPRIMER	STYLE	Ancienne génération : corps raide, mains humaines aux longs doigts, dessin grossier et sombre ; ne tient pas face à la paléoart.
+wiki/protoceratops-1.jpg	OK	-	Silhouette d'échelle : Protocératops à côté d'une silhouette humaine, longueur compatible avec 1,8 à 2,2 m ; légende 1,8 m, un peu basse.
+wiki/protoceratops-2.png	OK	-	Graphique d'échelle lisible avec silhouette humaine ; la seconde espèce en rouge peut semer la confusion, à garder en tête.

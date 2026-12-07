@@ -1,0 +1,48 @@
+jobaria	sprites/Jobaria_tete.webp	OK	-	Tete et cou nets, corps coupe au bord mais detourage propre ; cadrage large, doute donc garde.
+jobaria	ombres/Jobaria_ombre.png	OK	-	Cou un peu long pour la fiche mais silhouette de sauropode lisible ; ecart modere, doute.
+kentrosaurus	paleoart/Kentrosaurus_paris.webp	OK	-	Animal au premier plan devant le bus, perspective explique la taille ; echelle plausible.
+kentrosaurus	ombres/Kentrosaurus_ombre.png	OK	-	Plaques devant puis longues piques sur la moitie arriere : signature kentrosaure presente.
+kosmoceratops	paleoart/Kosmoceratops.webp	OK	-	Corne nasale visible, crochets et cornes laterales justes ; enfant a echelle plausible.
+kosmoceratops	paleoart/Kosmoceratops_funfact.webp	OK	-	Corne nasale bien visible, crochets et cornes de joue : les pointes sont illustrees.
+kosmoceratops	paleoart/Kosmoceratops_headshot.webp	OK	-	Corne nasale presente, crochets recourbes vers l'avant, gros plan fidele.
+kosmoceratops	paleoart/Kosmoceratops_paris.webp	OK	-	Environ la moitie du bus alors qu'il est devant lui : taille proche de 4,5 m.
+liopleurodon	paleoart/Liopleurodon_paris.webp	SUPPRIMER	ECHELLE	Corps aussi long que le bus voisin, environ 12 m pour 7 m ; scene confuse dans l'eau, non indispensable.
+liopleurodon	ombres/Liopleurodon_ombre.png	A_REFAIRE	MORPHO	Nageoire caudale en fluke de baleine et aileron dorsal, absents chez un pliosaure.
+lystrosaurus	paleoart/Lystrosaurus_paris.webp	SUPPRIMER	ECHELLE	Pres de la longueur d'un adulte debout, environ deux fois les 0,7-1 m ; galerie non indispensable.
+lystrosaurus	sprites/Lystrosaurus_sprite.webp	A_REFAIRE	TECHNIQUE	Halos gris flous visibles autour du dos, du ventre et des pattes : residus de fond.
+maiasaura	paleoart/Maiasaura.webp	OK	-	Enfant au premier plan, perspective rend la mesure incertaine ; morphologie juste, doute.
+maiasaura	paleoart/Maiasaura_ennemi.webp	OK	-	Montagnes lointaines defendables (Two Medicine pres des reliefs) ; scene lisible, doute.
+maiasaura	paleoart/Maiasaura_paris.webp	SUPPRIMER	ECHELLE	Plus haut que le bus et queue demesuree, bien au-dela de 9 m ; galerie non indispensable.
+maiasaura	paleoart/Maiasaura_rival.webp	OK	-	Troodon clairement visible emportant un oeuf entre les nids.
+mammuthus	paleoart/Mammuthus.webp	OK	-	Ecart d'environ 20 pour cent dependant de la profondeur de l'enfant ; non certain, defenses et fourrure justes.
+mammuthus	paleoart/Mammuthus_ennemi.webp	OK	-	Loups plausibles pour un enfant de 4 ans ; difference loup terrible non verifiable a l'oeil.
+mammuthus	bebes/Mammuthus_bebe.webp	OK	-	Bebe mammouth reconnaissable ; nid decoratif et style jouet acceptables pour un bebe.
+megatherium	paleoart/Megatherium_paris.webp	SUPPRIMER	ECHELLE	Dresse pres de deux fois la hauteur du bus voisin, environ 5,5 m pour 3,5 m ; galerie.
+megatherium	sprites/Megatherium_sprite.webp	OK	-	Griffes avant longues et recourbees visibles, decoupe propre.
+microraptor	paleoart/Microraptor_paris.webp	OK	-	Petit animal au premier plan, taille coherente avec les passants.
+minmi	paleoart/Minmi_funfact.webp	A_REFAIRE	CONTENU	Fait : tete inconnue. L'image montre une tete detaillee et un ventre transparent plein de baies, sans rapport.
+minmi	paleoart/Minmi_headshot.webp	OK	-	Aucune consigne de tete sobre dans le dossier ; tete hypothetique credible, doute.
+minmi	paleoart/Minmi_paris.webp	OK	-	Environ 3 m face aux passants proches, bien plus court que le bus.
+minmi	ombres/Minmi_ombre.png	OK	-	Silhouette basse a dos bombe et pattes longues, compatible Minmi ; doute.
+mosasaurus	paleoart/Mosasaurus.webp	A_REFAIRE	TECHNIQUE	Signature texte incrustee en bas a gauche, visible.
+mosasaurus	paleoart/Mosasaurus_ecosysteme.webp	SUPPRIMER	IDENTITE	Rangee d'epines dorsales et museau de gavial : crocodile marin, pas Mosasaurus ; galerie.
+mosasaurus	paleoart/Mosasaurus_paris.webp	SUPPRIMER	ECHELLE	Bus ancien sous l'eau environ trois fois plus court que l'animal ; echelle fausse, scene etrange.
+moschops	paleoart/Moschops_ennemi.webp	OK	-	Gorgonops un peu grand mais ecart modere et profondeur incertaine ; scene lisible.
+moschops	paleoart/Moschops_paris.webp	SUPPRIMER	ECHELLE	Haut d'environ 2,3 m face au bus voisin, double des 1,1 m ; galerie non indispensable.
+moschops	paleoart/Moschops_rival.webp	OK	-	Decor, lumiere et cadrage differents du funfact : pas un clone.
+moschops	bebes/Moschops_bebe.webp	A_REFAIRE	MORPHO	Museau en bec crochu de perroquet, sans tete large de veau ni crane bombe.
+ophthalmosaurus	paleoart/Ophthalmosaurus.webp	OK	-	Oeil grand et bien visible, dorsale et queue en croissant justes.
+ophthalmosaurus	paleoart/Ophthalmosaurus_funfact.webp	OK	-	Grand oeil visible et petit a cote : le fait est illustre.
+ophthalmosaurus	paleoart/Ophthalmosaurus_paris.webp	SUPPRIMER	ECHELLE	Environ sept fois la taille d'un passant voisin, plus de 10 m pour 4 m ; galerie.
+ophthalmosaurus	paleoart/Ophthalmosaurus_proie.webp	OK	-	Le dossier cite calmars et poissons : banc de petites proies acceptable.
+oviraptor	paleoart/Oviraptor.webp	A_REFAIRE	ENVIRONNEMENT	Heros : etang et foret verdoyante alors que Djadokhta est un desert de dunes ; creste bleue en prime.
+oviraptor	paleoart/Oviraptor_manger.webp	SUPPRIMER	ENVIRONNEMENT	Foret humide et etang au lieu du desert, nourriture invisible ; galerie remplacable.
+plateosaurus	paleoart/Plateosaurus.webp	A_REFAIRE	MORPHO	Museau en bec de canard d'hadrosaure, corps massif quadrupede : pas un plateosaure.
+plateosaurus	bebes/Plateosaurus_bebe.webp	OK	-	Long cou et grandes griffes, conformes au plateosaure ; reconnaissable.
+pteranodon	paleoart/Pteranodon.webp	A_REFAIRE	ECHELLE	Crete a environ quatre fois la taille de l'enfant voisin, pres de 4 m pour 1,8 m.
+pteranodon	paleoart/Pteranodon_funfact.webp	A_REFAIRE	TECHNIQUE	Fine signature incrustee visible en bas a droite.
+pteranodon	paleoart/Pteranodon_paris.webp	SUPPRIMER	ECHELLE	Environ deux fois la hauteur des passants, pres de 3,5 m pour 1,8 m ; galerie.
+pteranodon	paleoart/Pteranodon_proie.webp	OK	-	Petit dans le cadre mais plongeon et poisson lisibles ; doute, garde.
+pteranodon	sprites/Pteranodon_tete.webp	A_REFAIRE	MORPHO	Crete dressee verticale en oreille au lieu de pointer vers l'arriere ; tache blanche parasite.
+pteranodon	traces/Pteranodon_trace.png	A_REFAIRE	IDENTITE	Empreinte tridactyle de theropode ; un pterosaure laisse pied a quatre doigts et main asymetrique.
+quetzalcoatlus	sprites/Quetzalcoatlus_sprite.webp	A_REFAIRE	TECHNIQUE	Arriere-train et pattes flous avec traces vertes de decor : detourage sale.

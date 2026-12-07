@@ -31,6 +31,8 @@
 
 - **DEC-COMBATS-CADRAGE-001** (2026-10-08, PY « tu peux terminer ça aussi ») — **Scènes de combat : chaque animal ≤ 40 % du cadre, tolérance 55 % pour les duels marins seulement.** Deux reptiles marins de 9 à 15 m face à face ne tiennent pas sous 45 % : 6 essais ChatGPT, un dézoom sur image jointe et un essai Grok l'ont montré. La tolérance ne couvre QUE le cadrage : une image dont l'anatomie ou le rapport de taille ment reste refusée (échelle honnête). Scènes rangées à ce titre : Pteranodon_ennemi, Mosasaurus_ennemi.
 
+- **Revue des images : on retire l'ancien, on garde le faux récent en attendant** (2026-12-07, orchestrateur, sur la demande PY du 2026-12-05 « supprime les photos avec un style mal fait, les anciennes versions grossièrement dessinées »). Retirées du site : toutes les images Grok (ancienne génération, 118 fichiers, dossier vidé) et 10 images Wikimedia (découpes cassées, reconstructions périmées, schéma à la mauvaise échelle, légendes en turc). Gardées et listées à refaire : les scènes paléoart actuelles jugées fausses (221, dont 45 Paris où la bête est 1,5 à 3 fois trop grosse à côté du bus) ainsi que tout héros, gros plan, coloriage, bébé, sprite, tête, ombre ou trace, même faux : les retirer laisserait un trou dans la fiche ou le jeu. Réversible : les fichiers retirés restent dans l'historique git. Garde-fou codé dans `content/sources/_audit-images-2026-12/_outils/appliquer.py`.
+
 ## Questions ouvertes (non tranchées)
 
 - **Vitesse en UI ?** (2026-09-05) — `vitesse_kmh` existe en data et dans l'audio ; faut-il l'afficher sur la fiche (ligne « Vitesse : 20 km/h — aussi vite que Papa qui court ») ? Décision Papa Yann.

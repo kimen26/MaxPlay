@@ -1,0 +1,23 @@
+paleoart/Allosaurus.webp	OK	-	Allosaure dans une forêt de conifères et d'araucarias, enfant à gauche ; décor et échelle cohérents.
+paleoart/Allosaurus_coloriage.webp	OK	-	Coloriage noir sur blanc propre, crête et plaques dorsales visibles.
+paleoart/Allosaurus_ecosysteme.webp	OK	-	Allosaure au premier plan, sauropodes au loin, fougères et conifères : cohérent Jurassique.
+paleoart/Allosaurus_ennemi.webp	OK	-	Allosaure face à un cératosaure au bord d'une rivière ; le cératosaure est lisible, distance conforme.
+paleoart/Allosaurus_funfact.webp	OK	-	Allosaure debout sur un sol couvert d'ossements ; illustre les nombreux fossiles, décor juste.
+paleoart/Allosaurus_headshot.webp	OK	-	Gros plan tête avec crêtes osseuses au-dessus des yeux bien visibles, dents nombreuses.
+paleoart/Allosaurus_manger.webp	A_REFAIRE	CONTENU	Allosaure qui fouille le sol près d'une flaque, sans proie ni repas ; la scène ne montre pas ce qu'il mange.
+paleoart/Allosaurus_paris.webp	OK	-	Allosaure dans une rue parisienne à côté d'un bus ; échelle cohérente.
+paleoart/Allosaurus_proie.webp	OK	-	Allosaure qui approche par le flanc d'un stégosaure aux plaques bien visibles ; décor sec juste.
+bebes/Allosaurus_bebe.webp	OK	-	Bébé dans sa coquille, crêtes et griffes ; reconnaissable comme bébé d'allosaure.
+sprites/Allosaurus_sprite.webp	A_REFAIRE	TECHNIQUE	Découpe avec traînée floue et fantôme sur la queue et les pattes arrière ; bord de découpe pas net, à refaire.
+sprites/Allosaurus_tete.webp	OK	-	Tête découpée proprement, crêtes au-dessus des yeux visibles, fond clair.
+ombres/Allosaurus_ombre.png	OK	-	Silhouette à crête dorsale et dents, reconnaissable.
+grok/allosaurus_lot1_1_taille.jpg	SUPPRIMER	STYLE	Ancienne génération : dessin grossier, enfant aux proportions simplistes, plaques dorsales approximatives.
+grok/allosaurus_lot2_1_taille.jpg	SUPPRIMER	IDENTITE	L'animal ressemble à un tyrannosaure massif plutôt qu'à un allosaure ; style grossier.
+grok/allosaurus_lot3_1_taille.jpg	SUPPRIMER	STYLE	Dessin de vieille génération, couleurs approximatives, pattes et griffes grossières.
+grok/allosaurus_lot1_2_environnement.jpg	SUPPRIMER	STYLE	Vieille illustration de forêt, bête massive à tête arrondie, peu fidèle à la signature.
+grok/allosaurus_lot2_2_environnement.jpg	SUPPRIMER	IDENTITE	La bête ressemble à un tyrannosaure (tête lourde, petits bras), pas à un allosaure.
+grok/allosaurus_lot3_2_environnement.jpg	SUPPRIMER	STYLE	Forêt sombre, allosaure en pose statique ; dessin ancien, anatomie approximative.
+grok/allosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Allosaure face à un stégosaure ; style rétro grossier, pattes approximatives.
+grok/allosaurus_lot2_3_chasse.jpg	SUPPRIMER	ENVIRONNEMENT	Un tricératops, animal du Crétacé, est mis face à l'allosaure du Jurassique ; anatomie approximative.
+grok/allosaurus_lot3_3_chasse.jpg	SUPPRIMER	STYLE	Allosaure face à un stégosaure dans des palmiers ; vieille génération, dessin grossier.
+wiki/allosaurus-3.jpg	SUPPRIMER	TECHNIQUE	Reconstitution réaliste mais détourage en blocs noirs et blancs, artefacts de montage bien visibles ; doublon sans perte.

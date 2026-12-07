@@ -1,0 +1,48 @@
+dilophosaurus	paleoart/Dilophosaurus.webp	A_REFAIRE	MORPHO	Une seule crête en éventail visible sur la tête ; les deux crêtes parallèles, signature du héros, sont absentes.
+dilophosaurus	paleoart/Dilophosaurus_manger.webp	OK	-	Deux crêtes nettes ; poisson plausible pour un théropode côtier, pas un défaut net. Doute = OK.
+dilophosaurus	paleoart/Dilophosaurus_paris.webp	A_REFAIRE	ECHELLE	Au même plan que le bus articulé, l'animal est environ 1,6 fois plus long : près de 19 m au lieu de 7 m.
+dimetrodon	paleoart/Dimetrodon_headshot.webp	OK	-	Grandes canines nettes et dents différenciées visibles, voile derrière ; pas un crâne de théropode.
+dimetrodon	paleoart/Dimetrodon_paris.webp	A_REFAIRE	ECHELLE	Voile environ deux fois et demie la taille des passants proches : animal nettement trop grand pour 3,5 m.
+dimetrodon	paleoart/Dimetrodon_proie.webp	OK	-	La proie a une voile hérissée de barres transversales et une tête courte, lisible comme Édaphosaure.
+diplodocus	paleoart/Diplodocus_coloriage.webp	OK	-	Cou dressé discutable mais coloriage cartoon propre, queue longue effilée ; pas de faute bloquante. Doute = OK.
+diplodocus	paleoart/Diplodocus_ennemi.webp	OK	-	Allosaure au loin plus petit par perspective, théropode lisible ; jeune et adulte présents.
+diplodocus	paleoart/Diplodocus_paris.webp	A_REFAIRE	ECHELLE	Cou et queue démesurés barrant toute l'avenue, plusieurs fois la longueur du bus : bien au-delà de 26 m.
+edaphosaurus	paleoart/Edaphosaurus_paris.webp	A_REFAIRE	ECHELLE	Comparé aux passants proches, environ 4,5 m de long et 2 m de haut au lieu de 3 m et 1,3 m.
+edmontosaurus	paleoart/Edmontosaurus_funfact.webp	A_REFAIRE	MORPHO	Griffes noires pointues aux pieds et encart de dents en crocs pointus, contraires à un broyeur à sabots.
+edmontosaurus	paleoart/Edmontosaurus_manger.webp	A_REFAIRE	CLONE	Même profil gauche, même pose des pattes et même cadrage que le héros ; seule la feuille change.
+edmontosaurus	wiki/edmontosaurus-1.svg	OK	-	Reconstitution ancienne mais museau en bec et crête dorsale de peau attestée ; pas de faute nette.
+elasmosaurus	paleoart/Elasmosaurus_ennemi.webp	A_REFAIRE	MORPHO	Cou dressé en S de cygne hors de l'eau, posture impossible pour un cou rigide.
+elasmosaurus	paleoart/Elasmosaurus_funfact.webp	OK	-	Squelette fantôme avec le crâne au bout de la queue, illustre l'erreur de 1868 de façon visible.
+euoplocephalus	paleoart/Euoplocephalus_paris.webp	OK	-	Rapporté aux passants du même plan, environ 6 à 7 m : échelle plausible.
+gallimimus	paleoart/Gallimimus.webp	OK	-	Enfant au même sol, hanche environ deux fois sa taille, soit près de 2 m : échelle juste.
+giganotosaurus	paleoart/Giganotosaurus_coloriage.webp	OK	-	Coloriage cartoon simplifié, trait propre ; tête arrondie tolérable à ce style. Doute = OK.
+giganotosaurus	paleoart/Giganotosaurus_funfact.webp	OK	-	Crâne allongé à rugosités, allure de carcharodontosauridé, taille imposante illustrée.
+giganotosaurus	ombres/Giganotosaurus_ombre.png	OK	-	Silhouette de grand théropode à crâne long, reconnaissable ; pas de défaut localisable.
+glyptodon	paleoart/Glyptodon.webp	A_REFAIRE	MORPHO	Queue terminée par une boule-massue nette, que la fiche réserve au Doedicurus.
+glyptodon	paleoart/Glyptodon_coloriage.webp	OK	-	Dôme à plaques, oreille visible, queue blindée ; style cartoon acceptable. Doute = OK.
+glyptodon	paleoart/Glyptodon_headshot.webp	A_REFAIRE	MORPHO	Grosses écailles coniques en couronne et lèvres de reptile : tête d'ankylosaure, pas de mammifère.
+glyptodon	paleoart/Glyptodon_paris.webp	A_REFAIRE	MORPHO	Queue finie par une boule-massue bien visible, interdite par la fiche.
+glyptodon	paleoart/Glyptodon_rival.webp	A_REFAIRE	MORPHO	Grosse massue épineuse au bout de la queue, propre au Doedicurus.
+glyptodon	sprites/Glyptodon_sprite.webp	A_REFAIRE	MORPHO	Bout de queue renflé en petite boule, lu comme une massue contraire à la fiche.
+glyptodon	ombres/Glyptodon_ombre.png	OK	-	Queue à anneaux de pointes conforme au Glyptodon ; dôme reconnaissable.
+gorgonops	paleoart/Gorgonops.webp	OK	-	Arbres flous de type cycadées et conifères, pas de palmier certain ; canines et échelle justes. Doute = OK.
+gorgonops	paleoart/Gorgonops_headshot.webp	OK	-	Canines en sabre nettes, crâne massif ; museau un peu bulbeux mais pas de faute nette.
+gorgonops	paleoart/Gorgonops_paris.webp	A_REFAIRE	ECHELLE	Au même plan que l'avant du bus (2,5 m de large), l'animal fait environ 3,3 m : trop grand pour 1,8 m.
+gorgonops	sprites/Gorgonops_sprite.webp	A_REFAIRE	TECHNIQUE	Traînée grise floue détachée derrière la queue et ombres floues sous les pattes : découpe sale.
+gorgonops	ombres/Gorgonops_ombre.png	OK	-	Petite canine visible sous le museau, quadrupède à pattes sous le corps reconnaissable.
+hatzegopteryx	paleoart/Hatzegopteryx_coloriage.webp	A_REFAIRE	MORPHO	Crête pointue en arrière du crâne et cou fin : c'est un Ptéranodon, pas l'Hatzegopteryx.
+hatzegopteryx	paleoart/Hatzegopteryx_ennemi.webp	A_REFAIRE	MORPHO	Cous longs et fins, petites têtes de type Ptéranodon : signature cou court et épais absente.
+hatzegopteryx	paleoart/Hatzegopteryx_manger.webp	OK	-	Cou assez épais, tête énorme, quatre appuis, petite proie devant le bec : conforme.
+hatzegopteryx	paleoart/Hatzegopteryx_proie.webp	OK	-	Tête massive et cou plutôt épais, proie petite visible ; pas de faute nette. Doute = OK.
+iguanodon	paleoart/Iguanodon_paris.webp	A_REFAIRE	ECHELLE	Dos au double du toit du bus et cou de sauropode : animal énorme, loin des 2,7 m de haut.
+iguanodon	wiki/iguanodon-1.svg	SUPPRIMER	TECHNIQUE	Aperçu tronqué : grille, flèche et bosse grise, illisible pour un enfant ; galerie, absence sans effet.
+invictibellatrix	paleoart/Invictibellatrix_funfact.webp	A_REFAIRE	CONTENU	Le fait parle d'un crâne oublié dans un tiroir de musée ; l'image montre seulement l'animal en forêt.
+invictibellatrix	paleoart/Invictibellatrix_proie.webp	A_REFAIRE	CONTENU	La proie est un petit théropode à long cou et gueule dentée, pas un Hypsilophodon à bec.
+jobaria	paleoart/Jobaria.webp	OK	-	Cou épais tenu en oblique, dos presque horizontal, pattes-colonnes, enfant à l'échelle ; conforme au dossier.
+jobaria	paleoart/Jobaria_coloriage.webp	OK	-	Les arrondis du dos sont des rayures dessinées, pas des plaques ; coloriage propre.
+jobaria	paleoart/Jobaria_ecosysteme.webp	OK	-	Même modèle que le héros validé ; cou long relatif toléré, décor cohérent. Doute = OK.
+jobaria	paleoart/Jobaria_ennemi.webp	OK	-	Même modèle que le héros, Afrovénator nettement plus petit : rapport honnête.
+jobaria	paleoart/Jobaria_funfact.webp	OK	-	Même modèle que le héros, illustre le Sahara verdoyant. Doute = OK.
+jobaria	paleoart/Jobaria_headshot.webp	OK	-	Tête cubique, museau court, dents coniques peu dentelées mâchant une fronde ; défaut non net.
+jobaria	paleoart/Jobaria_paris.webp	A_REFAIRE	ECHELLE	Comparé aux passants derrière lui, dos vers 9 à 10 m au lieu de 4,5 m : deux fois trop grand.
+jobaria	sprites/Jobaria_sprite.webp	OK	-	Même modèle que le héros validé, découpe propre.

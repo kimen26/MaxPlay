@@ -2,6 +2,10 @@
 
 > Point de vue utilisateur (Papa Yann / Max), pas technique. Alimenté à la clôture d'un ticket TODO.md.
 
+## 2026-12
+
+- Les fiches ne montrent plus les vieilles images dessinées grossièrement (toute l'ancienne série Grok) ni 10 vieilles images d'internet (découpes cassées, dinos dressés comme des kangourous, légendes en turc). Chaque image restante a été regardée une à une ; celles qui sont encore fausses (souvent trop grosses à côté du bus de Paris) sont listées pour être refaites.
+
 ## 2026-11
 
 - L'Invictibellatrix et le Kentrosaure ont de nouvelles images, chacune dans une pose différente : en pleine course, à l'affût, au bord de la lagune, la griffe levée, assis près d'une fontaine à Paris ; le Kentrosaure à gué avec son groupe, de dos la queue hérissée, en train de renifler un lampadaire. Dans les combats, on les voit enfin de près. Le Kentrosaure a retrouvé sa vraie tête, petite et basse au bout d'un cou court.

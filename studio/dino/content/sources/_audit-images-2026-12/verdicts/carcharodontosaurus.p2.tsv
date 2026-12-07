@@ -1,0 +1,19 @@
+paleoart/Carcharodontosaurus.webp	OK	-	Carcharodontosaure bipède à long crâne et queue, enfant à côté, forêt de conifères et fougères, échelle plausible.
+paleoart/Carcharodontosaurus_coloriage.webp	A_REFAIRE	IDENTITE	Coloriage de T-rex générique : rangée de pointes sur le dos, dents en triangles ; dents en lame de requin absentes.
+paleoart/Carcharodontosaurus_ecosysteme.webp	SUPPRIMER	MORPHO	Animal quadrupède à taches et pointes dorsales, dans une rivière : pas le Carcharodontosaure bipède ; scène de galerie, remplaçable.
+paleoart/Carcharodontosaurus_ennemi.webp	OK	-	Carcharodontosaure lancé contre un Spinosaure à voile lisible au bord de la rivière ; combat conforme au scénario.
+paleoart/Carcharodontosaurus_funfact.webp	OK	-	Gros plan de dents en lame dentelée, carènes visibles : illustre bien le fait sur les dents en scie.
+paleoart/Carcharodontosaurus_headshot.webp	OK	-	Tête allongée, dents en lame bien dentelées, crête au-dessus de l'œil, écailles cohérentes avec les autres images.
+paleoart/Carcharodontosaurus_manger.webp	OK	-	Carcharodontosaure bipède qui tient un jeune ornithopode dans la gueule au bord d'un lac, repas conforme au régime.
+paleoart/Carcharodontosaurus_paris.webp	SUPPRIMER	ECHELLE	Carcharodontosaure dans une rue parisienne : longueur près de trois fois celle du bus, pour 13 m annoncés ; trompe l'enfant sur la taille.
+paleoart/Carcharodontosaurus_proie.webp	OK	-	Carcharodontosaure qui charge un Rebbachisaure isolé au bord d'une rivière, troupeau au fond ; scène conforme au scénario.
+bebes/Carcharodontosaurus_bebe.webp	OK	-	Bébé dans sa coquille, crâne long avec petites dents et crête au-dessus de l'œil, reconnaissable comme jeune de ce dino.
+sprites/Carcharodontosaurus_sprite.webp	A_REFAIRE	MORPHO	Sprite quadrupède à taches et pointes dorsales : le Carcharodontosaure est bipède ; contours de dessin fantômes à retirer en haut.
+sprites/Carcharodontosaurus_tete.webp	OK	-	Tête découpée proprement, crâne long, dents en lame, crête sourcilière ; fond clair sans résidu.
+ombres/Carcharodontosaurus_ombre.png	OK	-	Silhouette bipède reconnaissable : long crâne à dents, petits bras à trois griffes, longue queue.
+grok/carcharodontosaurus_lot1_1_taille.jpg	SUPPRIMER	ECHELLE	Tête à environ deux fois la taille de l'enfant, trop petite pour un Carcharodontosaure de 13 m ; dessin de style BD ancien.
+grok/carcharodontosaurus_lot2_1_taille.jpg	SUPPRIMER	STYLE	Peinture ancienne génération aux mains et jambes déformées, crâne approximatif ; jure avec la paléoart.
+grok/carcharodontosaurus_inbox2_1_environnement.jpg	SUPPRIMER	STYLE	Dessin ancienne génération sur fond uni, bras et pattes approximatifs, décor absent ; style qui jure.
+grok/carcharodontosaurus_lot1_2_environnement.jpg	SUPPRIMER	STYLE	Illustration verte ancienne génération, anatomie approximative des bras et des pieds ; style qui jure.
+grok/carcharodontosaurus_lot2_2_environnement.jpg	SUPPRIMER	STYLE	Gravure sombre ancienne génération, bras longs et griffes approximatifs, anatomie grossière.
+grok/carcharodontosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Dessin BD ancien : prédateur et sauropode mal proportionnés, couleurs aplaties ; style qui jure avec la paléoart.

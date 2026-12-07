@@ -1,0 +1,48 @@
+afrovenator	paleoart/Afrovenator_ennemi.webp	A_REFAIRE	TECHNIQUE	Petit logo blanc visible en haut à gauche sur le tronc ; scène sinon juste.
+afrovenator	paleoart/Afrovenator_paris.webp	A_REFAIRE	ECHELLE	Pieds au même plan que le bus : hanche plus haute que le bus, longueur environ deux fois trop grande.
+ankylosaurus	paleoart/Ankylosaurus_paris.webp	A_REFAIRE	ECHELLE	Au même plan que le bus, dos plus haut que le bus et longueur près du double des 7,5 m ; vue Paris à refaire, pas à retirer.
+ankylosaurus	sprites/Ankylosaurus_tete.webp	OK	-	Tête juste et propre ; rendu illustré détaillé, écart de style non bloquant, doute.
+baryonyx	paleoart/Baryonyx_coloriage.webp	OK	-	Crête dorsale basse ondulée, pas une grande voile ; grosse griffe de pouce bien dessinée à gauche.
+baryonyx	paleoart/Baryonyx_proie.webp	OK	-	Proie petit ornithopode plausible en jeune Iguanodon ; doute accordé.
+brachiosaurus	paleoart/Brachiosaurus_coloriage.webp	A_REFAIRE	MORPHO	Pattes avant et arrière égales, dos culminant au milieu : la pente avant-haute qui signe le Brachiosaure manque.
+brachiosaurus	paleoart/Brachiosaurus_paris.webp	OK	-	Hauteur environ 14 m face au bus au même plan, proche des 13 m ; bus vu de face donc longueur non mesurable.
+caletodraco	paleoart/Caletodraco_headshot.webp	OK	-	Museau court et lisse conforme ; dents un peu longues mais non trompeuses, doute.
+caletodraco	paleoart/Caletodraco_paris.webp	A_REFAIRE	ECHELLE	Environ deux fois la longueur du bus au même plan, pour 6 m : quatre fois trop grand.
+caletodraco	sprites/Caletodraco_tete.webp	A_REFAIRE	TECHNIQUE	Sprite tête qui garde bras, torse et pied en bas à droite ; à recadrer sur la tête.
+camarasaurus	paleoart/Camarasaurus.webp	A_REFAIRE	IDENTITE	Tête allongée à museau noir en bec, style iguanodonte ; grosse tête carrée du Camarasaure absente.
+camarasaurus	paleoart/Camarasaurus_coloriage.webp	OK	-	Coloriage cartoon de sauropode trapu, tête ronde acceptable à ce niveau de simplification ; doute.
+camarasaurus	paleoart/Camarasaurus_ecosysteme.webp	A_REFAIRE	IDENTITE	Même tête en bec noir de type iguanodonte que le héros, cou court : ne lit pas comme un Camarasaure.
+camarasaurus	paleoart/Camarasaurus_manger.webp	A_REFAIRE	IDENTITE	Deux animaux à tête en bec noir et blanc d'iguanodonte, cou court ; pas des Camarasaures.
+camarasaurus	paleoart/Camarasaurus_paris.webp	A_REFAIRE	ECHELLE	Au même plan que le bus articulé de 18 m, l'animal fait environ 30 m pour 15 m.
+camarasaurus	sprites/Camarasaurus_sprite.webp	A_REFAIRE	IDENTITE	Même tête en bec d'iguanodonte que le héros ; tête carrée absente.
+carcharodontosaurus	paleoart/Carcharodontosaurus_coloriage.webp	OK	-	Coloriage cartoon de grand théropode, simplification normale pour un coloriage ; doute.
+carcharodontosaurus	paleoart/Carcharodontosaurus_ecosysteme.webp	A_REFAIRE	MORPHO	Premier plan : animal quadrupède appuyé sur de gros bras, pas un théropode bipède ; vérifié.
+carcharodontosaurus	paleoart/Carcharodontosaurus_ennemi.webp	OK	-	Spinosaure queue recourbée, longueur difficile à mesurer ; écart faible, doute.
+carcharodontosaurus	paleoart/Carcharodontosaurus_paris.webp	A_REFAIRE	ECHELLE	Près de trois fois la longueur du bus au même plan, pour 13 m ; vue Paris à refaire.
+carcharodontosaurus	paleoart/Carcharodontosaurus_proie.webp	A_REFAIRE	ECHELLE	Rebbachisaure adulte à peine plus court que le prédateur au même plan, au lieu de 1,5 fois plus long.
+carnotaurus	paleoart/Carnotaurus.webp	A_REFAIRE	MORPHO	Marche à quatre pattes sur de gros avant-bras, alors que le Carnotaure a des bras minuscules.
+carnotaurus	paleoart/Carnotaurus_ecosysteme.webp	A_REFAIRE	MORPHO	Avant-bras longs posés au sol, posture quadrupède ; bras atrophiés absents.
+carnotaurus	paleoart/Carnotaurus_manger.webp	OK	-	Chasse d'un hadrosaure : régime juste, l'attaque illustre le repas ; doute.
+carnotaurus	paleoart/Carnotaurus_paris.webp	A_REFAIRE	ECHELLE	Hanche plus haute que le bus au même plan, environ 4 m au lieu de 2,5 m.
+carnotaurus	traces/Carnotaurus_trace.png	OK	-	Empreinte tridactyle simple, style icône voulu pour une trace ; griffes stylisées non trompeuses.
+carnotaurus	wiki/carnotaurus-1.svg	OK	-	Rognage vu seulement sur l'aperçu, non vérifiable sur l'image servie ; doute.
+centrosaurus	paleoart/Centrosaurus_paris.webp	A_REFAIRE	ECHELLE	Dos à hauteur du bus voisin, environ deux fois les 1,8 m réels.
+centrosaurus	grok/centrosaurus_lot2_1_environnement.jpg	SUPPRIMER	MORPHO	Posture redressée à mains griffues et collerette en éventail de Dilophosaure ; galerie, ancienne génération.
+ceratosaurus	paleoart/Ceratosaurus.webp	A_REFAIRE	MORPHO	Tête lisse sans dents type hadrosaure, bras longs jusqu'au sol en posture quadrupède.
+ceratosaurus	grok/ceratosaurus_inbox2_2_environnement.jpg	SUPPRIMER	MORPHO	Théropode à quatre pattes, tête lisse sans dents ; galerie remplaçable.
+ceratosaurus	wiki/ceratosaurus-3.png	OK	-	Silhouette lisible avec échelle 1,8 m honnête ; pose acceptable.
+ceratosaurus	wiki/ceratosaurus-1.svg	OK	-	Rognage vu seulement sur l'aperçu, non vérifiable sur l'image servie ; doute.
+coelodonta	paleoart/Coelodonta_paris.webp	A_REFAIRE	ECHELLE	Au premier plan, bosse proche de la hauteur du bus et bien au-dessus des passants : environ 2,5 m pour 1,9 m.
+coelodonta	sprites/Coelodonta_tete.webp	A_REFAIRE	TECHNIQUE	Brume blanche résiduelle visible en bas à gauche sous la tête ; découpe à nettoyer.
+corythosaurus	paleoart/Corythosaurus.webp	A_REFAIRE	ECHELLE	Dos à environ 2,7 fois l'enfant au même plan, soit près de 3 m pour 2 m en fiche.
+corythosaurus	paleoart/Corythosaurus_ecosysteme.webp	OK	-	Neige sur sommets lointains plausible en altitude ; scène juste, doute.
+corythosaurus	paleoart/Corythosaurus_headshot.webp	OK	-	Crête en casque arrondi haut, conforme au Corythosaure ; bec et peau justes.
+corythosaurus	paleoart/Corythosaurus_paris.webp	A_REFAIRE	ECHELLE	Dos nettement plus haut que le bus au même plan, environ 3,5 m pour 2 m.
+corythosaurus	sprites/Corythosaurus_sprite.webp	OK	-	Léger flou derrière la crête, quasi invisible à taille d'affichage ; doute.
+cryolophosaurus	paleoart/Cryolophosaurus.webp	OK	-	Écart de taille avec l'enfant dépend de l'âge supposé, environ 1,7 à 2 m ; doute.
+cryolophosaurus	paleoart/Cryolophosaurus_ennemi.webp	A_REFAIRE	ENVIRONNEMENT	Glaciers et montagnes enneigées au fond, contraire au fait d'une Antarctique chaude.
+cryolophosaurus	paleoart/Cryolophosaurus_funfact.webp	A_REFAIRE	ENVIRONNEMENT	Givre et neige au sol illustrent le contraire du fait (Antarctique chaude).
+cryolophosaurus	paleoart/Cryolophosaurus_paris.webp	A_REFAIRE	ECHELLE	Plus de deux fois la longueur du bus, pour 6,5 m : devrait faire la moitié du bus.
+deinocheirus	paleoart/Deinocheirus.webp	OK	-	Bec vu de profil, sa largeur ne se juge pas ; reste juste, doute.
+deinocheirus	paleoart/Deinocheirus_paris.webp	A_REFAIRE	ECHELLE	Environ trois fois la longueur du bus à profondeur voisine, pour 11 m.
+deinonychus	paleoart/Deinonychus_manger.webp	OK	-	Petit mammifère : proie carnivore plausible, non contraire à la fiche ; doute.

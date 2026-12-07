@@ -1,0 +1,16 @@
+paleoart/Albertosaurus.webp	OK	-	Albertosaure de profil, élancé, crêtes sus-oculaires, enfant au premier plan, marais de conifères du Crétacé canadien ; juste.
+paleoart/Albertosaurus_coloriage.webp	OK	-	Trait noir sur blanc net, tyrannosaure mignon à petits bras, rangées de bosses dorsales ; sujet lisible, pas de gris ni d'aplat.
+paleoart/Albertosaurus_ecosysteme.webp	OK	-	Deux théropodes près d'une mare dans une plaine de conifères, hadrosaure au fond ; décor canadien crédible.
+paleoart/Albertosaurus_ennemi.webp	OK	-	Deux Albertosaures de taille proche face à face dans la brume du matin, marais et conifères ; rapport de taille honnête.
+paleoart/Albertosaurus_funfact.webp	OK	-	Troupeau de nombreux Albertosaures réunis autour d'une mare, illustre bien les 26 squelettes trouvés ensemble.
+paleoart/Albertosaurus_headshot.webp	OK	-	Gros plan du crâne robuste, petites crêtes osseuses au-dessus des yeux, écailles en galets, dents coniques ; juste.
+paleoart/Albertosaurus_manger.webp	A_REFAIRE	CONTENU	Deux adultes et un jeune marchent dans la boue, mais aucune proie ni carcasse visible : le repas du carnivore n'est pas illustré.
+paleoart/Albertosaurus_paris.webp	OK	-	Albertosaure traversant une rue de Paris près d'un bus : longueur d'environ 9 m et hanche vers 3 m par rapport au bus, cohérent.
+paleoart/Albertosaurus_proie.webp	A_REFAIRE	ECHELLE	Albertosaure face à un Pachyrhinosaure (collerette à pointes, bosse nasale) ; ce dernier est environ moitié plus petit que lui, au lieu de 7 m contre 9,5 m (épaule vers 2 m).
+bebes/Albertosaurus_bebe.webp	OK	-	Bébé dans sa coquille, museau tyrannosauridé, petites crêtes au-dessus des yeux, livrée brun-roux ; reconnaissable comme jeune Albertosaure.
+sprites/Albertosaurus_sprite.webp	A_REFAIRE	TECHNIQUE	Albertosaure de profil bien détouré, mais barre blanche verticale flottant sous le ventre et traînées floues au-dessus de la queue et sous la poitrine.
+sprites/Albertosaurus_tete.webp	OK	-	Tête détourée proprement, crêtes sus-oculaires, écailles en galets, dents recourbées ; fond clair uniforme, pas de résidu.
+ombres/Albertosaurus_ombre.png	OK	-	Silhouette noire de tyrannosauridé bipède, petits bras, longue queue, bosse au-dessus de l'oeil ; reconnaissable.
+grok/albertosaurus_inbox2_1_taille.jpg	SUPPRIMER	STYLE	Illustration ancienne génération, peinture lissée de gros théropode massif vu de face avec enfant minuscule à ses pieds ; proportions trapues, bien en dessous de la paléoart actuelle.
+grok/albertosaurus_inbox2_4_environnement.jpg	SUPPRIMER	STYLE	Dessin grossier d'un théropode gris debout sur un chemin, pieds et mains déformés, décor flou de forêt ; style IA ancien qui jure avec la paléoart.
+grok/albertosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Style bande dessinée saturé : dinosaure roux et petit herbivore gris sous des palmiers et bananiers, décor tropical faux pour le Canada ; dessin grossier.

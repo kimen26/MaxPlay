@@ -1,0 +1,16 @@
+paleoart/Albertosaurus.webp	OK	-	Albertosaure dans une forêt de conifères, enfant à gauche ; échelle et décor de l'époque cohérents.
+paleoart/Albertosaurus_coloriage.webp	OK	-	Coloriage noir sur blanc, style dessin animé plus doux que le paleoart, trait propre.
+paleoart/Albertosaurus_ecosysteme.webp	OK	-	Albertosaures et hadrosaures au bord d'un marais de conifères ; cohérent avec Horseshoe Canyon.
+paleoart/Albertosaurus_ennemi.webp	OK	-	Deux albertosaures qui se font face, têtes basses ; ce qui est décrit, rapport de taille proche.
+paleoart/Albertosaurus_funfact.webp	OK	-	Plusieurs albertosaures dans un marais ; illustre la vie en groupe, décor juste.
+paleoart/Albertosaurus_headshot.webp	OK	-	Gros plan tête avec écailles en galets et crête au-dessus de l'œil, dents nombreuses ; cohérent.
+paleoart/Albertosaurus_manger.webp	A_REFAIRE	CONTENU	Deux adultes et un juvénile marchent dans une prairie à prêles sans rien manger ; aucune proie visible, la scène ne montre pas le repas du régime.
+paleoart/Albertosaurus_paris.webp	OK	-	Albertosaure qui traverse une rue parisienne près d'un bus ; échelle cohérente, décor juste.
+paleoart/Albertosaurus_proie.webp	OK	-	Albertosaure qui approche d'un cératopsien à collerette et bosse nasale au bord d'un marais ; décor de conifères juste.
+bebes/Albertosaurus_bebe.webp	OK	-	Bébé qui sort de sa coquille, dents et crête fines ; reconnaissable comme bébé de tyrannosauridé, style plus mignon que le paleoart mais acceptable.
+sprites/Albertosaurus_sprite.webp	A_REFAIRE	TECHNIQUE	Découpe avec un résidu blanc vertical sous le ventre et des fantômes flous sur la patte avant et l'arrière ; à redécouper proprement.
+sprites/Albertosaurus_tete.webp	OK	-	Tête découpée proprement sur fond clair, crête et dents nettes.
+ombres/Albertosaurus_ombre.png	OK	-	Silhouette avec crête, gueule ouverte et petits bras ; bien reconnaissable.
+grok/albertosaurus_inbox2_1_taille.jpg	SUPPRIMER	STYLE	Dessin rétro grossier, anatomie approximative ; l'enfant est minuscule, le dino paraît 3 à 4 fois plus haut que la réalité.
+grok/albertosaurus_inbox2_4_environnement.jpg	SUPPRIMER	STYLE	Ancienne génération : bras et pattes approximatifs, couleurs ternes, décor de sous-bois flou.
+grok/albertosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Vieille illustration : petite bête qui n'est pas une proie de l'albertosaure, dessin grossier et anatomie approximative.

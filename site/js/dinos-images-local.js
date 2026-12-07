@@ -5,11 +5,6 @@
 const DINO_WIKIMEDIA = {
   "tyrannosaurus": [
     {
-      "url": "img/dinos/wiki/tyrannosaurus-1.svg",
-      "label": "T. rex illustration latérale",
-      "type": "illustration"
-    },
-    {
       "url": "img/dinos/wiki/tyrannosaurus-4.svg",
       "label": "T. rex illustration moderne",
       "type": "illustration"
@@ -21,16 +16,6 @@ const DINO_WIKIMEDIA = {
     }
   ],
   "spinosaurus": [
-    {
-      "url": "img/dinos/wiki/spinosaurus-3.svg",
-      "label": "Spinosaurus vecteur",
-      "type": "illustration"
-    },
-    {
-      "url": "img/dinos/wiki/spinosaurus-4.jpg",
-      "label": "Spinosaurus chassant sa proie",
-      "type": "illustration"
-    }
   ],
   "acrocanthosaurus": [
     {
@@ -45,11 +30,6 @@ const DINO_WIKIMEDIA = {
     }
   ],
   "allosaurus": [
-    {
-      "url": "img/dinos/wiki/allosaurus-3.jpg",
-      "label": "Allosaurus illustration moderne",
-      "type": "illustration"
-    }
   ],
   "gorgosaurus": [
     {
@@ -67,11 +47,6 @@ const DINO_WIKIMEDIA = {
     {
       "url": "img/dinos/wiki/ceratosaurus-1.svg",
       "label": "Ceratosaurus comparaison PaleoGeek",
-      "type": "size_comparison"
-    },
-    {
-      "url": "img/dinos/wiki/ceratosaurus-2.svg",
-      "label": "Ceratosaurus vs humain",
       "type": "size_comparison"
     },
     {
@@ -121,11 +96,6 @@ const DINO_WIKIMEDIA = {
       "url": "img/dinos/wiki/diplodocus-2.svg",
       "label": "Diplodocus illustration",
       "type": "illustration"
-    },
-    {
-      "url": "img/dinos/wiki/diplodocus-3.jpg",
-      "label": "Diplodocus illustration Charles R. Knight",
-      "type": "artwork"
     }
   ],
   "apatosaurus": [
@@ -143,11 +113,6 @@ const DINO_WIKIMEDIA = {
     }
   ],
   "plateosaurus": [
-    {
-      "url": "img/dinos/wiki/plateosaurus-3.jpg",
-      "label": "Plateosaurus illustration",
-      "type": "illustration"
-    }
   ],
   "ankylosaurus": [
     {
@@ -174,16 +139,6 @@ const DINO_WIKIMEDIA = {
     }
   ],
   "stegosaurus": [
-    {
-      "url": "img/dinos/wiki/stegosaurus-3.jpg",
-      "label": "Stegosaurus illustration",
-      "type": "illustration"
-    },
-    {
-      "url": "img/dinos/wiki/stegosaurus-4.svg",
-      "label": "Stegosaurus dessin SVG",
-      "type": "illustration"
-    }
   ],
   "triceratops": [
     {
@@ -196,11 +151,6 @@ const DINO_WIKIMEDIA = {
     {
       "url": "img/dinos/wiki/protoceratops-1.jpg",
       "label": "Protoceratops vs humain",
-      "type": "size_comparison"
-    },
-    {
-      "url": "img/dinos/wiki/protoceratops-2.png",
-      "label": "Protoceratops taille",
       "type": "size_comparison"
     }
   ],

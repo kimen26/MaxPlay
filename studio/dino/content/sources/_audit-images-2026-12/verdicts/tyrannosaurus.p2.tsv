@@ -1,0 +1,20 @@
+paleoart/Tyrannosaurus.webp	OK	-	T-rex de profil dans forêt de conifères, enfant à l'échelle, silhouette et bras minuscules justes.
+paleoart/Tyrannosaurus_coloriage.webp	OK	-	Dessin cartoon noir sur blanc, trait net, bras à deux doigts, ton enfantin cohérent.
+paleoart/Tyrannosaurus_ecosysteme.webp	OK	-	Lac et ceratopsiens au fond, T-rex au premier plan, décor Crétacé plausible.
+paleoart/Tyrannosaurus_ennemi.webp	OK	-	Deux T-rex de taille égale se disputent au bord d'une rivière, lisibles, pas de sang.
+paleoart/Tyrannosaurus_funfact.webp	OK	-	T-rex qui mord un tronc, dents visibles, illustre bien le fait sur les dents.
+paleoart/Tyrannosaurus_headshot.webp	OK	-	Gros plan de tête écailleuse, dents en banane, crête oculaire, juste.
+paleoart/Tyrannosaurus_manger.webp	A_REFAIRE	MORPHO	Tête longue et basse, corps et pattes grêles : gabarit de théropode générique, pas le crâne massif du T-rex. Repas sur une carcasse peu lisible.
+paleoart/Tyrannosaurus_paris.webp	A_REFAIRE	ECHELLE	Dans l'avenue, le T-rex fait environ deux fois la longueur du bus alors que le rapport honnête est proche de 1 pour 1. Échelle fausse au-delà de 10 %.
+paleoart/Tyrannosaurus_proie.webp	OK	-	T-rex contre Tricératops dans une plaine de rivière, nuage de poussière, pose différente des autres scènes.
+bebes/Tyrannosaurus_bebe.webp	OK	-	Bébé T-rex sorti d'un œuf, duvet sur le dos chez le jeune, reconnaissable comme bébé de ce dino.
+sprites/Tyrannosaurus_sprite.webp	OK	-	Sprite découpé propre, T-rex en profil, petits bras, queue rigide, sans décor résiduel.
+sprites/Tyrannosaurus_tete.webp	OK	-	Tête découpée proprement, crête oculaire et écailles lisibles, sans fond résiduel.
+ombres/Tyrannosaurus_ombre.png	OK	-	Silhouette noire de T-rex : tête énorme, petits bras, queue longue, reconnaissable.
+traces/Tyrannosaurus_trace.png	OK	-	Trace à trois doigts griffus, forme de pied de théropode, lisible.
+grok/tyrannosaurus_lot1_1_taille.jpg	SUPPRIMER	STYLE	Ancienne génération Grok, dessin grossier aux lignes épaisses, anatomie approximative, enfant peu crédible à l'échelle.
+grok/tyrannosaurus_lot1_2_environnement.jpg	SUPPRIMER	STYLE	Ancienne illustration Grok, style clip-art, forêt correcte mais dessin sans finesse face à la paleoart.
+grok/tyrannosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Ancienne génération Grok, couleurs criardes, T-rex rayé de rouge, Tricératops grossier, à retirer.
+wiki/tyrannosaurus-5.jpg	OK	-	Reconstruction scientifique réaliste, sombre, T-rex en mouvement, lisible.
+wiki/tyrannosaurus-1.svg	SUPPRIMER	CONTENU	Planche de comparaison de squelettes avec textes minuscules et grille, illisible pour un enfant de 4 ans.
+wiki/tyrannosaurus-4.svg	OK	-	Reconstruction moderne du T-rex gueule ouverte, fond blanc, proportions correctes.

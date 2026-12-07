@@ -1,0 +1,21 @@
+paleoart/Ankylosaurus.webp	OK	-	Ankylosaure bas et large en forêt-galerie avec plaques dorsales et massue ; enfant à l'échelle juste, décor humide cohérent.
+paleoart/Ankylosaurus_coloriage.webp	OK	-	Trait noir sur blanc, plaques en ovales, massue à la queue, pattes courtes ; silhouette d'Ankylosaure lisible.
+paleoart/Ankylosaurus_ecosysteme.webp	OK	-	Ankylosaure au bord d'un lac, Tricératops au loin, végétation de la fin du Crétacé ; échelle et décor cohérents.
+paleoart/Ankylosaurus_ennemi.webp	OK	-	Tyrannosaure et Ankylosaure dans une vallée boisée de Hell Creek ; l'animal est lisible, adversaire et décor justes.
+paleoart/Ankylosaurus_funfact.webp	OK	-	Gros plan frontal : cornes pyramidales du crâne, plaques et massue sur le côté, dessous bas ; armure bien rendue.
+paleoart/Ankylosaurus_headshot.webp	OK	-	Gros plan de tête : cornes pyramidales, bec corné, peau à écailles et plaques nettes ; animal juste.
+paleoart/Ankylosaurus_manger.webp	OK	-	Ankylosaure qui broute des fougères au ras du sol, armure et massue visibles ; repas de végétation basse correct.
+paleoart/Ankylosaurus_paris.webp	SUPPRIMER	ECHELLE	Ankylosaure traversant une avenue : à côté du bus il paraît deux fois trop haut et environ deux fois trop long (massue comprise) ; échelle fausse de plus de 10 %.
+paleoart/Ankylosaurus_rival.webp	OK	-	Deux Ankylosaures en bord de rivière, un de chaque côté, décor forestier de Hell Creek ; animaux nets et de taille proche.
+bebes/Ankylosaurus_bebe.webp	OK	-	Bébé qui sort de la coquille, petite massue et plaques déjà visibles, bouche ouverte ; reconnaissable comme bébé d'Ankylosaure.
+sprites/Ankylosaurus_sprite.webp	OK	-	Sprite propre sur fond uni, plaques, massue au bout de la queue, pattes juste ; pas de décor résiduel.
+sprites/Ankylosaurus_tete.webp	OK	-	Tête découpée avec cornes et plaques, bec corné et œil visibles ; le rendu est un peu lissé mais l'animal est juste.
+ombres/Ankylosaurus_ombre.png	OK	-	Silhouette nette avec plaques en pointes et massue ; quelques ovales blancs dans le dos gênent un peu, mais l'animal reste reconnaissable.
+traces/Ankylosaurus_trace.png	A_REFAIRE	STYLE	Empreinte en icône plate à contour noir, trois griffes et coussinets stylisés ; ne ressemble pas à une trace fossile et jure avec la paléoart.
+grok/ankylosaurus_inbox2_1_taille.jpg	SUPPRIMER	STYLE	Ancienne génération painterly : enfant plaqué, animal aux contours durs et massue arrondie, proportions de l'enfant approximatives ; style grossier.
+grok/ankylosaurus_inbox2_2_environnement.jpg	SUPPRIMER	STYLE	Dessin clip-art à aplats, animal raide et plaques en bosses plates ; ancienne génération, décor simplifié.
+grok/ankylosaurus_inbox2_4_environnement.jpg	SUPPRIMER	ENVIRONNEMENT	Ankylosaure sur sol sec et broussailles de type méditerranéen ; Hell Creek était une plaine humide de forêts riveraines.
+grok/ankylosaurus_lot2_1_sa_vie.jpg	SUPPRIMER	STYLE	Image sombre et floue, forme de tête illisible en haut du cadre, plaques confuses ; ancienne génération, illisible pour un enfant.
+grok/ankylosaurus_inbox2_3_qui_le_chasse.jpg	SUPPRIMER	STYLE	Tyrannosaure en dessin BD face à l'Ankylosaure, massue rendue en aileron confus ; ancienne génération grossière.
+wiki/ankylosaurus-2.svg	OK	-	Reconstitution Wikimedia en brun-rouge avec plaques et massue ; silhouette correcte, datée sans être fausse.
+wiki/ankylosaurus-4.svg	SUPPRIMER	TECHNIQUE	Silhouette minuscule dans un grand cadre blanc, quasi illisible pour un enfant ; doublon inutile de l'ombre.

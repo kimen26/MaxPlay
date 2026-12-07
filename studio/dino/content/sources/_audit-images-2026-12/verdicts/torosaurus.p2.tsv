@@ -1,0 +1,16 @@
+paleoart/Torosaurus.webp	A_REFAIRE	MORPHO	Héros : collerette aux petites perforations au lieu de deux grandes fenêtres ovales, la signature du Torosaure. Enfant et décor corrects.
+paleoart/Torosaurus_coloriage.webp	OK	-	Trait noir, deux grandes fenêtres sur la collerette, cornes et bec corrects.
+paleoart/Torosaurus_ecosysteme.webp	OK	-	Troupeau au bord d'un lac, conifères et fougères ; collerettes percées lisibles, décor de fin du Crétacé.
+paleoart/Torosaurus_ennemi.webp	OK	-	Torosaure face à un T-Rex environ 1,6 fois plus long, rapport honnête. Collerette percée visible.
+paleoart/Torosaurus_funfact.webp	OK	-	Deux grandes fenêtres bien visibles sur la collerette de l'animal au premier plan ; illustre le fait.
+paleoart/Torosaurus_headshot.webp	OK	-	Gros plan : deux grandes fenêtres, cornes frontales, petite corne nasale, bec ; texture soignée.
+paleoart/Torosaurus_manger.webp	OK	-	Torosaure qui broute fougères et plantes basses au bord d'une mare, conifères au fond ; repas plausible.
+paleoart/Torosaurus_paris.webp	SUPPRIMER	ECHELLE	Torosaure dont le garrot dépasse nettement le toit du bus, environ 4 à 5 m au lieu de 2,5 à 3 m. Galerie, absence sans perte.
+paleoart/Torosaurus_rival.webp	OK	-	Deux adultes de même taille, collerettes percées, lac et conifères ; décor cohérent.
+bebes/Torosaurus_bebe.webp	OK	-	Bébé qui sort d'un œuf tacheté, collerette à deux fenêtres déjà visibles ; reconnaissable.
+sprites/Torosaurus_sprite.webp	A_REFAIRE	TECHNIQUE	Animal correct, mais tache blanche résiduelle sous la patte avant (reste de fond ou d'ombre) : découpe à nettoyer.
+sprites/Torosaurus_tete.webp	OK	-	Tête découpée proprement, collerette à deux fenêtres, cornes et bec ; pas de résidu.
+ombres/Torosaurus_ombre.png	OK	-	Silhouette lisible : collerette à deux trous, cornes frontales, queue longue ; reconnaissable.
+grok/torosaurus_inbox2_2_taille.jpg	SUPPRIMER	STYLE	Ancienne génération grossière : collerettes pleines sans fenêtres, troupeau confus. Galerie, remplaçable.
+grok/torosaurus_lot1_1_taille.jpg	SUPPRIMER	STYLE	Dessin grossier et raide, collerette sans fenêtres ; l'enfant à l'échelle est correct mais le style jure avec la paléoart.
+grok/torosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Clip-art ancien ; le T-Rex paraît plus petit que le Torosaure alors qu'il est plus long, rapport inversé.

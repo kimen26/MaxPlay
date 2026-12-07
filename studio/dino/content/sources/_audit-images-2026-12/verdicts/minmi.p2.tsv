@@ -1,0 +1,13 @@
+paleoart/Minmi.webp	OK	-	Heros : petit blinde de forme correcte, pattes longues, plaques dorsales, queue fine ; enfant a cote coherent. Taille a lire avec doute, animal au loin.
+paleoart/Minmi_coloriage.webp	OK	-	Coloriage noir sur blanc, plaques dorsales en cercles, petite tete, pattes trapues : cartoon lisible.
+paleoart/Minmi_ecosysteme.webp	OK	-	Plusieurs blindés au bord d'un lac de foret de coniferes et de fougeres, decor australien du Cretace coherent.
+paleoart/Minmi_ennemi.webp	OK	-	Theropode moyen qui passe pres d'un Minmi blinde dans une zone humide : animaux lisibles. Action moins marquee que decrit, pas de retournement.
+paleoart/Minmi_funfact.webp	OK	-	Minmi qui broute au bord d'une riviere, long corps blinde et pattes longues. Le ventre blinde n'est pas visible, doute sur l'illustration du fait.
+paleoart/Minmi_headshot.webp	A_REFAIRE	CONTENU	Gros plan de tete tres detaillee alors que la fiche dit qu'aucun crane n'est connu et que la tete doit rester sobre et lointaine. A refaire sobrement.
+paleoart/Minmi_manger.webp	OK	-	Minmi qui broute pres d'un fourre de fougeres, plantes basses au sol : repas herbivore conforme, autre blinde au fond.
+paleoart/Minmi_paris.webp	SUPPRIMER	ECHELLE	Minmi dans une rue de Paris, il paraît plus long que le bus, alors qu'il mesure 3 m contre 12 m. Fausse echelle, illustration non indispensable.
+paleoart/Minmi_rival.webp	OK	-	Petit theropode rapide au fond, Minmi blinde au premier plan dans un marais : animaux lisibles, decor juste.
+bebes/Minmi_bebe.webp	OK	-	Bebe blinde qui sort de sa coquille, petites plaques dorsales en pointes, pattes courtes : bebe de Minmi reconnaissable. Ventre blinde non visible.
+sprites/Minmi_sprite.webp	A_REFAIRE	TECHNIQUE	Sprite au corps blinde correct, mais fumee grise residuelle devant le museau et trainee a gauche : detourage sale. A nettoyer et refaire.
+sprites/Minmi_tete.webp	A_REFAIRE	TECHNIQUE	Tete cadree avec le corps tronque a droite, fumee grise devant le museau et trainee a gauche : detourage sale, a refaire.
+ombres/Minmi_ombre.png	A_REFAIRE	IDENTITE	Silhouette generique de quadrupede a long dos et longue queue, sans trait distinctif (ni plaques visibles, ni crete). Ne dit pas Minmi, a refaire.

@@ -1,0 +1,15 @@
+paleoart/Utahraptor.webp	A_REFAIRE	MORPHO	Héros : peau écailleuse bleu-gris, plumes seulement à la queue et à la jambe ; le raptor doit être couvert de plumes. Échelle correcte.
+paleoart/Utahraptor_coloriage.webp	OK	-	Trait noir : plumes sur les bras, queue empennée, griffes-faucilles aux pieds ; propre.
+paleoart/Utahraptor_ecosysteme.webp	SUPPRIMER	MORPHO	Raptors bleus à peau écailleuse dans un marécage, plumes absentes. Galerie, remplaçable.
+paleoart/Utahraptor_ennemi.webp	OK	-	Deux Utahraptors emplumés face à face dans une rivière de l'Utah ; l'herbivore enlisé est à peine visible, doute.
+paleoart/Utahraptor_funfact.webp	OK	-	Gros plan : plumes, œil et grande griffe-faucille bien visible ; illustre le fait de la griffe de 24 cm.
+paleoart/Utahraptor_headshot.webp	OK	-	Gros plan : tête longue, nombreuses dents, plumes au cou ; ressemble au raptor, doute sur le museau.
+paleoart/Utahraptor_manger.webp	A_REFAIRE	CONTENU	Le raptor emplumé s'attaque à un autre raptor : la proie d'un Utahraptor est un grand herbivore. Scène fausse pour « ce qu'il mange ».
+paleoart/Utahraptor_paris.webp	SUPPRIMER	ECHELLE	Le raptor paraît aussi long qu'un bus de 12 m alors qu'il mesure environ 6 m. Galerie, remplaçable.
+paleoart/Utahraptor_proie.webp	A_REFAIRE	CONTENU	Combat prévu contre un Cedrorestes, mais la proie visible ressemble à un autre raptor à longue queue ; scène à refaire.
+bebes/Utahraptor_bebe.webp	OK	-	Bébé emplumé dans sa coquille, griffes recourbées, grand bec ; reconnaissable comme raptor.
+sprites/Utahraptor_sprite.webp	A_REFAIRE	MORPHO	Sprite : peau bleue écailleuse, plumes limitées aux cuisses ; même défaut que le héros. Découpe propre par ailleurs.
+sprites/Utahraptor_tete.webp	OK	-	Tête découpée proprement, cou plumé, dents ; reconnaissable.
+ombres/Utahraptor_ombre.png	OK	-	Silhouette de raptor : longue queue raide, griffes aux pieds, gueule ouverte ; reconnaissable.
+wiki/utahraptor-2.png	SUPPRIMER	CONTENU	Graphique de trois spécimens avec légendes en petit : illisible pour un enfant de 4 ans. Galerie, remplaçable.
+wiki/utahraptor-1.svg	OK	-	Schéma d'échelle avec humain de 2 m et dinosaure de 7 m, dans la fourchette de la fiche ; épines dorsales douteuses.

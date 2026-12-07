@@ -1,0 +1,19 @@
+paleoart/Parasaurolophus.webp	OK	-	Héros vert-bleu, longue crête recourbée, enfant à hauteur de genou environ, cycadées et fougères justes, mare.
+paleoart/Parasaurolophus_coloriage.webp	OK	-	Trait noir sur blanc, style mignon, crête recourbée vers l'arrière, rayures sur le dos, contours fermés.
+paleoart/Parasaurolophus_ecosysteme.webp	A_REFAIRE	MORPHO	Une rangée de pointes dentelées court sur le dos et le cou des Parasaurolophus : aucun hadrosaure n'en avait. Reste de la scène juste (Styracosaure, palmiers).
+paleoart/Parasaurolophus_ennemi.webp	OK	-	Parasaurolophus fuit un Gorgosaure dans une plaine fluviale d'Alberta, conifères, falaises ; animaux petits mais lisibles, tailles voisines.
+paleoart/Parasaurolophus_funfact.webp	OK	-	Parasaurolophus dressé, bouche ouverte, crête rayée levée vers le ciel : illustre bien le cri de trompette. Décor sequoias, araucarias, prêles.
+paleoart/Parasaurolophus_headshot.webp	OK	-	Gros plan détaillé, crête tubulaire recourbée, bec plat, narine visible, œil net, peau écailleuse crédible.
+paleoart/Parasaurolophus_manger.webp	OK	-	Debout contre un tronc, il attrape des rameaux de conifère au bec : vraie nourriture du régime, crête juste.
+paleoart/Parasaurolophus_paris.webp	OK	-	Dans une rue de Paris près d'un bus : corps environ de la longueur du bus, hanche à hauteur du toit, cohérent avec 10 m.
+paleoart/Parasaurolophus_rival.webp	OK	-	Un jeune Parasaurolophus fait face à un Daspletosaure, troupeau à gauche ; taille du jeune plus petite, cohérent. Animaux assez petits mais lisibles.
+bebes/Parasaurolophus_bebe.webp	OK	-	Bébé sortant d'un œuf, petite crête recourbée, grands yeux, museau plat : reconnaissable comme bébé de ce dino.
+sprites/Parasaurolophus_sprite.webp	A_REFAIRE	MORPHO	Crête courte et presque droite collée à la tête au lieu d'une longue crête recourbée ; queue très fine en fouet, cou et tête minuscules ; proportions peu fidèles.
+sprites/Parasaurolophus_tete.webp	OK	-	Tête de profil découpée proprement, crête longue striée recourbée, narine et œil nets, pas de résidu de fond.
+ombres/Parasaurolophus_ombre.png	OK	-	Silhouette noire avec crête recourbée vers l'arrière, bec plat, bipède ; reconnaissable.
+traces/Parasaurolophus_trace.png	OK	-	Empreinte stylisée à trois orteils larges, style simple cohérent ; générique mais juste pour un hadrosaure.
+grok/parasaurolophus_lot2_1_environnement.jpg	SUPPRIMER	STYLE	Ancienne génération sombre : crête fine pointue quasi droite, pas de bec plat, mains aux longs doigts crispés, aspect sombre et grossier face à la paléoart actuelle.
+grok/parasaurolophus_lot2_1_sa_vie.jpg	SUPPRIMER	STYLE	Quasi-clone de l'autre Grok (même pose, même forêt sombre) ; crête fine, mains griffues aux longs doigts, tête sans bec plat, rendu daté.
+wiki/parasaurolophus-3.png	OK	-	Silhouette noire de 10 m face à un humain de 1,8 m, échelle lisible ; pose de course un peu raide mais acceptable.
+wiki/parasaurolophus-1.svg	SUPPRIMER	CLONE	Doublon pur de la silhouette wiki-3, en plus petit avec texte d'échelle minuscule et illisible pour un enfant.
+wiki/parasaurolophus-2.svg	SUPPRIMER	TECHNIQUE	Rendu cassé : un fragment de grille et une tache magenta coupée, aucun animal identifiable ; illisible.

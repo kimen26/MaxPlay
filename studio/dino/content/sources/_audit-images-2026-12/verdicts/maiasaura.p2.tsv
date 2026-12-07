@@ -1,0 +1,14 @@
+paleoart/Maiasaura.webp	OK	-	Heros : enfant a cote, bec plat, marche a quatre pattes, decor de coniferes du Montana. Longueur un peu courte sur la photo, doute acceptable.
+paleoart/Maiasaura_coloriage.webp	OK	-	Coloriage noir sur blanc, bec de canard arrondi, long cou, queue horizontale : dessin enfantin lisible.
+paleoart/Maiasaura_ecosysteme.webp	OK	-	Hadrosaures en groupe dans un marais de coniferes, petits theropodes pres de l'eau, pterosaure dans le ciel : decor coherent.
+paleoart/Maiasaura_ennemi.webp	OK	-	Troupeau de Maiasaura et oeufs au sol face a un grand tyrannosauridé roux. Les meres ne se placent pas entre predateur et nid, mais la scene est lisible.
+paleoart/Maiasaura_funfact.webp	OK	-	Maiasaura adulte pres d'un nid d'oeufs pose au sol, plaine de coniferes : illustre bien le nid, decor juste.
+paleoart/Maiasaura_headshot.webp	OK	-	Gros plan de tete a bec large et arrondi, petite crete basse entre les yeux, peau ecailleuse. Bec un peu rond, doute acceptable.
+paleoart/Maiasaura_manger.webp	OK	-	Maiasaura adulte et juvenile qui broutent prêles et fougeres, decor de coniferes et de cycas : vrai repas herbivore.
+paleoart/Maiasaura_paris.webp	SUPPRIMER	ECHELLE	Maiasaura dans une rue de Paris : corps plus haut qu'un bus de 3 m, queue qui s'etire tres loin. Trop grand d'au moins 30 %, illustration non indispensable.
+paleoart/Maiasaura_rival.webp	A_REFAIRE	CONTENU	Rival annonce : un Troodon voleur d'oeufs. L'image montre un hadrosaure qui crie, sans Troodon identifiable, et des oeufs au sol. Scene a refaire avec le petit predateur.
+bebes/Maiasaura_bebe.webp	OK	-	Bebe qui sort de sa coquille, bec de canard, grands yeux ronds, tons bruns. Duvet frise sur la tete a verifier, mais reconnaissable comme bebe de Maiasaura.
+sprites/Maiasaura_sprite.webp	A_REFAIRE	TECHNIQUE	Sprite en pied bien decoupe, mais fumee grise residuelle au-dessus de la tete et sous les pieds. Nettoyer le detourage.
+sprites/Maiasaura_tete.webp	A_REFAIRE	TECHNIQUE	Tete recadree mais le cou et une patte restent au bord droit (tronque), fumee grise au-dessus du crane. A refaire en tete seule proprement.
+ombres/Maiasaura_ombre.png	OK	-	Silhouette de hadrosaure, longue queue horizontale, petite bosse craniale. Reconnaissable, moins nette que les autres ombres.
+wiki/maiasaura-1.svg	SUPPRIMER	IDENTITE	Schema d'echelle Wikimedia : silhouette rouge a crete dorsale dentelee qui ne ressemble pas a un hadrosaure, coupee a droite. Illisible pour un enfant.

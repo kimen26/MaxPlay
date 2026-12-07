@@ -1,0 +1,20 @@
+paleoart/Tyrannosaurus.webp	OK	-	T-rex réaliste de profil, bras minuscules visibles, enfant au premier plan, flore crétacée plausible (conifères, fougères, cycas).
+paleoart/Tyrannosaurus_coloriage.webp	OK	-	Trait noir sur blanc, T-rex mignon souriant, bras minuscules, contours fermés propres, sans gris ni aplat.
+paleoart/Tyrannosaurus_ecosysteme.webp	OK	-	Plaine inondable avec T-rex, tricératops et petits herbivores au bord d'un lac, conifères et fougères justes pour Hell Creek.
+paleoart/Tyrannosaurus_ennemi.webp	OK	-	Deux T-rex face à face au bord d'une rivière boueuse, tailles quasi égales (13 m contre 12 m), orage, décor juste.
+paleoart/Tyrannosaurus_funfact.webp	OK	-	T-rex broie un tronc, grandes dents dentelées bien visibles, qui illustrent les dents de 20 cm. Bras réduits, décor correct.
+paleoart/Tyrannosaurus_headshot.webp	OK	-	Gros plan de la tête, crâne massif, dents banane dentelées, écailles en galets conformes à la fiche.
+paleoart/Tyrannosaurus_manger.webp	A_REFAIRE	CONTENU	Le T-rex a la tête baissée dans les fougères sur une forme claire arrondie indistincte: on ne voit pas de vraie nourriture (proie ou carcasse lisible). Repas non lisible pour un enfant.
+paleoart/Tyrannosaurus_paris.webp	A_REFAIRE	ECHELLE	T-rex placé derrière le bus mais bien plus grand: corps et queue font environ le double du bus (12 m) alors qu'il devrait faire 13 m; il dépasse la hauteur de deux étages, hanche bien au-delà de 4 m.
+paleoart/Tyrannosaurus_proie.webp	OK	-	T-rex charge un tricératops à trois cornes et collerette; rapport de longueur environ 13 contre 9 m respecté, animaux lisibles, décor juste.
+bebes/Tyrannosaurus_bebe.webp	OK	-	Bébé T-rex dans une coquille d'oeuf, tête de tyrannosaure, fin duvet, bras courts; reconnaissable comme petit T-rex.
+sprites/Tyrannosaurus_sprite.webp	OK	-	T-rex de profil détouré proprement sur fond gris uni, bras minuscules, queue longue rigide, aucune trace de décor.
+sprites/Tyrannosaurus_tete.webp	OK	-	Tête de T-rex en gros plan détourée, museau massif et peau en galets; coupe propre, pas de résidu.
+ombres/Tyrannosaurus_ombre.png	OK	-	Silhouette noire nette: tête massive, bras minuscules, queue rigide. Reconnaissable.
+traces/Tyrannosaurus_trace.png	OK	-	Empreinte à trois doigts robustes avec griffes; stylisée mais juste (pied à 3 doigts de la fiche).
+grok/tyrannosaurus_lot1_1_taille.jpg	SUPPRIMER	STYLE	Dessin BD ancienne génération: T-rex dressé presque à la verticale, pose de kangourou périmée, tête à bosses exagérées; style qui jure avec la paléoart réaliste.
+grok/tyrannosaurus_lot1_2_environnement.jpg	SUPPRIMER	STYLE	Illustration plate type affiche rétro, T-rex aux rayures vertes cartoon, forêt de pins brumeuse; dessin grossier face à la paléoart actuelle.
+grok/tyrannosaurus_lot1_3_chasse.jpg	SUPPRIMER	STYLE	Dessin cartoon: T-rex vert à rayures rouges avec petite corne sur la tête, tricératops brun trop petit; style naïf et anatomie fausse (corne).
+wiki/tyrannosaurus-5.jpg	OK	-	Reconstruction numérique d'un T-rex mâchoires ouvertes, posture horizontale moderne, bras courts. Fond blanc, lisible.
+wiki/tyrannosaurus-1.svg	SUPPRIMER	TECHNIQUE	Schéma de comparaison de tailles de squelettes colorés avec texte minuscule illisible; inutilisable pour un enfant de 4 ans.
+wiki/tyrannosaurus-4.svg	OK	-	Reconstruction moderne de T-rex mâchoires ouvertes, peau verte grise, posture horizontale correcte, bras courts.

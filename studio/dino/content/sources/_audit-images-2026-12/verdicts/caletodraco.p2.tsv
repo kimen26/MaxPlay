@@ -1,0 +1,13 @@
+paleoart/Caletodraco.webp	OK	-	Théropode bipède à museau court et écailles en mosaïque sur une côte, enfant à côté, échelle plausible (2 m au dos).
+paleoart/Caletodraco_coloriage.webp	OK	-	Coloriage trait noir, tête courte et arrondie, écailles en mosaïque, petits bras, pattes fortes, sujet lisible.
+paleoart/Caletodraco_ecosysteme.webp	OK	-	Caletodraco sur une rive avec sauropodes au loin, décor côtier de la craie plausible, animal lisible.
+paleoart/Caletodraco_ennemi.webp	OK	-	Deux Caletodraco face à face sur un sol rocheux, combat lisible à distance, adversaire de même espèce conforme.
+paleoart/Caletodraco_funfact.webp	OK	-	Caletodraco sur la côte, squelette sous la mer au pied de la falaise crayeuse : illustre bien le fait.
+paleoart/Caletodraco_headshot.webp	A_REFAIRE	MORPHO	Gros plan : dents longues, acérées et serrées de type tyrannosaure ; un abélisaure a de petites dents et un museau lisse.
+paleoart/Caletodraco_manger.webp	A_REFAIRE	CONTENU	Caletodraco marche au bord d'un ruisseau sans rien manger : pas de proie ni de nourriture, scène de repas à refaire.
+paleoart/Caletodraco_paris.webp	SUPPRIMER	ECHELLE	Caletodraco dans une rue parisienne, longueur apparente proche de deux bus : environ 12 m pour 6 m annoncés, trompe l'enfant sur la taille.
+paleoart/Caletodraco_proie.webp	OK	-	Caletodraco lancé en poursuite d'un herbivore qui détale au bord d'une rivière ; herbivore à peine lisible, scène juste.
+bebes/Caletodraco_bebe.webp	A_REFAIRE	MORPHO	Bébé dans sa coquille couvert de plumes duveteuses sur le corps ; peau écailleuse en mosaïque attendue pour cet abélisaure.
+sprites/Caletodraco_sprite.webp	OK	-	Sprite propre en pied, museau court, queue fine, pattes fortes, pas de décor résiduel.
+sprites/Caletodraco_tete.webp	A_REFAIRE	TECHNIQUE	Découpe de tête mal faite : le sprite garde bras, pied et corps, et la tête est coupée au bord gauche ; à recadrer.
+ombres/Caletodraco_ombre.png	OK	-	Silhouette noire reconnaissable : grosse tête au museau court, petits bras, queue longue et épaisse, pattes fortes.

@@ -225,3 +225,12 @@ encore « gate | tail » suivi d'un envoi (ajout noté au TODO transverse).
 **Cause** : les SVG avaient été rendus en image dans une fenêtre fixe de 1200 × 900 : un schéma plus large que la fenêtre sortait coupé. Les relecteurs jugeaient le rendu, pas le fichier. Deux relecteurs d'accord sur une même erreur d'entrée ne valent pas une preuve.
 
 **Règle** : un SVG se rend ajusté à sa propre taille (`viewBox`, page HTML locale puis capture de l'élément, voir `_audit-images-2026-12/_outils/svg2.cjs`). Avant de retirer une image pour un défaut technique (coupée, floue, vide), l'orchestrateur ouvre lui-même le fichier source.
+
+## L-D-98 — Échelle Paris : un rapport chiffré ne suffit pas au dessinateur, il lui faut des repères visibles (2026-12-08)
+
+**Symptôme** : refonte des images « à Paris » : 5 animaux sur 5 sortaient 1,5 à 3 fois trop grands, et l'animal était souvent posé devant le bus, plus près de la caméra, ce qui le grossit encore.
+
+**Cause** : le prompt donnait la taille en mètres et en rapport au bus (« 1,3 fois le bus »). Le modèle d'image ne mesure pas : il dessine un héros qui remplit le cadre. Joindre l'image héros en `--ref` imposait aussi son angle et sa taille de héros.
+
+**Règle** : la scène Paris se décrit par des repères qu'on voit : animal à côté du bus, parallèle, sur la même ligne de sol, de profil, pas plus près de la caméra ; hauteur dite en éléments du bus (roues, bas des vitres, toit) ; longueur en fenêtres du bus (six) ; pour un animal de moins de 4,5 m, une voiture garée juste derrière ; un passant adulte. Pas de `--ref` pour Paris, sauf erreur de morphologie. Chaque image est jugée tout de suite par un validateur qui mesure en pixels (`_outils/BRIEF-VALIDATEUR.md`), 3 essais au plus. Le tri automatique ne doit appliquer un verdict qu'à l'essai qu'il juge (`trier.py` lit le numéro d'essai dans `_JOURNAL.tsv`) : sans ce garde, un verdict de l'essai 1 a classé quatre images de l'essai 2.
+

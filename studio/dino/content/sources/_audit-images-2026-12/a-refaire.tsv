@@ -1,0 +1,222 @@
+id	fichier	motif	description
+afrovenator	paleoart/Afrovenator_coloriage.webp	MORPHO	Trait noir sur blanc propre, mais tête de T-rex cartoon avec petite crête bosselée sur le crâne : le dessus de la tête est inconnu, aucune crête ne doit être dessinée.
+afrovenator	paleoart/Afrovenator_ennemi.webp	TECHNIQUE	Petit logo blanc visible en haut à gauche sur le tronc ; scène sinon juste.
+afrovenator	paleoart/Afrovenator_funfact.webp	MORPHO	Afrovénator devant un sauropode censé être Jobaria ; le cou du sauropode est très long façon Brachiosaure, alors que le Jobaria a un cou relativement court.
+afrovenator	paleoart/Afrovenator_manger.webp	CONTENU	Afrovénator tête baissée parmi les fougères, mais aucune proie ni nourriture visible : un carnivore qui renifle le sol, le repas n'est pas illustré.
+afrovenator	paleoart/Afrovenator_paris.webp	ECHELLE	Pieds au même plan que le bus : hanche plus haute que le bus, longueur environ deux fois trop grande.
+afrovenator	sprites/Afrovenator_tete.webp	TECHNIQUE	Découpe de la tête ratée : on garde le cou, les deux bras griffus et une partie du corps coupée au bord droit ; ce n'est pas une tête isolée.
+albertosaurus	paleoart/Albertosaurus_manger.webp	CONTENU	Deux adultes et un jeune marchent dans la boue, mais aucune proie ni carcasse visible : le repas du carnivore n'est pas illustré.
+albertosaurus	sprites/Albertosaurus_sprite.webp	TECHNIQUE	Albertosaure de profil bien détouré, mais barre blanche verticale flottant sous le ventre et traînées floues au-dessus de la queue et sous la poitrine.
+allosaurus	paleoart/Allosaurus_headshot.webp	MORPHO	Crêtes sus-oculaires en grandes plaques dressées comme des oreilles, bien trop hautes ; défaut net au centre du gros plan.
+allosaurus	paleoart/Allosaurus_manger.webp	CONTENU	Allosaure le museau contre un tas pâle au sol : on ne distingue pas de carcasse, cela ressemble à un rocher ; le repas est illisible pour un enfant.
+allosaurus	paleoart/Allosaurus_paris.webp	ECHELLE	Bus 3 m de haut : hanche vers 4,4 m mais longueur proche de 18 m, presque double des 9,5 m de la fiche.
+allosaurus	sprites/Allosaurus_sprite.webp	TECHNIQUE	Allosaure de profil, mais détourage bavé : queue qui se dissout en traînées floues, pattes avant et arrière avec franges transparentes.
+allosaurus	sprites/Allosaurus_tete.webp	MORPHO	Même tête que le headshot : crêtes en plaques géantes au lieu de petites cornes osseuses.
+amargasaurus	paleoart/Amargasaurus_coloriage.webp	MORPHO	Épines sur le cou mais aussi tout le long du dos jusqu'à la queue ; elles doivent s'arrêter aux épaules.
+amargasaurus	sprites/Amargasaurus_sprite.webp	IDENTITE	Sauropode au cou très long et fin sans aucune épine, tout fin ; ressemble à un Diplodocus, pas à un Amargasaure.
+ankylosaurus	paleoart/Ankylosaurus_paris.webp	ECHELLE	Au même plan que le bus, dos plus haut que le bus et longueur près du double des 7,5 m ; vue Paris à refaire, pas à retirer.
+ankylosaurus	traces/Ankylosaurus_trace.png	MORPHO	Empreinte façon patte de chien en dessin animé : trois doigts ovales aux griffes pointues blanches, coussinet rond ; un ankylosaure a des doigts courts à sabots émoussés.
+apatosaurus	paleoart/Apatosaurus_paris.webp	ECHELLE	Pattes et corps dominent le bus de très loin : hanche plusieurs fois la hauteur du bus, bien au-delà des 4,5 m.
+apatosaurus	ombres/Apatosaurus_ombre.png	IDENTITE	Silhouette générique de sauropode au cou mince et tête minuscule, copie de celle du Camarasaure ; le cou épais manque.
+archaeopteryx	paleoart/Archaeopteryx_coloriage.webp	MORPHO	Trait noir sur blanc propre, ailes à plumes et griffes d'aile, mais bec d'oiseau moderne lisse sans aucune dent : la signature (dents) manque.
+archaeopteryx	sprites/Archaeopteryx_sprite.webp	TECHNIQUE	Sprite de profil très flou, comme bougé : corps, pattes et queue se fondent en traînées grises ; on ne reconnaît plus l'animal.
+archelon	paleoart/Archelon_coloriage.webp	MORPHO	Carapace dessinée en roue à rayons avec moyeu central : se lit comme une roue de vélo.
+arcovenator	paleoart/Arcovenator_manger.webp	CONTENU	Le dino a la tête baissée près du ruisseau et des fougères mais aucune proie ni carcasse visible : ce n'est pas un repas de carnivore.
+arcovenator	paleoart/Arcovenator_paris.webp	ECHELLE	L'animal (5 m) est aussi long et haut que le bus (12 m, 3 m de haut) : il devrait faire moins de la moitié de sa longueur.
+arcovenator	sprites/Arcovenator_tete.webp	TECHNIQUE	Tête non isolée : corps et bras coupés au bord droit, bout de patte en bas à droite.
+arcovenator	ombres/Arcovenator_ombre.png	MORPHO	Bras longs à grandes griffes, impossibles chez un abélisauridé aux bras atrophiés.
+baryonyx	sprites/Baryonyx_sprite.webp	TECHNIQUE	Animal juste mais découpe sale : reflet d'eau et décor résiduel sous les pattes avant, bords flous et queue floue en traînée.
+brachiosaurus	paleoart/Brachiosaurus_coloriage.webp	MORPHO	Pattes avant et arrière égales, dos culminant au milieu : la pente avant-haute qui signe le Brachiosaure manque.
+brachiosaurus	sprites/Brachiosaurus_tete.webp	MORPHO	Tête avec cornes et crêtes sur le crâne et narine en croix sur le museau, visage ridé de monstre ; le crâne réel est court, narines hautes, sans corne.
+brachiosaurus	traces/Brachiosaurus_trace.png	STYLE	Empreinte clip-art : trois ovales et un arc qui ressemble à une bouche triste ; ne ressemble pas à un pied de sauropode.
+caletodraco	paleoart/Caletodraco_manger.webp	CONTENU	Le dino marche la tête baissée près d'un ruisseau mais aucune proie ni carcasse n'est visible : ce n'est pas un repas de carnivore.
+caletodraco	paleoart/Caletodraco_paris.webp	ECHELLE	Environ deux fois la longueur du bus au même plan, pour 6 m : quatre fois trop grand.
+caletodraco	bebes/Caletodraco_bebe.webp	MORPHO	Bébé au long cou fin, museau pointu de petit raptor, duvet de plumes orange et crête sur la nuque : ne ressemble pas à un abélisauridé au museau court.
+caletodraco	sprites/Caletodraco_tete.webp	TECHNIQUE	Sprite tête qui garde bras, torse et pied en bas à droite ; à recadrer sur la tête.
+camarasaurus	paleoart/Camarasaurus.webp	IDENTITE	Tête allongée à museau noir en bec, style iguanodonte ; grosse tête carrée du Camarasaure absente.
+camarasaurus	paleoart/Camarasaurus_ecosysteme.webp	IDENTITE	Même tête en bec noir de type iguanodonte que le héros, cou court : ne lit pas comme un Camarasaure.
+camarasaurus	paleoart/Camarasaurus_manger.webp	IDENTITE	Deux animaux à tête en bec noir et blanc d'iguanodonte, cou court ; pas des Camarasaures.
+camarasaurus	paleoart/Camarasaurus_paris.webp	ECHELLE	Au même plan que le bus articulé de 18 m, l'animal fait environ 30 m pour 15 m.
+camarasaurus	sprites/Camarasaurus_sprite.webp	IDENTITE	Même tête en bec d'iguanodonte que le héros ; tête carrée absente.
+camarasaurus	ombres/Camarasaurus_ombre.png	IDENTITE	Silhouette générique de sauropode au cou long et fin et petite tête, identique à celle de l'Apatosaure ; la grosse tête carrée manque.
+carcharodontosaurus	paleoart/Carcharodontosaurus_ecosysteme.webp	MORPHO	Premier plan : animal quadrupède appuyé sur de gros bras, pas un théropode bipède ; vérifié.
+carcharodontosaurus	paleoart/Carcharodontosaurus_paris.webp	ECHELLE	Près de trois fois la longueur du bus au même plan, pour 13 m ; vue Paris à refaire.
+carcharodontosaurus	paleoart/Carcharodontosaurus_proie.webp	ECHELLE	Rebbachisaure adulte à peine plus court que le prédateur au même plan, au lieu de 1,5 fois plus long.
+carcharodontosaurus	sprites/Carcharodontosaurus_sprite.webp	MORPHO	Animal à quatre pattes bleu gris, tête courte et bras de la taille des jambes, deux queues, fantômes d'autres dinosaures en filigrane en haut à gauche et à droite: ce n'est pas un théropode bipède propre.
+carnotaurus	paleoart/Carnotaurus.webp	MORPHO	Marche à quatre pattes sur de gros avant-bras, alors que le Carnotaure a des bras minuscules.
+carnotaurus	paleoart/Carnotaurus_ecosysteme.webp	MORPHO	Avant-bras longs posés au sol, posture quadrupède ; bras atrophiés absents.
+carnotaurus	paleoart/Carnotaurus_paris.webp	ECHELLE	Hanche plus haute que le bus au même plan, environ 4 m au lieu de 2,5 m.
+centrosaurus	paleoart/Centrosaurus_paris.webp	ECHELLE	Dos à hauteur du bus voisin, environ deux fois les 1,8 m réels.
+centrosaurus	sprites/Centrosaurus_tete.webp	TECHNIQUE	Tête juste mais gros résidu de brouillard blanc sous le cou ; découpe sale.
+ceratosaurus	paleoart/Ceratosaurus.webp	MORPHO	Tête lisse sans dents type hadrosaure, bras longs jusqu'au sol en posture quadrupède.
+ceratosaurus	sprites/Ceratosaurus_sprite.webp	MORPHO	Même dino pâle que le héros : tête de hadrosaure à minuscule corne, pattes avant très longues posées au sol comme un quadrupède, pattes noires ; ne ressemble pas au Cératosaure.
+coelodonta	paleoart/Coelodonta_paris.webp	ECHELLE	Au premier plan, bosse proche de la hauteur du bus et bien au-dessus des passants : environ 2,5 m pour 1,9 m.
+coelodonta	sprites/Coelodonta_tete.webp	TECHNIQUE	Brume blanche résiduelle visible en bas à gauche sous la tête ; découpe à nettoyer.
+corythosaurus	paleoart/Corythosaurus.webp	ECHELLE	Dos à environ 2,7 fois l'enfant au même plan, soit près de 3 m pour 2 m en fiche.
+corythosaurus	paleoart/Corythosaurus_paris.webp	ECHELLE	Dos nettement plus haut que le bus au même plan, environ 3,5 m pour 2 m.
+cryolophosaurus	paleoart/Cryolophosaurus_ennemi.webp	ENVIRONNEMENT	Glaciers et montagnes enneigées au fond, contraire au fait d'une Antarctique chaude.
+cryolophosaurus	paleoart/Cryolophosaurus_funfact.webp	ENVIRONNEMENT	Givre et neige au sol illustrent le contraire du fait (Antarctique chaude).
+cryolophosaurus	paleoart/Cryolophosaurus_paris.webp	ECHELLE	Plus de deux fois la longueur du bus, pour 6,5 m : devrait faire la moitié du bus.
+cryolophosaurus	paleoart/Cryolophosaurus_proie.webp	ENVIRONNEMENT	Cryolophosaure sur un Glacialisaurus qui se cabre, mais glacier et sommets enneigés en fond : faux pour l'Antarctique chaud du Jurassique inférieur.
+deinocheirus	paleoart/Deinocheirus_paris.webp	ECHELLE	Environ trois fois la longueur du bus à profondeur voisine, pour 11 m.
+deinocheirus	sprites/Deinocheirus_tete.webp	TECHNIQUE	La tête est petite dans l'angle haut-gauche ; cou, corps et griffes coupés restent à droite, grand vide à gauche et en bas : ce n'est pas une tête isolée.
+deinonychus	sprites/Deinonychus_sprite.webp	TECHNIQUE	Détourage baveux : la queue s'efface en brume grise, une patte fantôme floue sous le ventre, silhouette petite dans un grand cadre.
+dilophosaurus	paleoart/Dilophosaurus.webp	MORPHO	Une seule crête en éventail visible sur la tête ; les deux crêtes parallèles, signature du héros, sont absentes.
+dilophosaurus	paleoart/Dilophosaurus_paris.webp	ECHELLE	Au même plan que le bus articulé, l'animal est environ 1,6 fois plus long : près de 19 m au lieu de 7 m.
+dilophosaurus	paleoart/Dilophosaurus_proie.webp	CONTENU	La proie à droite ressemble à un petit reptile tacheté sans plaques osseuses, pas à un Scutellosaure ; scène de chasse peu lisible, les deux animaux petits dans un grand décor.
+dilophosaurus	sprites/Dilophosaurus_sprite.webp	TECHNIQUE	Détourage baveux : patte arrière gauche en fantôme flou, pieds qui s'estompent en brume ; les crêtes sont minuscules et peu lisibles à cette taille.
+dimetrodon	paleoart/Dimetrodon_paris.webp	ECHELLE	Voile environ deux fois et demie la taille des passants proches : animal nettement trop grand pour 3,5 m.
+dimetrodon	sprites/Dimetrodon_sprite.webp	TECHNIQUE	Animal vu de dos ou de face sans tête visible, pattes noyées dans une brume grise : le sprite est illisible et ne montre pas la vraie tête du Dimétrodon.
+dimetrodon	sprites/Dimetrodon_tete.webp	TECHNIQUE	Tête juste (canines, dents différenciées) mais gros nuage de fumée blanche résiduel à droite et en bas : détourage sale, cou flou.
+diplodocus	paleoart/Diplodocus_paris.webp	ECHELLE	Cou et queue démesurés barrant toute l'avenue, plusieurs fois la longueur du bus : bien au-delà de 26 m.
+diplodocus	sprites/Diplodocus_tete.webp	IDENTITE	Tête de théropode : arcade à cornes, dents pointues sur toute la mâchoire, bajoue ; réel museau carré et dents en peigne devant.
+diplodocus	traces/Diplodocus_trace.png	STYLE	Empreinte dessin animé à gros contours, trois griffes aux coins et cinq lobes ; générique, ne ressemble pas à un pied de sauropode.
+edaphosaurus	paleoart/Edaphosaurus_paris.webp	ECHELLE	Comparé aux passants proches, environ 4,5 m de long et 2 m de haut au lieu de 3 m et 1,3 m.
+edaphosaurus	sprites/Edaphosaurus_sprite.webp	TECHNIQUE	Détourage sale : traînées d'encre sur le bord de la voile et trait vertical parasite sous la queue ; le reste de l'animal est juste.
+edaphosaurus	sprites/Edaphosaurus_tete.webp	TECHNIQUE	Coupe verticale franche à droite : voile et corps tronqués, patte avant visible ; ce n'est pas une tête isolée, traînées d'encre sur la voile.
+edmontonia	paleoart/Edmontonia_coloriage.webp	MORPHO	Coloriage trait noir sur blanc propre, mais la queue se termine par une grosse boule ronde (massue d'Ankylosaure) alors que l'Edmontonia n'en a pas ; épines d'épaule réduites à deux pointes plates.
+edmontonia	paleoart/Edmontonia_paris.webp	ECHELLE	Edmontonia traversant une rue de Paris devant un bus : longueur de l'animal (queue comprise) environ 1,4 fois celle du bus au même plan, alors qu'elle devrait en faire environ la moitié (6,6 m contre 12 m).
+edmontonia	sprites/Edmontonia_sprite.webp	TECHNIQUE	Animal juste (épines d'épaule, queue fine) mais découpe sale : traînée de fumée grise floue au-dessus de l'épine arrière gauche et franges floues le long du dos.
+edmontonia	sprites/Edmontonia_tete.webp	IDENTITE	Tête gris-bleu à crête osseuse et cornes en couronne sur un long cou : ressemble à un cératopsien ou un théropode, pas à l'Edmontonia (crâne bas triangulaire, bec, plaques ovales).
+edmontosaurus	paleoart/Edmontosaurus_funfact.webp	MORPHO	Griffes noires pointues aux pieds et encart de dents en crocs pointus, contraires à un broyeur à sabots.
+edmontosaurus	paleoart/Edmontosaurus_manger.webp	CLONE	Même profil gauche, même pose des pattes et même cadrage que le héros ; seule la feuille change.
+edmontosaurus	sprites/Edmontosaurus_sprite.webp	TECHNIQUE	Une touffe de plante grise reste collée au-dessus du dos (décor résiduel) ; contours flous avec halo blanc, museau étroit peu semblable à un bec de canard, pas de crête.
+elasmosaurus	paleoart/Elasmosaurus_ennemi.webp	MORPHO	Cou dressé en S de cygne hors de l'eau, posture impossible pour un cou rigide.
+elasmosaurus	paleoart/Elasmosaurus_paris.webp	ECHELLE	Élasmosaure échoué dans une rue de Paris : environ 1080 px de long contre 370 px pour le bus au même plan, soit près de 35 m au lieu de 13 m, presque trois fois trop grand.
+elasmosaurus	sprites/Elasmosaurus_sprite.webp	TECHNIQUE	Sprite en bandeau très plat dont le cou s'efface à gauche sans tête visible ; petit filigrane flou en bas à gauche ; l'animal n'est pas reconnaissable.
+euoplocephalus	sprites/Euoplocephalus_tete.webp	TECHNIQUE	Tête juste avec cornes de joue, mais traînée de fumée grise résiduelle en haut à gauche et épaule mal détourée.
+giganotosaurus	paleoart/Giganotosaurus_manger.webp	CONTENU	Trois giganotosaures attaquent ensemble un grand sauropode: la fiche dit plutôt solitaire, et on ne voit pas de repas (nourriture), seulement une poursuite poussiéreuse.
+giganotosaurus	paleoart/Giganotosaurus_paris.webp	ECHELLE	Le giganotosaure, sur la même chaussée que le bus de 12 m, mesure environ deux fois et demie sa longueur (plus de 30 m au lieu de 13 m); hanche au niveau du deuxième étage.
+giganotosaurus	sprites/Giganotosaurus_tete.webp	TECHNIQUE	Découpe déchiquetée au cou (rayures et pointes qui s'effilochent sur le bord gauche) et livrée rouge et crème striée très différente du sprite brun; tête sinon juste.
+glyptodon	paleoart/Glyptodon.webp	MORPHO	Queue terminée par une boule-massue nette, que la fiche réserve au Doedicurus.
+glyptodon	paleoart/Glyptodon_ennemi.webp	IDENTITE	Le prédateur est un félin ordinaire sans dents de sabre visibles ni allure de Smilodon (queue longue, gabarit lionne) ; le glyptodon ne se plaque pas au sol, tête sortie.
+glyptodon	paleoart/Glyptodon_headshot.webp	MORPHO	Grosses écailles coniques en couronne et lèvres de reptile : tête d'ankylosaure, pas de mammifère.
+glyptodon	paleoart/Glyptodon_paris.webp	MORPHO	Queue finie par une boule-massue bien visible, interdite par la fiche.
+glyptodon	paleoart/Glyptodon_rival.webp	MORPHO	Grosse massue épineuse au bout de la queue, propre au Doedicurus.
+glyptodon	sprites/Glyptodon_sprite.webp	MORPHO	Bout de queue renflé en petite boule, lu comme une massue contraire à la fiche.
+glyptodon	sprites/Glyptodon_tete.webp	MORPHO	Même tête d ankylosaure à gros cônes que le headshot, plus traînée de fumée grise résiduelle en bas à gauche, découpe sale.
+gorgonops	paleoart/Gorgonops_paris.webp	ECHELLE	Au même plan que l'avant du bus (2,5 m de large), l'animal fait environ 3,3 m : trop grand pour 1,8 m.
+gorgonops	sprites/Gorgonops_sprite.webp	TECHNIQUE	Traînée grise floue détachée derrière la queue et ombres floues sous les pattes : découpe sale.
+gorgonops	sprites/Gorgonops_tete.webp	TECHNIQUE	Tête de profil bien juste avec canines en sabre, mais tache grise de retouche sur la joue et découpe qui coupe l'épaule et la patte avant.
+hatzegopteryx	paleoart/Hatzegopteryx_coloriage.webp	MORPHO	Crête pointue en arrière du crâne et cou fin : c'est un Ptéranodon, pas l'Hatzegopteryx.
+hatzegopteryx	paleoart/Hatzegopteryx_ennemi.webp	MORPHO	Cous longs et fins, petites têtes de type Ptéranodon : signature cou court et épais absente.
+hatzegopteryx	paleoart/Hatzegopteryx_paris.webp	ECHELLE	Ptérosaure ailes ouvertes au milieu d'une rue de Paris : envergure d'environ 1090 px contre 240 px pour le bus au même plan, soit environ 50 m au lieu de 10 m, cinq fois trop grand.
+hatzegopteryx	sprites/Hatzegopteryx_sprite.webp	TECHNIQUE	Ptérosaure à bec long, mais découpe très floue : pattes et queue fantomatiques semi-transparentes, contour du cou flou, détails du corps illisibles.
+ichthyosaurus	paleoart/Ichthyosaurus.webp	ECHELLE	Enfant au bord de l'eau, ichtyosaure presque 4 fois plus long que lui (environ 4 m alors que 2 m attendus), pourtant plus loin ; décor conifères et fougères juste.
+ichthyosaurus	paleoart/Ichthyosaurus_proie.webp	ECHELLE	Poisson proie générique orangé à queue fourchue, pas un Dapedium à corps haut et écailles losangiques ; seulement environ 4 fois plus petit au lieu de 5 à 6.
+iguanodon	paleoart/Iguanodon_paris.webp	ECHELLE	Dos au double du toit du bus et cou de sauropode : animal énorme, loin des 2,7 m de haut.
+iguanodon	bebes/Iguanodon_bebe.webp	MORPHO	Rangée de pointes le long du cou et du dos, alors que l'Iguanodon n'a aucune crête ni pointe dorsale ; bec en bec de perroquet, éperon du pouce présent.
+iguanodon	sprites/Iguanodon_sprite.webp	TECHNIQUE	Contours flous avec halo, pattes grêles comme des échasses sans sabots nets, brin d'herbe collé au bec ; animal peu convaincant, en dessous de la qualité des autres.
+invictibellatrix	paleoart/Invictibellatrix_funfact.webp	CONTENU	Le fait parle d'un crâne oublié dans un tiroir de musée ; l'image montre seulement l'animal en forêt.
+invictibellatrix	paleoart/Invictibellatrix_manger.webp	CONTENU	Scène repas : l'animal fixe le sol dans les fougères, aucune nourriture visible (ni petit animal, ni lézard) ; ne montre pas ce qu'il mange.
+invictibellatrix	paleoart/Invictibellatrix_proie.webp	CONTENU	La proie est un petit théropode à long cou et gueule dentée, pas un Hypsilophodon à bec.
+jobaria	paleoart/Jobaria_manger.webp	CLONE	Corps, pose, cadrage et décor quasi identiques au héros, seule la tête est abaissée vers une fougère ; scène repas à refaire avec une autre vue.
+jobaria	paleoart/Jobaria_paris.webp	ECHELLE	Comparé aux passants derrière lui, dos vers 9 à 10 m au lieu de 4,5 m : deux fois trop grand.
+jobaria	paleoart/Jobaria_rival.webp	ENVIRONNEMENT	Deux Jobaria se disputent les feuilles d'un acacia à couronne plate, arbre à fleurs moderne absent du Jurassique ; le reste de la scène est correct.
+kosmoceratops	sprites/Kosmoceratops_tete.webp	TECHNIQUE	Découpe tronquée : le bord droit coupe la collerette et les crochets, avec du corps et une patte résiduels ; la tête n est pas isolée.
+liopleurodon	sprites/Liopleurodon_sprite.webp	MORPHO	Corps filiforme d'anguille, tête minuscule, une seule nageoire visible, traits parasites en haut à droite ; ne ressemble pas au pliosaure trapu.
+liopleurodon	sprites/Liopleurodon_tete.webp	TECHNIQUE	Tête juste mais résidu de brouillard blanc au niveau du cou, découpe sale.
+liopleurodon	ombres/Liopleurodon_ombre.png	MORPHO	Nageoire caudale en fluke de baleine et aileron dorsal, absents chez un pliosaure.
+lystrosaurus	sprites/Lystrosaurus_sprite.webp	TECHNIQUE	Halos gris flous visibles autour du dos, du ventre et des pattes : residus de fond.
+lystrosaurus	sprites/Lystrosaurus_tete.webp	TECHNIQUE	Détourage sale : bavures grises en haut à droite et autour du menton, patte coupée en bas, fond résiduel.
+lystrosaurus	ombres/Lystrosaurus_ombre.png	TECHNIQUE	Masse noire informe, sans défenses ni museau reconnaissables, pattes très courtes et trous blancs irréguliers sous le menton.
+maiasaura	sprites/Maiasaura_sprite.webp	TECHNIQUE	Résidus de fond : petit nuage gris-blanc au-dessus de la tête et traces grises au pied ; animal juste.
+maiasaura	sprites/Maiasaura_tete.webp	TECHNIQUE	Bavures grises en fumée au-dessus de la tête et près des pieds, découpe sale ; l'animal est juste.
+mammuthus	paleoart/Mammuthus_paris.webp	ECHELLE	Au même niveau que le bus, le mammouth fait environ deux fois la hauteur du bus (près de 7 m au lieu de 3,3) ; pelage en tapis irréel.
+mammuthus	sprites/Mammuthus_tete.webp	CONTENU	Le fichier censé être la tête montre le mammouth entier avec pattes, pas un portrait ; manque la tête seule.
+mammuthus	traces/Mammuthus_trace.png	MORPHO	Empreinte de patte de carnivore avec quatre coussinets ronds et grand talon, style BD ; le mammouth laisse une grande empreinte ronde d'éléphant.
+megatherium	paleoart/Megatherium.webp	ECHELLE	Debout, l'animal fait environ 5 à 6 fois l'enfant au lieu de 3,5 ; décor de toundra enneigée alors que l'habitat est une forêt claire.
+megatherium	paleoart/Megatherium_funfact.webp	ECHELLE	Debout contre un arbre : l'animal mesure environ 2,7 fois les deux hommes (près de 5 m) au lieu d'un peu plus de deux ; le fait annonce « plus haut que deux Papas ».
+megatherium	bebes/Megatherium_bebe.webp	IDENTITE	Bébé qui ressemble à un paresseux actuel à masque sombre, couché dans un nid de paille d'oiseau ; ni nid ni masque pour ce paresseux terrestre.
+megatherium	sprites/Megatherium_tete.webp	MORPHO	Tête de lama ou de cheval à oreilles dressées et bouche en bec de canard, cou en crinière ; ne ressemble pas au paresseux géant.
+microraptor	paleoart/Microraptor.webp	ECHELLE	Enfant debout (~1 m) face au Microraptor : tête à queue il mesure environ 1,1 m, plus long que l'enfant est grand, au lieu de 0,77 m. Plumage noir irisé et quatre ailes corrects.
+minmi	paleoart/Minmi_funfact.webp	CONTENU	Fait : tete inconnue. L'image montre une tete detaillee et un ventre transparent plein de baies, sans rapport.
+minmi	sprites/Minmi_sprite.webp	TECHNIQUE	Silhouette de profil correcte mais la tête est noyée dans une traînée de fumée grise, résidu de découpe; fond gris.
+minmi	sprites/Minmi_tete.webp	TECHNIQUE	Découpe ratée: tête floue enveloppée de brume grise avec longue traînée horizontale; animal cadré sur le corps, pas sur la tête.
+mosasaurus	paleoart/Mosasaurus.webp	TECHNIQUE	Signature texte incrustee en bas a gauche, visible.
+mosasaurus	sprites/Mosasaurus_sprite.webp	MORPHO	Sprite à plat teal avec museau fin de gavial, pointillés blancs sur le ventre et épines dorsales ; couleur et tête ne correspondent pas à la livrée ardoise ni au crâne robuste.
+mosasaurus	sprites/Mosasaurus_tete.webp	IDENTITE	Tête de crocodile ou gavial à museau grêle et écailles carrelées, œil rond ; le crâne de Mosasaurus est robuste avec mâchoires profondes. Découpe correcte.
+mosasaurus	traces/Mosasaurus_trace.png	CONTENU	Forme brune en bâton terminée par une queue en V, au contour épais : illisible comme trace de mosasaure et prête à confusion (allure équivoque) pour un enfant.
+moschops	bebes/Moschops_bebe.webp	MORPHO	Museau en bec crochu de perroquet, sans tete large de veau ni crane bombe.
+moschops	sprites/Moschops_tete.webp	TECHNIQUE	Tête au crâne bombé juste, mais la découpe garde l'épaule, une patte avant et le pied avec une frange pâle : ce n'est pas une tête isolée.
+ophthalmosaurus	sprites/Ophthalmosaurus_sprite.webp	TECHNIQUE	Ichtyosaure de profil bien détouré, mais une traînée pâle fantôme sous la queue et le corps est très allongé avec un oeil petit.
+oviraptor	paleoart/Oviraptor.webp	ENVIRONNEMENT	Heros : etang et foret verdoyante alors que Djadokhta est un desert de dunes ; creste bleue en prime.
+oviraptor	paleoart/Oviraptor_funfact.webp	ENVIRONNEMENT	Oviraptor qui couve ses oeufs, très bonne illustration du fait, mais le nid est dans une forêt dense de conifères, fougères et mousse, pas dans le désert de dunes de Djadokhta.
+paraceratherium	paleoart/Paraceratherium.webp	ENVIRONNEMENT	Héros fidèle (rhino sans corne, long cou, enfant à côté) mais décor de neige et de steppe gelée, alors que la fiche dit forêt chaude feuillue.
+parasaurolophus	paleoart/Parasaurolophus_ecosysteme.webp	MORPHO	Rangée de pointes dentelées nette sur dos et cou des hadrosaures, anatomiquement fausse ; reste de la scène juste.
+patagotitan	paleoart/Patagotitan_manger.webp	IDENTITE	Cou court et tête à bec d'iguanodonte : ne se lit pas comme un titanosaure au très long cou.
+patagotitan	paleoart/Patagotitan_paris.webp	ECHELLE	Bus et pieds au même plan : dos vers 16 m pour 3 m de bus, au lieu de 6,5 m.
+patagotitan	sprites/Patagotitan_sprite.webp	TECHNIQUE	Animal juste mais ellipse parasite sous la patte avant et trait vertical à droite, queue qui s'efface ; découpe sale.
+plateosaurus	paleoart/Plateosaurus.webp	MORPHO	Museau en bec de canard d'hadrosaure, corps massif quadrupede : pas un plateosaure.
+plateosaurus	sprites/Plateosaurus_sprite.webp	MORPHO	Même tête en bec de canard que le héros, corps trapu quadrupède, queue coupée à droite et contours flous aux bords ; découpe sale.
+protoceratops	paleoart/Protoceratops.webp	ENVIRONNEMENT	Décor de forêt dense, cycadées, lac et grands conifères alors que le Protocératops vit dans un désert de dunes aride ; animal et échelle de l enfant corrects.
+protoceratops	paleoart/Protoceratops_manger.webp	ENVIRONNEMENT	Forêt d'araucarias, cycas et lac verdoyants, loin du désert de dunes de Mongolie ; animaux corrects.
+pteranodon	paleoart/Pteranodon.webp	ECHELLE	Crete a environ quatre fois la taille de l'enfant voisin, pres de 4 m pour 1,8 m.
+pteranodon	paleoart/Pteranodon_funfact.webp	TECHNIQUE	Fine signature incrustee visible en bas a droite.
+pteranodon	sprites/Pteranodon_tete.webp	MORPHO	Crete dressee verticale en oreille au lieu de pointer vers l'arriere ; tache blanche parasite.
+pteranodon	traces/Pteranodon_trace.png	IDENTITE	Empreinte tridactyle de theropode ; un pterosaure laisse pied a quatre doigts et main asymetrique.
+quetzalcoatlus	paleoart/Quetzalcoatlus_coloriage.webp	MORPHO	Trait noir sur blanc propre, mais grande crête pointue dressée sur la tête alors que la fiche dit petite crête basse (confusion avec le Ptéranodon).
+quetzalcoatlus	paleoart/Quetzalcoatlus_headshot.webp	MORPHO	Gros plan net, mais haute crête en crête de coq sur le crâne et bec massif ; la fiche dit petite crête basse, comme sur le héros.
+quetzalcoatlus	paleoart/Quetzalcoatlus_paris.webp	ECHELLE	Tête à environ 12 m du sol d'après le bus voisin (3 m), plus de deux fois les 5 m de la fiche ; passants au premier plan écrasés.
+quetzalcoatlus	bebes/Quetzalcoatlus_bebe.webp	MORPHO	Poussin dans sa coquille avec une longue crête pointue vers l'arrière, comme un bébé Ptéranodon ; la crête devrait être petite et basse.
+quetzalcoatlus	sprites/Quetzalcoatlus_sprite.webp	TECHNIQUE	Arriere-train et pattes flous avec traces vertes de decor : detourage sale.
+quetzalcoatlus	sprites/Quetzalcoatlus_tete.webp	MORPHO	Tête découpée proprement, mais haute crête en éventail sur le crâne ; la fiche dit petite crête basse.
+quetzalcoatlus	ombres/Quetzalcoatlus_ombre.png	MORPHO	Silhouette de profil avec cou, bec, ailes repliées et pattes, mais grande crête pointue en pointe de lance sur la tête.
+saurolophus	paleoart/Saurolophus_coloriage.webp	MORPHO	Crête en tige posée sur le crâne, détachée du museau, façon Parasaurolophe ; la fiche veut une pente continue du bec à l'éperon.
+scutellosaurus	paleoart/Scutellosaurus_coloriage.webp	MORPHO	Vérifié : posé sur quatre pattes, bras aussi longs que les jambes ; signature bipède. Coloriage indispensable, à refaire.
+scutellosaurus	paleoart/Scutellosaurus_headshot.webp	MORPHO	Vérifié : long cou fin dressé et tête allongée de prosauropode, pas petite tête basse sur cou court.
+shonisaurus	paleoart/Shonisaurus_headshot.webp	MORPHO	Tête de lézard au cou distinct et rangées de dents visibles ; Shonisaurus adulte est sans dents, corps de baleine sans cou.
+shonisaurus	paleoart/Shonisaurus_manger.webp	MORPHO	Vérifié : mâchoire garnie de dents bien visibles tenant un calmar ; Shonisaurus adulte édenté. Défaut net sur le sujet.
+shonisaurus	paleoart/Shonisaurus_paris.webp	ECHELLE	Longueur mesurée par p1 contre la voiture voisine au même plan, environ double des 14 m ; défaut localisé crédible.
+shonisaurus	sprites/Shonisaurus_sprite.webp	TECHNIQUE	Découpe baveuse : nageoire caudale devenue simple contour, nageoires fantômes, corps filiforme ; animal peu lisible.
+shonisaurus	sprites/Shonisaurus_tete.webp	MORPHO	Tête de reptile à cou allongé et dents visibles ; ne correspond pas à l'ichtyosaure sans dents.
+smilodon	paleoart/Smilodon.webp	ENVIRONNEMENT	Félin trapu à sabres, enfant au niveau du dos, échelle juste ; mais sol enneigé et steppe glacée, la fiche dit plaine chaude aux herbes hautes dorées.
+smilodon	paleoart/Smilodon_ecosysteme.webp	ENVIRONNEMENT	Neige, étang gelé et mammouths laineux, faux pour une plaine chaude des Amériques ; félin et sabres corrects, paresseux géant et chevaux justes.
+smilodon	paleoart/Smilodon_funfact.webp	ENVIRONNEMENT	Gueule ouverte très grande avec sabres, illustre bien le fait ; mais sol enneigé et collines glacées au lieu de la plaine chaude.
+smilodon	paleoart/Smilodon_manger.webp	ENVIRONNEMENT	Il mange sur une carcasse, bonne nourriture de carnivore, mais décor de steppe gelée et enneigée au lieu de plaine chaude.
+smilodon	sprites/Smilodon_sprite.webp	MORPHO	Profil net, mais corps mince de lionne et longue queue enroulée en S ; la fiche dit queue courte et avant-corps très puissant.
+smilodon	sprites/Smilodon_tete.webp	MORPHO	Tête de puma avec rayures noires de tigre sur la face, canines courtes comme celles d'un lion au lieu de sabres ; bas du cou déchiqueté.
+spinosaurus	paleoart/Spinosaurus_paris.webp	ECHELLE	Sur les mêmes pavés, le spinosaure mesure environ trois fois le bus (12 m) avec la queue, soit près de 35 m au lieu de 15 m; la voile dépasse les toits.
+stegosaurus	paleoart/Stegosaurus_funfact.webp	CONTENU	Image n'illustre ni petit cerveau ni coup de queue sur l'Allosaure ; image de fait à remplacer.
+stegosaurus	sprites/Stegosaurus_tete.webp	TECHNIQUE	Découpe de tête et cou avec bord gauche déchiqueté et dégradé flou; museau à bec correct mais cou coupé net, rendu différent de la paléoart.
+tarbosaurus	paleoart/Tarbosaurus_paris.webp	ECHELLE	Vérifié : le Tarbosaure dépasse nettement le bus en hauteur et longueur alors qu'ils font tous deux 12 m.
+tarbosaurus	paleoart/Tarbosaurus_proie.webp	MORPHO	Crête du Saurolophe en crochet avant au lieu du pic dirigé vers l'arrière ; défaut précis localisé par p1.
+therizinosaurus	paleoart/Therizinosaurus_funfact.webp	MORPHO	Vue de face : quatre griffes courbées en défenses de mammouth, deux par main, démesurées par rapport au corps ; le vrai thérizinosaure en a trois par main, plus droites.
+therizinosaurus	paleoart/Therizinosaurus_manger.webp	MORPHO	Cou court et silhouette de paresseux décrits précisément ; Thérizinosaure attendu à long cou. Scène repas à refaire.
+therizinosaurus	paleoart/Therizinosaurus_paris.webp	ECHELLE	Tête vers 7,5 m mesurée contre bus de 3 m, fiche 5 m ; écart chiffré crédible.
+titanis	paleoart/Titanis.webp	ENVIRONNEMENT	Neige et givre partout alors que Titanis vit en savane chaude de Floride ; l'oiseau dépasse aussi l'enfant d'environ 2,3 m pour 1,9 m, bec gris peu massif.
+titanis	paleoart/Titanis_funfact.webp	ENVIRONNEMENT	Oiseau seul sur une lande givrée ; décor froid faux pour la Floride, et ni porte ni bec énorme ne servent à illustrer le fait.
+titanis	paleoart/Titanis_manger.webp	ENVIRONNEMENT	Titanis tient un rongeur dans le bec (bonne nourriture) mais sur herbe sèche avec plaques de neige, arbres nus et montagnes ; décor faux pour la Floride.
+titanis	sprites/Titanis_tete.webp	TECHNIQUE	Belle tête de face mais un halo gris de découpe reste en bas à gauche sur le plumage du cou.
+torosaurus	paleoart/Torosaurus_rival.webp	MORPHO	Collerettes pleines à crochets sans fenêtres selon p1, ressemble à Kosmoceratops ; scène rival à refaire.
+torosaurus	sprites/Torosaurus_sprite.webp	TECHNIQUE	Découpe sale : pattes fantômes grises résiduelles derrière les pattes réelles, halo clair au sol, trou blanc dans la collerette. Animal par ailleurs juste.
+triceratops	traces/Triceratops_trace.png	MORPHO	Empreinte en icône plate avec seulement 3 orteils ronds ; le Tricératops a 4 à 5 doigts à sabots larges, style clip-art qui jure avec la paléoart.
+troodon	paleoart/Troodon.webp	ECHELLE	Vérifié : du museau à la queue environ quatre fois la taille de l'enfant, soit plus de 4 m pour 2,2 m.
+troodon	paleoart/Troodon_funfact.webp	CONTENU	Troodon qui becquette des pommes de pin près d'un ruisseau : rien n'évoque le plus grand cerveau ni l'intelligence du fait.
+troodon	sprites/Troodon_sprite.webp	TECHNIQUE	Détourage raté : animal flou et délavé, trou transparent à la croupe, queue qui s'efface, bords baveux.
+tsintaosaurus	paleoart/Tsintaosaurus_ennemi.webp	MORPHO	Le Tsintaosaure dressé n'a qu'une minuscule crête orange en pointe au lieu de la grande crête haute et arrondie ; le tyrannosauridé et le décor sont justes.
+tsintaosaurus	paleoart/Tsintaosaurus_paris.webp	ECHELLE	Plus de deux fois le bus selon p1 alors que 8,5 m contre 12 m ; crête elle-même correcte.
+tsintaosaurus	paleoart/Tsintaosaurus_rival.webp	MORPHO	Deux voix : petites crêtes en pointe au lieu de la grande crête arrondie, cœur de la dispute.
+tyrannosaurus	paleoart/Tyrannosaurus_manger.webp	CONTENU	Le T-rex a la tête baissée dans les fougères sur une forme claire arrondie indistincte: on ne voit pas de vraie nourriture (proie ou carcasse lisible). Repas non lisible pour un enfant.
+tyrannosaurus	paleoart/Tyrannosaurus_paris.webp	ECHELLE	T-rex placé derrière le bus mais bien plus grand: corps et queue font environ le double du bus (12 m) alors qu'il devrait faire 13 m; il dépasse la hauteur de deux étages, hanche bien au-delà de 4 m.
+utahraptor	paleoart/Utahraptor.webp	MORPHO	Raptor bleu-gris à étrange masque blanc sur la face, griffe-faucille non visible, forêt dense humide ; fiche : plumage brun-roux, signature la griffe, Utah semi-aride. Échelle juste.
+utahraptor	sprites/Utahraptor_sprite.webp	IDENTITE	Raptor bleu-gris à masque blanc, sans griffe-faucille visible, différent de la tête brune ; trou gris dans le détourage près de la queue.
+velociraptor	paleoart/Velociraptor.webp	ENVIRONNEMENT	Vélociraptor à bonne taille face à l'enfant mais en forêt de conifères humide et moussue, alors que Djadokhta est un désert de dunes.
+velociraptor	paleoart/Velociraptor_funfact.webp	MORPHO	Deux oiseaux emplumés en désert rouge : le raptor a une tête de volaille sans dents ni museau long, grandes ailes exagérées ; le second est un dindon, pas un raptor.
+velociraptor	traces/Velociraptor_trace.png	MORPHO	Empreinte brune de dessin animé à trois doigts épais de même taille, contours noirs lourds ; un raptor marche sur deux doigts, griffe-faucille relevée.
+liopleurodon	paleoart/Liopleurodon_paris.webp	GARDEE:ECHELLE	Corps aussi long que le bus voisin, environ 12 m pour 7 m ; scene confuse dans l'eau, non indispensable.
+lystrosaurus	paleoart/Lystrosaurus_paris.webp	GARDEE:ECHELLE	Pres de la longueur d'un adulte debout, environ deux fois les 0,7-1 m ; galerie non indispensable.
+maiasaura	paleoart/Maiasaura_paris.webp	GARDEE:ECHELLE	Plus haut que le bus et queue demesuree, bien au-dela de 9 m ; galerie non indispensable.
+megatherium	paleoart/Megatherium_paris.webp	GARDEE:ECHELLE	Dresse pres de deux fois la hauteur du bus voisin, environ 5,5 m pour 3,5 m ; galerie.
+mosasaurus	paleoart/Mosasaurus_ecosysteme.webp	GARDEE:IDENTITE	Rangee d'epines dorsales et museau de gavial : crocodile marin, pas Mosasaurus ; galerie.
+mosasaurus	paleoart/Mosasaurus_paris.webp	GARDEE:ECHELLE	Bus ancien sous l'eau environ trois fois plus court que l'animal ; echelle fausse, scene etrange.
+moschops	paleoart/Moschops_paris.webp	GARDEE:ECHELLE	Haut d'environ 2,3 m face au bus voisin, double des 1,1 m ; galerie non indispensable.
+ophthalmosaurus	paleoart/Ophthalmosaurus_paris.webp	GARDEE:ECHELLE	Environ sept fois la taille d'un passant voisin, plus de 10 m pour 4 m ; galerie.
+oviraptor	paleoart/Oviraptor_manger.webp	GARDEE:ENVIRONNEMENT	Foret humide et etang au lieu du desert, nourriture invisible ; galerie remplacable.
+paraceratherium	paleoart/Paraceratherium_ecosysteme.webp	GARDEE:ENVIRONNEMENT	Animal minuscule dans un paysage de neige et de glace, faux pour une forêt chaude ; même pose que le héros (clone enneigé).
+pteranodon	paleoart/Pteranodon_paris.webp	GARDEE:ECHELLE	Environ deux fois la hauteur des passants, pres de 3,5 m pour 1,8 m ; galerie.
+titanis	paleoart/Titanis_ecosysteme.webp	GARDEE:ENVIRONNEMENT	Deux voix : paysage enneigé faux pour la Floride pliocène chaude ; galerie, absence sans perte.
+torosaurus	paleoart/Torosaurus_paris.webp	GARDEE:ECHELLE	Deux voix : garrot au-dessus du toit du bus, presque double ; galerie, absence sans perte.
+utahraptor	paleoart/Utahraptor_ecosysteme.webp	GARDEE:ENVIRONNEMENT	Deux voix fautives : jungle brumeuse humide, raptors écailleux sans plumes ; galerie remplaçable.
+utahraptor	paleoart/Utahraptor_paris.webp	GARDEE:ECHELLE	Deux voix : raptor aussi long que le bus de 12 m pour 6 m ; galerie.
+velociraptor	paleoart/Velociraptor_ecosysteme.webp	GARDEE:ENVIRONNEMENT	Deux voix : mare et forêt de conifères, faux pour le Gobi aride ; galerie remplaçable.

@@ -1,0 +1,77 @@
+id	scene	essai	verdict	detail
+afrovenator	paris	1	REFAIRE	ECHELLE 129% du bus, hanche au-dessus du toit
+allosaurus	paris	1	REFAIRE	ECHELLE 14 m et 6,3 m
+ankylosaurus	paris	1	REFAIRE	ECHELLE dos au toit du bus (orchestrateur)
+apatosaurus	paris	1	REFAIRE	ECHELLE dos 5,8 m pour 4,5
+arcovenator	paris	1	NON_JUGE	consigne changee avant validation
+afrovenator	paris	2	VALIDE	8 m, hanche 2 m
+allosaurus	paris	2	VALIDE	9,9 m, 3,9 m
+ankylosaurus	paris	2	VALIDE	7,4 m, dos 2 m
+arcovenator	paris	2	VALIDE	5,7 m de long, 1,8 m de haut (bus 12 m)
+apatosaurus	paris	2	REFAIRE	ECHELLE: longueur animal ~2,5x le bus (attendu 1,8x), cou fin et queue trop longs; hauteur ok (~1,8x)
+caletodraco	paris	1	VALIDE	Bus 1380 px = 12 m (115 px/m); animal 757 px = 6,6 m (+10 %), hauteur hanches ~1,8-2,1 m ; abelisauridé museau court, bras minuscules ; Paris/bus blanc-vert ok
+camarasaurus	paris	1	REFAIRE	MORPHO: longueur ~1,9x bus (21 m au lieu de 15), cou/queue de diplodocide, tete fine avec crete au lieu de carree
+centrosaurus	paris	1	VALIDE	Longueur 5,4 m, dos 1,9 m mesurés contre le bus au même plan; corne nasale unique, collerette à crochets
+carcharodontosaurus	paris	1	REFAIRE	ECHELLE: longueur ~1,48x le bus (attendu 1,1x), hauteur ~1,7x le bus (attendu 1,3x)
+carnotaurus	paris	1	VALIDE	bus 122 px/m ; animal ~8,7 m long et ~3,0 m de hanche (fiche 8 / 2,5 m, +9 % / +18 %, dans les 25 %) ; cornes, peau bosselee, bras minuscules, decor parisien OK
+coelodonta	paris	1	VALIDE	Bus 1370 px = 114 px/m ; corps museau-queue ~485 px = 4,2 m (+20 %), bosse 250 px = 2,2 m (+15 %), dos au milieu des vitres, 2 cornes, fourrure, bosse, decor Paris OK
+corythosaurus	paris	1	VALIDE	Longueur ~8,9 m (1035 px pour bus 1400 px = 12 m), hauteur ~2,2 m, crete en casque arrondi, decor parisien et bus blanc-vert corrects
+cryolophosaurus	paris	1	VALIDE	Longueur ~7 m (838 px sur 119 px/m du bus), hauteur ~1,7 m, dos a hauteur de passant; crete transversale visible, bipede elance, rue haussmannienne OK
+deinocheirus	paris	1	REFAIRE	Longueur OK (~10,5 m) mais voile dorsal a ~1,6x la hauteur du bus (attendu 1,2x), bec pointu et non en canard
+edaphosaurus	paris	1	REFAIRE	ECHELLE : ~537 px de long (~4,5 m) et ~245 px de haut avec voile (~2 m) contre 3 m et 1,3 m ; bus 1393 px = 12 m
+dimetrodon	paris	1	REFAIRE	ECHELLE: longueur ~5,5 m (620 px contre bus 1370 px = 12 m), couvre 4 fenetres sur 6 au lieu de 2; voile trop haute
+edmontonia	paris	1	VALIDE	Longueur ~68% du bus (~8 m corrigé perspective ~7,9 m vs 6,6 m, +20%), hauteur ~2 m ok, queue fine sans massue, épines d épaule visibles, décor Paris/bus blanc-vert ok
+diplodocus	paris	1	REFAIRE	ECHELLE : ~32 m (queue relevee en arc, plus droite) pour 26 m, dos 4,1 m pour 3 m
+glyptodon	paris	1	REFAIRE	MORPHO: queue terminee par boule epineuse (massue interdite, cf Doedicurus); taille ~4,3 m x 1,9 m mesuree vs 3,3 x 1,5 (+27 %)
+giganotosaurus	paris	1	VALIDE	Longueur ~1,19x le bus (attendu 1,08), hauteur dos ~3,9 m vs 3,3 m (+18%), meme ligne de sol, morpho et decor corrects, ancien defaut echelle corrige
+elasmosaurus	paris	1	REFAIRE	ECHELLE: animal ~1490 px pour visiteurs ~125 px (1,7 m) soit ~20 m au lieu de 13 m; cou ~67% de la longueur au lieu de 54%
+gorgonops	paris	1	REFAIRE	ECHELLE: animal 380 px de long contre bus 1390 px = 3,3 m au lieu de 1,8 m (+80 %)
+iguanodon	paris	1	VALIDE	Longueur ~9,5 m (1125 px / 118 px par m du bus), hauteur ~3 m, bus blanc-vert, éperon du pouce visible, anatomie propre
+hatzegopteryx	paris	1	REFAIRE	MORPHO : cou long et fin, bec long et fin avec crete, queue longue : type Pteranodon/Quetzalcoatlus. Echelle OK (environ 8,5 m sur 12 m de bus).
+jobaria	paris	1	VALIDE	pieds sur la ligne de sol du bus; longueur ~20,5 m et dos ~5,2 m (tolerance 25 pct); sauropode trapu, scene haussmannienne propre; tete un peu fine, remarque mineure
+quetzalcoatlus	paris	1	VALIDE	Hauteur ~6 m (fiche 5 m, +20%), longueur ~9,5 m (fiche 11 m), bus blanc/vert, quadrupede bec sans dents, decor haussmannien OK
+patagotitan	paris	1	VALIDE	Dos 6,6 m (330 px pour 150 px de bus de 3 m), longueur 38 m (+22 %), pieds sur la ligne du bus, 4 pattes, petit crane, cou long
+shonisaurus	paris	1	VALIDE	Aquarium: longueur env 14 m (1412 px contre adultes 170 px = 1,7 m), hauteur corps env 1,9 m, museau fin sans dents, 4 nageoires, queue en croissant
+mammuthus	paris	1	VALIDE	Hauteur ~3,5 m (400 px a ~113 px/m via passant et bus), longueur ~5 m, morpho laineux correcte, bus blanc/vert, Paris OK
+dilophosaurus	paris	1	REFAIRE	MORPHO : crete unique en eventail rayonnant, haute d environ 50 cm au lieu de 10 cm ; les deux cretes paralleles en lames minces absentes (ancien defaut non corrige). Echelle OK (~8,2 m, hanche ~1,7 m, bus 118 px/m)
+tarbosaurus	paris	1	REFAIRE	ECHELLE : longueur ~16 m (1437 px pour un bus de 1075 px = 12 m) au lieu de 12 m ; hauteur ok (~5 m)
+tsintaosaurus	paris	1	VALIDE	Echelle mesuree : bus 1405 px pour 12 m (117 px/m), animal 1021 px soit 8,7 m, hanche environ 3 m ; crete lobee ronde, quadrupede, decor parisien correct
+tyrannosaurus	paris	1	VALIDE	Longueur ~1,2x le bus (attendu 1,1), hauteur hanche ~1,6x le bus (attendu 1,33, limite haute de la tolérance), bras minuscules visibles, décor et bus corrects, ancien défaut du double de taille corrigé
+therizinosaurus	paris	1	REFAIRE	ECHELLE : tete a ~6,2 m (2,1x le bus, cible 1,7x), animal couvre ~61% du bus en longueur (cible 83%), griffes ~1,3 m au lieu de 50 cm
+maiasaura	paris	1	VALIDE	Bus 1305 px = 12 m (109 px/m) ; animal ~1050 px = 9,7 m, dos ~2,8 m, arrive juste sous le toit du bus ; hadrosaure a bec plat et petite crete, 4 pattes, ecailles, decor haussmannien OK
+lystrosaurus	paris	1	REFAIRE	ECHELLE : animal ~193 px de long pour un bus de 1270 px (12 m), soit ~1,8 m (ou ~1,1 m a la regle du passant), au lieu de 0,7 m ; hauteur ~0,65-0,78 m au lieu de 0,35 m ; pieds plus pres de la camera que les roues du bus
+megatherium	paris	1	REFAIRE	ECHELLE: longueur ~63% du bus (7,5 m au lieu de 6 m, soit +26%), dos a hauteur du toit en quadrupede, pas dresse
+liopleurodon	paris	1	VALIDE	pliosaure trapu 4 nageoires, tete enorme, aquarium + visiteurs; longueur ~6 adultes au plan de la vitre (~10 m) mais animal derriere la vitre donc ~6-8 m reel, ancien defaut (12 m) corrige
+mosasaurus	paris	1	VALIDE	Longueur ~1510 px contre adultes ~150-170 px (1,7 m) soit ~15 m (tolerance 25 pct sur 17 m), 4 palettes, queue en croissant, aquarium propre, sans texte
+pteranodon	paris	1	VALIDE	Envergure ~6,3 m et hauteur ~1,9 m mesurees (bus 12 m = 1485 px), crete arriere et bec sans dents, bus blanc et vert, avenue haussmannienne.
+ophthalmosaurus	paris	1	REFAIRE	ECHELLE: ~1260 px de long pour adultes de ~280 px (1,7 m) = ~7,6 m minimum (plus car derriere la vitre), corps ~1,9 m de haut, oeil ~0,5 m ; attendu 4 m / 1 m / 23 cm
+moschops	paris	1	VALIDE	longueur ~3,3-3,5 m (+20-30% limite, animal un peu plus pres), dos ~1,1-1,2 m ok; casque d osseux, museau de veau, bus blanc/vert, Paris ok; ancien defaut hauteur corrige
+torosaurus	paris	1	VALIDE	Longueur 7,3 m (820 px / 113 px par m du bus), garrot 2,7 m sous le toit ; collerette a 2 fenetres, 2 cornes de front + corne nasale courte ; decor Paris et bus blanc/vert OK
+utahraptor	paris	1	REFAIRE	ECHELLE: 935 px de long contre 1435 px pour le bus (12 m), soit environ 7,8 m pour 6 m attendus (+30 pct, plus de la moitie du bus)
+apatosaurus	paris	3	VALIDE	longueur ~2,0x bus (cible 1,8), hauteur ~1,5x (cible 1,7), cou epais conique, queue en fouet, 4 pattes propres, bus blanc/vert, decor ok
+camarasaurus	paris	2	REFAIRE	Camarasaurus fait 1,5 fois le bus (ok) mais tête petite et fine, cou trop long et mince, queue en fouet de diplodocidé
+deinocheirus	paris	2	VALIDE	voile 1,23x bus, longueur 9,6 m (-13%), bec large et plat, bras 3 griffes, defauts essai 1 corriges
+carcharodontosaurus	paris	2	VALIDE	longueur 1,05x bus (~12,6 m), hauteur 1,45x bus (tolerance ok), anatomie et decor ok
+glyptodon	paris	2	VALIDE	queue annelee sans massue, dome unique, ~3,4 m de long et ~1,5 m de haut (bus 12 m = 1295 px); tete un peu poilue, casque peu visible (mineur)
+elasmosaurus	paris	2	VALIDE	Aquarium parisien, longueur environ 10 m ou plus pour adultes de 1,7 m devant la vitre, cou long, tete minuscule, 4 nageoires
+dimetrodon	paris	2	REFAIRE	Dimetrodon trop long: museau-queue 467 px = 4,8 m (bus 1163 px=12 m), egal a la voiture (460 px) au lieu de 78 %; hauteur 1,7 m OK
+diplodocus	paris	2	VALIDE	longueur environ 2,6 bus (cible 2,2, +17 pour cent), dos environ 1,2 fois le toit, entier visible, pieds sur la ligne du bus
+edaphosaurus	paris	2	REFAIRE	ECHELLE: ~4,0 m de long (412 px sur 1235 px de bus de 12 m), trop long vs 3 m; barres de voile peu visibles
+gorgonops	paris	2	REFAIRE	ECHELLE: ~262 px museau-queue sur bus 1220 px = 2,6 m (passant 113 px/m: 2,3 m) vs 1,8 m, +30 a +40 pour cent; hauteur ~1,0 m vs 0,8 m
+hatzegopteryx	paris	2	REFAIRE	ECHELLE: morpho corrigee (cou court, crane massif) mais tete a environ 4,3 m (1,3 m au-dessus du toit du bus) au lieu de 3 m
+spinosaurus	paris	1	REFAIRE	ECHELLE: voile a 2,2x la hauteur du bus (attendu 1,3x), longueur ~1,7x le bus (attendu 1,25x)
+tarbosaurus	paris	2	VALIDE	longueur 1203 px vs bus 1212 px (~1,0x), hauteur dos/tete 1,5-1,7x le bus, morpho tyrannosauridé ok
+lystrosaurus	paris	2	REFAIRE	ECHELLE : longueur env. 151 px contre 1150 px pour le bus de 12 m (soit 1,5 m au lieu de 0,7 m), hauteur env. 67 px contre 107 px/m (0,6 m au lieu de 0,35 m), pieds a 662 px contre 650 px pour les roues
+therizinosaurus	paris	2	REFAIRE	ECHELLE : mesure : bus 12 m = 1382 px (115 px/m) ; museau-queue 835 px = 7,3 m (60 % du bus, cible 83 %, soit -27 %) ; tête 4,6 m OK ; griffes 0,6 m OK
+dilophosaurus	paris	2	VALIDE	Echelle ~8,2 m (+17%, tolerance 25%), hauteur ~1,85 m; deux crêtes en lames minces superposées visibles; bus blanc/vert, Paris OK
+utahraptor	paris	2	VALIDE	ECHELLE corrigee: ~602 px de long pour 1432 px de bus (12 m), soit ~5 m (-16 pct, tolerance 25 pct), haut de tete ~2 m; plumes, griffe-faucille, bipede, decor Paris et bus blanc/vert OK
+edaphosaurus	paris	3	REFAIRE	ECHELLE: ~4,25 m de long (428 px sur bus 1207 px = 12 m) et ~1,8 m de haut avec voile, contre 3 m et 1,3 m (+40 %); voile en éventail radial, barres transversales non visibles
+lystrosaurus	paris	3	REFAIRE	ECHELLE : animal ~168 px de long pour un bus de ~1135 px (12 m), soit ~1,8 m (1,2 m a la regle du passant, 1,5 m a celle de la voiture) au lieu de 0,7 m ; hauteur ~57 px (0,6 m) au lieu de 0,35 m ; pieds a y=620 contre 600 pour les roues. Morpho (bec, tonneau, pattes courtes) et decor corrects
+hatzegopteryx	paris	3	VALIDE	Morpho OK (cou court epais, crane massif, quatre pattes, queue courte). Dos a environ 2,6 m, crete a 2,8 m, sous le toit du bus (3 m) ; longueur environ 8,5 m sur 12 m de bus (fiche 10 m, ecart 15 pct). Pieds legerement plus pres de la camera que les roues (mineur).
+megatherium	paris	2	REFAIRE	ECHELLE: dresse sur ses pattes arriere, ~525 px de haut pour un bus de ~105 px/m, soit ~5 m au lieu de 3,5 m (+43%), 1,7x la hauteur du bus au lieu de 1,2x ; longueur ~5,5 m OK
+ophthalmosaurus	paris	2	VALIDE	ECHELLE ok: 1200 px de long, tete adulte ~100 px (~435 px/m au plan de la vitre) = ~2,8 m a la vitre, ~3,5-4 m au plan de l animal derriere la vitre; oeil 75 px = 6% de la longueur (attendu 5,8%); aquarium parisien, morpho ichtyosaure juste
+dimetrodon	paris	3	VALIDE	Longueur ~432 px vs bus 1285 px (12 m) = ~4,0 m (fiche 3,5 m, +15 %, tolerance 25 %), hauteur ~1,8 m OK, voile proportionnee, bus blanc/vert, scene Paris OK
+spinosaurus	paris	2	VALIDE	Echelle corrigee : ~13,5 m de long (bus 12 m = 1138 px, animal 1287 px), hauteur voile ~1,6x le bus (attendu 1,3x, +23 %, dans la tolerance), meme ligne de sol que le bus ; morpho juste (voile, museau croco, bipede)
+gorgonops	paris	3	VALIDE	longueur ~2,1-2,25 m (+17 a +25 pour cent, dans la tolerance), hauteur ~0,85 m; dos au haut des roues; canines sabre, patte droite, decor Paris ok
+camarasaurus	paris	3	VALIDE	Tete carree, cou epais, corps trapu, queue effilee mais courte; hauteur 2,3x le bus (cible 2,5), longueur ~13 m (tol 25%); decor Paris et bus blanc/vert corrects
+therizinosaurus	paris	3	VALIDE	bus 12 m = ~1395 px (116 px/m) ; museau-queue ~1044 px = 9,0 m (-10 %) ; hauteur tete ~614 px = 5,3 m = 1,7x le bus ; griffes ~0,8-0,9 m (un peu longues, remarque)

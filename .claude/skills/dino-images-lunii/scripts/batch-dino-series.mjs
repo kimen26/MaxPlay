@@ -1,4 +1,4 @@
-﻿// Batch SÉRIE 5 scènes par dino, via le GPTs Dinosaure XXL (Brave debug 9222).
+// Batch SÉRIE 5 scènes par dino, via le GPTs Dinosaure XXL (Brave debug 9222).
 // - Lit les champs du dino dans dinos-data.js (name, png, regime, proies, fait, region, epoque).
 // - Injecte la fiche Grokipedia (bloc CONTEXTE) si elle existe, pour forcer l'anatomie réelle ;
 //   sinon demande au GPTs de vérifier l'anatomie avant de générer.
@@ -10,7 +10,7 @@
 //        node batch-dino-series.mjs --marin <id>   (variante eau : enfant sur ponton, "port moderne" au lieu de Paris)
 import { readFileSync, existsSync, appendFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { MORPHO, VOISINS, getFields, ficheBlock, ficheSignature, cleanPuce, descPhysique, ficheMange, ficheVitAvec, mesuresGlobales, TERME } from './dino-morpho.mjs';
+import { MORPHO, VOISINS, getFields, hauteurFiche, ficheBlock, ficheSignature, cleanPuce, descPhysique, ficheMange, ficheVitAvec, mesuresGlobales, TERME } from './dino-morpho.mjs';
 
 const ROOT = 'c:/ProjetsPerso/Claude_Projects/MaxPlay';
 const SKILL = '.claude/skills/dino-images-lunii/scripts';
@@ -24,7 +24,7 @@ const USE_GROK = process.argv.includes('--grok');
 const GEN = USE_GROK ? SKILL + '/grok-gen-dino.mjs' : SKILL + '/gpt-gen-dino.mjs';
 const GPTS = 'https://chatgpt.com/g/g-p-6a2c67ebc22c8191971eecf695ec5fec-dinosaure/project'; // cible ChatGPT (ignoré si --grok)
 
-const OUTD = ROOT + '/site/img/dinos/_new-xxl';
+const OUTD = process.argv.indexOf('--out') > -1 ? process.argv[process.argv.indexOf('--out') + 1] : ROOT + '/site/img/dinos/_new-xxl';
 const PROGRESS = OUTD + '/_PROGRESS.tsv';
 
 const MARIN_FLAG = process.argv.includes('--marin');
@@ -42,10 +42,15 @@ const refValIdx = process.argv.indexOf('--ref');
 // à chaque fois »). Sans lui, la référence jointe tire toutes les scènes vers la même attitude.
 const poseIdx = process.argv.indexOf('--pose');
 const POSE = poseIdx > -1 ? process.argv[poseIdx + 1] : null;
-const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--')
-  && (onlyIdx === -1 || i + 2 !== onlyIdx + 1)
-  && (refValIdx === -1 || i + 2 !== refValIdx + 1)
-  && (poseIdx === -1 || i + 2 !== poseIdx + 1));
+// --note "<texte>" : correction demandée par le validateur après un essai refusé (refonte du
+// 2026-12-07). Ajoutée en fin de prompt, prioritaire.
+const noteIdx = process.argv.indexOf('--note');
+const NOTE = noteIdx > -1 ? process.argv[noteIdx + 1] : null;
+// --out <dossier> : dossier de staging (défaut _new-xxl). Une refonte a son propre dossier pour ne
+// pas se mêler aux images en attente d'une autre série.
+const outIdx = process.argv.indexOf('--out');
+const valIdx = new Set([onlyIdx, refValIdx, poseIdx, noteIdx, outIdx].filter(i => i > -1).map(i => i + 1));
+const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--') && !valIdx.has(i + 2));
 
 
 
@@ -203,6 +208,7 @@ RÔLE : illustrateur de paléoart documentaire réaliste, rigoureux sur l'anatom
     scene,
     ...(POSE ? [`POSE ET ANGLE DE CETTE IMAGE (prioritaire sur les indications d'angle ci-dessus) : ${POSE}`] : []),
     STYLE,
+    ...(NOTE ? [`CORRECTION IMPÉRATIVE (l'essai précédent était faux sur ce point) : ${NOTE}`] : []),
   ].join('\n\n');
 }
 
@@ -268,11 +274,37 @@ for (const id of ids) {
     : `SCÈNE : l'animal, paisible, dans une grande avenue de Paris aujourd'hui, à côté d'un bus de ville parisien, de voitures et de passants adultes, ce qui donne son échelle réelle ; la ville est calme.\n\nLE BUS (important, à respecter) : un bus urbain moderne aux couleurs de la RATP, c'est-à-dire une carrosserie BLANCHE avec un large bandeau VERT JADE qui court le long des vitres, et le toit blanc. C'est un bus BLANC ET VERT, la livrée des bus de Paris.\n\nDÉCOR OBLIGATOIRE — LA SCÈNE SE PASSE EN PLEINE VILLE : grande avenue parisienne moderne, immeubles haussmanniens en pierre claire avec balcons en fer forgé, chaussée goudronnée et passage piéton, trottoirs, ce bus blanc et vert, voitures, passants adultes, mobilier urbain, lumière de jour. L'animal est AU MILIEU DE LA RUE, entouré de bâtiments : c'est une scène urbaine, pas une scène de nature.\n\n${camLarge(d, true)}`;
   // 2026-11-22 (Kosmocératops 4,5 m rendu ~10 m face au bus) : sans rapport chiffré, le modèle grossit
   // les animaux moyens à côté du bus. On donne le rapport au bus (12 m × 3 m), même distance caméra.
+  // 2026-12-07 (refonte) : le rapport chiffré seul ne suffisait pas, 5 essais sur 5 sortaient 1,4 à
+  // 2 fois trop grands, l'animal posé DEVANT le bus (plus près de la caméra) en héros de l'image.
+  // On impose une composition côte à côte et on traduit les mesures en REPÈRES VISIBLES du bus
+  // (roues, bas des vitres, toit, fenêtres) et d'un passant adulte, qu'un modèle d'image suit mieux
+  // qu'un pourcentage.
   const fmt = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
   const lAnimal = parseFloat(d.taille_m) || 0;
-  const hAnim = parseFloat(d.hauteur_m) || 0;
+  const hAnim = parseFloat(String(hauteurFiche(d) || '').replace(',', '.')) || parseFloat(d.hauteur_m) || 0;
+  const repereHaut = (h) => {
+    if (h <= 0.5) return `il arrive à peine au moyeu des roues du bus, et sous le genou d'un passant adulte`;
+    if (h <= 0.9) return `le haut de son corps arrive au haut des roues du bus, à mi-cuisse d'un passant adulte`;
+    if (h <= 1.25) return `le haut de son corps arrive au bas des vitres du bus, à la taille d'un passant adulte`;
+    if (h <= 1.8) return `le haut de son corps arrive au premier tiers des vitres du bus, à peu près à hauteur d'épaule ou de tête d'un passant adulte`;
+    if (h <= 2.4) return `le haut de son corps arrive au milieu des vitres du bus, un peu plus haut que la tête d'un passant adulte`;
+    if (h <= 3.2) return `le haut de son corps arrive à peu près au toit du bus`;
+    return `il dépasse le toit du bus : sa hauteur fait ${fmt(h / 3)} fois celle du bus`;
+  };
+  const repereLong = (L) => {
+    if (L >= 12) return `il est ${fmt(L / 12)} fois plus long que le bus`;
+    // Petits animaux (Dimétrodon, Gorgonops, Glyptodon : 1,5 à 1,8 fois trop grands au 1er essai) :
+    // le modèle les grossit pour qu'ils se voient. La voiture garée est un repère plus proche d'eux.
+    if (L < 4.5) return `c'est un PETIT animal, plus court qu'une voiture garée (4,5 m) : il fait environ ${Math.round(L / 4.5 * 100)} % de la longueur d'une voiture, et paraît tout petit à côté du bus, qu'il ne couvre que sur ${Math.max(1, Math.round(L / 2))} fenêtre${L >= 3 ? 's' : ''} latérale${L >= 3 ? 's' : ''} sur six. Une voiture est garée juste derrière lui pour comparer`;
+    const f = Math.max(1, Math.round(L / 2));
+    return `il est ${Math.round(L / 12 * 100) <= 60 ? 'nettement ' : ''}plus court que le bus : du museau au bout de la queue, il couvre ${f} fenêtre${f > 1 ? 's' : ''} latérale${f > 1 ? 's' : ''} du bus sur les six`;
+  };
   const echelleParis = (!marin && lAnimal && hAnim)
-    ? `\n\nÉCHELLE STRICTE : le bus mesure 12 m de long et 3 m de haut. L'animal fait ${fmt(lAnimal)} m de long (${lAnimal >= 12 ? `${fmt(lAnimal / 12)} fois la longueur du bus` : `environ ${Math.round(lAnimal / 12 * 100)} % de la longueur du bus`}) et ${fmt(hAnim)} m de haut (${hAnim >= 3 ? `${fmt(hAnim / 3)} fois la hauteur du bus` : `environ ${Math.round(hAnim / 3 * 100)} % de la hauteur du bus`}). L'animal et le bus sont à la MÊME distance de la caméra. Respecter EXACTEMENT ce rapport : ne pas exagérer la taille de l'animal.`
+    ? `
+
+COMPOSITION POUR L'ÉCHELLE (le plus important de l'image) : l'animal marche sur la chaussée JUSTE À CÔTÉ du bus, parallèle à lui, à un mètre de son flanc, ses pattes sur la même ligne de sol que les roues du bus. On les voit tous les deux de profil, depuis le trottoir d'en face : l'œil les compare directement. L'animal n'est PAS plus près de la caméra que le bus. Un passant adulte se tient sur le trottoir à côté de l'animal.
+
+ÉCHELLE STRICTE (le bus mesure 12 m de long et 3 m de haut, l'animal ${fmt(lAnimal)} m de long et ${fmt(hAnim)} m de haut) : ${repereHaut(hAnim)} ; ${repereLong(lAnimal)}. Ne pas grandir l'animal pour le mettre en valeur : c'est la vraie taille qui intéresse l'enfant.`
     : '';
   gen(buildPrompt(d, id, `montrer la taille de l'animal dans une ville moderne familière.`, sceneUrbain + echelleParis),
     `${baseName}_paris.png`, false, baseName);
@@ -285,6 +317,25 @@ for (const id of ids) {
     `SCÈNE : illustrer joliment cette particularité — « ${d.fait} » — dans une belle scène, de façon impressionnante et douce pour un enfant.\n\n${SCENE_ANIMAUX_SEULS}\n\n${sectionDecor(d, epoqueMot, habitat)}\n\nCAMÉRA : cadrage qui met bien en valeur la particularité, caméra reculée, sujet entier visible avec de l'air autour.`),
     `${baseName}_funfact.png`, false, baseName);
   logProgress(id, '5-funfact', 'done');
+
+  // #6 et #7 SPRITE et TÊTE (refonte 2026-12-07) : seulement sur demande (--only sprite,tete).
+  // Modèle de la collection : Tyrannosaurus_sprite (animal entier, profil, regarde à GAUCHE) et
+  // Tyrannosaurus_tete (portrait trois quarts, regarde à DROITE), réalistes, sur fond blanc uni.
+  // Le fond blanc uni permet un détourage propre ; l'ancien découpage dans une scène laissait
+  // brume, décor et membres fantômes (motif TECHNIQUE de 45 sprites à la revue du 2026-12-07).
+  const FOND = `FOND (impératif) : blanc pur uni, sans décor, sans sol dessiné, sans ombre portée, sans texte. L'animal est net de partout, bords francs, aucune partie floue ou transparente.`;
+  if (ONLY && ONLY.includes('sprite')) {
+    gen(buildPrompt(d, id,
+      `une vignette de l'animal entier, détourable, pour un jeu d'enfant.`,
+      `SCÈNE : l'animal ENTIER, debout dans sa posture naturelle, vu exactement de profil, la tête à GAUCHE de l'image et ${d.taille_vol ? `les ailes repliées ou à demi ouvertes` : `la queue à droite`}. Il est entier du ${d.taille_vol ? `bout du bec au bout des pattes` : `museau au bout de la queue`}, toutes les pattes visibles et posées, rien de coupé par le cadre, avec une marge blanche autour. Expression calme et sympathique, œil bien visible.\n\n${FOND}`),
+      `${baseName}_sprite.png`, false, baseName);
+  }
+  if (ONLY && ONLY.includes('tete')) {
+    gen(buildPrompt(d, id,
+      `un portrait de la tête de l'animal, détourable, pour un jeu d'enfant.`,
+      `SCÈNE : portrait en gros plan de la TÊTE et du haut du cou seulement, vue de trois quarts, le museau tourné vers la DROITE de l'image. On ne voit ni le corps, ni les pattes, ni les bras : le cou s'arrête en bas de l'image. Tous les traits de la tête que la fiche décrit (crâne, crête, cornes, bec, dents, narines) sont visibles et justes. Expression calme et sympathique, œil bien visible.\n\n${FOND}`),
+      `${baseName}_tete.png`, false, baseName);
+  }
 
   console.log(`---------- ${id} terminé (5 scènes) ----------`);
 }

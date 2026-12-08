@@ -53,7 +53,7 @@ try { await page.getByRole('button', { name: /tout accepter|accept all|refuser/i
 
 if (URL) {
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(2500); // laisser charger le GPTs
+  await page.waitForTimeout(8000); // laisser charger le GPTs ou le chat : ses images déjà là ne doivent pas passer pour neuves
   console.log('✓ GPTs ciblé :', URL.slice(0, 70));
 } else if (NEW) {
   // Toute nouvelle conversation s'ouvre DANS le projet « Dinosaure » (exigence PY 2026-10-16 : ne pas polluer
@@ -95,6 +95,16 @@ if (REF && !GRAB) {
   console.log('✓ référence jointe :', REF);
 }
 
+// Les images déjà dans le chat se chargent tard (blob:) : on attend que leur nombre ne bouge plus avant de les
+// relever, sinon la dernière du chat passe pour neuve (2026-11-09 : tête et corps rapportés identiques).
+if (!GRAB) {
+  let n = -1, still = 0;
+  for (let t = 0; t < 30 && still < 3; t++) {
+    const k = (await genSrcs()).length;
+    still = k === n ? still + 1 : 0; n = k;
+    await page.waitForTimeout(1000);
+  }
+}
 const before = new Set(GRAB ? [] : await genSrcs());
 
 if (!GRAB) {
@@ -109,6 +119,16 @@ if (!GRAB) {
   await box.fill(PROMPT);
   await page.waitForTimeout(400);
   await page.keyboard.press('Enter');
+  // 2026-11-09 : sur la page du projet, Entrée ne part pas toujours (téléversement encore en cours) : le prompt
+  // restait dans le champ et l'attente finissait en timeout. Tant que le champ n'est pas vide, on clique « Envoyer ».
+  for (let t = 0; t < 30; t++) {
+    await page.waitForTimeout(2000);
+    if (!(await box.innerText().catch(() => '')).trim()) break;
+    const send = page.locator('button[data-testid="send-button"]:visible, button[id="composer-submit-button"]:visible, '
+      + 'button[aria-label*="Envoyer"]:visible, button[aria-label*="Send"]:visible').first();
+    if (await send.isEnabled().catch(() => false)) await send.click().catch(() => {});
+    else { await box.click().catch(() => {}); await page.keyboard.press('Enter'); }
+  }
   if (REF) {
     // Les images jointes réapparaissent en grand dans le message envoyé : ce ne sont pas des images générées.
     await page.waitForTimeout(8000);

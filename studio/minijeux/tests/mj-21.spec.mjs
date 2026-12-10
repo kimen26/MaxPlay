@@ -20,8 +20,8 @@ const RECIPES = {
   'rouge':{r:1,j:0,b:0,w:0}, 'jaune':{r:0,j:1,b:0,w:0}, 'bleu':{r:0,j:0,b:1,w:0},
   'vert':{r:0,j:1,b:1,w:0}, 'violet':{r:1,j:0,b:1,w:0}, 'rose':{r:1,j:0,b:0,w:1},
   'vert clair':{r:0,j:1,b:1,w:1}, 'bleu ciel':{r:0,j:0,b:3,w:1}, 'orange':{r:1,j:1,b:0,w:0},
-  'or':{r:1,j:3,b:0,w:0}, 'rose pâle':{r:1,j:0,b:0,w:2}, 'lavande':{r:1,j:0,b:1,w:2},
-  'brun':{r:1,j:1,b:1,w:0},
+  'doré':{r:1,j:3,b:0,w:0}, 'rose clair':{r:1,j:0,b:0,w:2}, 'lavande':{r:1,j:0,b:1,w:2},
+  'marron':{r:1,j:1,b:1,w:0},
 };
 const POT = { r:'.pot-rouge', j:'.pot-jaune', b:'.pot-bleu', w:'.pot-blanc' };
 

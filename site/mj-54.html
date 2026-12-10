@@ -70,7 +70,6 @@
   </div>
 
   <div class="stage">
-    <div class="sud-hint" id="hint"></div>
     <div class="sud-grid" id="grid"></div>
     <div class="sud-palette" id="palette"></div>
   </div>
@@ -97,16 +96,16 @@
 
     const shell = MJ.init({
       id: GAME_ID, emoji: '🥚', titre: MJi18n.titre(GAME_ID, 'Sudoku Dino'),
-      golden: true, consigne: true,
+      golden: true, consigne: true, questions: [4, 4, 4], // figée : UNE PARTIE = 4 puzzles
       regle: {
         picto: '🥚🧩',
-        texte: 'Chaque ligne, chaque colonne et chaque petit carré doit avoir les 4 symboles, jamais deux fois le même !',
+        texte: 'Chaque ligne, chaque colonne et chaque bloc doit avoir tous les symboles, jamais deux fois le même !',
         etapes: [
           { t: 'Je tapote une case vide 👆',
             d: 'Elle devient jaune : c’est elle que je remplis.' },
           { t: 'Je choisis un symbole en bas 🦕🦖🥚🌋',
             d: 'Il se pose dans la case jaune.' },
-          { t: 'Si deux pareils se touchent, ça tremble 🫨',
+          { t: 'Si deux pareils sont dans la même ligne, colonne ou bloc, ça tremble 🫨',
             d: 'Les deux cases tremblent en orange : je peux changer, ce n’est jamais grave.' },
           { t: 'Je peux effacer une case que j’ai posée 🧹',
             d: 'Retape dessus pour la vider et recommencer.' }
@@ -118,7 +117,6 @@
 
     const gridEl = document.getElementById('grid');
     const paletteEl = document.getElementById('palette');
-    const hintEl = document.getElementById('hint');
 
     const SYMBOLS = ['🦕', '🦖', '🥚', '🌋'];
     const SYMBOLS6 = ['🦕', '🦖', '🥚', '🌋', '🌿', '🌊'];
@@ -300,6 +298,7 @@
 
     function onCellTap(r, c) {
       if (fixedMask[r][c]) return;
+      if (!testMode) try { sndCount(); } catch (e) {}
       if (userGrid[r][c] !== -1) {
         // re-tap une case posée non fixe → vide
         userGrid[r][c] = -1;
@@ -318,6 +317,7 @@
 
     function onSymbolTap(idx) {
       if (selR === -1) return;
+      if (!testMode) try { sndCount(); } catch (e) {}
       const r = selR, c = selC;
       userGrid[r][c] = idx;
       const el = cellEl(r, c);
@@ -375,10 +375,15 @@
       return conflicts;
     }
 
+    let prevConflicts = new Set();
     function checkConflictsAround() {
       // recalcule TOUS les conflits (grille petite, coût négligeable)
       gridEl.querySelectorAll('.sud-cell.conflict').forEach(el => el.classList.remove('conflict'));
       const conflicts = findConflicts();
+      // son doux seulement quand un NOUVEAU conflit apparaît (pas à chaque pose ailleurs)
+      let nouveau = false;
+      conflicts.forEach(k => { if (!prevConflicts.has(k)) nouveau = true; });
+      prevConflicts = conflicts;
       if (conflicts.size) {
         conflictSeen = true;
         conflicts.forEach(key => {
@@ -386,7 +391,7 @@
           const el = cellEl(r, c);
           if (el) { el.classList.add('conflict'); shakeEl(el); }
         });
-        if (!testMode) try { sndBuzz(); } catch (e) {}
+        if (nouveau && !testMode) try { SoundPool.decor('apparition', 0.4); } catch (e) {}
       }
     }
 
@@ -418,9 +423,10 @@
       fixedMask = puz.puzzle.map(r => r.map(v => v !== -1));
       selR = -1; selC = -1;
       conflictSeen = false;
+      prevConflicts = new Set();
       helpTaps = 0;
-      hintEl.textContent = '';
-      shell.setConsigne(T('consigne', 'Complète la grille : les 4 symboles partout !'), qCount === 0 ? undefined : true);
+      // dite en voix au 1er puzzle seulement ; ensuite affichée sans la redire (tap sur la barre = réécouter)
+      shell.setConsigne(T('consigne', 'Complète la grille : un de chaque partout !'), qCount === 0 ? undefined : false);
       buildGrid();
     }
 

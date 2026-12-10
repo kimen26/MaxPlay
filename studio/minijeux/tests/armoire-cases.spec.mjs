@@ -11,6 +11,7 @@
 //
 // Usage : node studio/minijeux/tests/armoire-cases.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

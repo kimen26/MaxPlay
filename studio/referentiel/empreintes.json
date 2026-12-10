@@ -20,6 +20,25 @@
       "el": "6d720843dee0",
       "mp3": "4938fc1732e2"
     },
+    "dino.afrovenator.funfact": {
+      "el": "79b570d0fefe",
+      "mp3": "93dedf659fdf"
+    },
+    "dino.afrovenator.nom": {
+      "el": "993cb98c17af",
+      "mp3": "f95a72aae2ce"
+    },
+    "dino.afrovenator.recap": {
+      "mp3": "ae57bed3e8db"
+    },
+    "dino.afrovenator.regime": {
+      "el": "15bf104172cc",
+      "mp3": "03fc773f893d"
+    },
+    "dino.afrovenator.taille": {
+      "el": "92dd380f4b96",
+      "mp3": "fe8873bcbbf1"
+    },
     "dino.albertosaurus.funfact": {
       "el": "570f7b6e6357",
       "mp3": "dc06ac3b7ae7"
@@ -153,6 +172,25 @@
       "el": "955a15c132ae",
       "mp3": "971d30f76be8"
     },
+    "dino.arcovenator.funfact": {
+      "el": "93b86dbac059",
+      "mp3": "0f5f697ef1e2"
+    },
+    "dino.arcovenator.nom": {
+      "el": "e474f169ea99",
+      "mp3": "a726d4e33642"
+    },
+    "dino.arcovenator.recap": {
+      "mp3": "54b0d917ae72"
+    },
+    "dino.arcovenator.regime": {
+      "el": "4204263e818f",
+      "mp3": "e0fd46dc805a"
+    },
+    "dino.arcovenator.taille": {
+      "el": "0b6e8e12108f",
+      "mp3": "aa524e11a34c"
+    },
     "dino.baryonyx.funfact": {
       "el": "abf72c98d790",
       "mp3": "34287eae4e39"
@@ -190,6 +228,25 @@
     "dino.brachiosaurus.taille": {
       "el": "f833efddc2f4",
       "mp3": "42fa9c9003ec"
+    },
+    "dino.caletodraco.funfact": {
+      "el": "af32ff500cdc",
+      "mp3": "be5c7cc3257f"
+    },
+    "dino.caletodraco.nom": {
+      "el": "c2b746bccfe7",
+      "mp3": "2136b549f07d"
+    },
+    "dino.caletodraco.recap": {
+      "mp3": "d17bb609065a"
+    },
+    "dino.caletodraco.regime": {
+      "el": "924bb49e13cb",
+      "mp3": "b485c5b35d94"
+    },
+    "dino.caletodraco.taille": {
+      "el": "eab944ee7301",
+      "mp3": "895f1f4decd1"
     },
     "dino.camarasaurus.funfact": {
       "el": "cdb5e17f2a52",
@@ -342,6 +399,25 @@
     "dino.cryolophosaurus.taille": {
       "el": "3c55293cc308",
       "mp3": "fc22703516cb"
+    },
+    "dino.deinocheirus.funfact": {
+      "el": "6bf6dc8ca0b7",
+      "mp3": "04ba8b582cb0"
+    },
+    "dino.deinocheirus.nom": {
+      "el": "686530260b48",
+      "mp3": "42687269d889"
+    },
+    "dino.deinocheirus.recap": {
+      "mp3": "89b57194d143"
+    },
+    "dino.deinocheirus.regime": {
+      "el": "c0d475386f52",
+      "mp3": "ef1826f6a01f"
+    },
+    "dino.deinocheirus.taille": {
+      "el": "ee82423fc73d",
+      "mp3": "9561b6ce80e7"
     },
     "dino.deinonychus.funfact": {
       "el": "b6c17e0268a5",
@@ -647,6 +723,44 @@
       "el": "c6795c065651",
       "mp3": "e0dd8e0c153e"
     },
+    "dino.invictibellatrix.funfact": {
+      "el": "d87e1a7259fd",
+      "mp3": "c308b6c7f990"
+    },
+    "dino.invictibellatrix.nom": {
+      "el": "1a0e934e08e3",
+      "mp3": "71215e466248"
+    },
+    "dino.invictibellatrix.recap": {
+      "mp3": "e7086c5fc572"
+    },
+    "dino.invictibellatrix.regime": {
+      "el": "c388a528b6d6",
+      "mp3": "1a6322330a4a"
+    },
+    "dino.invictibellatrix.taille": {
+      "el": "585ca5fd8a7d",
+      "mp3": "efd9d23d5cb3"
+    },
+    "dino.jobaria.funfact": {
+      "el": "b44221b5569d",
+      "mp3": "5f51bd4f4eab"
+    },
+    "dino.jobaria.nom": {
+      "el": "c4b5c4b9e1be",
+      "mp3": "eb2205eed6cb"
+    },
+    "dino.jobaria.recap": {
+      "mp3": "364ff5fb3556"
+    },
+    "dino.jobaria.regime": {
+      "el": "9c72c2111e93",
+      "mp3": "c25c99a7cad0"
+    },
+    "dino.jobaria.taille": {
+      "el": "01b37b7a2da2",
+      "mp3": "3f2c8ac8a604"
+    },
     "dino.kentrosaurus.funfact": {
       "el": "d94e5a90dfe7",
       "mp3": "80884ab7e34e"
@@ -665,6 +779,25 @@
     "dino.kentrosaurus.taille": {
       "el": "0560777d8bf1",
       "mp3": "6df71714e2ab"
+    },
+    "dino.kosmoceratops.funfact": {
+      "el": "ef1ba0d8e76c",
+      "mp3": "db979d68f44f"
+    },
+    "dino.kosmoceratops.nom": {
+      "el": "031a0fe7e312",
+      "mp3": "ba7777f231f8"
+    },
+    "dino.kosmoceratops.recap": {
+      "mp3": "53aee0825460"
+    },
+    "dino.kosmoceratops.regime": {
+      "el": "f00a8623552e",
+      "mp3": "6037df0641c5"
+    },
+    "dino.kosmoceratops.taille": {
+      "el": "652d502b0093",
+      "mp3": "c5df55a1785f"
     },
     "dino.liopleurodon.funfact": {
       "el": "aa2dbd1f58fa",
@@ -1292,6 +1425,25 @@
     "dino.troodon.taille": {
       "el": "a15646f7db3d",
       "mp3": "b8ce6ee63865"
+    },
+    "dino.tsintaosaurus.funfact": {
+      "el": "7ca6d7244113",
+      "mp3": "9827671319b8"
+    },
+    "dino.tsintaosaurus.nom": {
+      "el": "ad15077c8526",
+      "mp3": "882d96fc002e"
+    },
+    "dino.tsintaosaurus.recap": {
+      "mp3": "f10e02b1ac04"
+    },
+    "dino.tsintaosaurus.regime": {
+      "el": "ec3f48a357bb",
+      "mp3": "f30214459dbf"
+    },
+    "dino.tsintaosaurus.taille": {
+      "el": "2944685b91a5",
+      "mp3": "bec2fe603a57"
     },
     "dino.tyrannosaurus.funfact": {
       "el": "f1a9c4c1e675",

@@ -120,6 +120,7 @@
   }
 
   // ── glisser depuis le sac ────────────────────────────────────────────
+  var _tc = function(cle, fr) { try { if (window.MJi18n && MJi18n.t) return MJi18n.t('_commun', cle, fr); } catch (e) {} return fr; };
   function lierSac(ov) {
     ov.addEventListener('pointerdown', function (ev) {
       var cas = ev.target.closest ? ev.target.closest('.n5-case[data-i]') : null;
@@ -206,10 +207,10 @@
     ov.id = 'chambre-ov';
     ov.className = 'n5 arrive';
     ov.innerHTML =
-      '<div class="n5-hdr"><button type="button" class="ch-back" aria-label="Retour">←</button>' +
-      '<span class="n5-titre">🪺 Mon nid</span></div>' +
+      '<div class="n5-hdr"><button type="button" class="ch-back" aria-label="' + _tc('nidRetour', 'Retour') + '">←</button>' +
+      '<span class="n5-titre">🪺 ' + _tc('nidMonNid', 'Mon nid') + '</span></div>' +
       '<div class="n5-scene"></div>' +
-      '<div class="n5-sac" aria-label="Sac"></div>';
+      '<div class="n5-sac" aria-label="' + _tc('nidSac', 'Sac') + '"></div>';
     document.body.appendChild(ov);
     // classe sur <body> tant que l'écran existe (masque le dino de l'accueil) ; retirée aussi
     // quand le théâtre d'éclosion supprime l'overlay sans passer par fermer()

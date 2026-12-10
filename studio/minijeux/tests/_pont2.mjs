@@ -1,4 +1,5 @@
 import pw from 'playwright';
+import './_muet.mjs';
 const [, , BASE, OUT] = process.argv;
 const browser = await pw.chromium.launch(); const errs = [];
 const watch = (page) => { page.on('pageerror', (e) => errs.push(String(e))); page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errs.push(m.text()); }); };

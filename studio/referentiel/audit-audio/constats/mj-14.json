@@ -1,0 +1,568 @@
+{
+  "portee": "mj-14",
+  "titre_fr": "Les cases mystères",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-14.html",
+    "studio/minijeux/docs/jeux/figees/mj-14.md",
+    "site/js/gen/i18n/mj-strings.en.js (entrée mj-14 + _commun)",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/regle-info.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "sondage navigateur (Playwright, journal des play/pause/speak, FR et EN) : probe-mj-14"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (G.showEnd standard + playEndSound)",
+    "commun.etoile.pastille-manche (G.notePip, 8 manches)",
+    "commun.etoile.etoile-niveau-fin",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge, bouton J'ai compris)",
+    "commun.erreur.pool-error (SoundPool.play error : playErrorSound)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "Le contenu texte est propre et complet en FR et en EN (pack EN à jour, aucune clé manquante). Le vrai défaut est sonore : à chaque manche la consigne est lancée deux fois (setConsigne puis SoundPool.phrase) et la deuxième coupe la vraie voix MP3 au profit de la voix robot, mesuré dans le navigateur ; la belle voix enregistrée n'est donc jamais entendue en jeu. Le tap sur la barre consigne ne rejoue jamais le MP3 non plus (robot). L'indice fort après une première erreur est lu par la voix robot, trop long (jusqu'à 29 mots), avec un vocabulaire adulte (motif, ligne horizontale) et le mot « ligne » qui veut aussi dire ligne de bus en mode Bus ; il part en même temps que le bruit d'erreur. En anglais, aucune phrase du jeu n'a de MP3 (titre excepté) : tout sort en voix robot en-US, y compris la règle de 40 s. Priorité : supprimer le double appel de consigne, puis générer les 4 indices parlés.",
+  "moments": [
+    {
+      "cle": "mj-14.titre.les-cases-mysteres",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une seule fois, retient les autres sons jusqu'à sa fin, plafond 4 s)",
+      "fr": {
+        "ecran": "🔮 Les cases mystères",
+        "parle": "Les cases mystères (attendu ; MP3 titre non transcrit dans transcriptions.json, durée 2,25 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-14.mp3",
+        "source": "site/mj-14.html:176-179 ; site/js/titre-jeu.js:151-155"
+      },
+      "en": {
+        "ecran": "🔮 Mystery Squares",
+        "parle": "Mystery Squares (attendu ; MP3 non transcrit, durée 1,88 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-14.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-14.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au mur / à l'armoire du hub",
+      "fr": {
+        "ecran": "Les cases mystères (libelleMur identique ; desc catalogue : « Devine la case qui manque dans la grille magique ! », non affichée par mur.js)",
+        "parle": "Le titre est dit à l'ouverture (voir moment titre)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-14.mp3",
+        "source": "site/js/catalog.js:138 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "Les cases mystères (FR) : mur.js lit libelleMur/titre du catalogue sans passer par MJ_STRINGS",
+        "parle": "Mystery Squares (dit à l'ouverture, titre EN)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-14.mp3",
+        "source": "site/js/mur.js:52 (déduit du code, non vérifié à l'écran ; relève du hub)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "mur.js construit la carte avec e.libelleMur || e.titre du catalogue (FR) et ne consulte pas MJ_STRINGS : en mode anglais le nom écrit sur la carte reste français alors que la voix dit « Mystery Squares ». À confirmer sur le hub (portée hub.json), déduit seulement de la lecture du code.",
+          "correction": "Dans mur.js entry(), en langue non-FR, prendre MJ_STRINGS[id].titre (« Mystery Squares »).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : relève du hub (mur.js, partagé) : voir BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.regle.panneau-et-lecture",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re visite) ; le bouton 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Une case manque dans la grille magique ! Trouve le motif caché en regardant les lignes et les colonnes. | Je regarde la grille 👀 : Il y a une case avec un point d’interrogation : c’est la case mystère ! | Je cherche la règle 🔍 : Regarde bien la ligne et la colonne de la case vide : un motif se répète. | Je choisis en bas ✅ : Tape le motif qui complète la grille parmi les 3 propositions. | Plus je gagne d’étoiles, plus c’est malin 🧠 : D’abord une seule règle facile, puis deux règles à la fois : jusqu’au niveau expert !",
+        "parle": "Une case manque dans la grille magique. Trouve le motif caché en regardant les lignes et les colonnes. Je regarde la grille. Il y a une case avec un point d'interrogation. C'est la case mystère. Je cherche la règle. Regarde bien la ligne et la colonne de la case vide. Un motif se répète. Je choisis en bas. Tape le motif qui complète la grille parmi les trois propositions. Plus je gagne d'étoiles, plus c'est malin. D'abord, une seule règle facile, puis deux règles à la fois jusqu'au niveau expert. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion (transcription, verdict conforme ; durée 38,8 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-14.mp3",
+        "source": "site/mj-14.html:181-194 ; site/js/regle-info.js:166-181 ; site/js/gen/textes-jeux.js:67"
+      },
+      "en": {
+        "ecran": "A square is missing from the magic grid! Find the hidden pattern by looking at the rows and columns. | I look at the grid 👀 : There's a square with a question mark: that's the mystery square! | I look for the rule 🔍 : Look closely at the row and column of the empty square: a pattern repeats. | I pick one at the bottom ✅ : Tap the pattern that completes the grid, out of 3 choices. | The more stars I earn, the trickier it gets 🧠 : First just one easy rule, then two rules at once: all the way to expert level!",
+        "parle": "Même texte lu par la voix robot en-US (pack voix['regle-mj-14'], environ 40 s)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.regle, mj-14.voix.regle-mj-14)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La lecture dure 38,8 s (une dizaine de phrases, vocabulaire « motif », « règle », « lignes et colonnes »). Trop long pour un enfant de 4 ans qui écoute debout devant la tablette ; la lecture est surtout utile aux grands-parents.",
+          "correction": "Garder le panneau écrit, mais raccourcir la lecture : « Une case manque ! Regarde la grille, cherche ce qui se répète, puis tape la bonne réponse en bas. » (4 phrases, moins de 12 s) à régénérer sous le même slug regle-mj-14.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html:182-192 règle raccourcie (~50 mots) ; MP3 regle-mj-14 à régénérer, listé mp3/mj-14.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucun MP3 EN (le dossier sounds/voix/en/phrases n'existe pas) : en mode anglais, le 🔊 lit 40 s de texte avec la voix robot du navigateur.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-14.mp3 avec la version courte : « A square is missing! Look at the grid, find what repeats, then tap the right answer at the bottom. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle EN raccourcie (en/mj-14.json) ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.consigne.qu-est-ce-qui-manque",
+      "moment": "consigne",
+      "quand": "début de chaque manche (8 fois) en mode Formes",
+      "fr": {
+        "ecran": "Qu'est-ce qui manque dans la grille ?",
+        "parle": "Qu'est-ce qui manque dans la grille ? (MP3 conforme, 1,93 s) ... mais coupé par la voix robot qui dit la même phrase (voir problème)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/qu-est-ce-qui-manque.mp3",
+        "source": "site/mj-14.html:626-631 (barre) et 713 (SoundPool.phrase)"
+      },
+      "en": {
+        "ecran": "What is missing from the grid?",
+        "parle": "What is missing from the grid? (voix robot en-US, dite deux fois de suite, la 2e annule la 1re)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.consigneFormes, consigneFormesGrille)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Deux appels par manche : shell.setConsigne(...) dit la consigne (mj-shell.js:302 -> direConsigne, slug « qu-est-ce-qui-manque-dans-la-grille », aucun MP3 de ce nom), puis renderPuzzle appelle SoundPool.phrase('qu-est-ce-qui-manque') (mj-14.html:713). Le 2e appel coupe le 1er (pause), le 1er échoue (AbortError) et son repli TTS.speak(priority) coupe à son tour le vrai MP3. Journal mesuré dans le navigateur : PLAY qu-est-ce-qui-manque-dans-la-grille.mp3, PAUSE, PLAY qu-est-ce-qui-manque.mp3, REJECT AbortError, PAUSE qu-est-ce-qui-manque.mp3, TTS-SPEAK « Qu'est-ce qui manque dans la grille ? » x2. Résultat : l'enfant entend la voix robot, jamais la voix enregistrée. Le test `round === 1 ? undefined : true` (ligne 630) ne change rien : les deux valeurs déclenchent la voix.",
+          "correction": "mj-14.html:626 : passer false en 2e argument (shell.setConsigne(texte, false) = affichage seul) et garder l'appel explicite SoundPool.phrase des lignes 711-713 ; ajouter à MJ.init un onRepeat qui rejoue ce même appel pour le tap sur la barre.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html : setConsigne(txt,false) + direConsigneGrille() unique (SoundPool.phrase), journal navigateur : un seul PLAY par manche"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN pour la consigne (sounds/voix/en/phrases/ absent) ; voix robot en-US, phrase dite deux fois (même double appel, ici sans conséquence audible car les deux sont du TTS).",
+          "correction": "Générer sounds/voix/en/phrases/qu-est-ce-qui-manque.mp3 : « What's missing from the grid? » (plus court et plus naturel que « What is missing from the grid? »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code prêt (phrase() résout en/phrases/) ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Même question dite à l'identique 8 fois par partie ; les jeux 43/44/45 ont posé la règle « annoncer seulement au changement de palier » (BANQUE-SONS § 4).",
+          "correction": "À trancher par Papa Yann : dire la consigne complète en manche 1 puis seulement au tap sur la barre, ou la remplacer ensuite par la phrase existante sounds/voix/phrases/cherche-bien.mp3 (« Cherche bien. »).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : consigne dite à chaque manche : un enfant de 4 ans en a besoin, tap pour réécouter ; pas de changement de comportement figé"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.consigne.quel-bus-manque",
+      "moment": "consigne",
+      "quand": "début de chaque manche en mode Bus",
+      "fr": {
+        "ecran": "Quel bus manque dans la grille ?",
+        "parle": "Quel bus manque dans la grille ? (MP3 conforme, 1,93 s) ... coupé par la voix robot, même défaut que le mode Formes",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/quel-bus-manque.mp3",
+        "source": "site/mj-14.html:626-628 et 711"
+      },
+      "en": {
+        "ecran": "Which bus is missing from the grid?",
+        "parle": "Which bus is missing from the grid? (voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.consigneBus, consigneBusGrille)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Même double appel que mj-14.consigne.qu-est-ce-qui-manque : slug « quel-bus-manque-dans-la-grille » (sans MP3) puis « quel-bus-manque » (MP3 existant) ; la voix robot l'emporte.",
+          "correction": "Voir la correction de mj-14.consigne.qu-est-ce-qui-manque (setConsigne(texte, false) + onRepeat).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : idem, slug quel-bus-manque"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN.",
+          "correction": "Générer sounds/voix/en/phrases/quel-bus-manque.mp3 : « Which bus is missing? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.consigne.quel-dino-manque",
+      "moment": "consigne",
+      "quand": "début de chaque manche en mode Dinos",
+      "fr": {
+        "ecran": "Quel dino manque dans la grille ?",
+        "parle": "Quel dino manque dans la grille ? (MP3 conforme, 2,09 s) ... coupé par la voix robot, même défaut",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/quel-dino-manque.mp3",
+        "source": "site/mj-14.html:626-628 et 712"
+      },
+      "en": {
+        "ecran": "Which dino is missing from the grid?",
+        "parle": "Which dino is missing from the grid? (voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.consigneDino, consigneDinoGrille)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Même double appel : slug « quel-dino-manque-dans-la-grille » (sans MP3) puis « quel-dino-manque » (MP3 existant, ajouté par HO-N01).",
+          "correction": "Voir la correction de mj-14.consigne.qu-est-ce-qui-manque.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : idem, slug quel-dino-manque"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN.",
+          "correction": "Générer sounds/voix/en/phrases/quel-dino-manque.mp3 : « Which dino is missing? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.consigne.reecoute-barre",
+      "moment": "consigne",
+      "quand": "l'enfant tape la barre consigne pour réécouter",
+      "fr": {
+        "ecran": "(même texte que la consigne du mode en cours)",
+        "parle": "La consigne en voix robot : la barre rejoue direConsigne() avec le slug long (« quel-bus-manque-dans-la-grille »…), qui n'a aucun MP3",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-shell.js:294-297 et 267-277 ; pas de cfg.onRepeat dans MJ.init (mj-14.html:178-195)"
+      },
+      "en": {
+        "ecran": "(même texte, EN)",
+        "parle": "Même phrase, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-shell.js:294-297"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le tap de réécoute ne joue jamais les MP3 qui existent (qu-est-ce-qui-manque, quel-bus-manque, quel-dino-manque) : le slug calculé par slugConsigne() diffère du nom des fichiers. Le jeu a donc deux voix pour la même phrase (MP3 à la manche, robot à la réécoute).",
+          "correction": "Passer dans MJ.init un onRepeat: () => SoundPool.phrase(slugDuMode, texteDuMode) qui rappelle exactement l'appel de la manche.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : cfg.onRepeat -> direConsigneGrille() : rejoue le MP3 du mode"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Idem en anglais, sans MP3 EN de toute façon (voir les trois consignes).",
+          "correction": "Réglé en générant les 3 MP3 EN de consigne puis onRepeat.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : onRepeat branché ; MP3 EN des 3 consignes listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.indice.indice-ecrit-debut-de-manche",
+      "moment": "indice",
+      "quand": "affiché en petit (11 px, opacité 50 %) au-dessus de la grille à chaque manche, jamais dit",
+      "fr": {
+        "ecran": "Formes : Regarde : chaque ligne a la même forme ! | Regarde : chaque colonne a le même remplissage ! | Ligne = forme, colonne = remplissage. Trouve les deux ! | Chaque ligne et chaque colonne ont les 3 formes une seule fois. Laquelle manque ? ; Bus : Chaque ligne a toujours le même bus ! | Chaque colonne a toujours le même bus ! | La couleur change par ligne, le numéro par colonne ! | La carrosserie change par ligne, le numéro par colonne ! | La couleur change par ligne, les roues par colonne ! | Chaque ligne et chaque colonne ont les 3 bus une seule fois. Lequel manque ? ; Dinos : Chaque ligne a le même dino et la même couleur ! | Chaque colonne a la même couleur ! | Ligne = dino, colonne = couleur. Trouve les deux ! | Chaque ligne et chaque colonne ont les 3 dinos une seule fois. Lequel manque ?",
+        "parle": "Rien : texte seulement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-14.html:361-366, 525-534, 602-607, 620-624"
+      },
+      "en": {
+        "ecran": "Look: every row has the same shape! | Look: every column has the same fill! | Row = shape, column = fill. Find both! | Every row and column has all 3 shapes once. Which one is missing? (idem Bus et Dinos, pack ui.hint*)",
+        "parle": "Rien : texte seulement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.hintShapes*, hintBus*, hintDino*)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Texte d'aide jamais dit : Max ne lit pas, seul un adulte en profite. Contraire à la règle du pôle « pas de texte silencieux ». Acceptable tant que l'indice parlé après erreur existe, mais il s'agit d'un texte d'aide mort pour l'enfant.",
+          "correction": "Soit l'assumer comme texte pour l'adulte (statut accepte), soit le retirer de l'écran de Max ; ne pas générer 12 MP3 pour ça.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : texte d'aide pour l'adulte, l'indice parlé existe après erreur ; pas de 12 MP3"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Vocabulaire adulte (« remplissage », « carrosserie », « Ligne = forme, colonne = remplissage »). En mode Bus, « chaque ligne » prête à confusion avec la ligne de bus (162, V2…).",
+          "correction": "Ex. A : « Regarde : dans chaque rangée, ils sont tous pareils ! » ; C (formes) : « Regarde la rangée et la colonne : la bonne réponse mélange les deux ! » ; remplacer « remplissage » par « dedans » (« plein, vide ou rayé »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html : « rangée », « dedans » à la place de ligne/remplissage/carrosserie"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Bus, niveau C variante 3 (hintBusC3) : le texte dit « la couleur change par ligne, les roues par colonne » mais le numéro change aussi par colonne (mj-14.html:478-484). Variante 2 (hintBusC2) : le texte oublie que la couleur de destination change aussi par colonne (475-476). Les indices sont incomplets.",
+          "correction": "C3 : « La couleur change par rangée ; le numéro et les roues, par colonne ! » ; C2 : « La carrosserie change par rangée ; le numéro et la couleur du panneau, par colonne ! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html hintBusC2/C3 complétés (numéro + panneau / numéro + roues)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.indice.indice-fort-parle",
+      "moment": "indice",
+      "quand": "après la 1re mauvaise réponse d'une manche ; affiché en doré et dit à voix haute, un seul essai de plus",
+      "fr": {
+        "ecran": "💡 A : Regarde bien : dans chaque ligne horizontale, tous les motifs sont pareils. Trouve la ligne de la case vide. | B : Regarde bien : dans chaque colonne verticale, tous les motifs sont pareils. Trouve la colonne de la case vide. | C : Regarde la ligne de la case vide et la colonne de la case vide. La bonne réponse combine les deux. | D : Regarde bien : dans chaque ligne il y a 3 motifs différents, et dans chaque colonne aussi. Trouve celui qui manque dans la dernière ligne ET la dernière colonne.",
+        "parle": "Le même texte, voix robot (shell.say -> TTS.speak), aucun MP3 ; part en même temps que le bruit d'erreur",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-14.html:720-725, 763-777"
+      },
+      "en": {
+        "ecran": "💡 A : Look closely: in every horizontal row, all the patterns match. Find the row of the empty square. | B : … vertical column … | C : Look at the row of the empty square and its column. The right answer combines both. | D : Look closely: every row has 3 different patterns, and so does every column. Find the one missing in the last row AND the last column.",
+        "parle": "Même texte, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.strongHintA-D)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "C'est le moment où l'enfant est bloqué et a le plus besoin d'une voix chaleureuse : il entend la voix robot. 4 phrases fixes, donc 4 MP3 possibles.",
+          "correction": "Générer 4 MP3 sous sounds/voix/phrases/ : indice-grille-rangee.mp3, indice-grille-colonne.mp3, indice-grille-deux.mp3, indice-grille-trois.mp3, avec les textes courts de la correction TROP_LONG, et les appeler via SoundPool.phrase(slug, repli) à la place de shell.say.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html : SoundPool.phrase(indice-grille-*) ; 4 MP3 FR listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le niveau D fait 29 mots, le A et le B 18, le C 20. Une consigne = une action : ici deux étapes (trouver la ligne, puis regarder). Un enfant de 4 ans a perdu la phrase avant la fin.",
+          "correction": "A : « Regarde la case vide : dans sa rangée, ils sont tous pareils ! » B : « Regarde la case vide : dans sa colonne, ils sont tous pareils ! » C : « Regarde la rangée et la colonne de la case vide. La réponse prend un peu des deux ! » D : « Dans chaque rangée et chaque colonne, il y a 3 choses différentes. Cherche celle qui manque ! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : textes raccourcis (≤ 17 mots)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "« motifs », « ligne horizontale », « colonne verticale », « combine » : registre adulte. En mode Bus, « ligne » est aussi le mot de la ligne de bus (ligne 162) : l'enfant qui connaît « la ligne 162 » entend deux sens.",
+          "correction": "Utiliser « rangée » (ou « de gauche à droite ») pour l'horizontale, « colonne » ou « de haut en bas » pour la verticale, comme dans les textes courts ci-dessus.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « rangée », plus de « motif »/« horizontal »"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "playErrorSound() (pool error, 0,7) est lancé sur la ligne 761 et shell.say(strong) sur la ligne 771, dans le même tick : le début de l'indice parlé se superpose au klaxon, boing ou trombone (1 à 2 s).",
+          "correction": "Lancer l'indice par SoundPool.quandLibre(() => SoundPool.phrase(slug, repli), 2500) pour qu'il attende la fin du bruit d'erreur.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SoundPool.quandLibre(() => phrase(...), 2500) après playErrorSound"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucun MP3 EN ; voix robot en-US. Le vocabulaire est aussi trop adulte pour un petit américain (« patterns », « horizontal row », « vertical column »), phrase D de 25 mots.",
+          "correction": "Textes EN courts à générer : A « Look at the empty square. In its row, they're all the same! » B « Look at the empty square. In its column, they're all the same! » C « Look at the row and the column of the empty square. The answer takes a little of both! » D « Every row and every column has 3 different things. Find the one that's missing! » Fichiers sounds/voix/en/phrases/indice-grille-*.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 4 MP3 EN listés, textes EN courts dans en/mj-14.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.erreur.mauvaise-reponse",
+      "moment": "erreur",
+      "quand": "chaque appui sur une mauvaise réponse (1re et 2e erreur)",
+      "fr": {
+        "ecran": "Le bouton tremble en rouge (shake 0,35 s) puis, à la 1re erreur, devient grisé (opacité 35 %, désactivé) ; à la 2e erreur la bonne réponse est entourée en vert puis la manche suivante arrive 1,1 s après",
+        "parle": "Bruit tiré au hasard dans le pool error (oups-doux, trombone-oups, prout-long, ui/klaxon, boing) à volume 0,7 ; aucune parole",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/ (pool error, voir _BANQUE-SONS § 1.a)",
+        "source": "site/mj-14.html:757-790 ; site/js/victory-sounds.js:544-546"
+      },
+      "en": {
+        "ecran": "idem (pas de texte)",
+        "parle": "idem (bruits)",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/ (pool error)",
+        "source": "site/mj-14.html:761"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-14.encouragement.bonne-reponse",
+      "moment": "encouragement",
+      "quand": "bonne réponse : la case mystère se remplit en vert, puis manche suivante 1,1 s après",
+      "fr": {
+        "ecran": "Case mystère révélée, bouton vert qui pulse",
+        "parle": "Arpège de 3 notes (523, 659, 784 Hz) produit en direct par un oscillateur, aucune parole ; la voix « Bravo » n'est volontairement pas jouée en cours de partie (décision produit 2026-07-13)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-14.html:732-753, 795-810"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-14.html:750"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-14.nom.etiquettes-des-choix",
+      "moment": "nom",
+      "quand": "petite étiquette sous chacune des 3 réponses proposées, jamais dite",
+      "fr": {
+        "ecran": "Formes : « Rond Vide », « Carré Plein », « Losange Rayé », « Triangle Vide »… (4 formes x 3 remplissages) ; Bus : « Ligne 162 » ; Dinos : « <nom du dino> olive | cœur | bleu »",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-14.html:691, 695, 699-701, 548-552"
+      },
+      "en": {
+        "ecran": "« Circle Empty », « Square Solid », « Diamond Striped » ; « Bus 162 » ; « T. rex olive | red | blue »",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.forme*, remplissage*, ligneBus, couleur*)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Majuscule à l'adjectif (« Rond Vide », « Carré Plein ») et groupe nominal inversé par rapport au français parlé.",
+          "correction": "« Rond vide », « Carré plein », « Losange rayé » (minuscule à l'adjectif).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html : minuscule à l'adjectif via gabarit formeEtiquette"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Mode Dinos : l'étiquette colle le nom du dino et le mot de la pastille : « Tyrannosaure cœur ». « cœur » n'est pas un nom de couleur pour un enfant (et « olive » non plus, fond #8ba656 qui est un vert). Lecture incompréhensible pour un adulte qui aide.",
+          "correction": "Renommer les pastilles : couleurOlive -> « vert », couleurCoeur -> « rouge », couleurBleu -> « bleu » (la couleur #d94f63 est un rouge rosé). Étiquette : « Tyrannosaure vert ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-14.html : pastilles olive->vert, cœur->rouge"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "L'ordre FR est recopié : « Circle Empty », « Square Solid », « Diamond Striped » (nom puis adjectif, majuscules). En anglais l'adjectif précède le nom. « olive » n'est pas un mot d'enfant, alors que couleurCoeur est déjà « red » (incohérent avec le FR « cœur »).",
+          "correction": "Ajouter une clé ui avec le gabarit « {fill} {shape} » : « Empty circle », « Solid square », « Striped diamond » ; couleurOlive -> « green ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : gabarit EN « {fill} {shape} » + green (en/mj-14.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-14.ui.selecteur-de-mode-et-niveau",
+      "moment": "ui",
+      "quand": "barre de mode en haut, bandeau niveau, libellé au-dessus des choix",
+      "fr": {
+        "ecran": "Formes | Bus | Dinos ; « NIVEAU 1 / 3 » (majuscules par CSS) ; « Choisis ↓ »",
+        "parle": "Rien (boutons et libellés écrits)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-14.html:131-145, 204-207, 849"
+      },
+      "en": {
+        "ecran": "Shapes | Buses | Dinos ; « LEVEL 1 / 3 » ; « Pick one ↓ »",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-14.ui.modeFormes, modeBus, modeDinos, choisis, niveauSur3)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

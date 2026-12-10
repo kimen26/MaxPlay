@@ -13,7 +13,7 @@ window.MJ_STRINGS = {
   "ariaFermer": "Close",
   "ecouteToutesLesRegles": "Listen to all the rules",
   "jaiCompris": "Got it! 👍",
-  "coinDesParents": "Parents corner",
+  "coinDesParents": "Parents' corner",
   "mettreEnFavori": "Add to favorites",
   "placeholderAvis": "A bug? An idea? Too hard, too easy?…",
   "titreDicter": "speak instead of typing",
@@ -28,14 +28,14 @@ window.MJ_STRINGS = {
   "finNiveauMax": "MAXIMUM level! Champion!",
   "finRecommenceEtoile": "Play again and try to win the {ord} star!",
   "finBienJoue": "Well done!",
-  "finBienJoueNom": "Well done {nom}!",
+  "finBienJoueNom": "Well done, {nom}!",
   "finEncoreBtn": "Again!",
-  "finLaSuiteBtn": "Next up",
+  "finLaSuiteBtn": "Next game",
   "ariaMaison": "Home",
   "finEtoileChampion": "A super champion star!",
   "oeufPourLeNid": "An egg for the nest!",
   "finCadeauCailloux": "Pebbles for your nest!",
-  "finCadeauOeuf": "An egg!",
+  "finCadeauOeuf": "An egg for your nest!",
   "finCadeauLit": "A bed for your egg!",
   "finCadeauBonnet": "A hat!",
   "finCadeauEcharpe": "A scarf!",
@@ -46,29 +46,29 @@ window.MJ_STRINGS = {
   "nidIntroTaniere": "A little den! It has its nest.",
   "zeroDonneeEnfant": "nothing is asked of your child — zero data about them 👍",
   "merciAvisEnvoye": "Thanks! Feedback sent ✓",
-  "oupsReessaie": "Oops, try again 🙏",
+  "oupsReessaie": "Oops! Let's try again!",
   "nombreManque": "You need {n} more!",
-  "nombreFaut": "You need {n} in all!",
+  "nombreFaut": "You need {n} altogether!",
   "nombreOeuf": "{n} egg!",
   "nombreOeufs": "{n} eggs!",
   "ecrisAvisDabord": "Write (or speak) your feedback first 🙂",
   "retirerDesFavoris": "❤️ Remove from favorites",
   "mettreEnFavoriCoeur": "❤️ Add to favorites",
-  "deja5JeuxEnAvant": "Already 5 games up front — remove one first 🙂",
+  "deja5JeuxEnAvant": "You already have 5 favorites — remove one first 🙂",
   "ajouteAuxFavoris": "Added to favorites ❤️",
   "dicteeNonDispo": "Speech input not available on this browser",
   "voix": {
    "a-toi-de-jouer": "Your turn!",
    "cest-parti": "Let's go!",
-   "cherche-bien": "Nope, not that one. Keep looking.",
+   "cherche-bien": "Look carefully!",
    "combien-d-oeufs": "How many eggs?",
    "combien-d-oeufs-en-tout": "How many eggs in total?",
    "combien-de-dinos": "How many dinos?",
    "combien-de-dinos-compte-les": "How many dinos? Count them!",
-   "combien-en-tout": "How many in total?",
+   "combien-en-tout": "How many altogether?",
    "complete-la-grille-les-4-symboles-partout": "Fill the grid: all 4 symbols everywhere!",
    "compte-encore": "Count again!",
-   "compte-les-un-par-un": "Count the buses BEFORE the requested one, one by one.",
+   "compte-les-un-par-un": "Count the buses before this one, one by one.",
    "construis-le-mot": "Build the word!",
    "continue-a-faire-eclore-les-oeufs": "Keep hatching the eggs!",
    "deux-boites-pleines-combien-en-tout": "Two full boxes… how many in total?",
@@ -76,15 +76,15 @@ window.MJ_STRINGS = {
    "encore-une-fois": "One more time!",
    "etoile-gagnee": "You earned a star!",
    "fais-monter-les-passagers": "Get the passengers on board.",
-   "gros-niveau-regroupe": "Big level: group them up!",
-   "il-en-faut-beaucoup": "You need a lot of them!",
+   "gros-niveau-regroupe": "Big level: group 3 dice or 2 dominoes!",
+   "il-en-faut-beaucoup": "You need a lot of them! Group them well!",
    "il-vivait-quand": "When did it live?",
    "la-boite-est-pleine-il-faut-encore-combien-d-oeufs": "The box is full. How many more eggs do you need?",
-   "le-son-quon-entend": "The sound you hear.",
+   "le-son-quon-entend": "Which sound do you hear: oo or ah?",
    "lequel-ne-va-pas": "Which one does not belong?",
    "mode-libre-encore-une-caisse": "Free mode: one more crate!",
    "ouvre-bien-les-yeux": "Keep your eyes wide open!",
-   "premier-son-l-ou-r": "First sound: L or R?",
+   "premier-son-l-ou-r": "First sound: luh or ruh?",
    "qu-est-ce-qui-manque": "What is missing from the grid?",
    "qu-est-ce-qui-vient-ensuite": "What comes next?",
    "quel-bus-arrive-en-premier": "Which bus arrives first?",
@@ -92,13 +92,13 @@ window.MJ_STRINGS = {
    "quel-dino-se-cache-dans-le-noir": "Which dino is hiding in the dark?",
    "quel-mot-manque-dans-la-phrase": "Which word is missing from the sentence?",
    "range-dans-la-bonne-boite": "Put it in the right box.",
-   "range-les-des": "Put the dice away.",
+   "range-les-des": "Put each die in the right crate.",
    "regardons-ensemble": "Let's look together!",
-   "regroupe-les-points": "Group the dots.",
-   "remplis-chaque-caisse": "Fill each crate.",
+   "regroupe-les-points": "Group the dots to fill the crate.",
+   "remplis-chaque-caisse": "Fill each crate up to the right number.",
    "tape-pour-sauter-par-dessus-les-cactus": "Tap to jump over the cactuses!",
    "terminus-fais-les-descendre": "Last stop! Get them off the bus.",
-   "touche-la-lettre-qui-fait-ce-son": "Touch the letter that makes this sound!",
+   "touche-la-lettre-qui-fait-ce-son": "Tap the letter that makes this sound!",
    "trouve-2-tuiles-avec-le-meme-dino": "Find 2 tiles with the same dino!",
    "trouve-l-ombre-et-son-dino": "Find the shadow and its dino!",
    "trouve-le-meme-dino": "Find the same dino!",
@@ -108,60 +108,109 @@ window.MJ_STRINGS = {
    "touche-le-troisieme-de-la-file": "Tap the third in line!",
    "touche-le-quatrieme-de-la-file": "Tap the fourth in line!",
    "touche-le-cinquieme-de-la-file": "Tap the fifth in line!",
-   "un-dino-par-ligne-colonne-et-enclos-jamais-colles": "One dino per row, column and pen… never side by side!"
+   "un-dino-par-ligne-colonne-et-enclos-jamais-colles": "One dino per row, column and pen… never side by side!",
+   "cenozoique": "The Cenozoic!",
+   "cretace": "The Cretaceous!",
+   "jurassique": "The Jurassic!",
+   "pangee": "Pangaea!",
+   "trias": "The Triassic!",
+   "fais-un-territoire-pour-chaque-pierre": "Make a territory for each stone.",
+   "il-en-faut-combien-pour-faire-10": "How many more to make 10?",
+   "il-en-manque-combien-pour-remplir-la-boite": "How many more to fill the box?",
+   "quel-dino-manque": "Which dino is missing from the grid?",
+   "range-les-du-plus-leger-au-plus-lourd": "Put them in order, lightest to heaviest.",
+   "range-les-du-plus-petit-au-plus-grand": "Put them in order, smallest to biggest.",
+   "tous-les-oeufs-ont-eclos": "All the eggs have hatched!",
+   "etoile-dure-plus-longtemps": "It lasts longer!",
+   "naissance-sans-oeuf": "This baby didn't hatch from an egg!",
+   "nid-intro-oeuf": "An egg! It has its nest.",
+   "nid-intro-aquarium": "A little aquarium! It has its nest.",
+   "nid-intro-taniere": "A little den! It has its nest.",
+   "cadeau-cailloux": "Pebbles for your nest!",
+   "cadeau-oeuf": "An egg for your nest!",
+   "cadeau-lit": "A bed for your egg!",
+   "cadeau-peint": "A painted pebble!",
+   "cadeau-bonnet": "A hat!",
+   "cadeau-echarpe": "A scarf!",
+   "cadeau-cape": "A cape!",
+   "cadeau-aquarium": "A little aquarium for your nest!",
+   "cadeau-taniere": "A little den for your nest!"
+  },
+  "_note": "Fragment du pack EN. Bloc _commun : cles PLATES (table cle->texte, comme strings.json._commun), sauf 'voix' (slug->texte). Toutes les cles sont NOUVELLES sauf celles marquees (corrige).",
+  "phraseEtoileChampion": "Get every question right on the first try to win the champion star!",
+  "finEtoileGagnee": "You got a star!",
+  "finEtoileGagneeVoix": "You got a star!",
+  "finRejouons": "Let's play again!",
+  "finBravoFini": "Great job finishing!",
+  "finOnRejoue": "Shall we play again?",
+  "finBravoLabel": "HOORAY!",
+  "finEncoreN": "{n} to go!",
+  "finToutGagne": "all won!",
+  "finAquariumPourLeNid": "A little aquarium for your nest!",
+  "finTanierePourLeNid": "A little den for your nest!",
+  "etoileDureLongtemps": "It lasts longer!",
+  "ariaReecouterConsigne": "Listen to the instruction again",
+  "ariaRetourMenu": "Back to the menu",
+  "touchePourCommencer": "Tap to start",
+  "nidDoublon": "One more {nom}!",
+  "nidCeDino": "this dino",
+  "nidNouveauDino": "A new dino",
+  "nidTuAsGagne": "You got",
+  "nidRejointCollection": "It joins your collection!",
+  "nidVoirFiche": "See its card",
+  "nidContinuer": "Keep going",
+  "nidRetour": "Back",
+  "nidDinoADecouvrir": "Dino to discover",
+  "nidMonNid": "My nest",
+  "nidSac": "Bag",
+  "ui_corriges_divers": {
+   "ariaRegleAvis": "Rules and feedback"
   }
  },
  "mj-06": {
   "titre": "Read the Sentence",
   "regle": {
-   "texte": "Find the missing word in the sentence!",
+   "texte": "Find the missing word!",
    "etapes": [
     {
      "t": "I listen to the sentence 👂",
-     "d": "A voice reads the sentence with a little gap. I tap the instruction to hear it again."
+     "d": "A voice reads the sentence with a gap. I tap the instruction to hear it again."
     },
     {
      "t": "I look at the picture 👀",
-     "d": "An emoji gives a hint about the missing word."
+     "d": "It helps me find the word."
     },
     {
      "t": "I tap the right word 👆",
-     "d": "If I get it wrong, the voice says the right answer and the full sentence."
-    },
-    {
-     "t": "I keep going with 5 sentences 💪",
-     "d": "Buses, dinos, trips… a new sentence to complete every time!"
+     "d": "If I get it wrong, the voice tells me the right answer."
     }
    ],
    "etoiles": ""
   },
   "ui": {
-   "quelMotManque": "Which word is missing from the sentence?"
+   "quelMotManque": "Which word is missing?"
   },
   "voix": {
-   "regle-mj-06": "Find the missing word in the sentence! I listen to the sentence. A voice reads the sentence with a little gap. I tap the instruction to hear it again. I look at the picture. An emoji gives a hint about the missing word. I tap the right word. If I get it wrong, the voice says the right answer and the full sentence. I keep going with 5 sentences. Buses, dinos, trips… a new sentence to complete every time! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-06": "Find the missing word! I listen to the sentence. A voice reads the sentence with a gap. I tap the instruction to hear it again. I look at the picture. It helps me find the word. I tap the right word. If I get it wrong, the voice tells me the right answer. Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "Read the Sentence"
  },
  "mj-09": {
   "titre": "Sort the Buses!",
   "regle": {
-   "texte": "Put each bus in its matching color box!",
+   "texte": "Put each bus in its color box!",
    "etapes": [
     {
      "t": "I look at the bus color 👀",
-     "d": "Every bus has a color: blue, green, orange, purple, red, or brown."
+     "d": "Every bus has a color: blue, green, orange or yellow, purple or pink, red, or brown."
     },
     {
-     "t": "I drag the bus to its box 👆",
-     "d": "The box glows green when it's the right spot. I hear the line name!"
+     "t": "I drag the bus into its box 👆",
+     "d": "The box lights up when the bus is close. I hear the line name!"
     },
     {
      "t": "If I get it wrong, the bus comes back by itself 🔄",
-     "d": "No worries, I can try again as many times as I want."
-    },
-    {
-     "t": "The more stars I earn, the more buses and colors 💪",
-     "d": "Level 1: 2 colors, 6 buses. Level 3: all 6 colors, 26 buses, with the final parade!"
+     "d": "No worries, I can try again."
     }
    ],
    "etoiles": ""
@@ -178,71 +227,71 @@ window.MJ_STRINGS = {
    "rer": "RER {num}",
    "metro": "Subway {num}",
    "tram": "Tram {num}",
-   "glisseDansBoite": "Drag into the right box",
+   "glisseDansBoite": "Drag each bus into its box!",
    "bravoTangeRange": "GREAT JOB! All sorted!",
-   "voilaFamilles": "Here are all the bus families!",
+   "voilaFamilles": "Here are all the buses, sorted by color!",
    "continuer": "Continue →"
   },
   "voix": {
-   "regle-mj-09": "Put each bus in its matching color box! I look at the bus color. Every bus has a color: blue, green, orange, purple, red, or brown. I drag the bus to its box. The box glows green when it's the right spot. I hear the line name! If I get it wrong, the bus comes back by itself. No worries, I can try again as many times as I want. The more stars I earn, the more buses and colors. Level 1: 2 colors, 6 buses. Level 3: all 6 colors, 26 buses, with the final parade! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-09": "Put each bus in its color box! I look at the bus color. Every bus has a color: blue, green, orange or yellow, purple or pink, red, or brown. I drag the bus into its box. The box lights up when the bus is close. I hear the line name! If I get it wrong, the bus comes back by itself. No worries, I can try again. Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "Sort the Buses!"
  },
  "mj-13a": {
   "titre": "The First Bus",
   "regle": {
-   "texte": "Look at the boards and find the bus arriving first!",
+   "texte": "Find the bus that comes first!",
    "etapes": [
     {
-     "t": "I look at the countdowns ⏱️",
-     "d": "Each board shows how many minutes until the bus arrives. The countdown ticks down by itself."
+     "t": "I look at the minutes ⏱️",
+     "d": "Each sign shows how many minutes until the bus arrives."
     },
     {
      "t": "I look for the smallest number 🔎",
-     "d": "The bus arriving first is the one with the fewest minutes to wait."
+     "d": "The bus that comes first has the fewest minutes."
     },
     {
-     "t": "I tap its board 👆",
-     "d": "If I get it wrong, I can try again. After 3 tries, the right board lights up."
-    },
-    {
-     "t": "The more stars I earn, the more buses 💪",
-     "d": "At first there are 2 buses with a big gap, then more and more with tighter gaps."
+     "t": "I tap its sign 👆",
+     "d": "If I get it wrong, I can try again."
     }
    ],
    "etoiles": ""
   },
   "ui": {
    "chargement": "Loading…",
-   "quelBusPremier": "Which bus arrives first?",
+   "quelBusPremier": "Which bus comes first?",
    "appuieSaFiche": "Tap its board!",
    "bravo": "Well done!",
    "cetaitLe": "It was the",
-   "essaieEncore": "Try again!"
+   "essaieEncore": "Try again!",
+   "touchePremier": "Tap the bus that comes first!",
+   "cestLe": "It’s the",
+   "regardeCelui": "Look, it’s this one!"
   },
   "voix": {
-   "regle-mj-13a": "Look at the boards and find the bus arriving first! I look at the countdowns. Each board shows how many minutes until the bus arrives. The countdown ticks down by itself. I look for the smallest number. The bus arriving first is the one with the fewest minutes to wait. I tap its board. If I get it wrong, I can try again. After 3 tries, the right board lights up. The more stars I earn, the more buses. At first there are 2 buses with a big gap, then more and more with tighter gaps. Answer right on the first try for every question to win the champion star!"
+   "regle-mj-13a": "Find the bus that comes first! I look at the minutes ⏱. Each sign shows how many minutes until the bus arrives. I look for the smallest number. The bus that comes first has the fewest minutes. I tap its sign. If I get it wrong, I can try again. Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "The First Bus",
+  "mur": {
+   "libelleMur": "The First Bus"
   }
  },
  "mj-13c": {
-  "titre": "How Many Before?",
+  "titre": "How Many Buses Before?",
   "regle": {
-   "texte": "Count the buses that arrive before the one asked!",
+   "texte": "Count the buses that come before!",
    "etapes": [
     {
      "t": "I listen for which bus to find 👂",
-     "d": "The voice asks: “How many buses before the 162?” The number is also shown in color."
+     "d": "The voice says a number. I tap the question to hear it again."
     },
     {
-     "t": "I count the boards before it 🔎",
-     "d": "The boards are lined up in arrival order. I count the ones that arrive BEFORE the bus asked, one by one."
+     "t": "I count the signs before it 🔎",
+     "d": "The signs with fewer minutes than that bus come before it."
     },
     {
      "t": "I tap the right number 👆",
-     "d": "Buttons 0, 1, 2… pop up. If I get it wrong, I get a hint to recount, then I try again."
-    },
-    {
-     "t": "The more stars I earn, the more buses 💪",
-     "d": "At first there are 3 buses to count, then more and more (up to 10)!"
+     "d": "If I get it wrong, I get a hint."
     }
    ],
    "etoiles": ""
@@ -256,32 +305,32 @@ window.MJ_STRINGS = {
    "busPlur": "buses",
    "avantLe": "before the",
    "cetait": "It was",
-   "compteLesUnParUn": "Count the buses BEFORE the requested one, one by one."
+   "compteLesUnParUn": "Count the buses before that one, one by one.",
+   "pointInterro": "?",
+   "unParUn": "One by one!",
+   "ilYenAvait": "There were"
   },
   "voix": {
-   "regle-mj-13c": "Count the buses that arrive before the one asked! I listen for which bus to find. The voice asks: \"How many buses before the 162?\" The number is also shown in color. I count the boards before it. The boards are lined up in arrival order. I count the ones that arrive BEFORE the bus asked, one by one. I tap the right number. Buttons 0, 1, 2… pop up. If I get it wrong, I get a hint to recount, then I try again. The more stars I earn, the more buses. At first there are 3 buses to count, then more and more (up to 10)! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-13c": "Count the buses that come before! I listen for which bus to find. The voice says a number. I tap the question to hear it again. I count the signs before it. The signs with fewer minutes than that bus come before it. I tap the right number. If I get it wrong, I get a hint. Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "How Many Before?"
  },
  "mj-14": {
   "titre": "Mystery Squares",
   "regle": {
-   "texte": "A square is missing from the magic grid! Find the hidden pattern by looking at the rows and columns.",
+   "texte": "A square is missing! Find what repeats.",
    "etapes": [
     {
      "t": "I look at the grid 👀",
-     "d": "There's a square with a question mark: that's the mystery square!"
+     "d": "One square has a question mark."
     },
     {
-     "t": "I look for the rule 🔍",
-     "d": "Look closely at the row and column of the empty square: a pattern repeats."
+     "t": "I look 🔍",
+     "d": "Look at the row and column of the empty square."
     },
     {
      "t": "I pick one at the bottom ✅",
-     "d": "Tap the pattern that completes the grid, out of 3 choices."
-    },
-    {
-     "t": "The more stars I earn, the trickier it gets 🧠",
-     "d": "First just one easy rule, then two rules at once: all the way to expert level!"
+     "d": "Tap the right answer."
     }
    ],
    "etoiles": ""
@@ -291,79 +340,73 @@ window.MJ_STRINGS = {
    "modeBus": "Buses",
    "modeDinos": "Dinos",
    "choisis": "Pick one ↓",
-   "hintShapesA": "Look: every row has the same shape!",
-   "hintShapesB": "Look: every column has the same fill!",
-   "hintShapesC": "Row = shape, column = fill. Find both!",
-   "hintShapesD": "Every row and column has all 3 shapes once. Which one is missing?",
-   "hintBusA": "Every row always has the same bus!",
-   "hintBusB": "Every column always has the same bus!",
+   "hintShapesA": "Look: in every row, the shape is the same!",
+   "hintShapesB": "Look: in every column, the inside is the same!",
+   "hintShapesC": "The row gives the shape, the column gives the inside. Find both!",
+   "hintShapesD": "Every row and column has all 3 shapes. Which one is missing?",
+   "hintBusA": "In every row, it's always the same bus!",
+   "hintBusB": "In every column, it's always the same bus!",
    "hintBusC1": "The color changes by row, the number by column!",
-   "hintBusC2": "The body changes by row, the number by column!",
-   "hintBusC3": "The color changes by row, the wheels by column!",
-   "hintBusD": "Every row and column has all 3 buses once. Which one is missing?",
-   "hintDinoA": "Every row has the same dino and the same color!",
-   "hintDinoB": "Every column has the same color!",
-   "hintDinoC": "Row = dino, column = color. Find both!",
-   "hintDinoD": "Every row and column has all 3 dinos once. Which one is missing?",
+   "hintBusC2": "The bus shape changes by row; the number and the sign, by column!",
+   "hintBusC3": "The color changes by row; the number and the wheels, by column!",
+   "hintBusD": "Every row and column has all 3 buses. Which one is missing?",
+   "hintDinoA": "In every row, it's the same dino and the same color!",
+   "hintDinoB": "In every column, it's the same color!",
+   "hintDinoC": "The row gives the dino, the column gives the color. Find both!",
+   "hintDinoD": "Every row and column has all 3 dinos. Which one is missing?",
    "consigneBus": "Which bus is missing from the grid?",
    "consigneDino": "Which dino is missing from the grid?",
-   "consigneFormes": "What is missing from the grid?",
+   "consigneFormes": "What's missing from the grid?",
    "ligneBus": "Bus {n}",
-   "formeRond": "Circle",
-   "formeCarre": "Square",
-   "formeLosange": "Diamond",
-   "formeTriangle": "Triangle",
-   "remplissageVide": "Empty",
-   "remplissagePlein": "Solid",
-   "remplissageRaye": "Striped",
-   "couleurOlive": "olive",
+   "formeRond": "circle",
+   "formeCarre": "square",
+   "formeLosange": "diamond",
+   "formeTriangle": "triangle",
+   "remplissageVide": "empty",
+   "remplissagePlein": "solid",
+   "remplissageRaye": "striped",
+   "couleurOlive": "green",
    "couleurCoeur": "red",
    "couleurBleu": "blue",
    "consigneBusGrille": "Which bus is missing from the grid?",
    "consigneDinoGrille": "Which dino is missing from the grid?",
-   "consigneFormesGrille": "What is missing from the grid?",
-   "strongHintA": "Look closely: in every horizontal row, all the patterns match. Find the row of the empty square.",
-   "strongHintB": "Look closely: in every vertical column, all the patterns match. Find the column of the empty square.",
-   "strongHintC": "Look at the row of the empty square and its column. The right answer combines both.",
-   "strongHintD": "Look closely: every row has 3 different patterns, and so does every column. Find the one missing in the last row AND the last column.",
-   "niveauSur3": "Level {n} / 3"
+   "consigneFormesGrille": "What's missing from the grid?",
+   "strongHintA": "Look at the empty square. In its row, they're all the same!",
+   "strongHintB": "Look at the empty square. In its column, they're all the same!",
+   "strongHintC": "Look at the row and the column of the empty square. The answer takes a little of both!",
+   "strongHintD": "Every row and every column has 3 different things. Find the one that's missing!",
+   "niveauSur3": "Level {n} / 3",
+   "formeEtiquette": "{fill} {shape}"
   },
   "voix": {
-   "regle-mj-14": "A square is missing from the magic grid! Find the hidden pattern by looking at the rows and columns. I look at the grid. There's a square with a question mark: that's the mystery square! I look for the rule. Look closely at the row and column of the empty square: a pattern repeats. I pick one at the bottom. Tap the pattern that completes the grid, out of 3 choices. The more stars I earn, the trickier it gets. First just one easy rule, then two rules at once: all the way to expert level! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-14": "A square is missing! Find what repeats. I look at the grid. One square has a question mark. I look. Look at the row and column of the empty square. I pick one at the bottom. Tap the right answer. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Mystery Squares"
  },
  "mj-15": {
   "titre": "The Odd One Out",
   "regle": {
-   "texte": "Look at the 5 buses, find the one that doesn't belong!",
+   "texte": "Look at the pictures!",
    "etapes": [
     {
-     "t": "I listen to the question 👂",
-     "d": "“Which one doesn't belong?” A hint shows up to help me know what to look at."
-    },
-    {
-     "t": "I compare the 5 buses 👀",
-     "d": "4 buses look alike (same color, same family…), only 1 is different: that's the odd one out!"
+     "t": "I look 👀",
+     "d": "Four look alike, one is different."
     },
     {
      "t": "I tap the odd one out 👆",
-     "d": "If I get it wrong, the bus shakes and I can try again with a hint — the answer is never just given away."
-    },
-    {
-     "t": "The more stars I earn, the trickier it gets 💪",
-     "d": "At first it's the color, then the wheels, then the line family… and even two clues at once!"
+     "d": "If it's not that one, I can try again."
     }
    ],
    "etoiles": ""
   },
   "ui": {
-   "quiNeVaPas": "Which one does not belong?",
+   "quiNeVaPas": "Which one doesn't belong?",
    "familleValouette": "Valouette",
    "familleNoctilien": "Night bus",
-   "familleMetro": "Subway",
-   "familleRer": "Express train",
+   "familleMetro": "Metro",
+   "familleRer": "RER",
    "familleStandard": "Regular bus",
-   "themeCiel": "the sky and the earth",
+   "themeCiel": "the sky",
    "themeFruits": "fruits",
    "themeFerme": "farm animals",
    "themeVehicules": "things that roll",
@@ -379,46 +422,52 @@ window.MJ_STRINGS = {
    "oddCarotte": "Carrot",
    "oddPapillon": "Butterfly",
    "oddFusee": "Rocket",
-   "hintF": "4 go with {theme}…",
+   "hintF": "4 of these go together: {theme}!",
    "hintOmbreCouleur": "Look closely at the shadow colors!",
    "hintOmbreForme": "Look closely at the shadow shape!",
    "hintRegimeCarnivore": "4 eat meat…",
    "hintRegimeHerbivore": "4 eat plants…",
    "hintRegimePiscivore": "4 eat fish…",
    "hintRegimeAutre": "4 eat the same thing…",
-   "hintEpoque": "4 are from the {v}…",
+   "hintEpoque": "4 dinos lived in the {v}…",
    "hintFamille": "4 are from the same dino family…",
    "hintCouleurs": "Look at the colors!",
    "hintPairImpair": "Even or odd?",
-   "hintFamilleBus": "4 buses belong to the {fam} family…",
+   "hintFamilleBus": "4 buses are from the {fam} family…",
    "hintRoues": "Look closely at the wheels!",
    "hintDoubleCritere": "Color AND number… two things to check!",
-   "niveauSur3": "Level {n} / 3"
+   "niveauSur3": "Level {n} / 3",
+   "chercheBien": "Look closely!",
+   "voix": {
+    "regarde-bien-les-couleurs": "Look closely at the colors!",
+    "regarde-bien-les-roues": "Look closely at the wheels!"
+   },
+   "hintFamilleBusStandard": "4 are plain buses…"
   },
   "voix": {
-   "regle-mj-15": "Look at the 5 buses, find the one that doesn't belong! I listen to the question. \"Which one doesn't belong?\" A hint shows up to help me know what to look at. I compare the 5 buses. 4 buses look alike (same color, same family…), only 1 is different: that's the odd one out! I tap the odd one out. If I get it wrong, the bus shakes and I can try again with a hint — the answer is never just given away. The more stars I earn, the trickier it gets. At first it's the color, then the wheels, then the line family… and even two clues at once! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-15": "Look at the pictures! I look. Four look alike, one is different. I tap the odd one out. If it's not that one, I can try again. Answer right on the first try for every question to win the champion star!",
+   "lequel-ne-va-pas": "Which one doesn't belong?",
+   "cherche-bien": "Look closely!",
+   "regarde-bien-les-couleurs": "Look closely at the colors!",
+   "regarde-bien-les-roues": "Look closely at the wheels!"
+  },
+  "libelleMur": "The Odd One Out"
  },
  "mj-18": {
   "titre": "Color Tubes",
   "regle": {
-   "texte": "Pour the colors so each tube ends up with just one color!",
+   "texte": "Tap a tube, then another one to pour!",
    "etapes": [
     {
-     "t": "I tap a tube to pick it 👆",
-     "d": "The tube lifts up a little — that's the one I'm about to pour."
+     "t": "I tap a tube, then another one 👆",
+     "d": "Matching colors go together."
     },
     {
-     "t": "I tap a 2nd tube to pour into it 🧪",
-     "d": "The color on top flows into the other tube, only if it's the same color (or the tube is empty)."
+     "t": "I put each color in its own tube 🎯",
+     "d": "The empty tubes help me sort."
     },
     {
-     "t": "I sort out all the colors 🎯",
-     "d": "Every tube must end with just one color, top to bottom. Empty tubes help with sorting!"
-    },
-    {
-     "t": "The more stars I earn, the more colors to sort 💪",
-     "d": "We start with 2 colors, then 4, up to 6 for the champions!"
+     "t": "When everything is sorted, I win a star ⭐"
     }
    ],
    "etoiles": ""
@@ -430,68 +479,65 @@ window.MJ_STRINGS = {
    "niveauLabel": "Level",
    "couleursLabel": "colors",
    "bravo": "Well done!",
-   "tuAsTrie": "You sorted all the colors! Look at the repainted buses:",
-   "leDinoSeColorie": "The dino is coloring with you!"
+   "tuAsTrie": "You sorted all the colors! Look, the buses are getting new colors!",
+   "leDinoSeColorie": "The dino is coloring with you!",
+   "paradeVoix": "Look, the buses are getting new colors!",
+   "pasDansCeluiLa": "Not in that one! Find the same color, or an empty tube."
   },
   "voix": {
-   "regle-mj-18": "Pour the colors so each tube ends up with just one color! I tap a tube to pick it. The tube lifts up a little — that's the one I'm about to pour. I tap a 2nd tube to pour into it. The color on top flows into the other tube, only if it's the same color (or the tube is empty). I sort out all the colors. Every tube must end with just one color, top to bottom. Empty tubes help with sorting! The more stars I earn, the more colors to sort. We start with 2 colors, then 4, up to 6 for the champions! Answer right on the first try for every question to win the champion star!"
+   "regle-mj-18": "Tap a tube, then another one to pour! I tap a tube, then another one. Matching colors go together. I put each color in its own tube. The empty tubes help me sort. When everything is sorted, I win a star!"
+  },
+  "libelleMur": "Color Tubes",
+  "mur": {
+   "libelleMur": "Color Tubes"
   }
  },
  "mj-19": {
   "titre": "Find the Bus!",
   "regle": {
-   "texte": "Listen to the instruction and tap the right target among all the moving ones!",
+   "texte": "Listen to what I ask, then tap the right moving target!",
    "etapes": [
     {
-     "t": "I listen for the target 👂",
-     "d": "A voice says “Find bus 162!” or a dino's name — and it's written up top, in yellow."
-    },
-    {
-     "t": "I look at everything moving 👀",
-     "d": "Buses… and sometimes dinos wander around the screen!"
+     "t": "I listen 👂",
+     "d": "A voice says what to find: a bus or a dino."
     },
     {
      "t": "I tap the right target 👆",
-     "d": "If I get it wrong, no big deal: I try again, there's no penalty."
-    },
-    {
-     "t": "The more stars I earn, the more it moves 💪",
-     "d": "At first, just a few slow targets. Then more and more, and faster!"
+     "d": "If I get it wrong, I can try again."
     }
    ],
    "etoiles": ""
   },
   "ui": {
    "trouveLeDino": "Find the {n}!",
-   "trouveLeAmorce": "Find the…",
-   "questDino": "Find the <b>{n}</b>!",
+   "trouveLeAmorce": "Find the dino…",
+   "questDino": "Find the dino <b>{n}</b>!",
    "questBus": "Find bus <b>{n}</b>!",
-   "trouveLeBusN": "Find bus {n}"
+   "trouveLeBusN": "Find bus {n}",
+   "trouveBus": "Find bus {n}!",
+   "trouveNoctilien": "Find the Noctilien {n}!",
+   "trouveValouette": "Find Valouette {n}!",
+   "trouveTram": "Find tram {n}!",
+   "trouveMetro": "Find metro {n}!",
+   "trouveRer": "Find RER {n}!"
   },
   "voix": {
-   "regle-mj-19": "Listen to the instruction and tap the right target among all the moving ones! I listen for the target. A voice says \"Find bus 162!\" or a dino's name — and it's written up top, in yellow. I look at everything moving. Buses… and sometimes dinos wander around the screen! I tap the right target. If I get it wrong, no big deal: I try again, there's no penalty. The more stars I earn, the more it moves. At first, just a few slow targets. Then more and more, and faster! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-19": "Listen to what I ask, then tap the right moving target! I listen. A voice says what to find: a bus or a dino. I tap the right target. If I get it wrong, I can try again. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Find it!"
  },
  "mj-20": {
-  "titre": "Count in 8 Languages",
+  "titre": "Count around the world",
   "regle": {
-   "texte": "Learn to count to 20 in lots of different languages!",
+   "texte": "Listen to the numbers, then tap the right one! With stars, you can count in other languages too.",
    "etapes": [
     {
-     "t": "I pick “Learn” to listen 👂",
-     "d": "I pick a language (flag) and tap a number: a voice says it in that language!"
+     "t": "I tap “Learn” 👂",
+     "d": "I tap a number to hear it."
     },
     {
-     "t": "I pick “Quiz” to play 🎮",
-     "d": "A voice says a number in an unlocked language. I tap the right number among the choices."
-    },
-    {
-     "t": "I get 3 right answers in a row to unlock more 🔓",
-     "d": "Every language starts small (1 to 3), then I move up to 1-20 if I keep it up."
-    },
-    {
-     "t": "I check “Progress” to see where I stand 📊",
-     "d": "Each language has its own dots: the more I fill in, the more numbers and languages I know!"
+     "t": "I tap “Quiz” 🎮",
+     "d": "I listen, then I tap the right number."
     }
    ],
    "etoiles": ""
@@ -501,14 +547,14 @@ window.MJ_STRINGS = {
     "fr": "French",
     "en": "English",
     "es": "Spanish",
-    "pt-br": "Brazilian",
+    "pt-br": "Portuguese",
     "de": "German",
     "ru": "Russian",
     "zh": "Chinese",
     "ja": "Japanese"
    },
    "confirmNumero": "{n}!",
-   "cEtait": "It was {n}",
+   "cEtait": "It’s {n}!",
    "nouveauNiveauDebloque": "New level unlocked: {lang} numbers {tier}!",
    "modeLearn": "Learn",
    "modeQuiz": "Quiz",
@@ -516,38 +562,39 @@ window.MJ_STRINGS = {
    "toutEcouter": "Listen to all ({a} to {b})",
    "stop": "Stop",
    "reecouter": "Listen again",
-   "palierBadgeSuite": "tier {tier} · numbers {label} · {consec}/{seuil} to next level",
-   "palierBadgeMax": "tier {tier} · numbers {label}",
+   "palierBadgeSuite": "numbers {label} · {consec}/{seuil} to keep going",
+   "palierBadgeMax": "numbers {label}",
    "progTitle": "Your progress by language",
    "verrouille": "Locked",
-   "palierSub": "Tier {tier}/4 · numbers {label}",
-   "palierNext": "{consec}/{seuil} to unlock tier {next}",
-   "maitrise": "Mastered!"
+   "palierSub": "Numbers {label}",
+   "palierNext": "{consec}/{seuil} to keep going",
+   "maitrise": "Mastered!",
+   "consigneQuiz": "Listen, then tap the right number!",
+   "consigneLearn": "Tap a number to hear it!",
+   "niveauDebloque": "Great! You can count to {max} in {lang}!",
+   "unlockVoix": "Great! You can count even higher!"
   },
   "voix": {
-   "regle-mj-20": "Learn to count to 20 in lots of different languages! I pick \"Learn\" to listen. I pick a language (flag) and tap a number: a voice says it in that language! I pick \"Quiz\" to play. A voice says a number in an unlocked language. I tap the right number among the choices. I get 3 right answers in a row to unlock more. Every language starts small (1 to 3), then I move up to 1-20 if I keep it up. I check \"Progress\" to see where I stand. Each language has its own dots: the more I fill in, the more numbers and languages I know! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-20": "Listen to the numbers, then tap the right one! With stars, you can count in other languages too. I tap “Learn”. I tap a number to hear it. I tap “Quiz”. I listen, then I tap the right number. Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "Count with the world"
  },
  "mj-21": {
   "titre": "Paint the Buses!",
   "regle": {
-   "texte": "Mix the colors to paint the right bus!",
+   "texte": "Look at the color circle, then make it!",
    "etapes": [
     {
-     "t": "I look at the color I need to make 👀",
-     "d": "Next to the plain white bus, there's a colored circle: that's the color I need to make!"
+     "t": "I pour pots into the tube 🧪",
+     "d": "Just one color? I win!"
     },
     {
-     "t": "I pour the pots into the tube 🧪",
-     "d": "Red, Yellow, Blue, White: I tap the pots to pour them into the tube. Just one color? That's an instant win!"
+     "t": "I tap Mix 🔀",
+     "d": "If it turns brown, I wash the tube."
     },
     {
-     "t": "I tap Mix to blend them 🔄",
-     "d": "If I poured several colors, I tap “Mix!” to blend them. If it turns brown, no worries, I rinse the tube and start over!"
-    },
-    {
-     "t": "The tube pours the color onto the bus 🚌",
-     "d": "If it's the right color, the tube tips over and paints the bus! A hint 💡 helps if I'm stuck."
+     "t": "The tube paints the bus 🚌",
+     "d": "A hint 💡 helps if I need it."
     }
    ],
    "etoiles": ""
@@ -564,7 +611,7 @@ window.MJ_STRINGS = {
    "laver": "Wash!",
    "voilaLeSecret": "Here’s the secret!",
    "ok": "OK!",
-   "brunTexte": "Ewww!<br>That’s brown!<br>Wash the tube!",
+   "brunTexte": "Whoops!<br>That made brown!<br>Let’s wash the tube!",
    "pleinVideMoi": "Full! Empty me 🧽",
    "bus": "Bus",
    "couleur": {
@@ -577,36 +624,46 @@ window.MJ_STRINGS = {
     "vertClair": "light green",
     "bleuCiel": "sky blue",
     "orange": "orange",
-    "or": "gold",
-    "rosePale": "pale pink",
+    "or": "golden",
+    "rosePale": "light pink",
     "lavande": "lavender",
-    "brun": "brown"
-   }
+    "brun": "brown",
+    "blanc": "white"
+   },
+   "mixer": "Mix!",
+   "videTube": "empty",
+   "marron": "brown",
+   "nbPot": "{n} pot",
+   "nbPots": "{n} pots",
+   "coucheOk": "✓ {c}!",
+   "brunVoix": "Oops, that made brown! Let's wash the tube!",
+   "consigneVoix": "Make this color to paint the bus!"
   },
   "voix": {
-   "regle-mj-21": "Mix the colors to paint the right bus! I look at the color I need to make. Next to the plain white bus, there's a colored circle: that's the color I need to make! I pour the pots into the tube. Red, Yellow, Blue, White: I tap the pots to pour them into the tube. Just one color? That's an instant win! I tap Mix to blend them. If I poured several colors, I tap \"Mix!\" to blend them. If it turns brown, no worries, I rinse the tube and start over! The tube pours the color onto the bus. If it's the right color, the tube tips over and paints the bus! A hint helps if I'm stuck. Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-21": "Look at the color circle, then make it! I pour pots into the tube. Just one color? I win! I tap Mix. If it turns brown, I wash the tube. The tube paints the bus. A hint helps if I need it. Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "The paint studio"
  },
  "mj-22": {
   "titre": "Find the Country!",
   "regle": {
-   "texte": "Listen to the country's name, find it on the map!",
+   "texte": "Listen to the country and tap it on the map!",
    "etapes": [
     {
-     "t": "I listen to the flag and the name 👂",
-     "d": "A voice says “Find France!” and the flag shows up top. I can hear it again if I didn't catch it."
+     "t": "I listen 👂",
+     "d": "A voice says “Find France!” I tap the sentence to hear it again."
     },
     {
-     "t": "I look at the map and tap a country 👆",
-     "d": "The country I touch lights up orange. If it's not the right one, I can touch another one."
+     "t": "I tap a country 👆",
+     "d": "It lights up orange. I can pick another one."
     },
     {
-     "t": "I tap “That's it!” to confirm ✓",
-     "d": "Right answer: the flag celebrates! Not yet: a voice says “Keep looking” and I try again, without ever losing."
+     "t": "I tap “That's it!” ✓",
+     "d": "Right answer: the flag celebrates! If not, I keep looking, and I never lose."
     },
     {
      "t": "The more stars I earn, the more countries 💪",
-     "d": "Easy: 5 countries. Then 15, then 25! The tiniest countries aren't in the game, too hard to tap."
+     "d": "First 5 countries, then 15, then 25!"
     }
    ],
    "etoiles": ""
@@ -633,7 +690,7 @@ window.MJ_STRINGS = {
     "hr": "Croatia",
     "rs": "Serbia",
     "sk": "Slovakia",
-    "cz": "the Czech Republic",
+    "cz": "Czechia",
     "hu": "Hungary",
     "bg": "Bulgaria",
     "ua": "Ukraine",
@@ -646,11 +703,20 @@ window.MJ_STRINGS = {
    },
    "trouveLePays": "Find {pays}!",
    "bravoCestLePays": "Well done! It’s {pays}!",
-   "nonChercheBien": "Not quite. Look carefully.",
-   "suivant": "Next →"
+   "nonChercheBien": "Look again!",
+   "suivant": "Next →",
+   "confirmer": "✓ That’s it!",
+   "chargement": "Loading…",
+   "erreurCarte": "Map error…"
   },
   "voix": {
-   "regle-mj-22": "Listen to the country's name, find it on the map! I listen to the flag and the name. A voice says \"Find France!\" and the flag shows up top. I can hear it again if I didn't catch it. I look at the map and tap a country. The country I touch lights up orange. If it's not the right one, I can touch another one. I tap \"That's it!\" to confirm. Right answer: the flag celebrates! Not yet: a voice says \"Keep looking\" and I try again, without ever losing. The more stars I earn, the more countries. Easy: 5 countries. Then 15, then 25! The tiniest countries aren't in the game, too hard to tap. Answer right on the first try for every question to win the champion star!"
+   "regle-mj-22": "Listen to the country and tap it on the map! I listen. A voice says \"Find France!\" I tap the sentence to hear it again. I tap a country. It lights up orange. I can pick another one. I tap \"That's it!\". Right answer: the flag celebrates! If not, I keep looking, and I never lose. The more stars I earn, the more countries. First 5 countries, then 15, then 25! Answer right on the first try for every question to win the champion star!",
+   "cherche-bien": "Look again!"
+  },
+  "libelleMur": "Where is the country?",
+  "mur": {
+   "libelleMur": "Where is the country?",
+   "desc": "Find the countries of Europe on the map!"
   }
  },
  "mj-24": {
@@ -659,16 +725,16 @@ window.MJ_STRINGS = {
    "texte": "Listen to the name, find the right dino!",
    "etapes": [
     {
-     "t": "I listen to the dino's name 👂",
+     "t": "I listen to the dino’s name 👂",
      "d": "A voice says the name: “Find the Triceratops!” I tap the instruction to hear it again."
     },
     {
      "t": "I look at the shadows 👀",
-     "d": "Each card shows a dino's shadow. Only one is the right one!"
+     "d": "Each card shows a dino’s shadow. Only one is the right one!"
     },
     {
      "t": "I tap the right shadow 👆",
-     "d": "If I get it wrong, I hear a hint and I can try again."
+     "d": "If I get it wrong, a voice cheers me on and I can try again."
     },
     {
      "t": "The more stars I earn, the trickier it gets 💪",
@@ -690,8 +756,9 @@ window.MJ_STRINGS = {
    ]
   },
   "voix": {
-   "regle-mj-24": "Listen to the name, find the right dino! I listen to the dino's name. A voice says the name: \"Find the Triceratops!\" I tap the instruction to hear it again. I look at the shadows. Each card shows a dino's shadow. Only one is the right one! I tap the right shadow. If I get it wrong, I hear a hint and I can try again. The more stars I earn, the trickier it gets. More shadows to compare… and sometimes two cousins from the same family! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-24": "Listen to the name, find the right dino! I listen to the dino’s name. A voice says the name: “Find the Triceratops!” I tap the instruction to hear it again. I look at the shadows. Each card shows a dino’s shadow. Only one is the right one! I tap the right shadow. If I get it wrong, a voice cheers me on and I can try again. The more stars I earn, the trickier it gets. More shadows to compare… and sometimes two cousins from the same family! Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "Dino hide-and-seek"
  },
  "mj-28": {
   "titre": "The Dino's Flashlight",
@@ -703,12 +770,12 @@ window.MJ_STRINGS = {
      "d": "A light follows my finger and lights up a hidden shadow."
     },
     {
-     "t": "I look closely at the shadow's shape 👀",
+     "t": "I look closely at the shadow’s shape 👀",
      "d": "Every dino has a different silhouette: horns, spiky back, long neck…"
     },
     {
      "t": "I tap the right scientific name 👆",
-     "d": "If I get it wrong, the right name lights up green, and the dino appears in color with a fun fact!"
+     "d": "If I get it wrong, I can try again. After three tries, the right name lights up and the dino appears in color."
     },
     {
      "t": "The more stars I earn, the more the names look alike 💪",
@@ -721,10 +788,16 @@ window.MJ_STRINGS = {
    "consigne": "Which dino is hiding in the dark?",
    "essaieEncore": "Try again!",
    "bravo": "Well done!",
-   "bravoNom": "Well done! It’s the {nom}!"
+   "bravoNom": "Well done! It’s the {nom}!",
+   "indiceDoigt": "Move your finger in the dark…",
+   "indiceVoix": "Move your finger in the dark!"
   },
   "voix": {
-   "regle-mj-28": "Search for the dino hiding in the dark with your flashlight! I move my finger in the dark. A light follows my finger and lights up a hidden shadow. I look closely at the shadow's shape. Every dino has a different silhouette: horns, spiky back, long neck… I tap the right scientific name. If I get it wrong, the right name lights up green, and the dino appears in color with a fun fact! The more stars I earn, the more the names look alike. At first the dinos are very different. With stars: cousins from the same family! Answer right on the first try for every question to win the champion star!"
+   "regle-mj-28": "Search for the dino hiding in the dark with your flashlight! I move my finger in the dark. A light follows my finger and lights up a hidden shadow. I look closely at the shadow’s shape. Every dino has a different silhouette: horns, spiky back, long neck… I tap the right scientific name. If I get it wrong, I can try again. After three tries, the right name lights up and the dino appears in color. The more stars I earn, the more the names look alike. At first the dinos are very different. With stars: cousins from the same family! Get every question right on the first try to win the champion star!"
+  },
+  "libelleMur": "The Dino's Flashlight",
+  "mur": {
+   "libelleMur": "The Dino's Flashlight"
   }
  },
  "mj-30": {
@@ -773,12 +846,20 @@ window.MJ_STRINGS = {
     "reperEnfant": "3 ft (you)",
     "tonnes": "tons",
     "kilos": "pounds",
-    "metres": "feet"
+    "metres": "feet",
+    "metresUn": "foot",
+    "tonnesUn": "ton",
+    "kilosUn": "pound"
    },
    "annonceMesure": "The {nom}: {val}!"
   },
   "voix": {
    "regle-mj-30": "Sort the mystery dinos from the smallest to the BIGGEST! I look at the shadows. Mystery dinos! There's a small one, a medium one… and a giant. I drag each shadow into a slot. The smallest on the left, the BIGGEST on the right. I can swap two slots if I change my mind. I tap \"Done!\". The dinos step out of the shadows: we discover their REAL size in feet, next to a kid just like you! The more stars I earn, the tougher it gets. More dinos to sort… and sometimes I have to sort them by WEIGHT! Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Smallest to biggest",
+  "mur": {
+   "libelleMur": "Smallest to biggest",
+   "desc": "From smallest to biggest, in real feet!"
   }
  },
  "mj-31": {
@@ -816,51 +897,65 @@ window.MJ_STRINGS = {
     "permien": "280 million years ago",
     "trias": "230 million years ago",
     "jurassique": "150 million years ago",
-    "cretace": "66 to 100 million years ago",
-    "cenozoique": "after 66 million years ago"
+    "cretace": "100 to 66 million years ago",
+    "cenozoique": "less than 66 million years ago"
+   },
+   "epoque": {
+    "permien": "The Permian! That was 280 million years ago.",
+    "trias": "The Triassic! That was 230 million years ago.",
+    "jurassique": "The Jurassic! That was 150 million years ago.",
+    "cretace": "The Cretaceous! That was 100 to 66 million years ago.",
+    "cenozoique": "The Cenozoic! That was less than 66 million years ago."
    }
   },
   "voix": {
    "regle-mj-31": "Put the dino in the right time period! I listen to the dino's name. A voice announces a mystery dino, with its shadow. I tap the instruction to hear it again. I look at the colored bands. Each band is a time period: Triassic, Jurassic, Cretaceous… One of them is right for the dino! I tap the right band. The dino lands in it! If I get it wrong, a voice helps me and I can try again. The more stars I earn, the tougher it gets. New bands show up, and sometimes two cousins lived in very different time periods! Answer right on the first try for every question to win the champion star!"
-  }
+  },
+  "libelleMur": "The time machine",
+  "desc": "Triassic, Jurassic, Cretaceous… which time is it?",
+  "mur": {
+   "libelleMur": "The time machine",
+   "desc": "Triassic, Jurassic, Cretaceous… which time is it?"
+  },
+  "_note": "htitreLong devenu inutile (titre unique The Time Journey)"
  },
  "mj-32": {
   "titre": "The Coloring Studio",
   "regle": {
-   "texte": "Color your dino however you like, there's no wrong way!",
+   "texte": "Color your dino however you like, there is no wrong way!",
    "etapes": [
     {
-     "t": "I pick a dino to color 🦕",
-     "d": "I tap the dino I like best from the list."
+     "t": "I pick a dino 🦕",
+     "d": "I tap the one I like."
     },
     {
-     "t": "I pick a color and tap the drawing 🎨",
-     "d": "The color fills the whole area I touch. I can switch colors as many times as I want!"
+     "t": "I pick a color 🎨",
+     "d": "I tap the drawing to color it."
     },
     {
-     "t": "I check the model if I need to 🔍",
-     "d": "The “Model” button shows the dino in color for 2 seconds, to help me if I want."
+     "t": "I add a background or a sticker 🏞️",
+     "d": "“Undo” erases my last move."
     },
     {
-     "t": "I tap “Done!” to save my drawing 🖼️",
-     "d": "My artwork goes into “My Gallery”: I can look at it, pick it back up, or delete it. No stars, no mistakes: I do it my way!"
+     "t": "I tap “Done!” 🖼️",
+     "d": "My drawing goes into “My gallery”. I can look at it, keep coloring it, or erase it."
     }
    ],
    "etoiles": ""
   },
   "ui": {
    "maGalerie": "My gallery",
-   "choisisUneFamille": "Choose a dino family!",
+   "choisisUneFamille": "Pick a dino family!",
    "lesFamilles": "Families",
    "lesPlantes": "Plants",
-   "choisisUnDino": "Choose a dino to color!",
+   "choisisUnDino": "Pick a dino to color!",
    "autreDino": "Another dino",
    "modele": "Model",
    "fini": "Done!",
    "colorierAutre": "Color another dino!",
-   "galerieVide": "No drawing yet... Color your first dino!",
-   "reprendreEnCopie": "Continue as a copy",
-   "supprimerCeDessin": "Delete this drawing?",
+   "galerieVide": "No drawing yet… Color your first dino!",
+   "reprendreEnCopie": "Color it again",
+   "supprimerCeDessin": "Erase this drawing?",
    "non": "No",
    "oui": "Yes",
    "magnifiqueNom": "Beautiful! Your {nom} looks amazing!",
@@ -870,7 +965,7 @@ window.MJ_STRINGS = {
     "titreMenu": "Choose a background",
     "fermer": "Close",
     "aucun": "None",
-    "confirmerChangement": "Changing the background erases the colors already added. Continue?",
+    "confirmerChangement": "If I change the background, my colors will go away. Change it?",
     "desert": "Desert",
     "foret": "Forest",
     "montagne": "Mountain",
@@ -883,10 +978,40 @@ window.MJ_STRINGS = {
     "bouton": "Stickers",
     "titreMenu": "Choose a sticker!"
    },
-   "annuler": "Undo"
+   "annuler": "Undo",
+   "magnifiqueDessin": "Beautiful! You made a great drawing!"
   },
   "voix": {
-   "regle-mj-32": "Color your dino however you like, there's no wrong way! I pick a dino to color. I tap the dino I like best from the list. I pick a color and tap the drawing. The color fills the whole area I touch. I can switch colors as many times as I want! I check the model if I need to. The \"Model\" button shows the dino in color for 2 seconds, to help me if I want. I tap \"Done!\" to save my drawing. My artwork goes into \"My Gallery\": I can look at it, pick it back up, or delete it. No stars, no mistakes: I do it my way! Answer right on the first try for every question to win the champion star!"
+   "regle-mj-32": "Color your dino however you like, there is no wrong way!. I pick a dino . I tap the one I like.. I pick a color . I tap the drawing to color it.. I add a background or a sticker . “Undo” erases my last move.. I tap “Done!” . My drawing goes into “My gallery”. I can look at it, keep coloring it, or erase it.",
+   "choisis-une-famille-de-dinos": "Pick a dino family!",
+   "choisis-un-dino-a-colorier": "Pick a dino to color!",
+   "effacer-ce-dessin": "Erase this drawing?",
+   "changer-decor-efface": "If I change the background, my colors will go away. Change it?",
+   "magnifique-ton-dessin-est-superbe": "Beautiful! You made a great drawing!",
+   "famille-trex": "The two-legged hunters!",
+   "famille-cou-long": "The long-necked giants!",
+   "famille-arme": "The spiky armor-backs!",
+   "famille-cornu": "The horned frill-faces!",
+   "famille-bec": "The duck-bills!",
+   "famille-raptor": "The claw hunters!",
+   "famille-pterosaures": "The flying reptiles!",
+   "famille-enaliosaures": "The giant sea reptiles!",
+   "famille-volant": "The cousin from before the dinos!",
+   "famille-mammiferes": "The furry beasts after the dinos!",
+   "famille-oiseaux": "The giant birds that couldn’t fly!",
+   "famille-plantes": "Plants!",
+   "plante-araucaria": "Monkey puzzle tree",
+   "plante-cycas": "Cycad",
+   "plante-fougere-arborescente": "Tree fern",
+   "plante-ginkgo": "Ginkgo",
+   "plante-palmier": "Palm tree",
+   "plante-prele-geante": "Giant horsetail"
+  },
+  "libelleMur": "The Coloring Studio",
+  "desc": "Color your dinos and keep your drawings!",
+  "mur": {
+   "libelleMur": "The coloring studio",
+   "desc": "Color your dinos and keep your drawings!"
   }
  },
  "mj-34": {
@@ -896,51 +1021,58 @@ window.MJ_STRINGS = {
    "etapes": [
     {
      "t": "I spot the yellow bus 🟡",
-     "d": "It blinks at the start of the level. It needs to get out through the “EXIT” door on the right."
+     "d": "It blinks. It has to drive out the door, on the right."
     },
     {
      "t": "I slide the other buses 👆",
-     "d": "Each bus only moves one way (flat or upright). I push them to clear the path."
+     "d": "I make room for the yellow bus."
     },
     {
-     "t": "If a bus can't move, it bounces back gently ↩️",
-     "d": "No worries: I try the other direction, nothing ever counts against me."
+     "t": "If a bus will not move, it bounces back ↩️",
+     "d": "No worries: I try another way."
     },
     {
-     "t": "The yellow bus gets out, then all the others follow 🎉",
-     "d": "More levels: the grid grows (4×4 then 5×5) and there are more buses to move. 3 levels won = one star!"
+     "t": "The yellow bus drives out: I win! 🎉",
+     "d": "3 levels won, one star!"
     }
    ],
    "etoiles": ""
   },
   "ui": {
-   "libereLeBusJaune": "Free the yellow bus!",
+   "libereLeBusJaune": "Get the yellow bus out!",
    "sortie": "EXIT"
   },
   "voix": {
-   "regle-mj-34": "Slide the buses to free the yellow bus! I spot the yellow bus. It blinks at the start of the level. It needs to get out through the \"EXIT\" door on the right. I slide the other buses. Each bus only moves one way (flat or upright). I push them to clear the path. If a bus can't move, it bounces back gently. No worries: I try the other direction, nothing ever counts against me. The yellow bus gets out, then all the others follow. More levels: the grid grows (4x4 then 5x5) and there are more buses to move. 3 levels won equals one star! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-34": "Slide the buses to free the yellow bus!. I spot the yellow bus . It blinks. It has to drive out the door, on the right.. I slide the other buses . I make room for the yellow bus.. If a bus will not move, it bounces back . No worries: I try another way.. The yellow bus drives out: I win! . 3 levels won, one star!",
+   "libere-le-bus-jaune": "Get the yellow bus out!"
+  },
+  "libelleMur": "The Blocked Depot",
+  "mur": {
+   "libelleMur": "The Blocked Depot",
+   "desc": "Slide the buses to free yours!"
+  },
+  "_note": "Titre EN inchangé : garder « The Blocked Depot » (pack existant). Pas de « The Bus Jam ». Titres FR en attente de décision Papa Yann."
  },
  "mj-35": {
   "titre": "The Seed Game",
   "regle": {
-   "texte": "Find the hole that fills the nest EXACTLY RIGHT!",
+   "texte": "Find the hole that fills the nest just right!",
    "etapes": [
     {
      "t": "I look at the eggs in the holes 👀",
-     "d": "Each hole has dino eggs in it. I can count on my fingers if I want!"
+     "d": "Each hole has dino eggs. I can count on my fingers if I want!"
     },
     {
      "t": "I look for THE right hole 🤔",
-     "d": "Only one hole has JUST enough eggs to land exactly in the nest, not before, not after."
+     "d": "Only one hole has just enough eggs to land exactly in the nest."
     },
     {
      "t": "I tap the hole, the eggs hop 👉🥚",
-     "d": "They hop one by one toward the nest. If the last one lands exactly inside: “EXACT!” ✨"
+     "d": "They hop one by one toward the nest. If the last one lands inside: “JUST RIGHT!” ✨"
     },
     {
      "t": "I get it wrong? No big deal, I recount 💡",
-     "d": "Nothing is lost, the board resets and I try again. 3 exact hits = the round is won!"
+     "d": "Nothing is lost: the eggs go back and I try again. When I get 3 just right, I win!"
     }
    ],
    "etoiles": ""
@@ -950,12 +1082,18 @@ window.MJ_STRINGS = {
    "niveau1": "Level 1",
    "niveau2": "Level 2",
    "niveau3GrosTas": "Level 3 — big pile!",
-   "trouveLeTrouPile": "Find the hole that fills the nest EXACTLY!",
+   "trouveLeTrouPile": "Find the hole that fills the nest!",
    "presqueCompteBien": "Almost! Count carefully, try again.",
-   "pileExcl": "EXACT! ✨"
+   "pileExcl": "JUST RIGHT! ✨",
+   "compteEncore": "Count again!"
   },
   "voix": {
-   "regle-mj-35": "Find the hole that fills the nest EXACTLY RIGHT! I look at the eggs in the holes. Each hole has dino eggs in it. I can count on my fingers if I want! I look for THE right hole. Only one hole has JUST enough eggs to land exactly in the nest, not before, not after. I tap the hole, the eggs hop. They hop one by one toward the nest. If the last one lands exactly inside: \"EXACT!\". I get it wrong? No big deal, I recount. Nothing is lost, the board resets and I try again. 3 exact hits equals the round is won! Answer right on the first try for every question to win the champion star!"
+   "regle-mj-35": "Find the hole that fills the nest just right! I look at the eggs in the holes. Each hole has dino eggs. I can count on my fingers if I want! I look for THE right hole. Only one hole has just enough eggs to land exactly in the nest. I tap the hole, the eggs hop. They hop one by one toward the nest. If the last one lands inside: \"JUST RIGHT!\" I get it wrong? No big deal, I recount. Nothing is lost: the eggs go back and I try again. When I get 3 just right, I win!"
+  },
+  "libelleMur": "The Seed Game",
+  "desc": "Sow the seeds: the last one must land right in the barn!",
+  "mur": {
+   "desc": "Sow the seeds: the last one must land right in the barn!"
   }
  },
  "mj-39": {
@@ -965,51 +1103,53 @@ window.MJ_STRINGS = {
    "etapes": [
     {
      "t": "I look at the 3 blocks at the bottom 🟥🟨🟦",
-     "d": "Each block has its own shape: small square, long bar, L-shape…"
+     "d": "Each block has its own shape."
     },
     {
-     "t": "I drag a block onto the grid with my finger 👆",
-     "d": "A green square shows I can place it there, a red square means it won't fit."
+     "t": "I slide a block onto the grid 👆",
+     "d": "Green: I can put it there. Red: it won't fit."
     },
     {
      "t": "I let go to place the block 🧩",
-     "d": "If I fill a WHOLE row or column, it bursts into sparkles ✨ and I get more room!"
+     "d": "A full line bursts into sparkles ✨ and makes room!"
     },
     {
-     "t": "The more lines I clear, the more stars I earn ⭐",
-     "d": "New blocks show up every time. 5 lines = ★, 12 = ★★, 25 = ★★★!"
+     "t": "The more lines I clear, the more stars I get ⭐",
+     "d": "With 5 lines, one star. With 12, two. With 25, three!"
     }
    ],
    "etoiles": ""
   },
   "ui": {
    "ligne": "line",
-   "lignes": "lines"
+   "lignes": "lines",
+   "consigne": "Slide a block onto the grid!"
   },
   "voix": {
-   "regle-mj-39": "Place the blocks to fill whole lines! I look at the 3 blocks at the bottom. Each block has its own shape: small square, long bar, L-shape… I drag a block onto the grid with my finger. A green square shows I can place it there, a red square means it won't fit. I let go to place the block. If I fill a WHOLE row or column, it bursts into sparkles and I get more room! The more lines I clear, the more stars I earn. New blocks show up every time. 5 lines equals one star, 12 equals two stars, 25 equals three stars! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-39": "Place the blocks to fill whole lines! I look at the 3 blocks at the bottom. Each block has its own shape. I slide a block onto the grid. Green: I can put it there. Red: it won't fit. I let go to place the block. A full line bursts into sparkles and makes room! The more lines I clear, the more stars I get. With 5 lines, one star. With 12, two. With 25, three!"
+  },
+  "libelleMur": "Magic Blocks"
  },
  "mj-46": {
-  "titre": "Surprise Eggs",
+  "titre": "Count the Eggs",
   "regle": {
-   "texte": "Count the eggs in the nest, then touch the right number!",
+   "texte": "Count the eggs, then touch the right number!",
    "etapes": [
     {
-     "t": "I answer right away if I know it! 🔢",
-     "d": "I count the eggs in my head and touch the right number."
+     "t": "I answer if I know it 🔢",
+     "d": "I touch the right number."
     },
     {
-     "t": "Or I tap the eggs to count 👆",
-     "d": "A yellow dot lands on each one: 1, 2, 3… and the egg cracks!"
+     "t": "Or I tap the eggs 👆",
+     "d": "A dot lands on each egg: 1, 2, 3… and the egg cracks!"
     },
     {
      "t": "The last number is the total 🗣️",
-     "d": "The number on the last egg is how many eggs there are in all!"
+     "d": "That's how many eggs there are in all!"
     },
     {
-     "t": "When it's right… the eggs dance 🥚",
-     "d": "They wiggle and crack! And at the end I earn an egg for my nest — it will hatch on the home screen."
+     "t": "When it's right, the eggs dance 🥚",
+     "d": "At the end, I win an egg for my nest."
     }
    ],
    "etoiles": ""
@@ -1018,43 +1158,50 @@ window.MJ_STRINGS = {
    "combienDoeufs": "How many eggs?",
    "oeufSing": "egg",
    "oeufPlur": "eggs",
-   "recomptonsEnsemble": "Let's count together, one by one!"
+   "recomptonsEnsemble": "Let's count together, one by one!",
+   "compteEncore": "Count again!"
   },
   "voix": {
-   "regle-mj-46": "Count the eggs in the nest, then touch the right number! I answer right away if I know it! I count the eggs in my head and touch the right number. Or I tap the eggs to count. A yellow dot lands on each one: 1, 2, 3… and the egg cracks! The last number is the total. The number on the last egg is how many eggs there are in all! When it's right… the eggs dance. They wiggle and crack! And at the end I earn an egg for my nest — it will hatch on the home screen. Answer right on the first try for every question to win the champion star!"
+   "regle-mj-46": "Count the eggs, then touch the right number! I answer if I know it. I touch the right number. Or I tap the eggs. A dot lands on each egg: 1, 2, 3… and the egg cracks! The last number is the total. That's how many eggs there are in all! When it's right, the eggs dance. At the end, I win an egg for my nest."
+  },
+  "libelleMur": "Count the Eggs",
+  "desc": "Count the eggs in the nest!",
+  "mur": {
+   "desc": "Count the eggs in the nest!"
   }
  },
  "mj-47": {
   "titre": "The Constellations",
   "regle": {
-   "texte": "Two dino constellations shine in the night sky. How many dinos in all? Take a quick look!",
+   "texte": "Two groups of dinos shine in the night sky. How many dinos in all?",
    "etapes": [
     {
-     "t": "I look at the sky domino 👀",
-     "d": "Two glowing panels: in each one, dinos arranged like the dots on a die."
+     "t": "I look at the two groups 👀",
+     "d": "Like the dots on a die."
     },
     {
-     "t": "I tap the TOTAL 👆",
-     "d": "The dinos from both panels together, how many is that? If I get it wrong, I try again, no big deal!"
+     "t": "I touch the total 👆",
+     "d": "If I get it wrong, I try again!"
     },
     {
-     "t": "I look at the math ✨",
-     "d": "After each answer, both panels light up: “3 and 4 makes 7!”"
+     "t": "I look at the sum ✨",
+     "d": "“3 and 4 make 7!”"
     },
     {
      "t": "The more stars I earn, the bigger it gets 💪",
-     "d": "First small groups, then constellations up to 12!"
+     "d": "Up to 12 dinos!"
     }
    ],
    "etoiles": ""
   },
   "ui": {
-   "combienEnTout": "How many in total?",
+   "combienEnTout": "How many altogether?",
    "etCaFait": "{a} and {b} make {total}!"
   },
   "voix": {
-   "regle-mj-47": "Two dino constellations shine in the night sky. How many dinos in all? Take a quick look! I look at the sky domino. Two glowing panels: in each one, dinos arranged like the dots on a die. I tap the TOTAL. The dinos from both panels together, how many is that? If I get it wrong, I try again, no big deal! I look at the math. After each answer, both panels light up: \"3 and 4 makes 7!\". The more stars I earn, the bigger it gets. First small groups, then constellations up to 12! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-47": "Two groups of dinos shine in the night sky. How many dinos in all? I look at the two groups. Like the dots on a die. I touch the total. If I get it wrong, I try again! I look at the sum. \"3 and 4 make 7!\" The more stars I earn, the bigger it gets. Up to 12 dinos!"
+  },
+  "libelleMur": "The Constellations"
  },
  "mj-48": {
   "titre": "Everybody On Board",
@@ -1062,20 +1209,20 @@ window.MJ_STRINGS = {
    "texte": "Passengers get on and off the bus. Count carefully!",
    "etapes": [
     {
-     "t": "I look at the bus seats 🪑",
-     "d": "The bus has 2 rows of 5 seats, like a domino. A full row is 5 at once!"
+     "t": "I look at the seats 🪑",
+     "d": "Two rows of 5 seats."
     },
     {
      "t": "Passengers get on or off 🚏",
-     "d": "At the stop, dinos wait in line. Some get on, others get off."
+     "d": "They wait at the stop, in line."
     },
     {
-     "t": "I tap the right number 🔢",
-     "d": "How many on the bus? How many empty seats? If I get it wrong, we recount together."
+     "t": "I touch the right number 🔢",
+     "d": "If I get it wrong, we count again together."
     },
     {
      "t": "The line has an order 🥇",
-     "d": "The first in line is right next to the stop! Sometimes I'm asked to touch the 2nd or 3rd."
+     "d": "Sometimes I touch the second or the third one in line."
     }
    ],
    "etoiles": ""
@@ -1088,7 +1235,7 @@ window.MJ_STRINGS = {
     "fourth",
     "fifth"
    ],
-   "leFPremierPresArret": "← the 1st is closest to the stop",
+   "leFPremierPresArret": "← the 1st is closest to the bus",
    "toucheLeOrdinal": "Tap the {ord} in line!",
    "leOrdinalMonte": "The {ord} gets on the bus!",
    "passagerMonte": "passenger gets on",
@@ -1099,39 +1246,92 @@ window.MJ_STRINGS = {
    "combienPassagersMaintenant": "How many passengers now?",
    "combienIlEnReste": "How many are left on the bus?",
    "combienDePlacesLibres": "How many empty seats?",
-   "ilManqueCombien": "How many more passengers to fill the bus?",
+   "ilManqueCombien": "How many more to fill the bus?",
    "cinqEtNCaFait": "5 and {reste} make {n}!",
    "passagerSing": "passenger",
    "passagerPlur": "passengers",
-   "ilEnResteN": "{n} are left!",
+   "ilEnResteN": "{n} left on the bus!",
    "sEtNCaFaitDixPlein": "{s0} and {n} make 10! The bus is full!",
-   "lePremierCEstCelui": "The first one is right next to the stop. Count: one, two, three…",
-   "recomptonsEnsembleExcl": "Let's count together!"
+   "lePremierCEstCelui": "The first one is right next to the bus. Let's count: one, two…",
+   "recomptonsEnsembleExcl": "Let's count together!",
+   "altPassager": "dino passenger",
+   "altFile": "dino in line",
+   "altArret": "Bus stop",
+   "compteEncore": "Count again!"
   },
   "voix": {
-   "regle-mj-48": "Passengers get on and off the bus. Count carefully! I look at the bus seats. The bus has 2 rows of 5 seats, like a domino. A full row is 5 at once! Passengers get on or off. At the stop, dinos wait in line. Some get on, others get off. I tap the right number. How many on the bus? How many empty seats? If I get it wrong, we recount together. The line has an order. The first in line is right next to the stop! Sometimes I'm asked to touch the 2nd or 3rd. Answer right on the first try for every question to win the champion star!"
+   "regle-mj-48": "Passengers get on and off the bus. Count carefully! I look at the seats. Two rows of 5 seats. Passengers get on or off. They wait at the stop, in line. I touch the right number. If I get it wrong, we count again together. The line has an order. Sometimes I touch the second or the third one in line. Answer right on the first try for every question to win the champion star!",
+   "combien-de-passagers-dans-le-bus": "How many passengers are on the bus?",
+   "combien-de-passagers-maintenant": "How many passengers now?",
+   "combien-il-en-reste-dans-le-bus": "How many are left on the bus?",
+   "combien-de-places-libres": "How many empty seats?",
+   "combien-de-passagers-pour-remplir-le-bus": "How many more to fill the bus?",
+   "1-passager-monte": "One passenger gets on!",
+   "2-passagers-montent": "Two passengers get on!",
+   "1-passager-descend": "One passenger gets off!",
+   "2-passagers-descendent": "Two passengers get off!",
+   "3-passagers-descendent": "Three passengers get off!",
+   "touche-le-deuxieme-de-la-file": "Tap the second in line!",
+   "le-deuxieme-monte-dans-le-bus": "The second gets on the bus!",
+   "touche-le-troisieme-de-la-file": "Tap the third in line!",
+   "le-troisieme-monte-dans-le-bus": "The third gets on the bus!",
+   "touche-le-quatrieme-de-la-file": "Tap the fourth in line!",
+   "le-quatrieme-monte-dans-le-bus": "The fourth gets on the bus!",
+   "touche-le-cinquieme-de-la-file": "Tap the fifth in line!",
+   "le-cinquieme-monte-dans-le-bus": "The fifth gets on the bus!",
+   "le-premier-est-pres-du-bus": "The first one is right next to the bus. Let's count: one, two…",
+   "compte-encore": "Count again!",
+   "1-passager": "One passenger!",
+   "2-passagers": "Two passengers!",
+   "3-passagers": "Three passengers!",
+   "4-passagers": "Four passengers!",
+   "5-passagers": "Five passengers!",
+   "5-et-1-ca-fait-6": "Five and one make six!",
+   "5-et-2-ca-fait-7": "Five and two make seven!",
+   "5-et-3-ca-fait-8": "Five and three make eight!",
+   "5-et-4-ca-fait-9": "Five and four make nine!",
+   "5-et-5-ca-fait-10": "Five and five make ten!",
+   "il-en-reste-2": "Two left on the bus!",
+   "il-en-reste-3": "Three left on the bus!",
+   "il-en-reste-4": "Four left on the bus!",
+   "il-en-reste-5": "Five left on the bus!",
+   "il-en-reste-6": "Six left on the bus!",
+   "il-en-reste-7": "Seven left on the bus!",
+   "il-en-reste-8": "Eight left on the bus!",
+   "il-en-reste-9": "Nine left on the bus!",
+   "3-et-7-ca-fait-10-le-bus-est-plein": "Three and seven make ten! The bus is full!",
+   "4-et-6-ca-fait-10-le-bus-est-plein": "Four and six make ten! The bus is full!",
+   "5-et-5-ca-fait-10-le-bus-est-plein": "Five and five make ten! The bus is full!",
+   "6-et-4-ca-fait-10-le-bus-est-plein": "Six and four make ten! The bus is full!",
+   "7-et-3-ca-fait-10-le-bus-est-plein": "Seven and three make ten! The bus is full!",
+   "8-et-2-ca-fait-10-le-bus-est-plein": "Eight and two make ten! The bus is full!",
+   "9-et-1-ca-fait-10-le-bus-est-plein": "Nine and one make ten! The bus is full!"
+  },
+  "libelleMur": "Everybody On Board",
+  "mur": {
+   "libelleMur": "Everybody On Board"
   }
  },
  "mj-49": {
-  "titre": "Ten-Frames",
+  "titre": "Egg Boxes of 10",
   "regle": {
-   "texte": "A full ten-frame is 10! With it, big numbers get easy.",
+   "texte": "A full box makes 10!",
    "etapes": [
     {
-     "t": "I look at the ten-frame 👀",
-     "d": "The tray has 2 rows of 5: full, that's 10 eggs. No need to recount!"
+     "t": "I look at the box 👀",
+     "d": "Two rows of 5: full means 10 eggs."
     },
     {
-     "t": "I answer right away if I know it 🔢",
-     "d": "Otherwise I tap the eggs (or the empty slots!) to count: a dot lands on each one."
+     "t": "I answer if I know 🔢",
+     "d": "If not, I tap the eggs to count them."
     },
     {
-     "t": "The math shows up ✨",
-     "d": "“10 and 4 makes 14!” — the ten-frame glows, and I see the group of ten."
+     "t": "The sum shows up ✨",
+     "d": "“10 and 4 make 14!”"
     },
     {
      "t": "The more stars I earn, the bigger it gets 💪",
-     "d": "First one ten-frame, then 10 plus more, then TWO ten-frames: all the way past 20!"
+     "d": "Up to two boxes!"
     }
    ],
    "etoiles": ""
@@ -1143,14 +1343,62 @@ window.MJ_STRINGS = {
    "deuxBoitesPleines": "Two full boxes… how many in total?",
    "ilMeFautN": "I need <b>{n}</b> eggs!",
    "boiteEstPleine": "The box is full. How many more eggs do you need?",
-   "ilEnManquaitNEtDix": "{n} were missing! And 10, the box is full!",
+   "ilEnManquaitNEtDix": "{n} were missing! Now it makes 10: the box is full!",
    "dixEtNCaFait": "10 and {reste} make {n}!",
-   "dixVingtEtNCaFait": "10, 20… and {reste} make {n}!",
-   "dixVingtCaFait": "10, 20, that makes {n}!",
-   "dixEtNCaFaitTotal": "10 and {n} make {total}!"
+   "dixVingtEtNCaFait": "Two tens and {reste} more make {n}!",
+   "dixVingtCaFait": "Two tens make {n}!",
+   "dixEtNCaFaitTotal": "10 and {n} make {total}!",
+   "ilEnManquaitUnEtDix": "{n} was missing! Now it makes 10: the box is full!",
+   "maintenantDixPlein": "Now it makes 10: the box is full!",
+   "ilMeFautNVoix": "I need {n} eggs!",
+   "tapoteTrous": "Tap the empty spots to count them!",
+   "tapoteTrous2": "Count with your finger: tap each empty spot!",
+   "tapoteOeufs": "Tap the eggs to count them!",
+   "tapoteOeufs2": "Count with your finger: tap each egg!",
+   "compteEncore": "Count again!"
   },
   "voix": {
-   "regle-mj-49": "A full ten-frame is 10! With it, big numbers get easy. I look at the ten-frame. The tray has 2 rows of 5: full, that's 10 eggs. No need to recount! I answer right away if I know it. Otherwise I tap the eggs (or the empty slots!) to count: a dot lands on each one. The math shows up. \"10 and 4 makes 14!\" — the ten-frame glows, and I see the group of ten. The more stars I earn, the bigger it gets. First one ten-frame, then 10 plus more, then TWO ten-frames: all the way past 20! Answer right on the first try for every question to win the champion star!"
+   "regle-mj-49": "A full box makes 10! I look at the box. Two rows of 5: full means 10 eggs. I answer if I know. If not, I tap the eggs to count them. The sum shows up. “10 and 4 make 14!” The more stars I earn, the bigger it gets. Up to two boxes! Answer right on the first try for every question to win the champion star!",
+   "il-en-faut-combien-pour-faire-10": "How many do you need to make 10?",
+   "il-en-manque-combien-pour-remplir-la-boite": "How many are missing to fill the box?",
+   "combien-d-oeufs-en-tout": "How many eggs in total?",
+   "deux-boites-pleines-combien-en-tout": "Two full boxes… how many in total?",
+   "la-boite-est-pleine-il-faut-encore-combien-d-oeufs": "The box is full. How many more eggs do you need?",
+   "il-me-faut-12-oeufs": "I need twelve eggs!",
+   "il-me-faut-13-oeufs": "I need thirteen eggs!",
+   "il-me-faut-14-oeufs": "I need fourteen eggs!",
+   "il-me-faut-15-oeufs": "I need fifteen eggs!",
+   "il-me-faut-16-oeufs": "I need sixteen eggs!",
+   "il-me-faut-17-oeufs": "I need seventeen eggs!",
+   "il-me-faut-18-oeufs": "I need eighteen eggs!",
+   "il-me-faut-19-oeufs": "I need nineteen eggs!",
+   "maintenant-ca-fait-10-la-boite-est-pleine": "Now it makes ten: the box is full!",
+   "dix-et-1-ca-fait-11": "Ten and one make eleven!",
+   "dix-et-2-ca-fait-12": "Ten and two make twelve!",
+   "dix-et-3-ca-fait-13": "Ten and three make thirteen!",
+   "dix-et-4-ca-fait-14": "Ten and four make fourteen!",
+   "dix-et-5-ca-fait-15": "Ten and five make fifteen!",
+   "dix-et-6-ca-fait-16": "Ten and six make sixteen!",
+   "dix-et-7-ca-fait-17": "Ten and seven make seventeen!",
+   "dix-et-8-ca-fait-18": "Ten and eight make eighteen!",
+   "dix-et-9-ca-fait-19": "Ten and nine make nineteen!",
+   "dix-vingt-ca-fait-20": "Two tens make twenty!",
+   "dix-vingt-et-1-ca-fait-21": "Two tens and one more make twenty-one!",
+   "dix-vingt-et-2-ca-fait-22": "Two tens and two more make twenty-two!",
+   "dix-vingt-et-3-ca-fait-23": "Two tens and three more make twenty-three!",
+   "dix-vingt-et-4-ca-fait-24": "Two tens and four more make twenty-four!",
+   "dix-vingt-et-5-ca-fait-25": "Two tens and five more make twenty-five!",
+   "tapote-les-trous-vides-pour-les-compter": "Tap the empty spots to count them!",
+   "compte-avec-ton-doigt-tape-chaque-trou": "Count with your finger: tap each empty spot!",
+   "tapote-les-oeufs-pour-les-compter": "Tap the eggs to count them!",
+   "compte-avec-ton-doigt-tape-chaque-oeuf": "Count with your finger: tap each egg!",
+   "compte-encore": "Count again!"
+  },
+  "libelleMur": "Egg Boxes of 10",
+  "desc": "A full box makes 10: count the boxes and the eggs!",
+  "mur": {
+   "libelleMur": "Egg Boxes of 10",
+   "desc": "A full box makes 10: count the boxes and the eggs!"
   }
  },
  "mj-50": {
@@ -1160,7 +1408,7 @@ window.MJ_STRINGS = {
    "etapes": [
     {
      "t": "I listen to the sound 👂",
-     "d": "The voice makes the SOUND of the letter: “mmm”, “sss”… never its school name."
+     "d": "The voice makes the SOUND of the letter: “mmm”, “sss”… not its name!"
     },
     {
      "t": "I touch the right letter 👆",
@@ -1178,11 +1426,18 @@ window.MJ_STRINGS = {
    "etoiles": ""
   },
   "ui": {
-   "touchePourReecouter": "Tap to listen again"
+   "touchePourReecouter": "Tap to listen again",
+   "toucheLaLettre": "Touch the letter that makes this sound!",
+   "quelSonAuDebut": "What is the first sound?",
+   "quelSonAuDebutMot": "What sound does “{mot}” start with?",
+   "quelSonVoix": "What sound does {mot} start with?",
+   "caCommencePar": "Yes! It starts with…",
+   "ariaReecouter": "Listen to the sound again"
   },
   "voix": {
-   "regle-mj-50": "Listen to the sound, and touch the letter that makes it! I listen to the sound. The voice makes the SOUND of the letter: \"mmm\", \"sss\"… never its school name. I touch the right letter. The letters are written in cursive. The speaker repeats the sound if I touch it. The letters change costume. The more stars I earn, the more the letters dress up: cursive, print, CAPITALS! And even the sound inside words. At the last level: \"what sound do you hear at the start of mom?\" — with letters that look alike! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-50": "Listen to the sound, and touch the letter that makes it! I listen to the sound. The voice makes the SOUND of the letter: “mmm”, “sss”… not its name! I touch the right letter. The letters are written in cursive. The speaker repeats the sound if I touch it. The letters change costume. The more stars I earn, the more the letters dress up: cursive, print, CAPITALS! And even the sound inside words. At the last level: “what sound do you hear at the start of mom?” — with letters that look alike! Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Find the Letter"
  },
  "mj-51": {
   "titre": "Sort the Letters",
@@ -1191,11 +1446,11 @@ window.MJ_STRINGS = {
    "etapes": [
     {
      "t": "I look closely at the letter 👀",
-     "d": "A cursive a, a print a, a CAPITAL A… it's always the letter a!"
+     "d": "A cursive a, a small printed a, a big capital A… it's always the letter a!"
     },
     {
      "t": "I drag it into its box 👆",
-     "d": "The box glows green when it's the right spot. I hear its sound!"
+     "d": "The box glows green when it's the right spot. I hear the letter's sound!"
     },
     {
      "t": "If I get it wrong, it comes back 🔄",
@@ -1203,13 +1458,18 @@ window.MJ_STRINGS = {
     },
     {
      "t": "The more stars I earn, the tougher it gets 💪",
-     "d": "At the end: letters that look really alike, like b, d, h, and k!"
+     "d": "At the end: twin letters that look really alike!"
     }
    ],
    "etoiles": ""
   },
   "voix": {
-   "regle-mj-51": "The same letter wears many costumes: sort them all into their box! I look closely at the letter. A cursive a, a print a, a CAPITAL A… it's always the letter a! I drag it into its box. The box glows green when it's the right spot. I hear its sound! If I get it wrong, it comes back. No worries! I try again as many times as I want. The more stars I earn, the tougher it gets. At the end: letters that look really alike, like b, d, h, and k! Answer right on the first try for every question to win the champion star!"
+   "regle-mj-51": "The same letter wears many costumes: sort them all into their box! I look closely at the letter. A cursive a, a small printed a, a big capital A… it's always the letter a! I drag it into its box. The box glows green when it's the right spot. I hear the letter's sound! If I get it wrong, it comes back. No worries! I try again as many times as I want. The more stars I earn, the tougher it gets. At the end: twin letters that look really alike! Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Sort the Letters",
+  "ui": {
+   "glisseChaqueLettre": "← Drag each letter into its box",
+   "rangeChaqueLettre": "Put each letter in its box!"
   }
  },
  "mj-52": {
@@ -1219,11 +1479,11 @@ window.MJ_STRINGS = {
    "etapes": [
     {
      "t": "I listen to the word 👂",
-     "d": "The voice says a word I know: mom, dad, car…"
+     "d": "The voice says a word I know: mom, dad, sun…"
     },
     {
      "t": "I look at the box 👀",
-     "d": "The word is broken into chunks: ca | r. Each slot waits for its letter."
+     "d": "The word is in a box. Each slot waits for its letter."
     },
     {
      "t": "I place the letters in order 👆",
@@ -1231,13 +1491,20 @@ window.MJ_STRINGS = {
     },
     {
      "t": "The word is built 🎉",
-     "d": "The voice reads back MY word! The more stars I earn, the more trick letters there are."
+     "d": "The voice reads back MY word! The more stars I earn, the more extra letters there are."
     }
    ],
    "etoiles": ""
   },
   "voix": {
-   "regle-mj-52": "Listen to the word, and build it with the moving letters! I listen to the word. The voice says a word I know: mom, dad, car… I look at the box. The word is broken into chunks: ca | r. Each slot waits for its letter. I place the letters in order. I touch the letter I need: it hops into its slot and makes its sound! The word is built. The voice reads back MY word! The more stars I earn, the more trick letters there are. Answer right on the first try for every question to win the champion star!"
+   "regle-mj-52": "Listen to the word, and build it with the moving letters! I listen to the word. The voice says a word I know: mom, dad, sun…. I look at the box. The word is in a box. Each slot waits for its letter. I place the letters in order. I touch the letter I need: it hops into its slot and makes its sound! The word is built. The voice reads back MY word! The more stars I earn, the more extra letters there are. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "The Word Box",
+  "ui": {
+   "touchePourReecouterMot": "Tap to hear the word again",
+   "ariaReecouterMot": "Hear the word again",
+   "construisLeMot": "Build the word!",
+   "tuAsEcrit": "You wrote {mot}!"
   }
  },
  "mj-53": {
@@ -1247,7 +1514,7 @@ window.MJ_STRINGS = {
    "etapes": [
     {
      "t": "I read the word 👀",
-     "d": "The word is written in cursive. If it's tricky, I touch the word: the voice helps me (only at the start!)."
+     "d": "The word is written in cursive. If it's tricky, I touch the word: the voice helps me!"
     },
     {
      "t": "I touch the right picture 👆",
@@ -1255,26 +1522,34 @@ window.MJ_STRINGS = {
     },
     {
      "t": "I read… and I DO 💪",
-     "d": "At the last level, the instruction tells me what to do: “Touch 3 red eggs”!"
+     "d": "At the end, the instruction tells me what to do: “Touch 3 red eggs”!"
     },
     {
      "t": "Without reading, no way! 🤫",
-     "d": "That's the secret: reading is how you find out what to do."
+     "d": "Reading is how I know what to do."
     }
    ],
    "etoiles": ""
   },
   "ui": {
-   "touchePourAide": "Tap the word if you want help"
+   "touchePourAide": "Tap the word if you want help",
+   "ariaMot": "The word to read",
+   "lisBienMorceau": "Read it piece by piece!",
+   "aToiDeLire": "Your turn to read, no voice!",
+   "lisConsigneEtFais": "Read the instruction… and do it!",
+   "toucheNOeufs": "Touch {n} {couleur} eggs",
+   "bravoLu": "Great reading!",
+   "chercheLesOeufs": "Look for the {couleur} eggs!"
   },
   "voix": {
-   "regle-mj-53": "Here, the only way to know what to do is to read! I read the word. The word is written in cursive. If it's tricky, I touch the word: the voice helps me (only at the start!). I touch the right picture. Then dino names come up, broken into chunks: tri-cer-a-tops! I read… and I DO. At the last level, the instruction tells me what to do: \"Touch 3 red eggs\"! Without reading, no way! That's the secret: reading is how you find out what to do. Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-53": "Here, the only way to know what to do is to read! I read the word. The word is written in cursive. If it's tricky, I touch the word: the voice helps me! I touch the right picture. Then dino names come up, broken into chunks: tri-cer-a-tops! I read… and I DO. At the end, the instruction tells me what to do: “Touch 3 red eggs”! Without reading, no way! Reading is how I know what to do. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Read and Do"
  },
  "mj-54": {
   "titre": "Dino Sudoku",
   "regle": {
-   "texte": "Every row, every column, and every mini square needs all 4 symbols, never the same one twice!",
+   "texte": "Every row, every column, and every block needs every symbol, never the same one twice!",
    "etapes": [
     {
      "t": "I tap an empty square 👆",
@@ -1285,7 +1560,7 @@ window.MJ_STRINGS = {
      "d": "It drops into the yellow square."
     },
     {
-     "t": "If two match next to each other, it shakes 🫨",
+     "t": "If two match in the same row, column, or block, they shake 🫨",
      "d": "Both squares shake orange: I can change it, it's never a problem."
     },
     {
@@ -1296,23 +1571,24 @@ window.MJ_STRINGS = {
    "etoiles": ""
   },
   "ui": {
-   "consigne": "Fill the grid: all 4 symbols everywhere!"
+   "consigne": "Fill the grid: one of each, everywhere!"
   },
   "voix": {
-   "regle-mj-54": "Every row, every column, and every mini square needs all 4 symbols, never the same one twice! I tap an empty square. It turns yellow: that's the one I'm filling in. I pick a symbol at the bottom. It drops into the yellow square. If two match next to each other, it shakes. Both squares shake orange: I can change it, it's never a problem. I can clear a square I placed. Tap it again to empty it and start over. Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-54": "Every row, every column, and every block needs every symbol, never the same one twice! I tap an empty square. It turns yellow: that's the one I'm filling in. I pick a symbol at the bottom. It drops into the yellow square. If two match in the same row, column, or block, they shake. Both squares shake orange: I can change it, it's never a problem. I can clear a square I placed. Tap it again to empty it and start over. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Dino Sudoku"
  },
  "mj-55": {
   "titre": "Balance",
   "regle": {
-   "texte": "Never 3 in a row that match! Tap to change.",
+   "texte": "Never 3 of the same in a row! Tap to change.",
    "etapes": [
     {
      "t": "I tap an empty square 👆",
      "d": "It turns into a dino 🦕. I tap again: an egg 🥚. Again: it empties."
     },
     {
-     "t": "Never 3 matching in a row 🚫",
+     "t": "Never 3 of the same in a row 🚫",
      "d": "In a row or column: no 3 dinos or 3 eggs stuck together. Otherwise it lights up orange!"
     },
     {
@@ -1320,7 +1596,7 @@ window.MJ_STRINGS = {
      "d": "Orange isn't a problem: I tap again to change it and keep going."
     },
     {
-     "t": "The grid full and right = win ✨",
+     "t": "A full, correct grid means you win! ✨",
      "d": "Later on, each row and column also needs the same number of dinos as eggs!"
     }
    ],
@@ -1328,15 +1604,16 @@ window.MJ_STRINGS = {
   },
   "ui": {
    "bienJoue": "Well done!",
-   "consigneAvecEquilibre": "Fill the grid: never 3 in a row, and as many dinos as eggs!",
-   "consigneSimple": "Fill the grid: never 3 in a row!"
+   "consigneAvecEquilibre": "Fill the grid: as many dinos as eggs!",
+   "consigneSimple": "Fill the grid: no 3 the same in a row!"
   },
   "voix": {
-   "regle-mj-55": "Never 3 in a row that match! Tap to change. I tap an empty square. It turns into a dino. I tap again: an egg. Again: it empties. Never 3 matching in a row. In a row or column: no 3 dinos or 3 eggs stuck together. Otherwise it lights up orange! I fix it calmly. Orange isn't a problem: I tap again to change it and keep going. The grid full and right equals win. Later on, each row and column also needs the same number of dinos as eggs! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-55": "Never 3 of the same in a row! Tap to change. I tap an empty square. It turns into a dino. I tap again: an egg. Again: it empties. Never 3 of the same in a row. In a row or column: no 3 dinos or 3 eggs stuck together. Otherwise it lights up orange! I fix it calmly. Orange isn't a problem: I tap again to change it and keep going. A full, correct grid means you win! Later on, each row and column also needs the same number of dinos as eggs! Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Balance"
  },
  "mj-56": {
-  "titre": "The Pens",
+  "titre": "Dino Pens",
   "regle": {
    "texte": "One dino per row, per column, per pen… and never touching, even at a corner!",
    "etapes": [
@@ -1345,8 +1622,8 @@ window.MJ_STRINGS = {
      "d": "I tap a square to place a dino in it."
     },
     {
-     "t": "Watch out for neighbors 🔴",
-     "d": "The squares that turn red are where I can't place another one."
+     "t": "Watch out for neighbors ✕",
+     "d": "The squares with an ✕ are where I can't place another one."
     },
     {
      "t": "They're grumpy 😤",
@@ -1360,11 +1637,12 @@ window.MJ_STRINGS = {
    "etoiles": ""
   },
   "ui": {
-   "consigne": "One dino per row, column and pen… never side by side!"
+   "consigne": "Put one dino in each pen!"
   },
   "voix": {
-   "regle-mj-56": "One dino per row, per column, per pen… and never touching, even at a corner! I place a dino. I tap a square to place a dino in it. Watch out for neighbors. The squares that turn red are where I can't place another one. They're grumpy. Two dinos can never touch, even diagonally — otherwise they shake, and I need to separate them. One per pen. Each colored pen only gets one dino. Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-56": "One dino per row, per column, per pen… and never touching, even at a corner! I place a dino. I tap a square to place a dino in it. Watch out for neighbors. The squares with an are where I can't place another one. They're grumpy. Two dinos can never touch, even diagonally — otherwise they shake, and I need to separate them. One per pen. Each colored pen only gets one dino. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "The Dino Pens"
  },
  "mj-57": {
   "titre": "Surprise Eggs",
@@ -1377,7 +1655,7 @@ window.MJ_STRINGS = {
     },
     {
      "t": "I touch an egg ✋",
-     "d": "The whole group of the same color lights up around my finger."
+     "d": "The whole group of the same color lights up around my finger. You need at least two matching eggs side by side."
     },
     {
      "t": "I tap it 🎉",
@@ -1385,7 +1663,7 @@ window.MJ_STRINGS = {
     },
     {
      "t": "The grid resets 🔄",
-     "d": "The eggs fall, the empty columns close up. I keep going until everything has hatched!"
+     "d": "The eggs fall, the empty columns close up. I keep going until there are no more groups!"
     }
    ],
    "etoiles": ""
@@ -1394,20 +1672,23 @@ window.MJ_STRINGS = {
    "tousLesOeufsOntEclos": "All the eggs have hatched!",
    "continueAFaireEclore": "Keep hatching the eggs!",
    "faisEcloreDores": "Hatch the eggs, especially the golden ones!",
-   "tapoteUnGroupe": "Tap a group of the same color!"
+   "tapoteUnGroupe": "Tap a group of the same color!",
+   "grilleFinie": "Well done, this grid is finished!"
   },
   "voix": {
-   "regle-mj-57": "Tap a group of same-colored eggs: they hatch! I look at the grid. Colorful eggs, round or speckled, fill the box. I touch an egg. The whole group of the same color lights up around my finger. I tap it. The group hatches: baby dinos fly out! The grid resets. The eggs fall, the empty columns close up. I keep going until everything has hatched! Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-57": "Tap a group of same-colored eggs: they hatch! I look at the grid. Colorful eggs, round or speckled, fill the box. I touch an egg. The whole group of the same color lights up around my finger. You need at least two matching eggs side by side. I tap it. The group hatches: baby dinos fly out! The grid resets. The eggs fall, the empty columns close up. I keep going until there are no more groups! Answer right on the first try for every question to win the champion star!",
+   "bravo-cette-grille-est-finie": "Well done, this grid is finished!"
+  },
+  "libelleMur": "Surprise Eggs"
  },
  "mj-59": {
   "titre": "Territories",
   "regle": {
-   "texte": "Divide up the valley: every stone needs its own plot, just the right size!",
+   "texte": "Give every stone its own space, just the right size!",
    "etapes": [
     {
      "t": "I look at the number 👀",
-     "d": "Each stone carries a number: that's the size of its plot."
+     "d": "Each stone carries a number: that's the size of its space."
     },
     {
      "t": "I drag my finger 👆",
@@ -1425,12 +1706,13 @@ window.MJ_STRINGS = {
    "etoiles": ""
   },
   "ui": {
-   "traceRectangleN": "Draw a rectangle of {n} around the stone!",
-   "faisUnTerritoire": "Make a territory for each stone!"
+   "traceRectangleN": "Draw a box with {n} squares around the stone!",
+   "faisUnTerritoire": "Give each stone its own space!"
   },
   "voix": {
-   "regle-mj-59": "Divide up the valley: every stone needs its own plot, just the right size! I look at the number. Each stone carries a number: that's the size of its plot. I drag my finger. I start from one square and drag to another: a rectangle appears. I aim for the right count. The number of squares shows up big while I drag. I let go. If it's right, a little dino moves in! If not, it fades away gently. Answer right on the first try for every question to win the champion star!"
-  }
+   "regle-mj-59": "Give every stone its own space, just the right size! I look at the number. Each stone carries a number: that's the size of its space. I drag my finger. I start from one square and drag to another: a rectangle appears. I aim for the right count. The number of squares shows up big while I drag. I let go. If it's right, a little dino moves in! If not, it fades away gently. Answer right on the first try for every question to win the champion star!"
+  },
+  "libelleMur": "Territories"
  },
  "compte": {
   "regle": {
@@ -1661,6 +1943,47 @@ window.MJ_STRINGS = {
    "pageTitle": "MaxPlay — Music",
    "title": "Music",
    "btnBack": "Back to menu"
+  }
+ },
+ "dinos": {
+  "libelleMur": "Dino Encyclopedia",
+  "titre": "Dino Encyclopedia"
+ },
+ "hub": {
+  "_note": "Hub : l'accueil (index.html), mur.js et armoire.js embarquent DEJA leur table EN (index.html HUB_T/EN, mur.js EN_TITRES, armoire.js LABELS_EN) : aucune fusion requise. Textes ci-dessous = reference / a fusionner si le pack devient la source.",
+  "ui": {
+   "gate.hold": "Hold the button down for 3 seconds:",
+   "gate.q": "What is seven times four?",
+   "code.titre": "A secret code?",
+   "code.corps": "Ask a grown-up for the magic word to open the dinos!",
+   "toast.dinosOuverts": "Hooray! The dinos are open!",
+   "toast.codeKo": "Not the right code — ask a grown-up again 🙂",
+   "champion": "Champ",
+   "touchePourCommencer": "Tap to start"
+  },
+  "armoire": {
+   "Dessin": "Drawing",
+   "Couleurs": "Colors",
+   "Chiffres": "Numbers",
+   "Lettres": "Letters",
+   "Dino": "Dino",
+   "Puzzle": "Puzzle",
+   "Grilles": "Grids",
+   "Cherche": "Seek",
+   "Pays": "Countries",
+   "Musique": "Music",
+   "Histoires": "Stories",
+   "Surprise": "Surprise",
+   "Dinos": "Dinos",
+   "Monde": "World",
+   "Oeufs": "Eggs"
+  },
+  "categories": {
+   "dinos": "Dinos",
+   "couleurs": "Colors",
+   "compter": "Counting & reading",
+   "casse": "Puzzles",
+   "monde": "The world & free play"
   }
  }
 };

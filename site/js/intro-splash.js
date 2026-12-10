@@ -91,7 +91,7 @@
         font-size: 0.85rem;
         color: #fff;
         opacity: 0.4;
-      ">Touche pour commencer</div>
+      ">${(window.MJi18n && MJi18n.t) ? MJi18n.t('_commun', 'touchePourCommencer', 'Touche pour commencer') : ((window.Lang && Lang.current() === 'en') ? 'Tap to start' : 'Touche pour commencer')}</div>
     `;
 
     // Inject keyframes (idempotent)

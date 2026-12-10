@@ -1,0 +1,468 @@
+{
+  "portee": "mj-21",
+  "titre_fr": "Peins les bus !",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-21.html (533 lignes, lu en entier)",
+    "studio/minijeux/docs/jeux/figees/mj-21.md",
+    "site/js/gen/i18n/mj-strings.en.js (entree mj-21, lignes 531-589)",
+    "site/js/gen/textes-jeux.js (regle-mj-21)",
+    "studio/referentiel/catalogue/fr/transcriptions.json (regle-mj-21)",
+    "site/js/titre-jeu.js, site/js/regle-info.js, site/js/mj-shell.js, site/js/mj-golden.js, site/js/catalog.js, site/js/mur.js",
+    "site/sounds/_BANQUE-SONS.md (pools bus, rigolo, apparition)"
+  ],
+  "commun_utilise": [
+    "commun.titre.dit-au-depart (titre-jeu.js, MP3 fr/en titres/<jeu>.mp3)",
+    "commun.regle.panneau-et-avis (regle-info.js : bouton savant fou, ouverture auto 1re visite, encadre 'Comment gagner les etoiles', phrase finale 'Reponds juste du premier coup...')",
+    "commun.golden.pips-et-notePip (G.buildPips / G.notePip)",
+    "commun.victoire.fin-partie (G.showEnd, playEndSound)",
+    "commun.etoile.etoile-gagnee (SoundPool.voiceLine etoile-gagnee, mj-golden.js:554,642)",
+    "commun.encouragement.micro-celebration (mj-golden.js microCelebrate, confettis / mini-etoile)"
+  ],
+  "synthese": "Le jeu est quasi muet : aucune voix ne donne la consigne, ne nomme la couleur cible ni ne reagit au tap d'un pot, et tous les sons du jeu (melange, klaxon, vroum, marron) sont des oscillateurs synthetiques alors que de vrais sons de bus existent. Cote anglais, le bouton central « Mixer ! » et trois textes du tube (dose, marron, vide) restent en francais, et l'ecran « marron » EN dit « Ewww! », un ton de degout. Le son d'erreur « marron » (sawtooth grave a gain 0,4) contredit la figee qui interdit un son negatif fort. Priorites : consigne et noms de couleurs dits, correction EN, son marron adouci.",
+  "moments": [
+    {
+      "cle": "mj-21.titre.peins-les-bus",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis le menu (dit une fois), en-tete permanent",
+      "fr": {
+        "ecran": "Peins les bus !",
+        "parle": "inconnu (MP3 non transcrit) ; attendu : Peins les bus !",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-21.mp3",
+        "source": "site/mj-21.html:6,164,177 ; site/js/titre-jeu.js (direAuDepart)"
+      },
+      "en": {
+        "ecran": "Paint the Buses!",
+        "parle": "inconnu (MP3 EN non transcrit) ; attendu : Paint the Buses!",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-21.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:532"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-21.menu.carte-atelier-peinture",
+      "moment": "menu",
+      "quand": "carte du jeu sur le mur du menu",
+      "fr": {
+        "ecran": "L'atelier peinture  (libelleMur ; desc catalogue « Mélange rouge, jaune et bleu ! »)",
+        "parle": "titre dit au toucher : Peins les bus !",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-21.mp3",
+        "source": "site/js/catalog.js:115 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "L'atelier peinture  (le libelle FR s'affiche)",
+        "parle": "Paint the Buses! (MP3 EN)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-21.mp3",
+        "source": "site/js/mur.js:52,147 ; pas de libelleMur EN"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode anglais la carte affiche « L'atelier peinture » en francais. mur.js:52 prend e.libelleMur || e.titre du catalogue FR et mur.js:147 l'affiche tel quel : aucune traduction du libelleMur n'existe dans mj-strings.en.js. Verifie dans le code, non vu a l'ecran.",
+          "correction": "Cle libelleMur EN : « The paint shop ».",
+          "fait": "2026-12-10 : carte du mur traduite (mur.js EN_TITRES + libelleMur du pack EN)",
+          "statut": "corrige"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La desc dit « rouge, jaune et bleu » mais le jeu a 4 pots (le blanc compte) ; la carte dit « L'atelier peinture » et la voix « Peins les bus ! ».",
+          "correction": "desc : « Mélange les couleurs pour peindre les bus ! » ; libelleMur : « Peins les bus ! ».",
+          "fait": "2026-12-10 : nom aligné (catalog.js titre/libelleMur/desc, mur.js, MP3 de titre FR/EN régénérés)",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.regle.panneau",
+      "moment": "regle",
+      "quand": "bouton savant fou ; ouverture auto a la 1re visite ; lecture au bouton « Ecoute toutes les regles »",
+      "fr": {
+        "ecran": "Mélange les couleurs pour peindre le bon bus ! (4 etapes : couleur a trouver / pots dans le tube / Mixer / le tube verse sur le bus)",
+        "parle": "« Mélange les couleurs pour peindre le bon bus. Je regarde la couleur à trouver. À côté du bus tout blanc, il y a un rond de couleur... Je verse les pots dans le tube. Rouge, jaune, bleu, blanc... Une seule couleur ? C'est gagné tout de suite. Je tape mixer pour mélanger... Si ça devient marron, pas grave... Un indice m'aide si je cherche. Réponds juste du premier coup... » (transcription, verdict conforme)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/regle-mj-21.mp3",
+        "source": "site/mj-21.html:180-193"
+      },
+      "en": {
+        "ecran": "Mix the colors to paint the right bus! (4 steps)",
+        "parle": "texte du pack lu par la voix du navigateur",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:587"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "~120 mots, 4 etapes, terminee par la phrase generique d'etoile de champion.",
+          "correction": "Version courte FR : « Regarde la couleur du rond. Verse des pots dans le tube pour la fabriquer, puis tape Mixer ! » EN : « Look at the color circle. Pour pots into the tube to make it, then tap Mix! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle en 3 étapes courtes (mj-21.html:180-193), MP3 règle à regénérer FR+EN | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "FR en vraie voix, EN en voix robot.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-21.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN regle-mj-21 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La regle dit « marron », l'ecran de la cible et l'indice disent « brun » (label « brun » du bus 131, mj-21.html:209).",
+          "correction": "Utiliser « marron » partout (label du defi, texte du tube).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « marron » partout (label du défi, couleurs dites)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.consigne.fabrique-la-couleur",
+      "moment": "consigne",
+      "quand": "debut de chaque defi (4, 6 ou 8 par partie)",
+      "fr": {
+        "ecran": "rond de la couleur cible + son nom en dessous (rouge, jaune, bleu, vert, violet, rose, vert clair, bleu ciel, orange, or, rose pâle, lavande, brun) ; bus blanc a peindre",
+        "parle": "rien : aucune voix ne dit quoi faire ni quelle couleur fabriquer",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:179 (consigne:false),308-318"
+      },
+      "en": {
+        "ecran": "round swatch + name (red, yellow, blue, green, purple, pink, light green, sky blue, orange, gold, pale pink, lavender, brown)",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:216-225 ; mj-strings.en.js:570-583"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Le jeu ne dit jamais ce qu'il faut faire. Le rond de couleur se comprend a l'image, mais le nom de la couleur et l'objectif ne sont qu'ecrits. Pour un enfant qui ne lit pas, c'est l'anti-pattern « texte silencieux sans son » (regle mini-jeux.md).",
+          "correction": "Generer sounds/voix/phrases/fabrique-la-bonne-couleur.mp3 « Fabrique cette couleur pour peindre le bus ! » (jouer au 1er defi et au tap sur le rond) ; EN « Make this color to paint the bus! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direConsigne() au 1er défi (après le titre) et au tap sur le rond ; MP3 fabrique-la-bonne-couleur FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Noms difficiles pour 4 ans : « or », « rose pâle », « lavande », « vert clair », « bleu ciel » ; « brun » n'est pas le mot de l'enfant.",
+          "correction": "« or » → « doré » ; « brun » → « marron » ; « rose pâle » → « rose clair » ; garder « lavande » mais le faire dire.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : or->doré, brun->marron, rose pâle->rose clair (DEFIS) ; chaque nom dit via couleur-<slug>"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.nom.couleur-cible",
+      "moment": "nom",
+      "quand": "affichage du nom de la couleur sous le rond cible ; a la victoire « ✓ vert ! »",
+      "fr": {
+        "ecran": "rouge / jaune / bleu / vert / violet / rose / vert clair / bleu ciel / orange / or / rose pâle / lavande / brun ; apres victoire « ✓ vert ! »",
+        "parle": "jamais dit",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:227-248,308-318"
+      },
+      "en": {
+        "ecran": "red / yellow / blue / green / purple / pink / light green / sky blue / orange / gold / pale pink / lavender / brown ; apres victoire « ✓ green ! »",
+        "parle": "jamais dit",
+        "canal": "muet",
+        "mp3": null,
+        "source": "mj-strings.en.js:570-583 ; mj-21.html:316"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Jeu de la categorie « couleurs » dans lequel aucun nom de couleur n'est dit : on perd l'occasion d'apprendre « vert », « violet », « marron ».",
+          "correction": "13 MP3 courts de nom de couleur (sounds/voix/couleurs/<slug>.mp3, narrateur_h, padding 250 ms) joues au debut du defi et a la victoire (« Du vert ! ») ; EN idem sous sounds/voix/en/couleurs/.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direCouleur() au versement du pot et à la victoire ; 14 couleurs x FR/EN listées | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Le gabarit `✓ ${label} !` est code en dur (mj-21.html:316) : en anglais « ✓ green ! » avec l'espace francaise avant « ! ».",
+          "correction": "Passer par T('coucheOk', '✓ {c} !') avec EN « ✓ {c}! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : coucheOk via MJi18n.t"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.nom.pots-et-tap",
+      "moment": "bruitage",
+      "quand": "tap sur un pot (rouge, jaune, bleu, blanc) pour le verser",
+      "fr": {
+        "ecran": "pots ROUGE / JAUNE / BLEU / BLANC ; tube se remplit",
+        "parle": "rien : aucun son au versement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:321-336"
+      },
+      "en": {
+        "ecran": "pots RED / YELLOW / BLUE / WHITE",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "mj-strings.en.js:556-561"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Aucun retour sonore au tap d'un pot (feedback < 200 ms attendu par la regle mini-jeux) ; le nom de la couleur n'est pas dit non plus.",
+          "correction": "SoundPool.play('apparition') ou ui/tap.mp3 au versement ; mieux, dire « rouge », « jaune », « bleu », « blanc » (4 MP3 voix h + 4 EN).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direCouleur(type) à chaque pot (retour < 200 ms) ; MP3 listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.indice.secret",
+      "moment": "indice",
+      "quand": "bouton 💡 Indice (toujours disponible)",
+      "fr": {
+        "ecran": "« Voilà le secret ! » + rond + « Bus 162 — bleu » + « 1 🔵 » (emoji de recette) + OK !",
+        "parle": "rien : ecran seul",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:492-502"
+      },
+      "en": {
+        "ecran": "« Here's the secret! » + circle + « Bus 162 — blue » + « 1 🔵 »",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:172,499 ; mj-strings.en.js:563-566"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-21.erreur.brun-prout",
+      "moment": "erreur",
+      "quand": "melange qui donne du marron alors que ce n'est pas la cible (1re fois par tube)",
+      "fr": {
+        "ecran": "plein ecran brun, 💩 qui tremble : « Prrrout ! C'est du marron ! Lave le tube ! » + bouton « Laver ! »",
+        "parle": "son synthetique « sawtooth » qui chute de 180 a 35 Hz sur 0,6 s a gain 0,4 ; aucune voix",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-21.html:137-143,376-381,516"
+      },
+      "en": {
+        "ecran": "« Ewww! That's brown! Wash the tube! » + « Wash! »",
+        "parle": "meme son synthetique ; aucune voix",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "mj-strings.en.js:567 ; mj-21.html:174,516"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "La figee interdit « un son negatif fort sur melange rate » ; le sawtooth qui chute a gain 0,4 (le plus fort des sons du jeu) est un son d'echec. Le texte est aussi seulement ecrit : Max ne sait pas qu'il faut laver.",
+          "correction": "Remplacer playBrun par un son rigolo doux : SoundPool.play('rigolo') (prout-petit.mp3 existe) a volume 0,5. Dire la phrase en voix : sounds/voix/phrases/oups-du-marron-on-lave-le-tube.mp3 « Oups, du marron ! On lave le tube ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : playBrun : SoundPool.play('rigolo', 0.5) + voix oups-du-marron-on-lave-le-tube (quandLibre) ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Ewww! » exprime le degout, ton de blame ; le FR est comique (« Prrrout ! »), pas l'EN.",
+          "correction": "EN : « Whoops! That made brown! Let's wash the tube! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN « Whoops! That made brown! Let’s wash the tube! » (brunTexte/brunVoix)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Le seul retour textuel de l'erreur n'est pas dit.",
+          "correction": "Voix ci-dessus.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : voix du marron (même MP3) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.ui.tube-plein-doses",
+      "moment": "ui",
+      "quand": "dans le tube : texte sous le tube et dans le tube vide",
+      "fr": {
+        "ecran": "« 2 doses » ; « marron » avec 💩 ; « Plein ! Vide-moi 🧽 » ; « vide » dans le tube",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-21.html:284,297-303,339-345"
+      },
+      "en": {
+        "ecran": "« 2 doses » (FR), « marron » (FR), « vide » (FR), « Full! Empty me 🧽 »",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-21.html:284,298,302 ; mj-strings.en.js:568"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Trois textes visibles sont en francais en dur et sans cle EN : « N dose(s) » (ligne 302), « 💩 marron » (ligne 298) et le « vide » de l'icone du tube (ligne 284). En mode anglais l'enfant voit du francais dans le tube.",
+          "correction": "Ajouter au pack EN les cles dose / doses (« {n} scoop / {n} scoops »), marron (« brown ») et vide (« empty ») ; les lire via MJi18n.t.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nbPot/nbPots, marron, videTube via MJi18n.t"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« doses » est un mot d'adulte ; « Vide-moi » personnifie le tube mais reste clair.",
+          "correction": "Remplacer « 2 doses » par 2 pastilles de couleur (pas de texte).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « N pots » à la place de « N doses » (pastilles non ajoutées : minimal)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.ui.boutons",
+      "moment": "ui",
+      "quand": "boutons Vider, Mixer !, Indice, Laver !, OK !",
+      "fr": {
+        "ecran": "🧽 Vider / 🔀 Mixer ! / 💡 Indice / 🧽 Laver ! / OK !",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-21.html:114-115,129,141,154,169-173"
+      },
+      "en": {
+        "ecran": "Empty / « Mixer ! » (FR) / Hint / Wash! / OK!",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "mj-21.html:115 (aucun JS ne traduit btn-mixer) ; mj-strings.en.js:562-565"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le bouton « 🔀 Mixer ! » n'est jamais traduit (aucune cle `mixer`, l'element #btn-mixer n'est pas touche par le JS d'i18n) : en mode anglais le bouton central du jeu reste en francais. La regle EN dit « I tap Mix » : l'enfant ne trouve pas le bouton.",
+          "correction": "Ajouter une cle mixer : « Mix! » au pack EN et l'appliquer avec MJi18n.t('mj-21','mixer','Mixer !') comme viderBtn (mj-21.html:169).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : #btn-mixer traduit (clé mixer)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-21.victoire.tube-renverse",
+      "moment": "victoire",
+      "quand": "couleur juste : le tube se renverse sur le bus, le bus part",
+      "fr": {
+        "ecran": "animation tube renverse, goutte, bus colore, « ✓ vert ! », bus qui sort a droite ; MaxFX vers les pastilles",
+        "parle": "klaxon synthetique 4 notes puis « vroum » synthetique (sawtooth 80 → 190 → 70 Hz) ; aucune voix",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-21.html:401-486,515,518"
+      },
+      "en": {
+        "ecran": "idem (« ✓ green ! »)",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-21.html:316,401-486"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "Le klaxon, le vroum et le melange sont fabriques en direct avec un nouvel AudioContext a chaque appel (non ferme), alors que la banque a de vrais sons : ui/klaxon.mp3, fx/demarrage-bus.mp3, fx/frein-bus.mp3 (pool « bus »). Risque de limite d'AudioContext en session longue et rendu plus pauvre.",
+          "correction": "Jouer SoundPool.play('bus') (demarrage-bus) pour le depart du bus et ui/klaxon.mp3 pour le klaxon ; garder un son court de melange.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : klaxon/vroum synthétiques remplacés par SoundPool.play('bus') via quandLibre ; playMix ferme son AudioContext et attend la voix"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "Aucune voix ne nomme la couleur reussie.",
+          "correction": "Dire « Du vert ! » (voir MP3 couleurs).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direCouleur(defi.label) à la victoire (couleurs mixées) ; MP3 couleurs listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

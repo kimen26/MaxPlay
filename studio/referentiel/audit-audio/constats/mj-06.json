@@ -1,0 +1,398 @@
+{
+  "portee": "mj-06",
+  "titre_fr": "Lis la phrase",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-06.html",
+    "studio/minijeux/docs/jeux/figees/mj-06.md",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/regle-info.js",
+    "site/js/intro-splash.js",
+    "site/js/sounds.js",
+    "site/js/gen/textes-jeux.js",
+    "site/js/gen/i18n/mj-strings.en.js (entrée du jeu + _commun)",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "studio/referentiel/audit-audio/_SCHEMA.md",
+    "site/sounds/_BANQUE-SONS.md",
+    ".claude/rules/sons.md"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (G.showEnd + playEndSound, fanfare + voix)",
+    "commun.etoile.pastille-manche (G.notePip, 5 manches fixes)",
+    "commun.etoile.etoile-gagnee (voiceLine, écran de fin)",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge)",
+    "commun.titre.dit-a-l-arrivee (titre-jeu.js)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "Le jeu repose entièrement sur la voix robot du navigateur : les 31 phrases à trou et leurs versions complètes n'ont aucun MP3, et le trou est dit « quelque chose » collé n'importe comment (« une quelque chose rouge », « L’ quelque chose »). La question « Quel mot manque ? » a un MP3 qui n'est jamais joué. La phrase révélée après la réponse est coupée par la question suivante dès qu'elle dépasse 5-6 mots. Plusieurs phrases ont plusieurs bonnes réponses, une option est sans accent (TETE, contre la figée) et « le dino vole » est faux scientifiquement. En anglais le jeu est inutilisable : phrases, mots et lecture restent français lus par une voix en-US. Priorité : MP3 des phrases trouées/complètes, fin de voix avant la question suivante, puis décision EN (masquer ou traduire).",
+  "moments": [
+    {
+      "cle": "mj-06.titre.lis-la-phrase",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une fois par titre-jeu.js, pas en rejouant)",
+      "fr": {
+        "ecran": "📖 Lis la phrase",
+        "parle": "Lis la phrase (attendu ; MP3 titre non transcrit, durée 2,01 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-06.mp3",
+        "source": "site/mj-06.html:214-216 ; site/js/titre-jeu.js"
+      },
+      "en": {
+        "ecran": "📖 Read the Sentence",
+        "parle": "Read the Sentence (attendu ; MP3 non transcrit, durée 1,34 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-06.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-06).titre"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-06.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu à l'armoire (objet « lettres »)",
+      "fr": {
+        "ecran": "Lis la phrase (desc catalogue : « Quel mot manque dans la phrase ? », non affichée : aucun consommateur de .desc trouvé)",
+        "parle": "Le titre est dit à l’ouverture (voir moment titre)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-06.mp3",
+        "source": "site/js/catalog.js:129"
+      },
+      "en": {
+        "ecran": "Pas de desc EN dans le pack (non affichée de toute façon)",
+        "parle": "Le titre EN est dit à l’ouverture",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-06.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-06)"
+      },
+      "verdict": {
+        "fr": "sans-objet",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-06.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "au tap sur 🧑‍🔬 ; le panneau s'ouvre seul à la 1re visite (écrit, non lu à voix haute) ; le 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Trouve le mot qui manque dans la phrase ! + 4 étapes (J’écoute la phrase / Je regarde le dessin / Je tape le bon mot / Je continue avec 5 phrases)",
+        "parle": "Trouve le mot qui manque dans la phrase. J'écoute la phrase. Une voix lit la phrase avec un petit trou. Je tape la consigne pour réécouter. Je regarde le dessin. Un emoji donne un indice sur le mot qui manque. Je tape le bon mot. Si je me trompe, la voix dit la bonne réponse et la phrase complète. Je continue avec cinq phrases. Bus, dino, voyage. À chaque fois, une nouvelle phrase à compléter. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion (32,6 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-06.mp3",
+        "source": "site/mj-06.html:223-236 ; site/js/regle-info.js (slug regle-mj-06)"
+      },
+      "en": {
+        "ecran": "Find the missing word in the sentence! + 4 steps",
+        "parle": "Même texte en anglais, lu par la voix robot en-US (aucun MP3 EN : sounds/voix/en/phrases/ n’existe pas)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-06).regle et .voix[\"regle-mj-06\"]"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La règle lue dure 32,6 s (4 étapes + phrase sur l'étoile de champion), bien au-delà de ce qu'un enfant de 4 ans écoute. Problème connu : TODO REGLES-SIMPLIFIER (studio/minijeux/memory/TODO.md:76).",
+          "correction": "Attendre la simplification : 1 accroche + 3 phrases de 6 mots, ex. « Trouve le mot qui manque. Écoute la phrase. Tape le bon mot. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle réécrite en 3 étapes courtes (mj-06.html regle, ~25 s → plus court) ; MP3 regle-mj-06 FR à régénérer, listé mp3/mj-06.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En anglais la règle (≈ 600 caractères) sort en voix robot en-US ; le FR a une vraie voix.",
+          "correction": "Après simplification, générer sounds/voix/en/phrases/regle-mj-06.mp3 (même texte que le pack EN).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte EN simplifié (pack en/mj-06.json) ; MP3 sounds/voix/en/phrases/regle-mj-06.mp3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-06.consigne.quel-mot-manque",
+      "moment": "consigne",
+      "quand": "à chaque question, la barre consigne affiche le texte ; il n'est JAMAIS dit (setConsigne(..., false))",
+      "fr": {
+        "ecran": "Quel mot manque dans la phrase ?",
+        "parle": "(rien : la question n'est jamais dite ; le tap sur la barre relit la phrase en voix robot, pas la question)",
+        "canal": "muet",
+        "mp3": "sounds/voix/phrases/quel-mot-manque-dans-la-phrase.mp3",
+        "source": "site/mj-06.html:222,292"
+      },
+      "en": {
+        "ecran": "Which word is missing from the sentence?",
+        "parle": "(rien, même chose qu'en FR)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-06).ui.quelMotManque"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le MP3 quel-mot-manque-dans-la-phrase.mp3 (2,25 s, transcription conforme « Quel mot manque dans la phrase ? ») existe mais mj-06 ne l'appelle pas : seul dev-sounds-ui.html le référence.",
+          "correction": "Le brancher (voir SILENCE).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : quel-mot-manque-dans-la-phrase.mp3 branché via SoundPool.phrase (mj-06.html nextQuestion, 1re question)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Max n'entend jamais la question « Quel mot manque ? » : il entend seulement la phrase avec le trou. Seul le titre dit à l'arrivée lui sert de consigne, et pas du tout quand il rejoue (replayUrl). Le TTS de la phrase (priority) couperait un MP3 lancé en même temps, d'où le say=false actuel.",
+          "correction": "À la 1re question seulement : SoundPool.phrase('quel-mot-manque-dans-la-phrase', …) puis lancer speakQuestion(false) sur l'événement ended du MP3 (≈ 2,3 s + 400 ms). Aux questions suivantes, laisser la phrase seule. EN : générer sounds/voix/en/phrases/quel-mot-manque-dans-la-phrase.mp3 « Which word is missing? ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : question dite à la 1re question puis phrase trouée à la fin de sa voix (apresVoix) ; MP3 EN quel-mot-manque listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-06.consigne.phrase-a-trou",
+      "moment": "consigne",
+      "quand": "400 ms après l'affichage de chaque question (5 par partie) et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "Le [?] dort sur le canapé. (exemple ; 31 phrases au total)",
+        "parle": "Le quelque chose dort sur le canapé. (voix robot, rate 0,85)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:246-255,291,306"
+      },
+      "en": {
+        "ecran": "Mêmes phrases FRANÇAISES (non traduites)",
+        "parle": "La phrase française lue par la voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:250-254 (commentaire « hors périmètre HO-MJ-03 »)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Les 31 phrases (trouée + complète = 62 lectures) sont dites par la voix robot du navigateur : c'est le cœur du jeu, et la règle du site est « vraie voix partout ».",
+          "correction": "Générer 62 MP3 (narrateur_h, eleven_v3, padding 250 ms) sous sounds/voix/phrases/ : une version trouée « Le… hmm… dort sur le canapé. » et une complète « Le chat dort sur le canapé. », nommées <slug-de-la-phrase>-trou.mp3 et <slug-de-la-phrase>.mp3, branchées via SoundPool.phrase avec le repli TTS actuel.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : speakQuestion passe par SoundPool.phrase(lis-<id>[-trou]) avec repli TTS ; 62 MP3 FR + 24 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "« quelque chose » est collé dans la phrase sans tenir compte de la grammaire : « Mimi mange une quelque chose rouge », « L’ quelque chose vole dans le ciel », « Le dino sort d’un quelque chose tout rond », « Nono saute dans la quelque chose avec papa ». L'enfant entend des phrases fausses.",
+          "correction": "Remplacer par une pause neutre : texte TTS « Le… hmm… dort sur le canapé. » (la virgule/points de suspension), ou mieux les MP3 trouées ci-dessus.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : trou dit « hmm » (jamais « quelque chose ») ; MP3 trouées listés (lis-<id>-trou) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode anglais, TTS.speak prend lang = Lang.bcp47() = en-US et lit du français (« Le quelque chose dort… ») avec une voix anglaise : charabia. La règle EN, elle, promet « A voice reads the sentence ».",
+          "correction": "Tant que le contenu n'est pas traduit, forcer lang:'fr-FR' (peu utile à un enfant anglophone) ; solution propre : jeu de phrases EN (voir moment ui.phrases-et-choix) lu en en-US.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN : jeu de 12 phrases anglaises (PHRASES_EN) lues en en-US, plus aucun FR lu par la voix anglaise ; 24 MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-06.ui.phrases-et-choix",
+      "moment": "ui",
+      "quand": "affiché à chaque question : phrase avec [?], emoji d'indice, 4 mots en capitales",
+      "fr": {
+        "ecran": "Le [?] dort sur le canapé. + CHAT / CHIEN / LAPIN / OURS (31 phrases, 124 mots proposés)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-06.html:168-204"
+      },
+      "en": {
+        "ecran": "Identique, en français (aucune chaîne EN)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-06.html:250"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Les 31 phrases, leurs 124 mots et la lecture restent en français en mode anglais ; le jeu n'a pas de sens pour un enfant anglophone (ni titre « Read the Sentence » tenu).",
+          "correction": "Soit masquer mj-06 en mode EN, soit ajouter PHRASES_EN (mots courts phonétiques). Ex. : « The CAT sleeps on the sofa. » [CAT, DOG, BUNNY, BEAR] 🐱 ; « The SUN is hot today. » [SUN, MOON, RAIN, SNOW] ☀️ ; « I eat a red APPLE. » [APPLE, PEAR, PLUM, FIG] 🍎 ; « The BUS stops at the stop. » [BUS, TRAIN, BIKE, BOAT] 🚌 ; « The DOG says woof! » [DOG, CAT, DUCK, COW] 🐶 ; « I drink MILK in the morning. » [MILK, JUICE, TEA, SOUP] 🥛.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN : PHRASES_EN propre (mots courts), choisi à la place de masquer le jeu ; MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Option « TETE » sans accent (mj-06.html:189) : contredit la figée 🔒 « mots à lire ACCENTUÉS, jamais retirer les accents » (décision Papa Yann 2026-07-14).",
+          "correction": "Écrire « TÊTE » dans options de la phrase « Le dino a une longue QUEUE pointue ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : option TETE supprimée : la phrase « longue QUEUE » a maintenant des choix sans mot de corps (mj-06.html PHRASES_FR queue)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Plusieurs mots valent dans la même phrase et l'emoji ne tranche pas : « Juju dit MERCI à maman » (😊, MERCI/BRAVO/COUCOU/SALUT tous justes) et « Le dino a une longue QUEUE pointue » (🦕, PATTE/DENT/TÊTE aussi plausibles). Idem, moins grave car l'emoji désigne le mot : « Maman fait un GÂTEAU au chocolat » (PAIN au chocolat et YAOURT au chocolat sont justes), « Mimi mange une POMME rouge » (FRAISE rouge), « Nono saute dans la MER » (PISCINE, RIVIÈRE, LAC), « Papa dit BRAVO à Nono », « Lulu boit du LAIT » (JUS, CAFÉ, THÉ), « La PLUIE tombe du ciel » (NEIGE, GRÊLE), « Le DINO marche dans la forêt » (LOUP, OURS, CHAT).",
+          "correction": "Phrases à resserrer pour qu'un seul mot soit juste : « Juju dit MERCI quand on lui donne un cadeau. » [MERCI, LUNE, BUS, LIT] ; « Le dino a une longue QUEUE pointue. » [QUEUE, SAC, LIT, POT] (un seul mot de corps) ; « Maman fait un GÂTEAU au chocolat. » [GÂTEAU, TRAIN, LIT, OURS].",
+          "statut": "corrige",
+          "fait": "2026-12-10 : phrases resserrées : un seul mot juste (MERCI/QUEUE/GÂTEAU… + choix clairement faux ; ÉTOILE retiré des choix de LUNE)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "« Le dino vole avec ses AILES immenses » (🦅) : un dino ne vole pas, c'est un ptérosaure. Contraire à l'honnêteté scientifique du pôle dino.",
+          "correction": "« Le ptérosaure vole avec ses AILES immenses. » (emoji 🦇 ou 🪽) ou retirer le mot dino : « L’oiseau vole avec ses AILES. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Le ptérosaure vole avec ses AILES » emoji 🦇 (mj-06.html PHRASES_FR ailes)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« L’ AVION vole… » : le rendu insère une espace après l'apostrophe (mj-06.html:291) et l'élision L’ ne convient qu'à AVION, ce qui donne la réponse (« L’ TRAIN » est impossible). Même défaut atténué : « la VALISE » exclut SAC par le genre.",
+          "correction": "Ne pas ajouter d'espace après ’ ; reformuler « Un AVION vole dans le ciel. » [AVION, TRAIN, BUS, VÉLO].",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Un AVION vole… » (plus d’élision L’) ; espace après apostrophe sans objet"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le code annonce « mots courts que Max sait lire (BUS, TRAM, PAPA…) » (mj-06.html:166) mais le pool contient CHAUFFEUR, CAPITAINE, RIVIÈRE, PISCINE, GRIFFES, BANANE, VALISE : trop longs pour un lecteur phonétique débutant.",
+          "correction": "Garder des mots de 3 à 5 lettres à un niveau d'entrée (REX, OS, LUNE, MER, LAIT…) et réserver les longs à un palier ultérieur.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mots les plus longs retirés (CHAUFFEUR, CAPITAINE, RIVIÈRE, PISCINE, GRIFFES, BANANE) ; VALISE/PILOTE/FUSÉE conservés comme paliers de lecture de la zone ouverte de la figée (contenu des phrases = zone ouverte)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-06.encouragement.bonne-reponse",
+      "moment": "encouragement",
+      "quand": "tap sur le bon mot : bouton vert, ⭐, ding, puis 300 ms plus tard la phrase complète lue",
+      "fr": {
+        "ecran": "Mot dans le trou en vert + ⭐ (700 ms)",
+        "parle": "Ding (arpège 3 notes, 0,35 s) puis « Mimi mange une POMME rouge. » en voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:316-326 ; site/js/sounds.js:184"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Ding puis la phrase française en voix en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:326"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-06.erreur.mauvais-mot",
+      "moment": "erreur",
+      "quand": "tap sur un mauvais mot (une seule tentative par question) : le bon mot est révélé et la phrase complète est lue",
+      "fr": {
+        "ecran": "Bouton tapé en rouge (#ff4757), bon bouton en vert, bon mot dans le trou, 💪 (700 ms)",
+        "parle": "Buzz doux (triangle 200→150 Hz, 0,3 s) puis la phrase complète en voix robot, 300 ms plus tard",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:327-341 ; site/js/sounds.js:210"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Idem, phrase française en voix en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:340"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Le bouton choisi se remplit en rouge vif et un buzz sonne, alors que la figée demande un feedback doux et que la règle promet « pas de souci ». Le buzz est doux, la couleur est le point d'échec.",
+          "correction": "Colorer le bouton tapé en ambre (#ff9f43 ou la variable --retry du thème), garder le bon mot en vert ; remplacer le buzz par SoundPool.voice('doux') avant la phrase si elle est préenregistrée.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : bouton faux en ambre var(--retry) (mj-06.html .choice-btn.ko) ; buzz triangle doux conservé (pas de buzz dur)"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-06.transition.question-suivante",
+      "moment": "transition",
+      "quand": "2200 ms après chaque réponse (sur la 5e : écran de fin)",
+      "fr": {
+        "ecran": "Nouvelle phrase, ou écran de fin standard",
+        "parle": "La phrase révélée est coupée par la question suivante",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:343,306,346-348"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Idem",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-06.html:343"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La phrase complète démarre à +300 ms, la question suivante à +2200+400 ms avec TTS.speak(priority) qui coupe la parole en cours : seulement ≈ 2,3 s pour la dire. Les phrases de 7 à 9 mots (« Le dino a une grosse GRIFFE sur le pied. », « Nono saute dans la MER avec papa. ») sont coupées avant la fin, pile au moment où la bonne réponse est révélée. Sur la 5e, G.showEnd coupe aussi la phrase avec la fanfare.",
+          "correction": "Remplacer le délai fixe par la fin réelle de la voix : TTS.speak(texte, {rate:0.85, onEnd: () => setTimeout(nextQuestion, 600)}) (ou l'événement ended du MP3 quand il existera), avec un plancher de 2200 ms.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : apresVoix(nextQuestion, 2200) : la question suivante attend la FIN de la voix (plafond 6 s) ; test « une seule voix » vert"
+        }
+      ],
+      "statut": "corrige"
+    }
+  ]
+}

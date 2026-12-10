@@ -1,0 +1,421 @@
+{
+  "portee": "mj-46",
+  "titre_fr": "Les œufs surprises",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-46.html",
+    "studio/minijeux/docs/jeux/figees/mj-46.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-46 + _commun)",
+    "site/js/gen/textes-jeux.js",
+    "site/js/say-nombres.js",
+    "site/js/mj-compte.js",
+    "site/js/qcm-retry.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/sounds.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.pip-golden",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.chrome-panneau",
+    "commun.titre.titre-jeu",
+    "commun.nombre.n-oeufs-1-10"
+  ],
+  "synthese": "Le français est le mieux servi de la portée : titre, consigne « Combien d'œufs ? » et règle ont de vraies voix conformes, et le total (« cinq œufs ! ») est dit par un gabarit MP3 jusqu'à 10. Mais les niveaux 2 et 3 comptent jusqu'à 15 et 22 œufs : au-delà de 10 le total sort en voix robot. L'erreur n'a qu'un buzz et un texte « Recomptons ensemble ! » jamais dit ; la révélation après 3 essais est muette. En anglais tout est en voix robot (consigne, total, règle) mais les chaînes existent ; le « ! » reçoit une espace française (« 5 eggs ! »).",
+  "moments": [
+    {
+      "cle": "mj-46.titre.les-oeufs-surprises",
+      "moment": "titre",
+      "quand": "à l'ouverture du jeu depuis une carte (titre-jeu.js dit le titre, puis la consigne passe)",
+      "fr": {
+        "ecran": "Les œufs surprises",
+        "parle": "Les œufs surprises (texte du catalogue ; transcription du MP3 titre non faite)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-46.mp3",
+        "source": "site/js/catalog.js (id mj-46)"
+      },
+      "en": {
+        "ecran": "Surprise Eggs",
+        "parle": "Surprise Eggs (texte du pack ; MP3 non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-46.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-46.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-46.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au menu (zone spino)",
+      "fr": {
+        "ecran": "Les œufs surprises",
+        "parle": "Les œufs surprises",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-46.mp3",
+        "source": "site/js/catalog.js:121 (desc : « Compte les œufs du nid… ils éclosent ! », non affichée)"
+      },
+      "en": {
+        "ecran": "Les œufs surprises (FR affiché : mur.js:52)",
+        "parle": "Surprise Eggs (au toucher)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-46.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La carte du mur lit e.libelleMur || e.titre du catalogue FR sans le pack : « Les œufs surprises » reste affiché en anglais. À confirmer par capture ?lang=en (non vérifié visuellement).",
+          "correction": "Lire MJ_STRINGS['mj-46'].titre (« Surprise Eggs ») dans mur.js en langue non-FR.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mur.js = agent commun"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "desc « ils éclosent ! » : décision figée 🔒 « PAS d'éclosion dans le jeu » (l'éclosion vit sur l'accueil). La desc promet ce que le jeu ne fait pas (desc non affichée aujourd'hui).",
+          "correction": "« Compte les œufs du nid, touche le bon chiffre ! »",
+          "statut": "accepte",
+          "fait": "2026-12-10 : desc dans catalog.js (partagé) : BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.regle.panneau-regles",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re partie, silencieux) ; le 🔊 « Écoute toutes les règles » lit toute la règle",
+      "fr": {
+        "ecran": "Compte les œufs du nid, puis touche le bon chiffre ! (+ 4 étapes détaillées dans le panneau)",
+        "parle": "Compte les œufs du nid, puis touche le bon chiffre. Je réponds direct si je sais. Je compte les œufs dans ma tête et je touche le bon chiffre. Ou je tapote les œufs pour compter. Une pastille jaune se pose dessus. Un, deux, trois et l'œuf se fissure. Le dernier chiffre dit le total. Le chiffre du dernier œuf, c'est combien il y a d'œufs en tout. Quand c'est juste, les œufs dansent, ils frétillent et se fissurent. Et à la fin, je gagne un œuf pour mon nid. Il éclora sur l'accueil. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-46.mp3",
+        "source": "site/mj-46.html:183"
+      },
+      "en": {
+        "ecran": "Count the eggs in the nest, then touch the right number! (+ 4 étapes)",
+        "parle": "Count the eggs in the nest, then touch the right number! I answer right away if I know it! I count the eggs in my head and touch the right number. Or I tap the eggs to count. A yellow dot lands on each one: 1, 2, 3… and the egg cracks! The last number is the total. The number on the last egg is how many eggs there are in all! When it's right… the eggs dance. They wiggle and crack! And at the end I earn an egg for my nest — it will hatch on the home screen. Answer right on the first try for every question to win the champion star!",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-46.regle + voix.regle-mj-46)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Étape 4 d : « il éclora sur l'accueil » — « l'accueil » est un mot d'adulte (écran d'accueil), l'enfant ne sait pas de quoi on parle ; texte trop long (≈ 95 mots, 35 s) pour un enfant de 4 ans.",
+          "correction": "« Et à la fin, je gagne un œuf pour mon nid : il éclora à la maison ! » (même idée : « mon nid » est déjà dit).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-46.html:183-195 : plus d'« accueil », texte raccourci"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode anglais, le 🔊 des règles joue sounds/voix/en/phrases/regle-mj-46.mp3 qui n'existe pas (le dossier voix/en/phrases n'existe pas) : voix robot en-US du navigateur, avec le texte du pack (voix.regle-mj-46).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-46.mp3 (narrateur_h, eleven_v3, padding 250 ms) avec le texte EN corrigé de voix.regle-mj-46. Priorité basse : lecture parent.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-mj-46 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.consigne.combien-d-oeufs",
+      "moment": "consigne",
+      "quand": "à la 1re question seulement (sayIt = qCount === 1), puis au tap sur la barre consigne ; le texte reste affiché aux questions suivantes",
+      "fr": {
+        "ecran": "Combien d'œufs ?",
+        "parle": "Combien d'œufs?",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/combien-d-oeufs.mp3",
+        "source": "site/mj-46.html:220"
+      },
+      "en": {
+        "ecran": "How many eggs?",
+        "parle": "How many eggs?",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-46.ui.combienDoeufs) ; _commun.voix.combien-d-oeufs"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix (MP3 conforme), l'EN tombe sur la voix robot : sounds/voix/en/phrases/combien-d-oeufs.mp3 n'existe pas (le navigateur fait d'abord une requête 404 puis parle).",
+          "correction": "Générer sounds/voix/en/phrases/combien-d-oeufs.mp3 : « How many eggs? » (narrateur_h, eleven_v3, padding 250 ms).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code OK (setConsigne) ; MP3 EN dans mp3/_commun.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Aux questions 2 à 6/8 la consigne n'est plus dite (seulement changée à l'écran) : voulu (anti-répétition) mais, après la célébration qui dit « cinq œufs ! », rien n'annonce la nouvelle question.",
+          "correction": "Laisser tel quel ou redire en voix douce seulement si la manche est longue (niveau 3 = 8 questions) : décision de confort, à valider à l'oreille.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : anti-répétition voulue, consigne dite à la 1re question seulement"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.nombre.total-n-oeufs",
+      "moment": "nombre",
+      "quand": "bonne réponse : le total est dit (« cinq œufs ! ») et affiché",
+      "fr": {
+        "ecran": "5 œufs ! (…jusqu'à 22)",
+        "parle": "Cinq œufs ! (MP3 gabarit pour 1-10 ; au-delà voix robot « onze œufs ! »…)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/nombres/5-oeufs.mp3",
+        "source": "site/mj-46.html:404-405 ; js/say-nombres.js:74-78"
+      },
+      "en": {
+        "ecran": "5 eggs !",
+        "parle": "5 eggs! (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-46.html:404 ; js/say-nombres.js:75 ; _commun.nombreOeufs"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "LEVELS (mj-46.html:153-157) : N1 va de 5 à 15 et N2 de 7 à 22 œufs. Pour 11 à 22 œufs (12 valeurs sur 16 au niveau 3) say-nombres.js:77 retombe sur la voix robot (« assumé » dans _BANQUE-SONS § 1.b pour le 'au-delà de 10', mais le jeu y va presque à chaque question aux niveaux 2-3).",
+          "correction": "Générer sounds/nombres/11-oeufs.mp3 … 22-oeufs.mp3 (12 fichiers, narrateur_h, eleven_v3, padding 250 ms : « Onze œufs ! » … « Vingt-deux œufs ! ») et étendre la borne n <= 10 de SayNombres.oeufs à 22.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direTotal() : 11-22 via SoundPool.phrase('<n>-oeufs') ; 12 MP3 FR listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "L'affichage fabrique « 5 eggs ! » : l'espace avant « ! » est française (mj-46.html:404 ' !' en dur).",
+          "correction": "Mettre le « ! » dans les chaînes du pack (oeufSing « egg! » / oeufPlur « eggs! ») ou n'ajouter l'espace qu'en FR.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : bang() : « ! » collé en EN"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix jusqu'à 10 ; l'EN est toujours en voix robot (« 5 eggs! »).",
+          "correction": "Générer sounds/voix/en/nombres/1-eggs.mp3 … 10-eggs.mp3 (« One egg! », « Two eggs! »…) si l'EN est livré à des enfants ; sinon accepter.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN 1-10 dans mp3/_commun.json ; EN 11-22 listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.encouragement.oeufs-qui-dansent",
+      "moment": "encouragement",
+      "quand": "bonne réponse : ding, œufs qui frétillent et se fissurent, total dit",
+      "fr": {
+        "ecran": "œufs animés + bouton vert",
+        "parle": "(sndDing + craquement doux fx/dino-oeuf-eclot.mp3 + voix du total)",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/dino-oeuf-eclot.mp3",
+        "source": "site/mj-46.html:400-407, 428-440"
+      },
+      "en": {
+        "ecran": "animated eggs",
+        "parle": "(idem)",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/dino-oeuf-eclot.mp3",
+        "source": "site/mj-46.html:400-407"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Trois sources au même instant : ding synthétique (402), craquement MP3 (431, volume .35) et voix du total (405). Le craquement et le ding recouvrent le début du « Cinq œufs ! ».",
+          "correction": "Décaler le craquement de ~700 ms (après la voix) ou le couper à 0.2 ; garder la voix au premier plan.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : voix du total immédiate, craquement après la voix (apresVoix), coupé à la réponse suivante"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.erreur.recomptons-ensemble",
+      "moment": "erreur",
+      "quand": "mauvaise réponse (1re et 2e) : buzz, bouton grisé, œufs re-surlignés un par un",
+      "fr": {
+        "ecran": "💡 Recomptons ensemble, un par un !",
+        "parle": "(buzz synthétique sndBuzz + tics ; aucune voix : le texte du bandeau n'est jamais dit)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-46.html:416-421, 442-452"
+      },
+      "en": {
+        "ecran": "💡 Let's count together, one by one!",
+        "parle": "(idem)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-46.ui.recomptonsEnsemble)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'indice n'existe qu'en texte (#hint) ; l'enfant ne lit pas. Le seul son est sndBuzz (200→150 Hz, descendant : ton d'échec). Rien ne l'invite à recompter.",
+          "correction": "Remplacer sndBuzz par SoundPool.play('error') doux et dire « Compte encore ! » avec SoundPool.phrase('compte-encore', …) (MP3 existant, transcription « Compte encore », conforme). En EN : _commun.voix.compte-encore « Count again! » en TTS.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : erreurDouce() + « Compte encore ! » dit après le recompte"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sndBuzz = buzz grave descendant à chaque mauvais tap : ton d'échec, contraire de « zéro pénalité » (le pool SoundPool 'error' existe : oups-doux, boing…).",
+          "correction": "Remplacer par SoundPool.play('error', 0.5).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : sndBuzz remplacé par SoundPool.play('error')"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.indice.revelation-apres-3-erreurs",
+      "moment": "indice",
+      "quand": "3e mauvaise réponse : la bonne réponse est montrée, les œufs sont recomptés, question suivante après 2,2 s",
+      "fr": {
+        "ecran": "(bonne réponse surlignée)",
+        "parle": "(buzz seul, aucune voix, tics des œufs)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-46.html:408-416 (setTimeout nextQuestion 2200) ; 443-451 (i * 220 ms)"
+      },
+      "en": {
+        "ecran": "(correct answer highlighted)",
+        "parle": "(idem)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-46.html:408-416"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Quand la réponse est révélée, personne ne la dit : pas de « cinq œufs ! » alors que le nombre est le sens du jeu.",
+          "correction": "Appeler SayNombres.oeufs(correctAnswer) dans la branche 'reveal' (ligne ~412) comme pour une bonne réponse.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : branche reveal : direTotal() après le recompte"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le recompte dure i × 220 ms : au-delà de 10 œufs il dépasse les 2 200 ms avant nextQuestion ; les tics (sndCount) du vieux recompte se mélangent aux tics d'apparition de la question suivante.",
+          "correction": "nextQuestion à max(2200, n × 220 + 800) ms.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nextQuestion à finRecompte+2200, tics seulement si rien ne parle"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.ui.compter-en-tapotant",
+      "moment": "ui",
+      "quand": "pastilles jaunes 1, 2, 3 posées sur chaque œuf tapoté, tic à chaque tap",
+      "fr": {
+        "ecran": "pastille 1, 2, 3…",
+        "parle": "(tic synthétique ; les chiffres ne sont pas dits)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-46.html:352-375"
+      },
+      "en": {
+        "ecran": "dot 1, 2, 3…",
+        "parle": "(idem)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-46.html:352-375"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le tapotage est l'aide au comptage (🔒 figée) mais le nombre de la pastille n'est pas dit : « un… deux… trois… » aiderait la correspondance un-à-un.",
+          "correction": "SayNombres.say(tagged) à chaque tap (mj-46.html:369) ; n-1…n-22 : 1-30 existent déjà dans sounds/nombres/.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : tapEgg : SayNombres.say(tagged)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-46.bruitage.apparition-des-oeufs",
+      "moment": "bruitage",
+      "quand": "chaque œuf apparaît avec un tic (désordre), au début de chaque question",
+      "fr": {
+        "ecran": null,
+        "parle": "sndCount × n (une par œuf, 80 ms d'écart)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-46.html:348"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-46.html:348"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

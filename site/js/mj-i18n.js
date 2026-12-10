@@ -33,6 +33,10 @@
       slug: cfgRegle.slug,
       etoiles: cfgRegle.etoiles,
       autoOpen: cfgRegle.autoOpen,
+      // Jeux sans étoile de champion (regle-info.js avecEtoiles) : la copie doit garder ces
+      // drapeaux, sinon la phrase « étoile de champion » revient (audit 2026-12).
+      sansEtoile: cfgRegle.sansEtoile,
+      etoilesActives: cfgRegle.etoilesActives,
       etapes: (cfgRegle.etapes || []).map(function (e) {
         return (typeof e === 'string') ? { t: e, d: '' } : { t: e.t, d: e.d };
       })

@@ -48,6 +48,24 @@
     return (window.MJi18n && MJi18n.t) ? MJi18n.t('_commun', cle, fr, params) : fr;
   }
 
+  // Ce jeu donne-t-il des étoiles ? Faux pour un jeu libre (catalog.js maxStars:0, ex.
+  // mj-32 coloriage) ou si le jeu passe `sansEtoile:true`. Inconnu (jeu hors catalogue,
+  // catalogue absent) -> vrai, comportement historique. MÊME condition que
+  // studio/referentiel/lib/regles.mjs (qui reconstruit le texte des MP3 de règle).
+  function avecEtoiles(opts) {
+    if (opts && (opts.sansEtoile === true || opts.etoilesActives === false)) return false;
+    try {
+      var cat = window.MAXPLAY_CATALOG;
+      var id = gameId();
+      if (Array.isArray(cat)) {
+        for (var i = 0; i < cat.length; i++) {
+          if (cat[i].id === id) return !(typeof cat[i].maxStars === 'number' && cat[i].maxStars === 0);
+        }
+      }
+    } catch (e) {}
+    return true;
+  }
+
   function init(opts) {
     opts = opts || {};
     // Surcouche i18n (HO-MJ-02) : mj-i18n.js fusionne la traduction de la langue active
@@ -85,7 +103,8 @@
     }).join('');
 
     var extraStar = opts.etoiles ? '<div class="li" style="color:var(--ink-2)">' + opts.etoiles + '</div>' : '';
-    var gagnerHtml =
+    var etoilesOk = avecEtoiles(opts);
+    var gagnerHtml = !etoilesOk ? (opts.etoiles ? '<div class="gagner">' + extraStar + '</div>' : '') :
       '<div class="gagner">'
       + '<b style="font-size:12.5px;color:var(--gold)">' + t('commentGagner', 'Comment gagner les étoiles ? ★★★') + '</b>'
       + '<div class="li"><i style="background:var(--ok);color:#fff">✓</i>' + t('justeDuPremierCoup', 'juste du 1ᵉʳ coup = vert') + '</div>'
@@ -168,14 +187,19 @@
     document.getElementById('ri-btn-son').addEventListener('click', function () {
       var full = [texte]
         .concat(etapes.map(function (e) { return e.t + (e.d ? '. ' + e.d : ''); }))
-        .concat(['Réponds juste du premier coup à toutes les questions pour gagner l\'étoile de champion !'])
+        .concat(etoilesOk
+          ? [t('phraseEtoileChampion', 'Réponds juste du premier coup à toutes les questions pour gagner l\'étoile de champion !')]
+          : [])
         .join('. ').replace(EMOJI_RE, '');
       // Slug par défaut = regle-<id du jeu>. Évite de modifier les 55 jeux : le
       // MP3 est retrouvé tout seul s'il existe, sinon on retombe sur le TTS.
       // Repli TTS : le texte canonique de la table textes-jeux gagne sur le
       // texte reconstruit ici quand ils divergent (référentiel, Lot 3).
       var slug = opts.slug || ('regle-' + gameId());
-      var repli = (window.SoundPool && SoundPool.repliCanonique)
+      // Jeu sans étoile : la table canonique / le pack traînent encore la phrase « étoile de
+      // champion » tant que le MP3 et la table n'ont pas été régénérés -> on garde le texte
+      // reconstruit ici (qui, lui, suit la condition).
+      var repli = (etoilesOk && window.SoundPool && SoundPool.repliCanonique)
         ? SoundPool.repliCanonique(slug, full) : full;
       if (window.SoundPool && SoundPool.phrase) SoundPool.phrase(slug, repli);
       else speak(repli);
@@ -246,7 +270,7 @@
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { msg.textContent = t('dicteeNonDispo', 'Dictée non dispo sur ce navigateur'); setTimeout(function () { msg.textContent = ''; }, 2200); return; }
       rec = new SR();
-      rec.lang = 'fr-FR';
+      rec.lang = (window.Lang && Lang.bcp47) ? Lang.bcp47() : 'fr-FR';
       rec.interimResults = false;
       rec.continuous = true;
       rec.onresult = function (ev) {
@@ -270,7 +294,15 @@
       try { seen = localStorage.getItem(key); } catch (e) {}
       if (!seen) {
         try { localStorage.setItem(key, '1'); } catch (e) {}
-        setTimeout(function () { ouvrir('regle'); }, 450);
+        setTimeout(function () {
+        // Le panneau couvre l'écran : il attend la fin du titre et de la consigne dits
+        // (audit 2026-12), 4,5 s au plus, plutôt que de les masquer pendant qu'on les entend.
+        var essais = 0;
+        (function attendre() {
+          if (essais++ < 30 && window.SoundPool && SoundPool.occupe && SoundPool.occupe()) { setTimeout(attendre, 150); return; }
+          ouvrir('regle');
+        })();
+        }, 450);
       }
     }
 

@@ -352,3 +352,15 @@ jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoomb
 - **Symptôme** : PY demande « un truc simple, pas méchant, ça passe pas » ; je code une barrière, je rebuild, je teste sans qu'il ait choisi. Colère : « je veux des idées, on valide le plan d'abord ».
 - **Cause** : j'ai pris une description de besoin pour un feu vert.
 - **Règle** : tant que PY n'a pas dit « go » sur UNE idée, on reste en texte (idées courtes, une reco). Zéro code, zéro build, zéro image générée avant validation.
+
+## L-180 — Les tests font parler le PC tout haut (2026-12-06)
+- **Symptôme** : pendant la campagne de correction de l'audit son, 8 agents lançaient les tests des jeux en parallèle ; PY entend des voix Windows lire tous les textes des jeux, sans arrêt. Colère, arrêt de tous les agents.
+- **Cause** : le harnais `studio/minijeux/tests/run.mjs` espionnait `speechSynthesis.speak` puis appelait quand même la vraie fonction, en supposant que Chromium headless n'a aucune voix. Sous Windows, Chromium headless passe par les voix SAPI du système : le PC parle.
+- **Règle** : un test ne produit jamais de son réel. `run.mjs` n'appelle plus la vraie synthèse et lance Chromium avec `--mute-audio`. Tout nouveau spec qui ouvre son propre navigateur remplace `speechSynthesis.speak` par un espion muet (modèle : `titre-jeu.spec.mjs`). Avant de lancer des tests en masse sur le poste de PY, prévenir.
+- **Complément (2026-12-10)** : la règle est désormais un module, `studio/minijeux/tests/_muet.mjs`. Il ajoute `--mute-audio` à tout `chromium.launch` et installe un `speak` silencieux sur chaque page. Il est importé en tête des 16 scripts qui ouvrent un navigateur. Tout nouveau script de test commence par `import './_muet.mjs';`.
+
+## L-181 — Un mot isolé mal dit, une balise lue tout haut (2026-12-10)
+- **Symptôme** : à la génération des 1 305 MP3 de l'audit, la transcription de contrôle entend « passt » pour « acht », « nein » pour « neun », « Et c'est encore » pour « Essaie encore », et « Excité. Allez, essaie encore ».
+- **Cause** : eleven_v3 devine mal la langue d'un mot seul (nombres, interjections) ; la balise d'intonation `[excited]` ajoutée par le générateur n'existe qu'en eleven_v3, un autre modèle la prononce.
+- **Règle** : tout lot de MP3 se contrôle par transcription AVANT de le dire fini (échantillon par famille, et 100 % des mots isolés). Un mot seul hors FR/EN se génère en `eleven_turbo_v2_5` avec `language_code`. `_generer-mp3.mjs` retire les balises quand le modèle n'est pas v3.
+- **Complément (même jour, mesures mj-30)** : en EN, la voix narrateur lisait « 7 feet! » avec l'accent français (« Set feet », « Setzepton ») : 31 sur 79 faux. Correctif : champ `lire` (nombres en toutes lettres, « seven point seven tons ») + `code_langue` en : 79/79 justes. Règle : un nombre dit en langue étrangère par une voix française passe TOUJOURS par `lire` en lettres + `code_langue`.

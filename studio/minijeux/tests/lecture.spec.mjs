@@ -2,6 +2,7 @@
 // Pas un mj-XX (pas de run.mjs standard) : script Playwright autonome.
 // Usage : node studio/minijeux/tests/lecture.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';

@@ -1,0 +1,418 @@
+{
+  "portee": "mj-09",
+  "titre_fr": "Trie les bus !",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-09.html",
+    "studio/minijeux/docs/jeux/figees/mj-09.md",
+    "site/js/data.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/regle-info.js",
+    "site/js/intro-splash.js",
+    "site/js/sounds.js",
+    "site/js/gen/textes-jeux.js",
+    "site/js/gen/i18n/mj-strings.en.js (entrée du jeu + _commun)",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "studio/referentiel/audit-audio/_SCHEMA.md",
+    "site/sounds/_BANQUE-SONS.md",
+    ".claude/rules/sons.md"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (G.showEnd + playEndSound, après le défilé)",
+    "commun.etoile.pastille-manche (G.notePip, une pastille par bus)",
+    "commun.etoile.etoile-gagnee (voiceLine)",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge)",
+    "commun.titre.dit-a-l-arrivee (titre-jeu.js)",
+    "commun.erreur.pool-error (playErrorSound, mauvais dépôt)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "Le texte affiché est correct et complet en FR et en EN, mais le jeu est presque muet : aucune consigne parlée (seul le titre à l'arrivée), les noms de lignes sont en voix robot, le défilé de victoire n'est pas dit. Le son d'erreur est trop dur (buzzer carré plus un second son d'erreur) et se déclenche aussi quand l'enfant lâche le bus dans le vide. La règle dit que la boîte devient verte au bon endroit, ce qui est faux (elle devient verte près de n'importe quelle boîte). La flèche « ← » du texte d'aide pointe à l'opposé des boîtes. En anglais, tout est au même niveau que le FR sauf la voix : règle et noms en voix robot. Priorité : consigne parlée + flèche, adoucir l'erreur, corriger la règle, puis MP3 des noms de lignes.",
+  "moments": [
+    {
+      "cle": "mj-09.titre.trie-les-bus",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une fois par titre-jeu.js)",
+      "fr": {
+        "ecran": "🗂️ Trie les bus !",
+        "parle": "Trie les bus ! (attendu ; MP3 non transcrit, durée 2,09 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-09.mp3",
+        "source": "site/mj-09.html:214 ; site/js/titre-jeu.js"
+      },
+      "en": {
+        "ecran": "🗂️ Sort the Buses!",
+        "parle": "Sort the Buses! (attendu ; MP3 non transcrit, durée 1,78 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-09.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09).titre"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-09.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu à l'armoire (objet « couleurs »)",
+      "fr": {
+        "ecran": "Trie les bus ! (desc catalogue : « Range-les dans leur famille de couleur ! », non affichée)",
+        "parle": "Titre dit à l’ouverture (voir moment titre)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-09.mp3",
+        "source": "site/js/catalog.js:114"
+      },
+      "en": {
+        "ecran": "Pas de desc EN (non affichée)",
+        "parle": "Titre EN dit à l’ouverture",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-09.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09)"
+      },
+      "verdict": {
+        "fr": "sans-objet",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-09.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "au tap sur 🧑‍🔬 ; s'ouvre seul à la 1re visite (écrit) ; le 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Range chaque bus dans la bonne boîte de couleur ! + 4 étapes (couleur du bus / glisser / le bus revient / niveaux)",
+        "parle": "Range chaque bus dans la bonne boîte de couleur. … La boîte s'allume en vert quand je suis au bon endroit. J'entends le nom de la ligne. … Plus j'ai d'étoiles, plus il y a de bus et de couleurs. Niveau un : deux couleurs, six bus. Niveau trois : les six couleurs, vingt-six bus avec le défilé final. Réponds juste du premier coup … (46,1 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-09.mp3",
+        "source": "site/mj-09.html:289-303 ; site/js/regle-info.js"
+      },
+      "en": {
+        "ecran": "Put each bus in its matching color box! + 4 steps",
+        "parle": "Même texte en anglais, voix robot en-US (aucun MP3 EN)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09).regle"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "46,1 s : la plus longue des règles du lot, avec du vocabulaire de développeur (« Niveau 1 : 2 couleurs, 6 bus. Niveau 3 : … 26 bus »). Connu : TODO REGLES-SIMPLIFIER.",
+          "correction": "Simplifier : « Range chaque bus dans sa boîte de couleur. Glisse le bus. S’il se trompe, il revient. » et retirer les niveaux.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle simplifiée en 3 étapes, niveaux retirés (mj-09.html regle) ; MP3 regle-mj-09 FR à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La règle dit « La boîte s'allume en vert quand je suis au bon endroit » ; le code allume en vert la boîte la plus proche, quelle que soit sa famille (highlightBox ne compare pas la famille, mj-09.html:501-505). Le vert apparaît donc aussi sur une mauvaise boîte, puis le bus revient : Max est trompé par la règle.",
+          "correction": "Soit corriger le code (vert seulement si family === bus.family, mais cela donne la réponse), soit corriger la règle : « La boîte s’allume quand le bus est tout près. » / EN « The box lights up when the bus is close. » puis régénérer regle-mj-09.mp3 FR+EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle corrigée : « La boîte s’allume quand le bus est tout près » ; MP3 FR/EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "« Niveau 3 : … avec le défilé final » laisse croire que le défilé n'existe qu'au niveau 3 ; il part à tous les niveaux (mj-09.html:550-558). Le bandeau « Niveau X » de la figée n'existe pas à l'écran (aucun #levelbar), donc « Niveau 1/3 » ne renvoie à rien de visible. Et la règle cite « orange, violet » alors que les boîtes sont « Orange/Jaune » et « Violet/Rose ».",
+          "correction": "Retirer les niveaux de la règle ; dire « bleu, vert, orange ou jaune, violet ou rose, rouge, marron ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : niveaux retirés, couleurs « orange ou jaune, violet ou rose, … marron » ; MP3 règle à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La règle EN (≈ 650 caractères) sort en voix robot en-US.",
+          "correction": "Après simplification, générer sounds/voix/en/phrases/regle-mj-09.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle EN simplifiée (pack en/mj-09.json) ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-09.consigne.glisse-dans-la-bonne-boite",
+      "moment": "consigne",
+      "quand": "texte fixe en haut de la zone des bus ; jamais dit (consigne:false, pas de setConsigne)",
+      "fr": {
+        "ecran": "← Glisse dans la bonne boîte (capitales, 0,75 rem, gris à 50 %)",
+        "parle": "(rien : aucune consigne parlée ; seul le titre est dit à l'arrivée par l'accueil)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-09.html:149,281"
+      },
+      "en": {
+        "ecran": "← Drag into the right box",
+        "parle": "(rien)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09).ui.glisseDansBoite"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Aucune consigne n'est dite. Le titre « Trie les bus ! » est le seul son d'orientation, et seulement si l'enfant vient de l'armoire (pas en rejouant). Une fois dans le jeu, Max ne sait pas qu'il faut glisser les bus vers les boîtes colorées. Le MP3 range-dans-la-bonne-boite existe mais dit « Range chaque mot dans la bonne boîte » (autre jeu) : inutilisable ici.",
+          "correction": "Générer sounds/voix/phrases/glisse-chaque-bus-dans-sa-boite.mp3 : « Glisse chaque bus dans sa boîte ! » (EN : « Drag each bus into its box! ») et le jouer au démarrage via SoundPool.phrase, plus au tap sur le texte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direConsigne() au démarrage (après le titre, quandLibre) et au tap sur le libellé ; MP3 glisse-chaque-bus-dans-sa-boite FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La flèche « ← » pointe vers la gauche alors que les boîtes sont à droite (#boxZone est après #busZone dans le flex, mj-09.html:149).",
+          "correction": "Mettre « → » (ou retirer la flèche) : « Glisse chaque bus dans sa boîte → ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : flèche « → » vers les boîtes (mj-09.html #zoneLabel)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Glisse dans la bonne boîte » : il manque l'objet (quoi ?). Texte en capitales grises minuscules, illisible pour un enfant.",
+          "correction": "FR « Glisse chaque bus dans sa boîte ! » ; EN « Drag each bus into its box! » (ui.glisseDansBoite).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : libellé « Glisse chaque bus dans sa boîte ! » (+ clé EN glisseDansBoite dans en/mj-09.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-09.nom.nom-de-la-ligne",
+      "moment": "nom",
+      "quand": "à chaque bus bien rangé (150 ms après le ding) : le nom de la ligne est dit ; 6 à 26 fois par partie",
+      "fr": {
+        "ecran": "Bus 162 / Noctilien 15 / Valouette V2 / Métro 6 / RER A / Tram 3a …",
+        "parle": "Voix robot : « Bus 162 », « Métro 6 », « Tram 3a »… (65 véhicules possibles : LIGNES de data.js + METRO_RER_TRAM)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-09.html:348-355,537 ; site/js/data.js:145-154"
+      },
+      "en": {
+        "ecran": "Bus 162 / Metro 6 / Subway 1 / Tram 3a …",
+        "parle": "Voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09).ui.rer/metro/tram ; site/js/data.js:146"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Les noms de lignes sont toujours en voix robot ; la règle promet « J’entends le nom de la ligne ». Aucune banque de noms de lignes n'existe (sounds/voix/lieux supprimé).",
+          "correction": "Générer des gabarits complets, un MP3 par véhicule (65 noms, ≈ 12 caractères chacun, coût négligeable) sous sounds/voix/lignes/<slug>.mp3 (bus-162, metro-6, rer-a, tram-t7…), narrateur_h, padding 250 ms, joués via SoundPool.phrase avec le repli TTS.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : speakLine → SoundPool.phrase(ligne-<genre>-<id>) , gabarit complet par véhicule ; 61 FR + 61 EN listés (> 40 : volontaire, 1 MP3 court par nom) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Lectures TTS non vérifiées au navigateur mais probables : « Bus 2234 » lu « deux mille deux cent trente-quatre » ; « Noctilien 15 » (le N de N15 est perdu) ; « Valouette V2 » sans lexique de prononciation (absent de lexique-fr.js).",
+          "correction": "Écrire les noms comme on les dit : « Bus vingt-deux trente-quatre », « Noctilien N quinze », « Valouette V deux » dans les MP3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nomLigne() dit « vingt-deux trente-quatre », « Noctilien N quinze », « Valouette V deux » (repli TTS et textes MP3) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Incohérence EN : les véhicules de LIGNES (M6, M7…) sont dits « Metro 6 » (getLineDisplayName) et ceux de METRO_RER_TRAM « Subway 6 » (pack). Valouette et Noctilien restent des mots français lus par une voix en-US.",
+          "correction": "Choisir un seul mot : « Metro » dans data.js (nom propre du réseau) ou « Subway » partout ; garder Valouette/Noctilien en MP3 FR.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN : « Subway » partout (nomLigne, mj-09.html) ; Valouette/Noctilien en MP3 EN dédiés"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le tirage mêle LIGNES et METRO_RER_TRAM : M1/1, M4/4, M6/6, M7/7, M14/14, RER A à E et T7 existent deux fois (T7 et RER A avec deux couleurs différentes). Max entend le même nom pour deux bus distincts dans la même partie.",
+          "correction": "Dédoublonner par nom avant pickBuses (garder une entrée par nom).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pickBuses dédoublonne par nom parlé (slug), garde la 1re entrée (mj-09.html pickBuses)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-09.encouragement.bus-range",
+      "moment": "encouragement",
+      "quand": "bus lâché dans la bonne boîte : le bus disparaît, un mini-bus apparaît dans la boîte, compteur +1",
+      "fr": {
+        "ecran": "Mini-bus dans la boîte, compteur de la boîte",
+        "parle": "Ding court (sinus 660 Hz, 0,3 s) puis le nom de la ligne ; pas de voix de félicitation (décision produit : voix à la fin seulement)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-09.html:533-540 ; site/js/sounds.js:166"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Idem, nom en voix en-US",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-09.html:537"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-09.erreur.mauvaise-boite",
+      "moment": "erreur",
+      "quand": "bus lâché près d'une mauvaise boîte OU lâché loin de toute boîte : secousse puis retour du bus à sa place",
+      "fr": {
+        "ecran": "Bus qui tremble puis revient",
+        "parle": "Deux sons en même temps : buzzer carré 180 Hz (0,3 s, sndWrong) + un son du pool « error » (oups-doux, trombone, prout, klaxon ou boing, 1 à 2,5 s)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-09.html:359-368,523-526,563-575"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-09.html:566"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Le buzzer à onde carrée grave est un son d'échec classique, contraire au zéro pénalité ; il s'ajoute à un second son d'erreur. Lâcher le bus dans le vide (sans aucune boîte proche) déclenche aussi ce son et compte comme une faute, alors que l'enfant a seulement relâché.",
+          "correction": "Supprimer sndWrong ; ne jouer qu'un son doux du pool, et seulement si le bus est lâché près d'une mauvaise boîte ; si aucune boîte n'est proche, ramener le bus en silence sans compter de faute (checkDrop, mj-09.html:523). Option : SoundPool.voice('doux') (« Presque ! »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : sndWrong supprimé ; une seule voix douce SoundPool.voice(doux) près d’une mauvaise boîte ; lâcher dans le vide = retour silencieux sans faute (wrongPark(bus,true))"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Deux sons d'erreur joués dans le même appel (mj-09.html:565-566) se superposent.",
+          "correction": "Un seul son (voir correction ci-dessus).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : un seul son d’erreur (voir ci-dessus)"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-09.victoire.defile",
+      "moment": "victoire",
+      "quand": "dernier bus rangé : 600 ms après, tada + confettis + écran « défilé » ; le bouton Continuer ouvre l'écran de fin standard",
+      "fr": {
+        "ecran": "🎉 BRAVO ! Tout rangé ! / Voilà toutes les familles de bus ! / Continuer →",
+        "parle": "(rien de parlé) tada.mp3 (1,73 s, volume 0,85) ; le nom du dernier bus (voix robot, ≈ 1 s) démarre à +150 ms, soit 450 ms avant le tada",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/tada.mp3",
+        "source": "site/mj-09.html:550-558,578-607,609-611"
+      },
+      "en": {
+        "ecran": "🎉 GREAT JOB! All sorted! / Here are all the bus families! / Continue →",
+        "parle": "(rien de parlé) tada",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/tada.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09).ui.bravoTangeRange/voilaFamilles/continuer"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Les textes du défilé (« BRAVO ! Tout rangé ! », « Voilà toutes les familles de bus ! ») ne sont jamais dits : Max, qui ne lit pas, n'entend que le tada. La voix de félicitation n'arrive qu'après, à l'écran de fin.",
+          "correction": "À l'ouverture du défilé : SoundPool.voice('positif') (EN : voix i18n existante) ; ou générer « Bravo ! Tous les bus sont rangés ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : défilé : SoundPool.voice(positif) après le tada (quandLibre) ; plus de tada pendant une voix"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "« Voilà toutes les familles de bus » : « familles » est abstrait pour 4 ans (ce sont des couleurs). EN « bus families » idem.",
+          "correction": "FR « Voilà tous les bus, rangés par couleur ! » ; EN « Here are all the buses, sorted by color! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Voilà tous les bus, rangés par couleur ! » (+ clé EN voilaFamilles dans en/mj-09.json)"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le nom du dernier bus (TTS, ≈ 1 s) est encore en cours quand le tada démarre à +600 ms.",
+          "correction": "Attendre la fin du nom (onEnd de TTS.speak) avant le tada, ou ne pas nommer le dernier bus.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : apresVoix(…, 600, 4000) attend la fin du nom du dernier bus avant le tada ; SoundPool.file (registre)"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-09.ui.etiquettes-familles",
+      "moment": "ui",
+      "quand": "étiquette de chaque boîte (2, 4 ou 6 selon le niveau) et dans le défilé",
+      "fr": {
+        "ecran": "🔵 Bleu · 🟢 Vert · 🟡 Orange/Jaune · 🟣 Violet/Rose · 🔴 Rouge · 🟤 Brun",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-09.html:180-186"
+      },
+      "en": {
+        "ecran": "🔵 Blue · 🟢 Green · 🟡 Orange/Yellow · 🟣 Purple/Pink · 🔴 Red · 🟤 Brown",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-09).ui.famille"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Brun » est le mot d'adulte ; un enfant de 4 ans dit « marron ». Aucun nom de couleur n'est dit à voix haute (les boîtes sont muettes au tap).",
+          "correction": "Remplacer par « Marron » (clé famille.brun) ; option : dire le nom de la couleur au survol d'une boîte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Marron » à la place de « Brun » (mj-09.html familles)"
+        }
+      ],
+      "statut": "corrige"
+    }
+  ]
+}

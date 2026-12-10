@@ -24,10 +24,10 @@
       position:absolute; top:2px; left:50%; transform:translateX(-50%);
       background:var(--gold,#ffd166); color:#1a1a2e; font-weight:900; font-size:.85rem;
       padding:5px 14px; border-radius:0 0 10px 10px; z-index:15; text-align:center;
-      box-shadow:0 3px 8px rgba(0,0,0,0.35); pointer-events:none;
-      opacity:0; transition:opacity .3s;
+      box-shadow:0 3px 8px rgba(0,0,0,0.35); cursor:pointer;
+      opacity:0; transition:opacity .3s; pointer-events:none;
     }
-    .mission-banner.show { opacity:1; }
+    .mission-banner.show { opacity:1; pointer-events:auto; }
     #board {
       position:relative; background:rgba(0,0,0,0.35); border-radius:14px;
       box-shadow:inset 0 0 0 3px rgba(255,255,255,0.08);
@@ -54,7 +54,7 @@
        pas au-dessus du mur — il flotte sur la porte, au-dessus du damier. */
     .depot-door-sign {
       position:absolute; display:flex; align-items:center; justify-content:center;
-      background:#2e9e4f; color:#fff; font-weight:900; font-size:.78rem; text-align:center;
+      background:#2e9e4f; color:#fff; font-weight:900; font-size:.9rem; text-align:center;
       border:2px solid #fff; border-radius:6px; pointer-events:none; line-height:1.05;
       box-shadow:0 3px 8px rgba(0,0,0,0.55); z-index:6; letter-spacing:.5px;
     }
@@ -123,16 +123,19 @@
       consigne: false,
       regle: {
         picto: '🚌➡️🚪',
+        // 2026-12 : règle courte pour 4 ans ; pas de question -> pas de phrase « étoile de champion »
+        // (sansEtoile) : l'étoile vient de 3 niveaux gagnés, dite à l'étape 4.
+        sansEtoile: true,
         texte: 'Fais glisser les bus pour libérer le bus jaune !',
         etapes: [
           { t: 'Je repère le bus jaune 🟡',
-            d: 'Il clignote au début du niveau. Il doit sortir par la porte « SORTIE » à droite.' },
+            d: 'Il clignote. Il doit sortir par la porte, à droite.' },
           { t: 'Je fais glisser les autres bus 👆',
-            d: 'Chaque bus ne bouge que dans un sens (à plat ou debout). Je les pousse pour dégager le chemin.' },
-          { t: 'Si un bus ne peut pas bouger, il rebondit doucement ↩️',
-            d: 'Pas de souci : je réessaie dans l’autre sens, il n’y a jamais d’erreur qui compte contre moi.' },
-          { t: 'Le bus jaune sort, puis tous les autres suivent 🎉',
-            d: 'Plus de niveaux : la grille grandit (4×4 puis 5×5) et il y a plus de bus à déplacer. 3 niveaux gagnés = une étoile !' }
+            d: 'Je fais de la place pour le bus jaune.' },
+          { t: 'Si un bus ne bouge pas, il rebondit ↩️',
+            d: 'Pas de souci : j’essaie autrement.' },
+          { t: 'Le bus jaune sort : c’est gagné ! 🎉',
+            d: '3 niveaux gagnés, une étoile !' }
         ]
       }
     });
@@ -276,10 +279,28 @@
     }
 
     // ── Intro de niveau : bandeau mission + clignotement du bus de Max (aucun texte à lire) ──
+    // Une seule voix : on attend le titre dit au départ (TitreJeu) et toute autre voix en cours.
+    let consigneToken = 0;
+    function direConsigne(){
+      const tok = ++consigneToken, t0 = Date.now();
+      const texte = MJi18n.t('mj-34', 'libereLeBusJaune', 'Libère le bus jaune !');
+      const occupe = () => (window.TitreJeu && TitreJeu.occupe && TitreJeu.occupe())
+        || (window.SoundPool && SoundPool.occupe && SoundPool.occupe());
+      const tick = () => {
+        if (tok !== consigneToken) return;
+        if (!occupe()) { SoundPool.phrase('libere-le-bus-jaune', texte); return; }
+        if (Date.now() - t0 < 7000) setTimeout(tick, 150);
+      };
+      setTimeout(tick, 500);
+    }
+    document.getElementById('missionBanner').addEventListener('click', direConsigne);
+
     function playLevelIntro(){
       const banner = document.getElementById('missionBanner');
       banner.classList.add('show');
       setTimeout(() => banner.classList.remove('show'), 1800);
+      // Consigne DITE (Max ne lit pas) au 1er niveau de chaque palier ; tap sur le bandeau = la redire.
+      if (levelIdx === 0) direConsigne();
 
       const maxEl = boardEl.querySelector('.car.is-max');
       if (maxEl){
@@ -376,7 +397,7 @@
       sign.style.left = (boardSize - wallT - cellSize * 0.95) + 'px';
       sign.style.top = (doorTop + cellSize / 2 - 12) + 'px';
       sign.style.width = (cellSize * 0.95 + wallT) + 'px';
-      sign.style.height = '24px';
+      sign.style.minHeight = '24px';
       boardEl.appendChild(sign);
 
       // Flèche de sortie — part de l'avant du bus de Max vers la porte
@@ -534,7 +555,7 @@
       }
 
       if (c.horiz) c.x = snapped; else c.y = snapped;
-      sndTschh();
+      if (!(window.SoundPool && SoundPool.occupe && SoundPool.occupe())) sndTschh(); // jamais par-dessus une voix
       positionCar(el, c);
 
       // Victoire : bus de Max touche le bord droit
@@ -580,8 +601,7 @@
           const el = boardEl.querySelector('.car[data-idx="' + idx + '"]');
           if (!el) return;
           const c = cars[idx];
-          el.classList.add('other-bus', 'leaving');
-          sndKlaxon();
+          el.classList.add('other-bus', 'leaving');   // glisse en silence : un seul klaxon par niveau (bus jaune)
           if (c.horiz){
             el.style.left = (boardPad + (N + 1.4) * cellSize) + 'px';
           } else {

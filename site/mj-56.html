@@ -107,19 +107,19 @@
 
     const shell = MJ.init({
       id: GAME_ID, emoji: '🦕', titre: MJi18n.titre(GAME_ID, 'Les Enclos'),
-      golden: true, consigne: true,
+      golden: true, consigne: true, questions: [4, 4, 4], // figée : UNE partie = 4 puzzles
       regle: {
         picto: '🦕🚧',
-        texte: 'Un dino par ligne, par colonne, par enclos… et jamais collés, même en coin !',
+        texte: 'Un dino par ligne, par colonne, par zone de couleur… et jamais collés, même en coin !',
         etapes: [
           { t: 'Je pose un dino 🦕',
             d: 'Je tape une case pour poser un dino dedans.' },
-          { t: 'Attention aux voisins 🔴',
-            d: 'Les cases qui deviennent rouges, c’est là où je ne peux plus en poser.' },
+          { t: 'Attention aux voisins ✕',
+            d: 'Les cases barrées d’une croix ✕, c’est là où je ne peux plus en poser.' },
           { t: 'Ils sont grognons 😤',
             d: 'Deux dinos jamais collés, même en diagonale — sinon ils tremblent, je les sépare.' },
-          { t: 'Un par enclos 🚧',
-            d: 'Chaque couleur d’enclos n’a droit qu’à un seul dino.' },
+          { t: 'Un par zone 🚧',
+            d: 'Chaque zone de couleur n’a droit qu’à un seul dino.' },
         ]
       }
     });
@@ -309,12 +309,17 @@
     // ── Tap = pose / retire ──
     function tapCell(r, c) {
       if (puzzleLock) return;
-      if (r === fixedRow) return; // le dino guide des débutants ne bouge pas
+      if (r === fixedRow) { // le dino guide des débutants ne bouge pas : petit tic + tremblement pour le montrer
+        try { sndCount(); } catch (e) {}
+        const fc = gridEl.querySelector('.cell[data-r="' + r + '"][data-c="' + placed[r] + '"]');
+        if (fc && window.shakeEl) try { shakeEl(fc); } catch (e) {}
+        return;
+      }
       if (placed[r] === c) {
         placed[r] = -1;
       } else {
         placed[r] = c;
-        try { sndDing(); } catch (e) {}
+        try { sndOk(); } catch (e) {} // ding court : l'arpège sndDing est réservé aux fins de manche
       }
       render();
       checkWin();
@@ -360,7 +365,8 @@
       fixedRow = -1;
       if (lv === 0) { fixedRow = 0; placed[0] = solution[0]; }
       render();
-      shell.setConsigne(T('consigne', 'Un dino par ligne, colonne et enclos… jamais collés !'), qCount === 1 ? undefined : true);
+      // dite au 1er puzzle seulement ; ensuite affichée sans la redire (tap sur la barre = réécouter)
+      shell.setConsigne(T('consigne', 'Pose un dino dans chaque zone !'), qCount === 1 ? undefined : false);
     }
 
     function showEnd() { G.showEnd({ replayUrl: 'mj-56.html' }); }

@@ -1,0 +1,490 @@
+[
+ {
+  "portee": "commun",
+  "cle": "commun.encouragement.reactions-positives-fr",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "playEndSound appele seulement mj-18, mj-32 ; Golden.showEnd fin sans etoile = sndBravo (mj-golden.js:566), 1re/2e etoile = ding (:591)."
+ },
+ {
+  "portee": "commun",
+  "cle": "commun.victoire.fin-partie-fanfare-voix",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "idem, grep playEndSound( : mj-18, mj-32, victory-sounds.js."
+ },
+ {
+  "portee": "commun",
+  "cle": "commun.victoire.fin-ecran-etoile-niveau",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "voiceLine etoile-gagnee seulement apres finalStar 3e etoile (mj-golden.js:554) ; _discreetStar sans voix."
+ },
+ {
+  "portee": "commun",
+  "cle": "commun.victoire.fin-ecran-etoile-niveau",
+  "code": "SILENCE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "voiceLine etoile-gagnee seulement apres finalStar 3e etoile (mj-golden.js:554) ; _discreetStar sans voix."
+ },
+ {
+  "portee": "commun",
+  "cle": "commun.victoire.fin-ecran-sans-etoile",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-golden.js:566 sndBravo + confetti, aucune voix."
+ },
+ {
+  "portee": "commun",
+  "cle": "commun.etoile.cadeaux-aquarium-taniere",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "cles absentes de mj-strings.en.js (seul nidIntroAquarium:45)."
+ },
+ {
+  "portee": "commun",
+  "cle": "commun.consigne.phrases-partagees-fr",
+  "code": "TROP_LONG",
+  "langue": "fr",
+  "verdict": "inverifiable",
+  "preuve": "Transcription coupee sur le dernier mot, mais catalogue verdict conforme ; troncature STT frequente en fin de fichier : reecouter le MP3."
+ },
+ {
+  "portee": "mj-06",
+  "cle": "mj-06.consigne.phrase-a-trou",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-06.html:251-254 commentaire admet FR non traduit, TTS lang=Lang.bcp47() (tts.js:74)."
+ },
+ {
+  "portee": "mj-06",
+  "cle": "mj-06.ui.phrases-et-choix",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-18",
+  "cle": "mj-18.consigne.tape-un-tube",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "exagere",
+  "preuve": "P2 : consigne:false voulue (mj-18.html:171) ; regle audible via bouton haut-parleur du panneau auto-ouvert (regle-info.js:167, regle-mj-18.mp3 existe)."
+ },
+ {
+  "portee": "mj-18",
+  "cle": "mj-18.consigne.tape-un-tube",
+  "code": "EN_TTS_SEUL",
+  "langue": "en",
+  "verdict": "exagere",
+  "preuve": "P2 : consigne:false voulue (mj-18.html:171) ; regle audible via bouton haut-parleur du panneau auto-ouvert (regle-info.js:167, regle-mj-18.mp3 existe)."
+ },
+ {
+  "portee": "mj-19",
+  "cle": "mj-19.menu.carte-trouve-le",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mur.js:52 libelleMur||titre FR, mur.js:147 affiche brut ; aucune traduction (vaut pour toutes les cartes du Mur)."
+ },
+ {
+  "portee": "mj-20",
+  "cle": "mj-20.menu.carte-compte-avec-le-monde",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mur.js:52 libelleMur||titre FR, mur.js:147 affiche brut ; aucune traduction (vaut pour toutes les cartes du Mur)."
+ },
+ {
+  "portee": "mj-20",
+  "cle": "mj-20.nombre.apprendre",
+  "code": "SILENCE",
+  "langue": "fr+en",
+  "verdict": "inverifiable",
+  "preuve": "Depend des voix installees sur l appareil, non observe ; hasVoiceFor non appele est vrai (tts.js:32 choisit voix par lang)."
+ },
+ {
+  "portee": "mj-20",
+  "cle": "mj-20.nombre.quiz",
+  "code": "SILENCE",
+  "langue": "fr+en",
+  "verdict": "inverifiable",
+  "preuve": "Meme hypothese appareil que mj-20.nombre.apprendre."
+ },
+ {
+  "portee": "mj-21",
+  "cle": "mj-21.menu.carte-atelier-peinture",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mur.js:52 libelleMur||titre FR, mur.js:147 affiche brut ; aucune traduction (vaut pour toutes les cartes du Mur)."
+ },
+ {
+  "portee": "mj-21",
+  "cle": "mj-21.ui.tube-plein-doses",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-21",
+  "cle": "mj-21.ui.boutons",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-21.html:115 Mixer en dur."
+ },
+ {
+  "portee": "mj-22",
+  "cle": "mj-22.menu.carte-ou-est-le-pays",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mur.js:52 libelleMur||titre FR, mur.js:147 affiche brut ; aucune traduction (vaut pour toutes les cartes du Mur)."
+ },
+ {
+  "portee": "mj-22",
+  "cle": "mj-22.ui.bouton-cest-ca",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-22.html:63 en dur."
+ },
+ {
+  "portee": "mj-28",
+  "cle": "mj-28.encouragement.bravo-et-nom",
+  "code": "CHEVAUCHEMENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-28.html:306-307 speak puis playDinoNom immediat ; nextQuestion 2,4 s appelle stopCurrentFait (:225)."
+ },
+ {
+  "portee": "mj-28",
+  "cle": "mj-28.encouragement.bravo-et-nom",
+  "code": "CHEVAUCHEMENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-28.html:306-307 speak puis playDinoNom immediat ; nextQuestion 2,4 s appelle stopCurrentFait (:225)."
+ },
+ {
+  "portee": "mj-30",
+  "cle": "mj-30.erreur.comparaison-et-echange",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-30",
+  "cle": "mj-30.nombre.mesures-revelation",
+  "code": "INCOHERENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-30.html:173 patagotitan 37 m / 70 t vs dinos-data.js 31 m / 57 t."
+ },
+ {
+  "portee": "mj-30",
+  "cle": "mj-30.nombre.mesures-revelation",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-30.html:173 patagotitan 37 m / 70 t vs dinos-data.js 31 m / 57 t."
+ },
+ {
+  "portee": "mj-31",
+  "cle": "mj-31.consigne.il-vivait-quand",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-31",
+  "cle": "mj-31.nom.annonce-dino-mystere",
+  "code": "FR_TTS_SEUL",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-31.html:173 capture fr/<id>, sets du manifest contiennent <id> seul : TTS pour tous."
+ },
+ {
+  "portee": "mj-31",
+  "cle": "mj-31.nom.annonce-dino-mystere",
+  "code": "AUTRE",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-31.html:173 capture fr/<id>, sets du manifest contiennent <id> seul : TTS pour tous."
+ },
+ {
+  "portee": "mj-32",
+  "cle": "mj-32.regle.lecture-audio",
+  "code": "INCOHERENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "regle-info.js:171 ajoute la phrase etoile a tous les jeux ; transcription regle-mj-32 la contient ; EN idem."
+ },
+ {
+  "portee": "mj-32",
+  "cle": "mj-32.regle.lecture-audio",
+  "code": "INCOHERENT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "regle-info.js:171 ajoute la phrase etoile a tous les jeux ; transcription regle-mj-32 la contient ; EN idem."
+ },
+ {
+  "portee": "mj-35",
+  "cle": "mj-35.consigne.trouve-le-trou",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "exagere",
+  "preuve": "P2 : vrai silence au lancement, mais regle-mj-35.mp3 lisible via le bouton haut-parleur du panneau auto-ouvert."
+ },
+ {
+  "portee": "mj-35",
+  "cle": "mj-35.consigne.trouve-le-trou",
+  "code": "SILENCE",
+  "langue": "en",
+  "verdict": "exagere",
+  "preuve": "P2 : vrai silence au lancement, mais regle-mj-35.mp3 lisible via le bouton haut-parleur du panneau auto-ouvert."
+ },
+ {
+  "portee": "mj-39",
+  "cle": "mj-39.regle.panneau-regles",
+  "code": "TEXTE_MP3_DIVERGENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "transcription verdict regle-ancienne, charabia confirme."
+ },
+ {
+  "portee": "mj-39",
+  "cle": "mj-39.consigne.aucune",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "exagere",
+  "preuve": "P2 : panneau dit silencieux a tort, il a un bouton haut-parleur (regle-info.js:167) ; le vrai defaut est le MP3 charabia (constat regle separe)."
+ },
+ {
+  "portee": "mj-39",
+  "cle": "mj-39.consigne.aucune",
+  "code": "SILENCE",
+  "langue": "en",
+  "verdict": "exagere",
+  "preuve": "P2 : panneau dit silencieux a tort, il a un bouton haut-parleur (regle-info.js:167) ; le vrai defaut est le MP3 charabia (constat regle separe)."
+ },
+ {
+  "portee": "mj-49",
+  "cle": "mj-49.nombre.annonce-reponse",
+  "code": "CHEVAUCHEMENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "SayNombres puis celebrateAnswer -> calcLine TTS.speak (mj-kit.js:124) ; couperVoix ne touche pas SayNombres."
+ },
+ {
+  "portee": "mj-49",
+  "cle": "mj-49.transition.calcul-dizaine",
+  "code": "CHEVAUCHEMENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-49",
+  "cle": "mj-49.indice.tapote-pour-compter",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-49.html:317 shell.say en dur FR."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.consigne.touche-la-lettre-qui-fait-ce-son",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.consigne.quel-son-au-debut-du-mot",
+  "code": "CHEVAUCHEMENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-50.html:164-165 setTimeout 1800 ms sur phrase plus longue."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.consigne.quel-son-au-debut-du-mot",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-50.html:164-165 setTimeout 1800 ms sur phrase plus longue."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.phoneme.son-de-la-lettre",
+  "code": "EN_TTS_SEUL",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.phoneme.lettre-h",
+  "code": "INCOHERENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-kit.js:174 h: h muet, pas de MP3."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.encouragement.bonne-reponse",
+  "code": "FAUTE",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-50.html:243 + mj-kit.js:173 graphies em/ef en TTS."
+ },
+ {
+  "portee": "mj-50",
+  "cle": "mj-50.encouragement.bonne-reponse",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-50.html:243 + mj-kit.js:173 graphies em/ef en TTS."
+ },
+ {
+  "portee": "mj-51",
+  "cle": "mj-51.consigne.glisse-chaque-lettre",
+  "code": "SILENCE",
+  "langue": "fr",
+  "verdict": "exagere",
+  "preuve": "P2 : regle-mj-51.mp3 existe et se lit via le panneau auto-ouvert."
+ },
+ {
+  "portee": "mj-51",
+  "cle": "mj-51.consigne.glisse-chaque-lettre",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-51",
+  "cle": "mj-51.phoneme.son-au-rangement",
+  "code": "INCOHERENT",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "mj-kit.js:174 h muet."
+ },
+ {
+  "portee": "mj-51",
+  "cle": "mj-51.phoneme.son-au-rangement",
+  "code": "EN_TTS_SEUL",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "mj-kit.js:174 h muet."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.consigne.construis-le-mot",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.nom.mot-dit-a-construire",
+  "code": "FR_TTS_SEUL",
+  "langue": "fr",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.nom.mot-dit-a-construire",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.ui.touche-pour-reecouter-le-mot",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.phoneme.son-de-la-lettre-posee",
+  "code": "EN_TTS_SEUL",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.victoire.tu-as-ecrit-le-mot",
+  "code": "CHEVAUCHEMENT",
+  "langue": "fr",
+  "verdict": "exagere",
+  "preuve": "P2 : chevauchement reel (sayPhoneme Audio separe non coupe par TTS, mj-52.html:255-284) mais phoneme < 1 s et latence TTS : recouvrement bref."
+ },
+ {
+  "portee": "mj-52",
+  "cle": "mj-52.victoire.tu-as-ecrit-le-mot",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-53",
+  "cle": "mj-53.consigne.lis-le-mot",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-53",
+  "cle": "mj-53.consigne.touche-n-oeufs",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-53",
+  "cle": "mj-53.encouragement.bonne-image",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-53",
+  "cle": "mj-53.victoire.tu-as-bien-lu",
+  "code": "EN_MANQUANT",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ },
+ {
+  "portee": "mj-53",
+  "cle": "mj-53.indice.relis-bien",
+  "code": "LANGUE_MELANGEE",
+  "langue": "en",
+  "verdict": "confirme",
+  "preuve": "Coherent avec le code lu ; verifie par sondage (texte en dur hors T() ou cle EN absente)."
+ }
+]

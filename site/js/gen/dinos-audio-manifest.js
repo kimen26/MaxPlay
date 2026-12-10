@@ -9,16 +9,27 @@
 // Usage jeux : playDinoNom(dino.id, dino.name [, {then}]) — remplace speak(name).
 // Garde-fou : si lang.js absent, pack FR par defaut (comportement historique).
 window.AUDIO_DINOS = window.AUDIO_DINOS || 'audio/dinos/fr/';
+// Langue active LUE À L'APPEL (pas au chargement) : noms/<id>.mp3 du pack de la langue, déclaré au
+// registre des voix (SoundPool.registerVoice : une voix à la fois, les SFX l'attendent).
+function _dinoLangue() { return (window.Lang && window.Lang.current && window.Lang.current()) || 'fr'; }
+function _dinoPack(lang) { return 'audio/dinos/' + lang + '/'; }
+function _dinoJouer(src, fallbackText, done) {
+  try {
+    const a = new Audio(src);
+    a.volume = 0.95;
+    if (done) a.onended = done;
+    try { if (window.SoundPool && SoundPool.registerVoice) SoundPool.registerVoice(a); } catch (e) { /* voix non suivie */ }
+    a.play().catch(() => { if (window.TTS && fallbackText) TTS.speak(fallbackText, { pitch: 1.05, priority: true }); if (done) done(); });
+    return a;
+  } catch (e) { return null; }
+}
 window.playDinoNom = function (id, fallbackName, opts) {
   const done = opts && opts.then;
-  if (window.DINO_NOM_AUDIO && window.DINO_NOM_AUDIO.has(id)) {
-    try {
-      const a = new Audio(window.AUDIO_DINOS + 'noms/' + id + '.mp3');
-      a.volume = 0.95;
-      if (done) a.onended = done;
-      a.play().catch(() => { if (window.TTS) TTS.speak(fallbackName, { pitch: 1.05, priority: true }); if (done) done(); });
-      return a;
-    } catch (e) { /* fallthrough */ }
+  const lang = _dinoLangue();
+  const set = (window.DINO_NOM_AUDIO_BY_LANG && window.DINO_NOM_AUDIO_BY_LANG[lang]) || window.DINO_NOM_AUDIO;
+  if (set && set.has(id)) {
+    const a = _dinoJouer(_dinoPack(lang) + 'noms/' + id + '.mp3', fallbackName, done);
+    if (a) return a;
   }
   if (window.TTS) TTS.speak(fallbackName, { pitch: 1.05, priority: true });
   if (done) setTimeout(done, 900);
@@ -55,14 +66,11 @@ window.DINO_FUNFACT_AUDIO = window.DINO_FUNFACT_AUDIO_BY_LANG[(window.Lang && wi
 // playDinoFunfact(id, fallbackText, opts) -- joue <id>-funfact.mp3 (2 voix, ~15-20s), fallback TTS.
 window.playDinoFunfact = function (id, fallbackText, opts) {
   const done = opts && opts.then;
-  if (window.DINO_FUNFACT_AUDIO && window.DINO_FUNFACT_AUDIO.has(id)) {
-    try {
-      const a = new Audio(window.AUDIO_DINOS + id + '-funfact.mp3');
-      a.volume = 0.95;
-      if (done) a.onended = done;
-      a.play().catch(() => { if (window.TTS && fallbackText) TTS.speak(fallbackText, { pitch: 1.05, priority: true }); if (done) done(); });
-      return a;
-    } catch (e) { /* fallthrough */ }
+  const lang = _dinoLangue();
+  const set = (window.DINO_FUNFACT_AUDIO_BY_LANG && window.DINO_FUNFACT_AUDIO_BY_LANG[lang]) || window.DINO_FUNFACT_AUDIO;
+  if (set && set.has(id)) {
+    const a = _dinoJouer(_dinoPack(lang) + id + '-funfact.mp3', fallbackText, done);
+    if (a) return a;
   }
   if (window.TTS && fallbackText) TTS.speak(fallbackText, { pitch: 1.05, priority: true });
   if (done) setTimeout(done, 900);

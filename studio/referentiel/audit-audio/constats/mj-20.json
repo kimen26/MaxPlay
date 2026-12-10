@@ -1,0 +1,642 @@
+{
+  "portee": "mj-20",
+  "titre_fr": "Compte en 8 langues",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-20.html (868 lignes, lu en entier)",
+    "studio/minijeux/docs/jeux/figees/mj-20.md",
+    "site/js/gen/i18n/mj-strings.en.js (entree mj-20, lignes 475-530)",
+    "site/js/gen/textes-jeux.js (regle-mj-20)",
+    "studio/referentiel/catalogue/fr/transcriptions.json (regle-mj-20)",
+    "site/js/tts.js (speak, hasVoiceFor), site/js/qcm-retry.js, site/js/sounds.js, site/js/victory-sounds.js",
+    "site/js/titre-jeu.js, site/js/regle-info.js, site/js/mj-shell.js, site/js/catalog.js, site/js/mur.js",
+    "site/sounds/_BANQUE-SONS.md (nombres n-<n>, n-<n>-fete)"
+  ],
+  "commun_utilise": [
+    "commun.titre.dit-au-depart (titre-jeu.js, MP3 fr/en titres/<jeu>.mp3)",
+    "commun.regle.panneau-et-avis (regle-info.js : bouton savant fou, ouverture auto 1re visite, encadre 'Comment gagner les etoiles', phrase finale 'Reponds juste du premier coup...')",
+    "commun.golden.pips-et-notePip (G.buildPips / G.notePip)",
+    "commun.victoire.fin-partie (G.showEnd, playEndSound)",
+    "commun.etoile.etoile-gagnee (SoundPool.voiceLine etoile-gagnee, mj-golden.js:554,642)",
+    "commun.encouragement.micro-celebration (mj-golden.js microCelebrate, confettis / mini-etoile)",
+    "commun.erreur.pool-error (playErrorSound, pool error)"
+  ],
+  "synthese": "Jeu entierement vocal (numeros dits dans 8 langues), mais 100 % en voix robot du navigateur : meme le francais, alors que n-1 a n-20 existent en MP3 ; pour les 6 autres langues, aucun MP3 et aucun controle que la voix existe (tablette sans voix = quiz muet). Aucune consigne n'est dite et la regle MP3 decrit un fonctionnement qui n'est plus celui des etoiles (0 etoile = francais seul, plafond 1-5). Le badge de palier et la fiche Progression promettent un deblocage (0/3, 5/3) qui ne peut plus arriver, et le deblocage reel n'est qu'un bandeau ecrit. L'erreur finale empile deux sons negatifs et dit « C'était 4 ». Priorites : MP3 FR pour les nombres, consigne dite, badge de palier corrige.",
+  "moments": [
+    {
+      "cle": "mj-20.titre.compte-en-8-langues",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis le menu (dit une fois), en-tete permanent",
+      "fr": {
+        "ecran": "🌍 Compte en 8 langues",
+        "parle": "inconnu (MP3 non transcrit) ; attendu : Compte en 8 langues",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-20.mp3",
+        "source": "site/mj-20.html:284,354-359 ; site/js/titre-jeu.js (direAuDepart)"
+      },
+      "en": {
+        "ecran": "🌍 Count in 8 Languages",
+        "parle": "inconnu (MP3 EN non transcrit) ; attendu : Count in 8 Languages",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-20.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:476"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "Le titre promet 8 langues, mais a 0 etoile (cas de depart) seul le francais est ouvert (ALLOWED_BY_STARS, mj-20.html:462-467) et la figee dit « langues non ouvertes absentes de l'UI ». Max entend « 8 langues » et en voit une.",
+          "correction": "Titre plus honnete : « Compte avec le monde » (nom de la figee et du mur), EN « Count around the world ». Regenerer les deux MP3 de titre.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : titre « Compte avec le monde » (mj-20.html htitle/titre) ; MP3 titres FR+EN listés ; catalog.js (libelleMur/desc) = BESOIN COMMUN | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.menu.carte-compte-avec-le-monde",
+      "moment": "menu",
+      "quand": "carte du jeu sur le mur du menu",
+      "fr": {
+        "ecran": "Compte avec le monde  (libelleMur ; desc catalogue « Compter dans toutes les langues ! »)",
+        "parle": "titre dit au toucher : Compte en 8 langues",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-20.mp3",
+        "source": "site/js/catalog.js:147 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "Compte avec le monde  (le libelle FR s'affiche)",
+        "parle": "Count in 8 Languages (MP3 EN titres)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-20.mp3",
+        "source": "site/js/mur.js:52,147 ; pas de libelleMur dans mj-strings.en.js"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode anglais la carte affiche « Compte avec le monde » en francais. mur.js:52 prend e.libelleMur || e.titre du catalogue FR et mur.js:147 l'affiche tel quel : aucune traduction du libelleMur n'existe dans mj-strings.en.js. Verifie dans le code, non vu a l'ecran.",
+          "correction": "Cle libelleMur EN : « Count around the world ».",
+          "fait": "2026-12-10 : carte du mur traduite (mur.js EN_TITRES + libelleMur du pack EN)",
+          "statut": "corrige"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La carte dit « Compte avec le monde », la voix dit « Compte en 8 langues », et « toutes les langues » (desc) est faux : 8 langues au maximum, 1 au depart.",
+          "correction": "Unifier sur « Compte avec le monde » ; desc : « Compte dans d'autres langues ! ».",
+          "fait": "2026-12-10 : nom aligné (catalog.js titre/libelleMur/desc, mur.js, MP3 de titre FR/EN régénérés)",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.regle.panneau",
+      "moment": "regle",
+      "quand": "bouton savant fou ; ouverture auto a la 1re visite ; lecture au bouton « Ecoute toutes les regles »",
+      "fr": {
+        "ecran": "Apprends à compter jusqu'à 20 dans plein de langues différentes ! (4 etapes : Apprendre / Quiz / 3 bonnes réponses de suite pour débloquer / Progression)",
+        "parle": "« Apprends à compter jusqu'à vingt dans plein de langues différentes. Je choisis Apprendre pour écouter... Chaque langue commence petit, un à trois, puis j'avance jusqu'à un vingt si je continue bien. Je regarde Progression... » (transcription, verdict conforme ; « jusqu'à un vingt » = transcription approximative)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/regle-mj-20.mp3",
+        "source": "site/mj-20.html:362-375 ; site/js/regle-info.js (bouton ri-btn-son)"
+      },
+      "en": {
+        "ecran": "Learn to count to 20 in lots of different languages! (4 steps)",
+        "parle": "Texte du pack lu par la voix du navigateur",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:477-529 ; pas de MP3 EN de regle"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "La regle dit « plein de langues », « je choisis une langue (drapeau) », « chaque langue commence petit (1 à 3), puis j'avance jusqu'à 1-20 ». Le code et la figee font autre chose : 0 etoile = francais seul, chiffres 1 a 5 ; plafond lie aux etoiles (TIER_CAP). Pas de drapeau a choisir au depart ; le francais ne demarre pas a 3.",
+          "correction": "Reecrire la regle pour la situation de depart : « Écoute les chiffres en français, puis touche le bon chiffre ! Avec des étoiles, tu comptes aussi dans d'autres langues. » Regenerer sounds/voix/phrases/regle-mj-20.mp3 et l'EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle réécrite pour le départ à 0 étoile (mj-20.html:362-374), MP3 regle-mj-20 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "~110 mots, 4 etapes avec vocabulaire de parent (« débloquer », « pastilles », « maîtrise »).",
+          "correction": "Version courte FR/EN ci-dessus, 2 etapes maximum.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 2 étapes courtes, vocabulaire d’enfant (mj-20.html:362-374) ; MP3 règle à regénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "FR en vraie voix, EN en voix robot.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-20.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code prêt, MP3 EN sounds/voix/en/phrases/regle-mj-20.mp3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.consigne.ouverture",
+      "moment": "consigne",
+      "quand": "arrivee dans le jeu et debut de quiz",
+      "fr": {
+        "ecran": "aucun texte de consigne (consigne:false) ; 3 boutons Apprendre / Quiz / Progression",
+        "parle": "rien apres le titre ; en quiz le chiffre est dit seul apres 500 ms, sans question",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-20.html:361 ; :690 (setTimeout speakQuiz 500)"
+      },
+      "en": {
+        "ecran": "idem (Learn / Quiz / Progress)",
+        "parle": "rien ; le nombre est dit seul",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-20.html:361,690"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Aucune consigne dite : Max ne lit pas « Apprendre » / « Quiz ». En quiz il entend un mot isole (« four », « よん ») sans qu'on lui demande de toucher le bon chiffre.",
+          "correction": "Generer deux phrases : sounds/voix/phrases/ecoute-et-touche-le-bon-chiffre.mp3 « Écoute, et touche le bon chiffre ! » (jouer au 1er tour du quiz) et sounds/voix/phrases/touche-un-chiffre-pour-lecouter.mp3 « Touche un chiffre pour l'écouter ! » (mode Apprendre) ; EN : « Listen, then tap the right number! » / « Tap a number to hear it! ». Ajouter pictogrammes 👂 🎮 sur les boutons de mode.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direConsigne() : quiz au 1er tour + mode Apprendre (mj-20.html), 2 phrases FR+EN listées | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.nombre.apprendre",
+      "moment": "nombre",
+      "quand": "tap sur un chiffre en mode Apprendre ; « Tout écouter » enchaine 1 a 10, 11 a 20 ou 1 a 20",
+      "fr": {
+        "ecran": "grille de chiffres 1-10 / 11-20 / 1-20 ; boutons de langue (drapeau + nom)",
+        "parle": "FR : « un », « deux »... dits par la voix robot fr-FR (rate 0.85) ; autres langues : mot de NUMBERS dit par la voix du navigateur de la langue, si elle existe",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:402-412,602-610,612-635"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "meme voix robot du navigateur ; en-GB pour l'anglais",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:381,602-610"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Les nombres FR 1 a 20 existent en vraie voix (sounds/nombres/n-1.mp3 a n-20.mp3, API SayNombres.say) et ne sont pas utilises ici : Max entend une voix robot pour la langue qu'il connait.",
+          "correction": "Pour le francais appeler SayNombres.say(n) au lieu de TTS.speak (mj-20.html:609, 628, 694). Charger js/say-nombres.js.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : dire()/srcNombre() jouent sounds/nombres/n-N.mp3 (français), repli TTS seulement si MP3 absent (mj-20.html)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P1",
+          "detail": "Pour es, pt-br, de, ru, zh, ja il n'y a aucun MP3 : tout repose sur une voix du navigateur de la bonne langue. TTS.hasVoiceFor existe (tts.js) mais mj-20 ne l'appelle plus ; sur une tablette sans la voix (Huawei sans services Google, par exemple) le TTS lit « один » ou « に » avec la voix francaise, ou reste muet. Rien ne previent le joueur.",
+          "correction": "Avant d'ouvrir une langue, tester TTS.hasVoiceFor(lang) ; sinon la cacher. A terme generer 6 langues × 20 nombres = 120 MP3 (sounds/nombres/<lang>/n-<n>.mp3, narrateur natif, padding 250 ms).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : langues sans MP3 : masquées si la voix du navigateur manque (hasVoice, TTS.hasVoiceFor) ; code prêt à jouer sounds/nombres/<langue>/n-N.mp3 (const NOMBRES_MP3 à compléter après génération) ; 120 MP3 listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "L'anglais est dit en en-GB (mj-20.html:381) alors que le reste du site EN est en-US.",
+          "correction": "Mettre lang:'en-US' pour 'en'.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en-GB -> en-US (LANGS)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.nombre.quiz",
+      "moment": "nombre",
+      "quand": "debut de chaque question du quiz (500 ms apres l'affichage), au tap sur « Réécouter », et 400 ms apres un mauvais tap",
+      "fr": {
+        "ecran": "drapeau + nom de la langue + badge palier, 2 a 4 boutons de chiffres, bouton 🔊 Réécouter",
+        "parle": "le chiffre dans la langue tiree (TTS, meme limites que Apprendre)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:660-696,711-769"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:660-696"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Quand la langue tiree est le francais, le chiffre est dit en voix robot alors que n-<n>.mp3 existe.",
+          "correction": "SayNombres.say(quizNumber) pour 'fr'.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : dire() : MP3 français pour le quiz"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P1",
+          "detail": "Meme risque que le mode Apprendre : pour une langue sans voix installee, la question est muette ou lue avec la mauvaise voix et le quiz n'est plus jouable (Max ne peut pas deviner).",
+          "correction": "Ne tirer en quiz que des langues pour lesquelles TTS.hasVoiceFor est vrai (ou qui ont des MP3).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : quiz ne tire que les langues jouables (isAllowed + hasVoice) ; MP3 des 6 langues listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.encouragement.bonne-reponse",
+      "moment": "encouragement",
+      "quand": "bonne reponse au quiz",
+      "fr": {
+        "ecran": "bouton vert ; feedback plein ecran avec emoji VIDE (showFeedback('') : rien ne s'affiche) ; pastille",
+        "parle": "ding synthetique puis 350 ms apres, voix robot : « 4 ! » (le chiffre, dans la langue de l'interface)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:723-746,771-776"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "« 4! » (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:744 ; mj-strings.en.js:510 (confirmNumero)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La confirmation est un chiffre isole en voix robot, alors que les « fete » existent : sounds/nombres/n-<n>-fete.mp3 pour 1 a 10 (SayNombres.say(n,{fete:true})) et n-<n>.mp3 jusqu'a 30.",
+          "correction": "Remplacer TTS.speak(...) par SayNombres.say(quizNumber,{fete:true}) en FR ; EN : generer n-1 a n-20 en anglais ou garder le TTS.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : dire(n, langue, null, true) : n-N-fete.mp3 (1-10) en français"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "showFeedback('') est appele avec une chaine vide (lignes 725, 754, 765) : le calque plein ecran s'ouvre sans rien afficher (code mort).",
+          "correction": "Passer un emoji (« 🎉 » bonne reponse) ou supprimer l'appel.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : showFeedback('🎉') au lieu de la chaîne vide"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.erreur.mauvais-tap",
+      "moment": "erreur",
+      "quand": "1re et 2e mauvaise reponse du quiz",
+      "fr": {
+        "ecran": "le bouton touche devient rouge et se desactive",
+        "parle": "bip doux synthetique ; 400 ms apres le chiffre est redit",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:762-768"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:762-768"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-20.erreur.reponse-revelee",
+      "moment": "erreur",
+      "quand": "3e mauvaise reponse : la bonne est revelee",
+      "fr": {
+        "ecran": "bonne reponse verte, mauvaise rouge ; emoji vide",
+        "parle": "bip doux + son d'erreur du pool « error » (trombone-oups, prout-long, klaxon, boing, oups-doux au hasard) puis voix robot « C'était 4 » 300 ms plus tard",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:748-760 ; site/js/victory-sounds.js (pool error)"
+      },
+      "en": {
+        "ecran": "idem : « It was 4 »",
+        "parle": "idem",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-20.html:758 ; mj-strings.en.js:511 (cEtait)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Deux sons d'erreur empiles (sndBuzz + playErrorSound) puis « C'était 4 » / « It was 4 », phrase au passe qui sonne comme un constat d'echec.",
+          "correction": "Retirer un des deux sons (garder le doux). Remplacer le texte par « C'est le 4 ! » (FR) et « It's 4! » (EN) ; jouer le chiffre en MP3 (SayNombres.say) avec la voix douce.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : un seul bruit doux (sndBuzz), plus de playErrorSound ; le chiffre redit sans « c’était »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.etoile.nouveau-palier",
+      "moment": "etoile",
+      "quand": "3 bonnes reponses de suite dans une langue sous le plafond d'etoiles (800 ms apres la bonne reponse)",
+      "fr": {
+        "ecran": "Nouveau niveau débloqué : Anglais chiffres 1-5 !  (bandeau dore, 3 s)",
+        "parle": "rien : bandeau seulement, aucun son, aucune voix",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-20.html:733-737,779-786"
+      },
+      "en": {
+        "ecran": "New level unlocked: English numbers 1-5!",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-20.html:782 ; mj-strings.en.js:512"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Moment de recompense uniquement ecrit ; Max ne lit pas. En plus il tombe en meme temps que la bonne reponse suivie du chiffre redit.",
+          "correction": "Jouer SoundPool.play('deblocage') + voix sounds/voix/phrases/tu-comptes-plus-loin.mp3 « Bravo ! Tu comptes plus loin ! » (EN « Great! You can count even higher! »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : showUnlockToast : voix tu-comptes-plus-loin après le chiffre (apresVoix), MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "« Nouveau niveau débloqué : Anglais chiffres 1-5 ! » : vocabulaire de jeu video et de parent (« niveau », « débloqué »).",
+          "correction": "FR « Bravo ! Tu sais compter jusqu'à 5 en anglais ! » ; EN « Great! You can count to 5 in English! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : bandeau « Bravo ! Tu sais compter jusqu’à N en <langue> ! » (clé niveauDebloque)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.ui.badge-palier",
+      "moment": "ui",
+      "quand": "au-dessus de chaque question du quiz",
+      "fr": {
+        "ecran": "palier 2 · chiffres 1-5 · 0/3 pour niveau suivant",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:682-687"
+      },
+      "en": {
+        "ecran": "tier 2 · numbers 1-5 · 0/3 to next level",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "mj-strings.en.js:519"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Le badge promet « 0/3 pour niveau suivant » (et monte a 5/3, 9/3...) alors que le palier est deja au plafond des etoiles : le francais est toujours au plafond (getUnlockedTier renvoie TIER_CAP), et toute langue arrivee au plafond d'etoiles reste dans le meme cas. Le compteur ne declenche jamais rien (recordCorrect, ligne 498). Meme promesse dans la fiche Progression (« 0/3 pour débloquer le palier 3 »).",
+          "correction": "Afficher le compteur seulement si getUnlockedTier(lang) < TIER_CAP ; sinon « chiffres 1-5 » seul. Remplacer « palier » par « chiffres ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : compteur affiché seulement si palier < plafond d’étoiles ; « palier » retiré"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "Jargon « palier », « tier ».",
+          "correction": "« chiffres 1-5 » sans le mot palier.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « chiffres 1-5 » sans le mot palier"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.ui.boutons-mode",
+      "moment": "ui",
+      "quand": "bandeau de 3 boutons en haut",
+      "fr": {
+        "ecran": "Apprendre | Quiz | Progression",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:291-293,856-858"
+      },
+      "en": {
+        "ecran": "Learn | Quiz | Progress",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "mj-strings.en.js:513-515"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Libelles texte seul pour un enfant qui ne lit pas ; seule la couleur distingue le bouton actif.",
+          "correction": "Ajouter 👂 / 🎮 / 📊 devant chaque libelle (comme les etapes de la regle).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 👂 🎮 📊 devant les libellés"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.ui.ecouter-tout-reecouter",
+      "moment": "ui",
+      "quand": "mode Apprendre (Tout écouter, plages) et quiz (Réécouter)",
+      "fr": {
+        "ecran": "Tout écouter (1 à 10) / Stop / 1-10 / 11-20 / 1-20 / Réécouter",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:305-310,325-326,588,621,859"
+      },
+      "en": {
+        "ecran": "Listen to all (1 to 10) / Stop / Listen again",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "mj-strings.en.js:516-518"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-20.nom.langues",
+      "moment": "nom",
+      "quand": "noms de langues sous les drapeaux et dans le quiz (jamais dits)",
+      "fr": {
+        "ecran": "Français, Anglais, Espagnol, Brésilien, Allemand, Russe, Chinois, Japonais",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:379-388"
+      },
+      "en": {
+        "ecran": "French, English, Spanish, Brazilian, German, Russian, Chinese, Japanese",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "mj-strings.en.js:500-509"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "« Brésilien » / « Brazilian » n'est pas le nom d'une langue ; on dit « portugais du Brésil ». « Russe/Chinois/Japonais » sont des adjectifs de langue acceptables.",
+          "correction": "FR « Portugais » (drapeau du Bresil) ; EN « Portuguese ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Portugais » / « Portuguese »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.ui.progression",
+      "moment": "ui",
+      "quand": "onglet Progression",
+      "fr": {
+        "ecran": "Ta progression par langue ; fiches « Palier 2/4 · chiffres 1-5 », « 0/3 pour débloquer le palier 3 », « Maîtrisé ! », pastilles",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:334-335,789-834"
+      },
+      "en": {
+        "ecran": "Your progress by language ; tier 2/4 ... ; Mastered!",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "mj-strings.en.js:521-525"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Les infobulles des pastilles `title=\"Palier N : x-y\"` sont en francais en dur (ligne 805) ; invisibles au toucher, visibles a la souris.",
+          "correction": "Passer par T('paliers.tooltip', ...) ou retirer l'attribut.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : infobulle title= retirée"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Promesse de deblocage qui n'arrivera pas (voir badge du quiz) ; les fiches « Verrouillé » ne s'affichent jamais car les langues non ouvertes sont absentes de la liste.",
+          "correction": "Memes corrections que le badge.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : palierSub/palierNext alignés sur le plafond d’étoiles ; plus de promesse de déblocage inaccessible"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-20.bruitage.ding",
+      "moment": "bruitage",
+      "quand": "bonne reponse",
+      "fr": {
+        "ecran": null,
+        "parle": "ding synthetique 3 notes",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:727"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-20.html:727"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    }
+  ]
+}

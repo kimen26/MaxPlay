@@ -1,0 +1,398 @@
+{
+  "portee": "mj-59",
+  "titre_fr": "Territoires",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-59.html",
+    "studio/minijeux/docs/jeux/figees/mj-59.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "site/js/victory-sounds.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/sounds.js"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.panneau-chrome",
+    "commun.encouragement.reaction-fin-partie"
+  ],
+  "synthese": "Jeu de tracé par glisser. Pas de ton d'échec dans les textes, mais un défaut sonore réel : le buzz grave retentit à tout relâché invalide, y compris un simple tap sur une case vide (rectangle de 1 case), et ce tap fait passer la bille en « essai raté ». La consigne du tout premier puzzle (« Trace un rectangle de 3… ») n'a pas de MP3 : voix robot, avec le chiffre dit par la voix robot. Le vocabulaire flotte entre territoire, terrain et plot. L'EN est complet mais en voix robot et « Draw a rectangle of 3 » est maladroit.",
+  "moments": [
+    {
+      "cle": "mj-59.titre.nom-du-jeu",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu depuis l'armoire (dit une fois, retient les autres sons ≤ 4 s)",
+      "fr": {
+        "ecran": "Territoires",
+        "parle": "Territoires (attendu : titre du catalogue ; MP3 non transcrit dans transcriptions.json)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-59.mp3",
+        "source": "site/mj-59.html:94 + site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "Territories",
+        "parle": "Territories (attendu ; MP3 non transcrit)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-59.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-59.titre) + site/js/titre-jeu.js:151"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-59.menu.carte-armoire",
+      "moment": "menu",
+      "quand": "carte du jeu dans l'armoire (vignette + titre) ; la description du catalogue n'est pas lue par armoire.js (non vérifié visuellement)",
+      "fr": {
+        "ecran": "Territoires",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:136"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/catalog.js:136 (aucune chaîne EN pour desc)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La description du catalogue « Découpe la vallée en territoires, un par pierre ! » n'a aucun équivalent EN dans mj-strings.en.js. Si l'armoire ou une autre vue l'affiche en mode en, c'est du français. Non vérifié : armoire.js ne lit pas desc (grep), seul le titre est utilisé.",
+          "correction": "Si desc est affichée un jour : ajouter une clé EN. Sinon, ne rien faire (accepte).",
+          "statut": "accepte",
+          "fait": "description de catalog.js (partagé, jamais affichée : armoire.js ne lit que le titre) — rien à corriger côté jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-59.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "ouverture automatique à la 1re visite, puis au tap ❓ ; 🔊 lit tout",
+      "fr": {
+        "ecran": "Découpe la vallée : chaque pierre doit avoir son terrain, juste à sa taille ! | Je regarde le chiffre 👀 : Chaque pierre porte un nombre : c'est la taille de son terrain. | Je glisse mon doigt 👆 : Je pars d'une case et je glisse jusqu'à une autre : un rectangle apparaît. | Je vise le bon compte 🔢 : Le nombre de cases s'affiche en grand pendant que je glisse. | Je relâche ✋ : Si c'est juste, un petit dino s'installe ! Sinon, ça s'efface tout doux.",
+        "parle": "Découpe la vallée. Chaque pierre doit avoir son terrain juste à sa taille. Je regarde le chiffre. Chaque pierre porte un nombre. C'est la taille de son terrain. Je glisse mon doigt. Je pars d'une case et je glisse jusqu'à une autre. Un rectangle apparaît. Je vise le bon compte. Le nombre de cases s'affiche en grand pendant que je glisse. Je relâche. Si c'est juste, un petit dino s'installe. Sinon, ça s'efface tout doux. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-59.mp3",
+        "source": "site/mj-59.html:100-109"
+      },
+      "en": {
+        "ecran": "Divide up the valley: every stone needs its own plot, just the right size! | I look at the number 👀 | I drag my finger 👆 | I aim for the right count 🔢 | I let go ✋",
+        "parle": "Pack voix[regle-mj-59] lu en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-59.regle, mj-59.voix.regle-mj-59)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Trois mots pour la même chose : « terrain » (règle), « territoire » (titre, consigne), « vallée » (jamais montrée à l'écran). L'enfant n'a pas de lien entre ce qu'il entend en règle et en consigne.",
+          "correction": "Choisir « territoire » partout : « …chaque pierre doit avoir son territoire, juste à sa taille ! » et « c'est la taille de son territoire ». Regénérer regle-mj-59.mp3. EN : « territory » partout, ou mieux « space ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « territoire » partout dans la règle FR (mj-59.html:102-104) ; MP3 regle-mj-59 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "EN mélange « plot » (règle) et « territory » (consigne, titre).",
+          "correction": "EN : « Give every stone its own space, just the right size! » (règle) / « Give each stone its own space! » (consigne) ; titre « Territories » peut rester.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN « space » cohérent (règle + consignes) dans en/mj-59.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot pour le panneau en EN.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-59.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN regle-mj-59 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le 🔊 du panneau lit TOUT (texte + 4 étapes + phrase d'étoile de champion), environ 40 à 50 s pour un enfant de 4 ans qui ne lit pas. Il décroche avant la fin.",
+          "correction": "Garder le MP3 mais en fin de piste dire seulement texte + 4 titres d'étapes (sans les 4 détails « d ») : regénérer sounds/voix/phrases/regle-mj-XX.mp3 en version courte (~15 s). Point commun à tous les panneaux, à trancher une fois pour tous.",
+          "statut": "accepte",
+          "fait": "point commun à tous les panneaux : le haut-parleur lit tout via site/js/regle-info.js (partagé) — BESOIN COMMUN, hors périmètre du correcteur"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-59.consigne.trace-un-rectangle-de-n",
+      "moment": "consigne",
+      "quand": "puzzle 1 du niveau 0 (grille 1×3, n=3), et tout puzzle généré qui n'a qu'une pierre ; au tap sur la barre",
+      "fr": {
+        "ecran": "Trace un rectangle de 3 autour de la pierre !",
+        "parle": "Trace un rectangle de 3 autour de la pierre ! (voix robot fr-FR ; le chiffre vient de n)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-59.html:213-216"
+      },
+      "en": {
+        "ecran": "Draw a rectangle of 3 around the stone!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-59.ui.traceRectangleN)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "C'est la toute première consigne de l'onboarding (passerelle 1×3) et elle est lue par la voix robot, avec « 3 » dit par le moteur. Aucun MP3 ; les gabarits nombre existent mais pas cette phrase.",
+          "correction": "Générer sounds/voix/phrases/trace-un-rectangle-de-3-autour-de-la-pierre.mp3 (le seul n réel dans la passerelle). Les autres n (grille à une pierre générée par hasard) restent en TTS : limiter ce cas, voir ci-dessous.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne FR « Trace un rectangle de {n} cases autour de la pierre ! » ; MP3 FR du seul cas réel (n=3, passerelle 1×3) listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« un rectangle de 3 » est ambigu (3 quoi ?). Pour 4 ans : des cases.",
+          "correction": "FR : « Trace un rectangle de 3 cases autour de la pierre ! » (et le MP3).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « cases » ajouté (mj-59.html newPuzzle) ; MP3 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Draw a rectangle of 3 around the stone » n'est pas de l'anglais naturel (« of 3 »).",
+          "correction": "EN : « Draw a box with 3 squares around the stone! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN traceRectangleN « Draw a box with {n} squares around the stone! » dans en/mj-59.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/trace-un-rectangle-de-3-autour-de-la-pierre.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN trace-un-rectangle-de-3-cases-autour-de-la-pierre listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "genPuzzle peut couper 0 fois (tirage < 0,28 au 1er niveau de récursion) et donner une grille 4×4 à une seule pierre « 16 » : la consigne devient « Trace un rectangle de 16… » dite en TTS et le puzzle est trivial.",
+          "correction": "Dans genPuzzle, forcer au moins 2 rectangles (pas d'arrêt avant depth 1) pour les grilles ≥ 3×3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : genPuzzle : au moins une coupe à depth 0 (jamais une grille à une seule pierre), mj-59.html split"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-59.consigne.fais-un-territoire",
+      "moment": "consigne",
+      "quand": "début des puzzles 2 à 4 (plusieurs pierres) et au tap sur la barre",
+      "fr": {
+        "ecran": "Fais un territoire pour chaque pierre !",
+        "parle": "Fais un territoire pour chaque pierre",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/fais-un-territoire-pour-chaque-pierre.mp3",
+        "source": "site/mj-59.html:215"
+      },
+      "en": {
+        "ecran": "Make a territory for each stone!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-59.ui.faisUnTerritoire)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« territory » est un mot abstrait pour 4 ans.",
+          "correction": "EN : « Give each stone its own space! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN faisUnTerritoire « Give each stone its own space! » dans en/mj-59.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot en EN alors que le FR a un MP3.",
+          "correction": "Générer sounds/voix/en/phrases/fais-un-territoire-pour-chaque-pierre.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN fais-un-territoire-pour-chaque-pierre listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Table textes-jeux.js:37 ecran « …chaque pierre. » (point) alors que le jeu affiche « …chaque pierre ! » (point d'exclamation).",
+          "correction": "Aligner le catalogue sur « ! » à la prochaine régénération du référentiel.",
+          "statut": "accepte",
+          "fait": "table textes-jeux.js est générée (site/js/gen/**, hors périmètre) ; le jeu dit déjà « ! » : à aligner à la prochaine régénération du référentiel"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-59.erreur.trace-invalide",
+      "moment": "erreur",
+      "quand": "relâché d'un rectangle invalide ; y compris un simple tap sur une case vide sans pierre",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-59.html:343-368 + site/js/sounds.js:210"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Un simple tap sur une case vide (pointerdown puis pointerup, rectangle de 1 case) est traité comme un tracé invalide : buzz grave 200→150 Hz, cases qui s'effacent, et hadInvalidThisPuzzle=true donc la bille finit orange (attempts=2). Un enfant de 4 ans tape avant de comprendre qu'il faut glisser : il se fait gronder pour un tap. Contraire au zéro pénalité.",
+          "correction": "Dans commitDrag : si dragStart = dragCur et que la case n'est pas une pierre de valeur 1, ignorer sans son ni changement de bille. Remplacer sndBuzz par un son doux (SoundPool.decor('apparition', 0.4) ou sndOk descendant).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : commitDrag : un simple tap sur case libre (rectangle d'1 case sans chevauchement) est ignoré : ni buzz, ni bille orange (mj-59.html). sndBuzz conservé pour un vrai tracé invalide car la figée 🔒 le prescrit"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même comportement en EN.",
+          "correction": "Même correction.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : même correction, indépendante de la langue"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-59.encouragement.territoire-valide",
+      "moment": "encouragement",
+      "quand": "rectangle valide posé",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-59.html:354 + site/js/sounds.js:184"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-59.nombre.compteur-live",
+      "moment": "nombre",
+      "quand": "pendant le glisser (nombre de cases du rectangle) et nombres des pierres",
+      "fr": {
+        "ecran": "nombre de cases en grand, nombre sur chaque pierre",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-59.html:319, 242"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-59.bruitage.liberer-territoire",
+      "moment": "bruitage",
+      "quand": "tap sur un territoire verrouillé (le libère)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-59.html:381-396"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Libérer un territoire (changement d'état important) n'a aucun son : seul le visuel change.",
+          "correction": "Jouer SoundPool.decor('apparition', 0.4) ou sndCount() à unlockTerritory.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : SoundPool.decor(apparition, 0.4) à unlockTerritory (mj-59.html)"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

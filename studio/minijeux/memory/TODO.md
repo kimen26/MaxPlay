@@ -5,13 +5,26 @@
 > Vagues de correction 2026-09-25 (commits `970ec8b8` + suivant) : soldés REC-C1/C3/C4/C5/C7, REC-H1/H2/H3, REC-M1, HO-MJ-22 (cases dans l'armoire v8), HO-MJ-16 (globe animé), bouton retour unifié (23 jeux), EP-134 (`nid-e2e.spec` réécrit), EP-074, noms de lignes/accessoires traduits.
 > Statuts : `[ ]` à faire · `[~]` en cours · `[!]` bloqué · `[?]` question ouverte pour Papa Yann.
 
+## Lane — Mode recette parent (D-046, demande PY 2026-12-06)
+
+**DoD** : PY a parcouru les jeux avec la fiche, le bilan est trié en tickets par jeu.
+
+- [x] Mode recette publié 2026-12-10 (avec l’audit son) ; livré en local 2026-12-07 (`site/recette.html`, `site/js/recette.js`), vérifié 32/32 jeux à 360 et 320 px. Reste : push, puis passe de PY et tri du bilan.
+
 ## Lane — Audit intégral son et texte FR/EN (demande PY 2026-12-05 : « tout remettre au carré »)
 
 **DoD** : chaque jeu au menu, le socle partagé et le menu ont leur constat dans `studio/referentiel/audit-audio/constats/` ; `_AUDIT-AUDIO.md` liste tout ce qui manque ou est mal fait en FR et en EN, avec la correction ; puis les corrections passent par lots (P1 d'abord).
 
 - [x] Registre complet 2026-12-06 : 34 portées, 392 moments, 699 problèmes (P1 63 · P2 310 · P3 326) → `studio/referentiel/audit-audio/_AUDIT-AUDIO.md`. 229 MP3 transcrits en plus (`transcriptions-audit.json`).
 - [x] Revue indépendante des 61 P1 par Opus en low (`audit-audio/revue-p1-2026-12-06.json`) : 50 confirmés, 0 faux, 8 rétrogradés en P2, 3 invérifiables → P1 = 55.
-- [ ] Plan de correction par lots : bugs de code P1 (mj-49 balise script, mj-31 regex nom, `regle-info.js` étoile de champion sur jeux libres, fin de partie muette dans 30 jeux sur 32), chaînes EN manquantes, MP3 FR manquants, MP3 EN.
+- [x] Corrections 2026-12-06 → 10 (go PY « corrige et dépense les crédits ») : 32 jeux + socle + menu corrigés par 9 agents. Registre : 0 ouvert, 576 corrigés, 119 acceptés (raison écrite). 1 305 MP3 FR/EN listés dans `studio/referentiel/audit-audio/a-generer.json` puis générés (`_generer-mp3.mjs`), règles captées automatiquement dans le jeu (`studio/minijeux/tests/_capture-regles.mjs`), échantillon vérifié par transcription. Tests muets (`tests/_muet.mjs`, L-180). NON COMMITÉ : attend le « livre » de PY.
+- [x] (2026-12-10 : faite, 0 ouvert sur 695) Transcription complète des nouveaux MP3 (`_transcrire-manquants.mjs`) puis `build-audit.mjs` : contrôle « dit = écrit » sur tout.
+- [ ] Décisions PY en attente, nées de l'audit :
+  - mj-57 : message de fin « Tous les œufs ont éclos ! » (figé mais faux) → « Bravo, cette grille est finie ! » ?
+  - titres à renommer ou non : mj-34 « Le dépôt bloqué », mj-35 (graines), mj-49 « barquette », mj-19 « Trouve le bus ! » ;
+  - figées à mettre à jour : mj-30 (tri par poids au niveau 3), mj-39 (grille 9×9 devenue 8×8), mj-18 (`#levelbar` absent) ;
+  - mj-24 : le bonus multilingue à 3 étoiles reste en voix du navigateur (décision PY #6376). C'est la seule voix par défaut qui reste. On le garde ou on le retire ?
+  - ~~mj-30 : mesures plus dites~~ fait 2026-12-10 (go PY) : 168 MP3 (FR 89, EN 79), une phrase par valeur. ~~mj-57 message de fin~~ fait 2026-12-10 (go PY) : « Bravo, cette grille est finie ! ».
 - [~] Idée PY 2026-12-05 : générique / jingle de 1 à 10 s aux couleurs du jeu, plusieurs dizaines de propositions à écouter (sous-session, `studio/chansons/jingles/`), choix à l'oreille avant tout branchement.
 
 ## Lane — Service worker (2026-11-09, retour PY : nouveaux dinos invisibles sur la tablette)

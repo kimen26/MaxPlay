@@ -1,0 +1,374 @@
+{
+  "portee": "mj-55",
+  "titre_fr": "Équilibre",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-55.html",
+    "studio/minijeux/docs/jeux/figees/mj-55.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "site/js/victory-sounds.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/sounds.js"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.panneau-chrome",
+    "commun.encouragement.reaction-fin-partie"
+  ],
+  "synthese": "Jeu de grille 4×4 dino/œuf sans aucun ton d'échec : conflit = orange, tic sonore à chaque tap, ding à la réussite. Deux MP3 de consigne FR existent. Problèmes : le panneau règle dit « = gagné » et la voix lit littéralement « égale gagner » (et l'EN lit « equals win »), la consigne N2 enregistrée semble coupée en fin (« autant de dinos que de »), et les consignes énoncent la règle alors que la figée veut une invite d'action. Côté EN : tout est traduit mais en voix robot, avec une consigne simple ambiguë (« never 3 in a row »).",
+  "moments": [
+    {
+      "cle": "mj-55.titre.nom-du-jeu",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu depuis l'armoire (dit une fois, retient les autres sons ≤ 4 s)",
+      "fr": {
+        "ecran": "Équilibre",
+        "parle": "Équilibre (attendu : titre du catalogue ; MP3 non transcrit dans transcriptions.json)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-55.mp3",
+        "source": "site/mj-55.html:78 + site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "Balance",
+        "parle": "Balance (attendu ; MP3 non transcrit)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-55.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-55.titre) + site/js/titre-jeu.js:151"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-55.menu.carte-armoire",
+      "moment": "menu",
+      "quand": "carte du jeu dans l'armoire (vignette + titre) ; la description du catalogue n'est pas lue par armoire.js (non vérifié visuellement)",
+      "fr": {
+        "ecran": "Équilibre",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:134"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/catalog.js:134 (aucune chaîne EN pour desc)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La description du catalogue « Jamais 3 pareils qui se suivent : dinos et œufs à égalité ! » n'a aucun équivalent EN dans mj-strings.en.js. Si l'armoire ou une autre vue l'affiche en mode en, c'est du français. Non vérifié : armoire.js ne lit pas desc (grep), seul le titre est utilisé.",
+          "correction": "Si desc est affichée un jour : ajouter une clé EN. Sinon, ne rien faire (accepte).",
+          "statut": "accepte",
+          "fait": "description de catalog.js (partagé, jamais affichée : armoire.js ne lit que le titre) — rien à corriger côté jeu"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La description promet « dinos et œufs à égalité » alors que l'équilibre n'existe qu'au niveau 2 (figée l.10) ; les niveaux 0 et 1 sont seulement « jamais 3 pareils ».",
+          "correction": "Desc : « Jamais 3 pareils qui se suivent : remplis la grille de dinos et d’œufs ! »",
+          "statut": "accepte",
+          "fait": "description de catalog.js (partagé) — BESOIN COMMUN : « Jamais 3 pareils qui se suivent : remplis la grille de dinos et d’œufs ! »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-55.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "ouverture automatique à la 1re visite, puis au tap ❓ ; 🔊 lit tout",
+      "fr": {
+        "ecran": "Jamais 3 pareils qui se suivent ! Tapote pour changer. | Je tapote une case vide 👆 : Elle devient un dino 🦕. Je retapote : un œuf 🥚. Encore : elle se vide. | Jamais 3 pareils à la suite 🚫 : En ligne ou en colonne : pas 3 dinos ni 3 œufs collés. Sinon ça s’allume orange ! | Je corrige tranquillement 🧩 : L’orange n’est pas grave… | La grille pleine et juste = gagné ✨ : Plus tard, il faudra aussi autant de dinos que d’œufs sur chaque ligne et colonne !",
+        "parle": "Jamais trois pareils qui se suivent. Tapote pour changer. Je tapote une case vide. Elle devient un dino. Je retapote. Un œuf. Encore. Elle se vide. Jamais trois pareils à la suite. En ligne ou en colonne, pas trois dinos ni trois œufs collés. Sinon, ça s'allume orange. Je corrige tranquillement. L'orange n'est pas grave. Je retapote pour changer et ça repart. La grille pleine et juste égale gagner. Plus tard, il faudra aussi autant de dinos que d'œufs sur chaque ligne et colonne. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-55.mp3",
+        "source": "site/mj-55.html:87-101"
+      },
+      "en": {
+        "ecran": "Never 3 in a row that match! Tap to change. | I tap an empty square 👆 : It turns into a dino 🦕. I tap again: an egg 🥚. Again: it empties. | Never 3 matching in a row 🚫 … | I fix it calmly 🧩 … | The grid full and right = win ✨ : Later on, each row and column also needs the same number of dinos as eggs!",
+        "parle": "Pack voix[regle-mj-55] en voix robot en-US : « …The grid full and right equals win. Later on… »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-55.regle, mj-55.voix.regle-mj-55)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le signe « = » du titre d'étape est dit « égale » par la voix : « La grille pleine et juste égale gagner » (transcription de regle-mj-55.mp3). Phrase agrammaticale à l'oreille.",
+          "correction": "FR : « Grille pleine et juste : gagné ! » (titre d'étape) et regénérer sounds/voix/phrases/regle-mj-55.mp3 ; changer le texte dans mj-55.html:97 pour que repli TTS et écran disent la même chose.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : étape 4 FR « Grille pleine et juste : gagné » mj-55.html:97 (le « = » n'est plus lu « égale ») ; MP3 regle-mj-55 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« The grid full and right = win » est lu « equals win » : anglais impossible pour un enfant, calque de la tournure FR.",
+          "correction": "EN : « A full, correct grid means you win! » (étape t) et dans voix[regle-mj-55] la même phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN étape 4 « A full, correct grid means you win! » dans en/mj-55.json (étape + voix regle-mj-55)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Never 3 in a row that match! » est maladroit (« 3 … that match »).",
+          "correction": "EN texte : « Never 3 of the same in a row! Tap to change. »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN texte « Never 3 of the same in a row! Tap to change. » (+ étape 2) dans en/mj-55.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Panneau avec vraie voix en FR, voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-55.mp3 avec le texte EN corrigé.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN regle-mj-55 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le 🔊 du panneau lit TOUT (texte + 4 étapes + phrase d'étoile de champion), environ 40 à 50 s pour un enfant de 4 ans qui ne lit pas. Il décroche avant la fin.",
+          "correction": "Garder le MP3 mais en fin de piste dire seulement texte + 4 titres d'étapes (sans les 4 détails « d ») : regénérer sounds/voix/phrases/regle-mj-XX.mp3 en version courte (~15 s). Point commun à tous les panneaux, à trancher une fois pour tous.",
+          "statut": "accepte",
+          "fait": "point commun à tous les panneaux : le haut-parleur lit tout via site/js/regle-info.js (partagé) — BESOIN COMMUN, hors périmètre du correcteur"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-55.consigne.jamais-3-pareils",
+      "moment": "consigne",
+      "quand": "début de chaque puzzle (niveaux 0 et 1) et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "Complète la grille : jamais 3 pareils !",
+        "parle": "Complète la grille. Jamais trois pareils",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/complete-la-grille-jamais-3-pareils.mp3",
+        "source": "site/mj-55.html:297"
+      },
+      "en": {
+        "ecran": "Fill the grid: never 3 in a row!",
+        "parle": "Fill the grid: never 3 in a row! (voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-55.ui.consigneSimple)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La figée l.23 veut une consigne qui est une invite d'action, jamais un énoncé de règle ; « jamais 3 pareils » en est un. Ici elle est redondante avec le panneau, mais c'est aussi le seul rappel oral de la règle.",
+          "correction": "Accepter tel quel si PY préfère le rappel ; sinon « Complète la grille avec des dinos et des œufs ! » (MP3 à regénérer).",
+          "statut": "accepte",
+          "fait": "faux positif : la consigne reste une invite d'action (« Complète la grille… ») conforme à la figée l.23 ; elle est le seul rappel oral de la règle des 3"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« never 3 in a row » ne dit pas 3 quoi ; un enfant anglophone comprend « 3 en rang ».",
+          "correction": "EN : « Fill the grid: no 3 the same in a row! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN consigneSimple « Fill the grid: no 3 the same in a row! » dans en/mj-55.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Consigne en voix robot en EN, vraie voix en FR.",
+          "correction": "Générer sounds/voix/en/phrases/complete-la-grille-jamais-3-pareils.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN complete-la-grille-jamais-3-pareils listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Redite en entier à chaque puzzle (4 à 8 fois).",
+          "correction": "Dire seulement au 1er puzzle, afficher ensuite sans dire.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : setConsigne(..., qCount === 1 ? undefined : false) : dite au 1er puzzle seulement (mj-55.html:298)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-55.consigne.jamais-3-pareils-equilibre",
+      "moment": "consigne",
+      "quand": "début de chaque puzzle au niveau 2 (G.level >= 2)",
+      "fr": {
+        "ecran": "Complète la grille : jamais 3 pareils, autant de dinos que d’œufs !",
+        "parle": "Complète la grille. Jamais trois pareils. Autant de dinos que de",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/complete-la-grille-jamais-3-pareils-autant-de-dinos-que-d-oeufs.mp3",
+        "source": "site/mj-55.html:296"
+      },
+      "en": {
+        "ecran": "Fill the grid: never 3 in a row, and as many dinos as eggs!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-55.ui.consigneAvecEquilibre)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La transcription STT s'arrête sur « autant de dinos que de » : le MP3 est sans doute coupé avant « d'œufs » (ou le mot est avalé). À réécouter.",
+          "correction": "Réécouter le fichier ; si coupé, regénérer avec padding de fin (ajouter 300 ms de silence en queue) ou avec le point final.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne N2 raccourcie « Complète la grille : autant de dinos que d’œufs ! » (mj-55.html:296) : l'ancien MP3 coupé n'est plus appelé ; nouveau MP3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Deux règles dans une consigne (jamais 3 pareils + autant de dinos que d'œufs) pour 4 ans : « une consigne = une action ».",
+          "correction": "Dire seulement « Complète la grille : autant de dinos que d’œufs ! » (la règle des 3 se montre par l'orange).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne = une seule règle (équilibre) mj-55.html:296 ; la règle des 3 se voit par l'orange ; MP3 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/<slug-fr>.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt (EN consigneAvecEquilibre « Fill the grid: as many dinos as eggs! »), MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-55.victoire.puzzle-bien-joue",
+      "moment": "victoire",
+      "quand": "grille pleine et juste",
+      "fr": {
+        "ecran": "Bien joué !",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-55.html:264-265"
+      },
+      "en": {
+        "ecran": "Well done!",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-55.ui.bienJoue)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Bien joué ! » est affiché mais jamais dit : un enfant de 4 ans ne lit pas ce texte, seul le ding sonne. Cohérent avec la décision « pas de voix Bravo à chaque réponse » (BANQUE §4), mais le texte écran est alors inutile.",
+          "correction": "Remplacer le texte par 🎉 (ou le retirer), ou accepter (statut accepte) la ligne texte pour les parents.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : texte « Bien joué ! » remplacé par 🎉 (mj-55.html:264), jamais dit, le ding suffit"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-55.bruitage.tap-case",
+      "moment": "bruitage",
+      "quand": "chaque tap sur une case (vide, dino, œuf)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-55.html:251 + site/js/sounds.js:317"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-55.transition.nombre-de-puzzles",
+      "moment": "transition",
+      "quand": "enchaînement des puzzles",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-55.html:84-86 ; site/js/mj-golden.js:183-193"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Figée l.16 : « UNE PARTIE = 4 puzzles », mais sans questions: la partie suit Golden.totalQ (4/6/8 selon les étoiles) : jusqu'à 8 grilles et 8 redites de consigne.",
+          "correction": "questions:[4,4,4] dans MJ.init, ou corriger la figée.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : questions: [4, 4, 4] passé à MJ.init (mj-55.html:86) : une partie = 4 puzzles comme la figée"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

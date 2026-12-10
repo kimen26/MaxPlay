@@ -165,23 +165,33 @@
     document.getElementById('remelangerBtn').textContent = '🔄 ' + MJi18n.t('mj-18', 'remelanger', 'Remélanger');
     document.getElementById('nouveauBtn').textContent = '🎲 ' + MJi18n.t('mj-18', 'nouveau', 'Nouveau');
 
+    // Consigne dite à la 1re partie du jour, rejouable en tapant le texte jaune
+    const direConsigne = () => { try { SoundPool.phrase('tape-un-tube-puis-un-autre', MJi18n.t('mj-18', 'tapeUnTube', 'Tape un tube, puis tape un autre pour verser !')); } catch (e) {} };
+    document.getElementById('info').addEventListener('click', direConsigne);
+    try {
+      const jour = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem('mj18_consigne_jour') !== jour) {
+        localStorage.setItem('mj18_consigne_jour', jour);
+        setTimeout(direConsigne, 900);
+      }
+    } catch (e) {}
+
     const shell = MJ.init({
       id: 'mj-18', emoji: '🧪', titre: MJi18n.titre('mj-18', 'Tubes de couleurs'),
       golden: true,
       consigne: false, // jeu de manipulation continue (puzzle water-sort), pas de consigne parlée
       regle: {
         picto: '🧪🚌',
-        texte: 'Verse les couleurs pour que chaque tube n’ait qu’une seule couleur !',
+        texte: 'Tape un tube, puis un autre pour verser !',
         etapes: [
-          { t: 'Je tape un tube pour le choisir 👆',
-            d: 'Le tube se soulève un peu — c’est celui que je vais verser.' },
-          { t: 'Je tape un 2ᵉ tube pour verser dedans 🫗',
-            d: 'La couleur du dessus coule dans l’autre tube, seulement si c’est la même couleur (ou si le tube est vide).' },
-          { t: 'Je range toutes les couleurs 🎯',
-            d: 'Chaque tube doit finir avec une seule couleur, du haut en bas. Les tubes vides aident à trier !' },
-          { t: 'Plus j’ai d’étoiles, plus j’ai de couleurs à trier 💪',
-            d: 'On commence avec 2 couleurs, puis 4, jusqu’à 6 pour les champions !' }
-        ]
+          { t: 'Je tape un tube, puis un autre 👆',
+            d: 'Les couleurs pareilles vont ensemble.' },
+          { t: 'Je range chaque couleur dans son tube 🎯',
+            d: 'Les tubes vides aident à trier.' },
+          { t: 'Quand tout est rangé, je gagne une étoile ⭐' }
+        ],
+        // Pas de question dans ce jeu : l'étoile = puzzle résolu (la phrase « réponds juste du premier coup » serait fausse)
+        sansEtoile: true
       }
     });
 
@@ -199,6 +209,7 @@
     let selected = null;
     let complete = false;
     let animating = false;
+    let refus = 0; // essais refusés d'affilée (aide vocale au 3e)
 
     // Dino qui se colorie en fin de partie (re-skin PY 2026-07-28, écran de
     // fin uniquement, zéro impact gameplay) : un dino au hasard avec un
@@ -339,7 +350,7 @@
       if (selected === null) {
         if (tubes[idx].length === 0) return;
         selected = idx;
-        try { sndClick && sndClick(); } catch(e) {}
+        try { SoundPool.file('sounds/ui/tap.mp3', 0.6); } catch(e) {}
         render();
         return;
       }
@@ -353,7 +364,12 @@
       const dstTop = topColor(dst);
       if (dst.length >= TUBE_CAPACITY || (dst.length > 0 && dstTop !== srcTop)) {
         if (typeof Tracker !== 'undefined') Tracker.logAnswer(false);
-        try { sndBuzz && sndBuzz(); } catch(e) {}
+        // Essai refusé : son doux (boing), jamais un buzz d'échec ; après 3 essais d'affilée, on explique à voix haute
+        try { SoundPool.file('sounds/fx/boing.mp3', 0.6); } catch(e) {}
+        refus++;
+        if (refus === 3) {
+          try { SoundPool.quandLibre(() => SoundPool.phrase('pas-dans-celui-la', MJi18n.t('mj-18', 'pasDansCeluiLa', 'Pas dans celui-là ! Cherche la même couleur, ou un tube vide.')), 2500); } catch(e) {}
+        }
         selected = null;
         render();
         return;
@@ -371,6 +387,7 @@
           dst2.push(src2.pop());
           moved++;
         }
+        refus = 0;
         if (typeof Tracker !== 'undefined') Tracker.logAnswer(true);
         try { sndDing && sndDing(); } catch(e) {}
         animating = false;
@@ -405,11 +422,13 @@
       // Célébration INTERMÉDIAIRE (parade bus/dino) rendue inline dans #stage
       // — plus d'overlay maison. À la fin, l'écran de fin STANDARD prend le
       // relais automatiquement via G.showEnd (jamais de bouton "Continuer" local).
+      // Une phrase dit ce qui se passe (la parade dure 3 à 20 s) — après la fanfare, jamais par-dessus
+      try { SoundPool.quandLibre(() => SoundPool.phrase('regarde-les-bus-se-colorient', MJi18n.t('mj-18', 'paradeVoix', 'Regarde, les bus se colorient !')), 6000); } catch(e) {}
       const stage = document.getElementById('stage');
       stage.innerHTML =
         '<div class="paint-wrap">' +
           '<div class="paint-title">' + MJi18n.t('mj-18', 'bravo', 'Bravo !') + '</div>' +
-          '<div class="paint-text">' + MJi18n.t('mj-18', 'tuAsTrie', 'Tu as trié toutes les couleurs ! Regarde les bus repeints :') + '</div>' +
+          '<div class="paint-text">' + MJi18n.t('mj-18', 'tuAsTrie', 'Tu as trié toutes les couleurs ! Regarde les bus qui se colorient !') + '</div>' +
           '<div class="paint-scene" id="paintScene"></div>' +
           '<div class="dino-color-wrap" id="dinoColorWrap" style="display:none;">' +
             '<div class="dino-color-fill" id="dinoColorFill"></div>' +
@@ -501,7 +520,7 @@
           const numText = bus.querySelector('text');
           if (numText) numText.setAttribute('fill', textColor);
         }
-        try { sndDing && sndDing(); } catch(e) {}
+        try { if (!SoundPool.occupe()) sndDing && sndDing(); } catch(e) {} // pas de ding par-dessus la phrase de parade
 
         // Le dino se colorie d'un cran de plus (une bande par bus trié)
         if (coloriageSrc) {

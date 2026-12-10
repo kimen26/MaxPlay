@@ -1,0 +1,355 @@
+{
+  "portee": "mj-47",
+  "titre_fr": "Les constellations",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-47.html",
+    "studio/minijeux/docs/jeux/figees/mj-47.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-47)",
+    "site/js/gen/textes-jeux.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/sounds.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.pip-golden",
+    "commun.etoile.etoile-gagnee",
+    "commun.erreur.voix-doux",
+    "commun.regle.chrome-panneau",
+    "commun.titre.titre-jeu"
+  ],
+  "synthese": "Le jeu a de vraies voix pour le titre, la consigne « Combien en tout ? » (1re question) et la règle FR. Le moment pédagogique central, la phrase du calcul « 3 et 4, ça fait 7 ! », est dit par la voix robot du navigateur (shell.say = TTS), FR comme EN. L'erreur superpose un buzz grave et une réaction vocale aléatoire dont certaines sont sèches (« Mmm non »). La révélation après 3 essais n'a pas de voix. L'EN est complet côté chaînes, avec une faute dans la règle (« 3 and 4 makes 7 »). Priorité : gabarits MP3 des totaux.",
+  "moments": [
+    {
+      "cle": "mj-47.titre.les-constellations",
+      "moment": "titre",
+      "quand": "à l'ouverture du jeu depuis une carte (titre-jeu.js dit le titre, puis la consigne passe)",
+      "fr": {
+        "ecran": "Les constellations",
+        "parle": "Les constellations (texte du catalogue ; transcription du MP3 titre non faite)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-47.mp3",
+        "source": "site/js/catalog.js (id mj-47)"
+      },
+      "en": {
+        "ecran": "The Constellations",
+        "parle": "The Constellations (texte du pack ; MP3 non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-47.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-47.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-47.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au menu (zone spino)",
+      "fr": {
+        "ecran": "Les constellations",
+        "parle": "Les constellations",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-47.mp3",
+        "source": "site/js/catalog.js:122 (desc : « Combien de dinos dans le ciel ? Regarde d'un coup d'œil ! », non affichée)"
+      },
+      "en": {
+        "ecran": "Les constellations (FR affiché : mur.js:52)",
+        "parle": "The Constellations (au toucher)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-47.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "mur.js:52 affiche le titre FR du catalogue : la carte reste « Les constellations » en anglais. À confirmer par capture ?lang=en (non vérifié visuellement).",
+          "correction": "Lire MJ_STRINGS['mj-47'].titre (« The Constellations ») dans mur.js en langue non-FR.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mur.js = agent commun"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-47.regle.panneau-regles",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re partie, silencieux) ; le 🔊 « Écoute toutes les règles » lit toute la règle",
+      "fr": {
+        "ecran": "Deux constellations de dinos brillent dans la nuit. Combien de dinos en tout ? Regarde d'un coup d'œil ! (+ 4 étapes détaillées dans le panneau)",
+        "parle": "Deux constellations de dinos brillent dans la nuit. Combien de dinos en tout ? Regarde d'un coup d'œil. Je regarde le domino du ciel. Deux cases brillantes. Dans chacune, des dinos rangés comme les points d'un dé. Je tape le total. Les dinos des deux cases ensemble, ça fait combien ? Si je me trompe, je réessaie. Ce n'est pas grave. Je regarde le calcul. Après chaque réponse, les deux cases s'illuminent. Trois et quatre, ça fait sept. Plus j'ai d'étoiles, plus c'est grand. D'abord des petits groupes, puis des constellations jusqu'à douze. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-47.mp3",
+        "source": "site/mj-47.html:144"
+      },
+      "en": {
+        "ecran": "Two dino constellations shine in the night sky. How many dinos in all? Take a quick look! (+ 4 étapes)",
+        "parle": "Two dino constellations shine in the night sky. How many dinos in all? Take a quick look! I look at the sky domino. Two glowing panels: in each one, dinos arranged like the dots on a die. I tap the TOTAL. The dinos from both panels together, how many is that? If I get it wrong, I try again, no big deal! I look at the math. After each answer, both panels light up: \"3 and 4 makes 7!\". The more stars I earn, the bigger it gets. First small groups, then constellations up to 12! Answer right on the first try for every question to win the champion star!",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-47.regle + voix.regle-mj-47)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Regarde d'un coup d'œil » (locution abstraite pour 4 ans) et « le domino du ciel » (4 ans ne connaît pas un domino) ; texte trop long (≈ 100 mots).",
+          "correction": "texte : « Deux groupes de dinos brillent dans la nuit. Combien de dinos en tout ? » ; étape 1 t : « Je regarde les deux groupes 👀 »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-47.html:143-157 : « groupes », plus de domino ni d'« coup d'œil »"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "voix.regle-mj-47 et étape 3 : « \"3 and 4 makes 7!\" » : grammaire fausse (la chaîne ui.etCaFait est correcte : « {a} and {b} make {total}! »).",
+          "correction": "« 3 and 4 make 7! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/mj-47.json : « make »"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« I look at the math » (étape 3 t) : pas naturel (« the math »).",
+          "correction": "« I see the sum ✨ »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/mj-47.json : « I look at the sum »"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode anglais, le 🔊 des règles joue sounds/voix/en/phrases/regle-mj-47.mp3 qui n'existe pas (le dossier voix/en/phrases n'existe pas) : voix robot en-US du navigateur, avec le texte du pack (voix.regle-mj-47).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-47.mp3 (narrateur_h, eleven_v3, padding 250 ms) avec le texte EN corrigé de voix.regle-mj-47. Priorité basse : lecture parent.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-mj-47 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-47.consigne.combien-en-tout",
+      "moment": "consigne",
+      "quand": "à la 1re question seulement (sayIt = qCount === 1) et au tap sur la barre consigne ; le texte reste affiché ensuite",
+      "fr": {
+        "ecran": "Combien en tout ?",
+        "parle": "Combien en tout?",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/combien-en-tout.mp3",
+        "source": "site/mj-47.html:274"
+      },
+      "en": {
+        "ecran": "How many in total?",
+        "parle": "How many in total?",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-47.ui.combienEnTout) ; _commun.voix.combien-en-tout"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "FR : vraie voix (MP3 conforme) ; EN : voix robot, sounds/voix/en/phrases/combien-en-tout.mp3 n'existe pas.",
+          "correction": "Générer sounds/voix/en/phrases/combien-en-tout.mp3 : « How many in all? » (plus naturel que « in total » pour un enfant ; aligner ui.combienEnTout et _commun.voix.combien-en-tout).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN dans mp3/_commun.json ; pack aligné « How many altogether? » | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-47.nombre.phrase-du-calcul",
+      "moment": "nombre",
+      "quand": "bonne réponse ou révélation : les deux cases s'allument, l'équation « 3 + 4 = 7 » s'affiche, la phrase est dite",
+      "fr": {
+        "ecran": "3 + 4 = 7",
+        "parle": "3 et 4, ça fait 7 ! (voix robot du navigateur)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-47.html:316-337 (shell.say ligne 335 = TTS.speak seul)"
+      },
+      "en": {
+        "ecran": "3 + 4 = 7",
+        "parle": "3 and 4 make 7! (voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-47.html:321, 335 ; site/js/gen/i18n/mj-strings.en.js (mj-47.ui.etCaFait)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "C'est LE moment d'apprentissage du jeu (décomposer 7 en 3 et 4) et il est dit par la voix robot : shell.say n'appelle jamais SoundPool/MP3 (mj-shell.js:230-236). La règle ne dit rien d'un MP3 ; aucun gabarit n'existe pour « X et Y, ça fait Z ».",
+          "correction": "Option minimale : à la place du TTS, jouer SayNombres.say(value, {fete:true}) (n-2…n-10-fete existent ; n-11/n-12 neutres) = « sept ! » en vraie voix. Option complète : générer les 36 gabarits phrases/<a>-et-<b>-ca-fait-<total>.mp3 (a,b ∈ 1..6 : « Trois et quatre, ça fait sept ! », narrateur_h, padding 250 ms) — gabarits entiers, jamais d'assemblage mot à mot (rules/sons.md).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-47.html celebrate()/direPuis : gabarit <a>-et-<b>-ca-fait-<t> (36 FR listés), question suivante après la fin de la phrase | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "EN : voix robot aussi (le FR n'a pas non plus de voix, mais il est la langue d'usage).",
+          "correction": "Si les gabarits FR sont créés : sounds/voix/en/phrases/<a>-and-<b>-make-<total>.mp3, sinon accepter le TTS EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 36 gabarits EN sous en/phrases/ (même slug), listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-47.erreur.buzz-et-voix-douce",
+      "moment": "erreur",
+      "quand": "mauvaise réponse (1re et 2e) : bouton grisé, buzz, réaction vocale douce aléatoire",
+      "fr": {
+        "ecran": "bouton grisé",
+        "parle": "(sndBuzz + SoundPool.voice('doux') : un tirage parmi oups / presque / essaie-encore / pas-tout-a-fait / hmm-non / tu-y-es-presque × 3 voix)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/{oups,presque,essaie-encore,pas-tout-a-fait,hmm-non,tu-y-es-presque}.mp3",
+        "source": "site/mj-47.html:307-311 ; js/victory-sounds.js:158"
+      },
+      "en": {
+        "ecran": "grayed button",
+        "parle": "(sndBuzz + TTS « Oops, try again »)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-47.html:310 ; js/victory-sounds.js:287-297 ; _commun.oupsReessaie"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le buzz synthétique (300 ms) et la voix démarrent au même instant (302/309 puis 310).",
+          "correction": "Supprimer sndBuzz ici (la voix douce suffit) ou la décaler de 350 ms.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SoundPool.play('error') puis voix douce via quandLibre"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le pool 'doux' tiré au hasard contient « Mmm non » (hmm-non) et « Pas tout à fait » : réponses sèches de type échec. (Pool du commun, à traiter dans constats/commun ; noté ici car ce jeu les déclenche à chaque erreur.) Transcription STT « Et c'est encore » pour les 3 voix d'essaie-encore : à écouter (STT ou prononciation ?).",
+          "correction": "Écouter essaie-encore.mp3 (f/h/wex) ; sinon régénérer. Retirer hmm-non du pool ou le remplacer par « Regarde bien ! ».",
+          "statut": "accepte",
+          "fait": "2026-12-10 : pool 'doux' (hmm-non…) = agent commun ; buzz grave supprimé ici"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-47.indice.revelation-apres-3-erreurs",
+      "moment": "indice",
+      "quand": "3e mauvaise réponse : la bonne est montrée puis la phrase du calcul",
+      "fr": {
+        "ecran": "(bonne réponse surlignée)",
+        "parle": "(buzz seul ; la phrase du calcul arrive 900 ms plus tard en TTS)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-47.html:300-306"
+      },
+      "en": {
+        "ecran": "(correct answer highlighted)",
+        "parle": "(idem)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-47.html:300-306"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "À la révélation, seul le buzz sonne (pas de voix douce comme aux 2 premières erreurs) : le ton passe d'un encouragement parlé à un buzz seul.",
+          "correction": "Ne pas jouer sndBuzz à la révélation ; laisser la phrase du calcul faire office de réponse.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : buzz supprimé à la révélation, la phrase du calcul fait office de réponse"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-47.encouragement.ding-bonne-reponse",
+      "moment": "encouragement",
+      "quand": "bonne réponse : bouton vert + ding, puis célébration",
+      "fr": {
+        "ecran": "bouton vert",
+        "parle": "(sndDing synthétique ; pas de voix « bravo » : décision produit)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-47.html:294-299"
+      },
+      "en": {
+        "ecran": "green button",
+        "parle": "(idem)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-47.html:294-299"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-47.ui.chiffres-des-moities-et-equation",
+      "moment": "ui",
+      "quand": "chiffre sous chaque moitié du domino, ligne « 3 + 4 = 7 »",
+      "fr": {
+        "ecran": "3 · 4 · 3 + 4 = 7",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-47.html:236-241, 320-334 ; figée 🔒"
+      },
+      "en": {
+        "ecran": "3 · 4 · 3 + 4 = 7",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-47.html:320"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

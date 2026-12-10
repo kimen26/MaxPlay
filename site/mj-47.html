@@ -143,16 +143,16 @@
       consigne: true,
       regle: {
         picto: '✨🔢',
-        texte: 'Deux constellations de dinos brillent dans la nuit. Combien de dinos en tout ? Regarde d’un coup d’œil !',
+        texte: 'Deux groupes de dinos brillent dans la nuit. Combien de dinos en tout ?',
         etapes: [
-          { t: 'Je regarde le domino du ciel 👀',
-            d: 'Deux cases brillantes : dans chacune, des dinos rangés comme les points d’un dé.' },
-          { t: 'Je tape le TOTAL 👆',
-            d: 'Les dinos des deux cases ensemble, ça fait combien ? Si je me trompe, je réessaie, ce n’est pas grave !' },
+          { t: 'Je regarde les deux groupes 👀',
+            d: 'Comme les points d’un dé.' },
+          { t: 'Je touche le total 👆',
+            d: 'Si je me trompe, j’essaie encore !' },
           { t: 'Je regarde le calcul ✨',
-            d: 'Après chaque réponse, les deux cases s’illuminent : « 3 et 4, ça fait 7 ! »' },
+            d: '« 3 et 4, ça fait 7 ! »' },
           { t: 'Plus j’ai d’étoiles, plus c’est grand 💪',
-            d: 'D’abord des petits groupes, puis des constellations jusqu’à 12 !' }
+            d: 'Jusqu’à 12 dinos !' }
         ]
       }
     });
@@ -187,6 +187,9 @@
     const halfNumEls = [document.getElementById('half-num-0'), document.getElementById('half-num-1')];
 
     let qCount = 0, qcm = null, value = 0, halves = null, roundLock = false, testMode = false;
+
+    // Dit UNE phrase fixe puis appelle suite() quand elle est finie (SoundPool.phrasePuis, partagé).
+    function direPuis(slug, texte, suite) { SoundPool.phrasePuis(slug, texte, suite); }
     let forcedLevel = null; // harnais de test seulement
 
     function level() { return forcedLevel !== null ? forcedLevel : G.level; }
@@ -299,15 +302,17 @@
         setTimeout(celebrate, testMode ? 0 : 650);
       } else if (res.outcome === 'reveal') {
         btn.classList.add('ko'); btn.disabled = true;
-        try { sndBuzz(); } catch(e) {}
+        // pas de buzz : la phrase du calcul qui suit fait office de réponse (ton doux, zéro pénalité)
         const okEl = QcmRetry.revealCorrect(choicesEl);
         G.notePip(qCount - 1, 4, okEl);
         roundLock = true;
         setTimeout(celebrate, testMode ? 0 : 900);
       } else {
         btn.classList.add('ko'); btn.disabled = true;
-        try { sndBuzz(); } catch(e) {}
-        try { if (window.SoundPool) SoundPool.voice('doux'); } catch(e) {}
+        // son doux, puis la voix douce APRÈS lui (jamais au même instant)
+        try { SoundPool.play('error', 0.5); } catch(e) {}
+        // la voix douce part quand le son est fini (quandLibre), jamais pendant
+        try { SoundPool.quandLibre(() => SoundPool.voice('doux'), 2500); } catch(e) {}
       }
     }
 
@@ -332,9 +337,13 @@
       setTimeout(() => {
         calcEl.textContent = equation;
         calcEl.classList.add('show');
-        shell.say(sentence);
+        // La phrase du calcul est le moment d'apprentissage : MP3 par gabarit complet
+        // (« Trois et quatre, ça fait sept ! »), TTS en repli. La question suivante
+        // attend la FIN de la phrase (jamais coupée au milieu).
+        if (testMode) return;
+        direPuis(halves[0] + '-et-' + halves[1] + '-ca-fait-' + value, sentence,
+          () => setTimeout(() => { if (!testMode) genQuestion(); }, 600));
       }, 550);
-      setTimeout(() => { if (!testMode) genQuestion(); }, 3100);
     }
 
     // ── Fin de partie standard (golden) ──────────────────────────────────────

@@ -51,13 +51,15 @@ export async function run({ page, ok }) {
     const revealed = await page.evaluate(() => document.getElementById('digWrap').classList.contains('revealed'));
     ok(`question ${q + 1} : révélation couleur au bon clic`, revealed);
     v1 = Math.max(v1, await page.locator('.pip.v1').count());
-    await page.waitForTimeout(2200);
+    // La manche suivante n'arrive qu'APRES la fin du nom puis du fait amusant (MP3 15-20 s,
+    // jamais coupé en pleine phrase) : on attend que les boutons soient reconstruits (ou la fin).
+    if (q < 2) await page.waitForFunction(() => !document.querySelector('.name-btn.ok'), null, { timeout: 40000 });
   }
   ok('3 bonnes réponses → 3 billes vertes', v1 === 3, `billes vertes=${v1}`);
 
   // La partie est terminee : l'ecran de fin doit s'ouvrir (garde-fou EP-123 : une
   // partie finie qui n'ouvre aucune celebration est le bug rapporte par PY).
-  await page.waitForTimeout(1200);
+  await page.waitForSelector('.end-wrap, #endWrap, .mp-end', { timeout: 40000 }).catch(() => {});
   const fin = await page.evaluate(() => {
     const w = document.querySelector('.end-wrap, #endWrap, .mp-end');
     return !!(w && getComputedStyle(w).display !== 'none');

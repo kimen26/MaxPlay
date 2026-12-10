@@ -1,0 +1,474 @@
+{
+  "portee": "mj-13a",
+  "titre_fr": "Le premier bus",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-13a.html",
+    "studio/minijeux/docs/jeux/figees/mj-13a.md",
+    "site/js/qcm-retry.js",
+    "site/js/mj-golden.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/regle-info.js",
+    "site/js/intro-splash.js",
+    "site/js/sounds.js",
+    "site/js/gen/textes-jeux.js",
+    "site/js/gen/i18n/mj-strings.en.js (entrée du jeu + _commun)",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "studio/referentiel/audit-audio/_SCHEMA.md",
+    "site/sounds/_BANQUE-SONS.md",
+    ".claude/rules/sons.md"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (G.showEnd + playEndSound)",
+    "commun.etoile.pastille-manche (G.notePip, 8 manches)",
+    "commun.etoile.etoile-gagnee (voiceLine)",
+    "commun.etoile.mini-etoile (microCelebrate, pool apparition)",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge)",
+    "commun.titre.dit-a-l-arrivee (titre-jeu.js)",
+    "commun.erreur.pool-error (playErrorSound, 2 des 3 chemins d’erreur)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "La consigne est une vraie voix en FR (MP3 conforme) mais sans moyen de la réécouter, et en EN elle retombe sur la voix robot. Les erreurs sont écrites mais pas dites : « Essaie encore ! » et la révélation « C’était le 162 » n'ont aucune parole, et le texte d'erreur efface la question. Le ton de la révélation est trop sombre (rouge sur rouge). Des sons de pool (klaxon, trombone, prout) servent d'erreur, et les applaudissements/tada de chaque manche débordent sur la question suivante. L'écran de départ garde « Touche pour commencer » en français en mode EN. La règle dure 42,6 s (problème déjà connu). Priorité : voix douce à l'erreur, garder la question visible, rendre la consigne réécoutable.",
+  "moments": [
+    {
+      "cle": "mj-13a.titre.le-premier-bus",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une fois par titre-jeu.js)",
+      "fr": {
+        "ecran": "🚏 Le premier bus",
+        "parle": "Le premier bus (attendu ; MP3 non transcrit, durée 1,77 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-13a.mp3",
+        "source": "site/mj-13a.html:114-116,120"
+      },
+      "en": {
+        "ecran": "🚏 The First Bus",
+        "parle": "The First Bus (attendu ; MP3 non transcrit, durée 1,87 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-13a.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a).titre"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-13a.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu à l'armoire (objet « cherche »)",
+      "fr": {
+        "ecran": "Le premier bus (catalogue : emoji 🥇, libelleMur « La course des bus », desc « Quel bus arrive en premier ? » non affichée)",
+        "parle": "Titre dit à l’ouverture : « Le premier bus »",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-13a.mp3",
+        "source": "site/js/catalog.js:137"
+      },
+      "en": {
+        "ecran": "Pas de desc EN (non affichée)",
+        "parle": "Titre EN dit à l’ouverture",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-13a.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le même jeu a trois identités : titre dit « Le premier bus », libellé du mur « La course des bus », emoji 🥇 au catalogue mais 🚏 dans l'en-tête du jeu.",
+          "correction": "Aligner : un seul nom (« Le premier bus ») et un seul emoji (🚏).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : catalog.js (partagé) : alignement titre/libellé mur/emoji à faire par l’agent commun — voir BESOIN COMMUN ; côté jeu le titre dit et affiché est « Le premier bus » + 🚏"
+        }
+      ],
+      "statut": "accepte"
+    },
+    {
+      "cle": "mj-13a.intro.ecran-de-depart",
+      "moment": "intro",
+      "quand": "écran de départ de 1,5 s, passable au tap, silencieux (EP-033), puis chargement du jeu",
+      "fr": {
+        "ecran": "🚏 Quel bus arrive ? / Touche le premier qui arrive / Touche pour commencer",
+        "parle": "(rien : splash muet ; le titre est dit en même temps par titre-jeu.js)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13a.html:71 ; site/js/intro-splash.js"
+      },
+      "en": {
+        "ecran": "🚏 Which bus is coming? / Tap the one arriving first / Touche pour commencer",
+        "parle": "(rien)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13a.html:98-106 (chaînes EN en dur dans le HTML, hors pack)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En mode anglais le bas de l'écran de départ reste en français : « Touche pour commencer » (texte en dur dans intro-splash.js).",
+          "correction": "Lire la langue (Lang.current()) et afficher « Tap to start » ; clé _commun.toucheCommencer dans le pack.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : « Touche pour commencer » est dans intro-splash.js (partagé) : clé _commun.touchePourCommencer déjà posée par l’agent commun ; hors de mon périmètre"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Le titre de l'écran de départ (« Which bus is coming? ») ne dit pas la même chose que la question du jeu (« Which bus arrives first? ») ; FR idem (« Quel bus arrive ? » vs « Quel bus arrive en premier ? »). Les 2 chaînes EN sont en dur dans le HTML, donc hors du contrôle du pack.",
+          "correction": "FR « Quel bus arrive en premier ? », EN « Which bus comes first? » ; déplacer les chaînes EN dans mj-strings.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : titre FR « Quel bus arrive en premier ? » / EN « Which bus comes first? » alignés sur la question (mj-13a.html data-mp-intro-*)"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13a.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "au tap sur 🧑‍🔬 ; s'ouvre seul à la 1re visite (écrit) ; le 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Regarde les fiches et trouve le bus qui arrive en premier ! + 4 étapes (compteurs / plus petit nombre / je tape sa fiche / plus d’étoiles, plus de bus)",
+        "parle": "Regarde les fiches et trouve le bus qui arrive en premier. Je regarde les compteurs. … Je cherche le plus petit nombre. … Je tape sa fiche. Si je me trompe, je peux réessayer. Après trois essais, la bonne fiche s'allume. Plus j'ai d'étoiles, plus il y a de bus. Au début, il y a deux bus avec un grand écart, puis de plus en plus de bus avec des écarts serrés. Réponds juste du premier coup … (42,6 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-13a.mp3",
+        "source": "site/mj-13a.html:123-136"
+      },
+      "en": {
+        "ecran": "Look at the boards and find the bus arriving first! + 4 steps",
+        "parle": "Même texte en anglais, voix robot en-US (aucun MP3 EN)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a).regle"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "42,6 s de règle lue. Connu : TODO REGLES-SIMPLIFIER.",
+          "correction": "« Regarde les minutes. Touche le bus qui arrive en premier : le plus petit nombre ! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle réécrite en 3 étapes courtes ; MP3 regle-mj-13a FR à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Règle EN en voix robot en-US.",
+          "correction": "Après simplification, générer sounds/voix/en/phrases/regle-mj-13a.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte EN simplifié (en/mj-13a.json) ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« avec des écarts serrés » et « un grand écart » : vocabulaire d'adulte.",
+          "correction": "« Au début, 2 bus très différents ; ensuite plus de bus, avec des minutes qui se ressemblent. » EN : « …with minutes that are close together. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : vocabulaire simplifié (plus de « écart serré/grand écart », étape 4 retirée) ; MP3 règle à régénérer"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13a.consigne.quel-bus-arrive-en-premier",
+      "moment": "consigne",
+      "quand": "début de chacune des 8 manches ; aucun moyen de la réécouter",
+      "fr": {
+        "ecran": "🚌 Quel bus arrive en premier ? (+ 2e ligne grise « Appuie sur sa fiche ! »)",
+        "parle": "Quel bus arrive en premier (transcription conforme, 1,93 s) ; la 2e ligne n’est jamais dite",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/quel-bus-arrive-en-premier.mp3",
+        "source": "site/mj-13a.html:331-334"
+      },
+      "en": {
+        "ecran": "🚌 Which bus arrives first? / Tap its board!",
+        "parle": "Which bus arrives first? en voix robot en-US : le MP3 EN demandé (sounds/voix/en/phrases/…) n’existe pas, repli TTS sur le texte de _commun.voix",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-13a.html:333 ; site/js/gen/i18n/mj-strings.en.js (mj-13a).ui ; _commun.voix[\"quel-bus-arrive-en-premier\"]"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l'EN retombe sur la voix robot (après un 404 sur sounds/voix/en/phrases/).",
+          "correction": "Générer sounds/voix/en/phrases/quel-bus-arrive-en-premier.mp3 : « Which bus comes first? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN quel-bus-arrive-en-premier « Which bus comes first? » listé ; le code appelle déjà SoundPool.phrase (langue résolue) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La barre de question n'est pas cliquable (consigne:false, aucun gestionnaire sur #q-text) : une fois la question dite, impossible de la réécouter. Max qui n'a pas écouté ou qui a été interrompu ne peut pas relancer.",
+          "correction": "Ajouter au #q-bar un clic qui rappelle SoundPool.phrase('quel-bus-arrive-en-premier', …) (comme le fait la barre consigne du gabarit).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : #q-bar cliquable : direQuestion() rappelle la question (mj-13a.html renderQuestion)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La 2e ligne affichée « Appuie sur sa fiche ! » n'est jamais dite, et le verbe change d'un écran à l'autre (« Touche » à l'écran de départ, « Appuie » ici, « Je tape » dans la règle). « fiche » est un mot d'adulte.",
+          "correction": "Unifier : « Touche le bus qui arrive en premier ! » (puis régénérer le MP3 si on veut la dire).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 2e ligne « Touche le bus qui arrive en premier ! » (verbe unifié, plus « fiche » dans la question)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Tap its board! » : « board » est peu naturel pour un enfant américain (intuition, non sourcé).",
+          "correction": "« Tap its sign! » ou « Tap that bus! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN « Tap the bus that comes first! » (clé touchePremier) ; « sign » dans la règle EN"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13a.nombre.minutes-des-fiches",
+      "moment": "nombre",
+      "quand": "à chaque manche : 2 à 6 compteurs LED de 2 à 59 minutes, qui descendent d'1 toutes les 5 s",
+      "fr": {
+        "ecran": "Nombres de minutes en LED + « min »",
+        "parle": "(jamais dits ; tap sur une fiche = réponse, sans lecture du nombre)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13a.html:166-210,341-360"
+      },
+      "en": {
+        "ecran": "Idem (« min » identique en EN)",
+        "parle": "(jamais dits)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13a.html:191"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Le jeu compare des nombres sans jamais en dire un : un tap sur une fiche ne lit pas ses minutes, ce qui aiderait Max à comparer et à entendre « le plus petit ».",
+          "correction": "Au tap, SayNombres.say(minutes) avant le verdict (MP3 n-<n>, FR ; EN : TTS « seven »). Nécessite d'inclure js/say-nombres.js (absent de mj-shell).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SayNombres.say(minutes) au tap (js/say-nombres.js chargé ; minutes tirées dans 2..30 pour que chaque nombre ait un MP3) ; banque EN sounds/nombres/en : voir BESOIN COMMUN"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13a.encouragement.bonne-fiche",
+      "moment": "encouragement",
+      "quand": "tap sur la bonne fiche (dès le 1er, 2e ou 3e essai) : contour vert, bandeau « Bravo ! 162 »",
+      "fr": {
+        "ecran": "✓ Bravo ! + pastille du numéro de ligne",
+        "parle": "Pas de voix : tada.mp3 (1,73 s) ou applaudissements.mp3 (2,25 s), tirés au hasard, volume 0,7",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/tada.mp3 | sounds/fx/applaudissements.mp3",
+        "source": "site/mj-13a.html:414-423"
+      },
+      "en": {
+        "ecran": "✓ Well done! + pastille",
+        "parle": "Idem",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/tada.mp3 | sounds/fx/applaudissements.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a).ui.bravo"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "La décision produit (BANQUE-SONS § 4) est « ding discret en cours de partie, voix à la fin ». Ici un tada ou des applaudissements (fanfare complète) partent à chacune des 8 manches, avant la fanfare de fin et sur seulement 2 sons : lassant.",
+          "correction": "Remplacer par sndDing()/SoundPool.play('success') (6 sons) ; réserver tada/applaudissements à la fin.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : tada/applaudissements remplacés par sndDing() via SoundPool.quandLibre (jamais pendant une voix)"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13a.erreur.essaie-encore",
+      "moment": "erreur",
+      "quand": "tap sur une mauvaise fiche (1re et 2e fois) : contour rouge, la fiche est désactivée, les compteurs se figent",
+      "fr": {
+        "ecran": "Essaie encore ! (orange) — remplace toute la question à l’écran",
+        "parle": "Un son du pool « error » (oups-doux, trombone, prout, klaxon ou boing) ; aucune parole",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-13a.html:447-448"
+      },
+      "en": {
+        "ecran": "Try again!",
+        "parle": "Idem (aucune parole)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a).ui.essaieEncore"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "« Essaie encore ! » n'est qu'écrit ; Max, qui ne lit pas, n'entend qu'un bruit (trombone/klaxon possibles) et ne sait pas qu'il peut retenter.",
+          "correction": "Après le son : SoundPool.voice('doux') (« Presque ! », « Essaie encore ! » f/h/wex ; EN : TTS « Oops, try again »). Remplacer klaxon/trombone par oups-doux/boing pour ce jeu.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : erreur : nombre dit puis SoundPool.voice(doux), plus de klaxon/trombone ; voix FR de la banque existante"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Le texte d'erreur remplace la question (qt.innerHTML) : « Quel bus arrive en premier ? » disparaît de l'écran et n'est pas redit ; l'enfant ne sait plus quoi chercher.",
+          "correction": "Garder la question à l'écran et ajouter « Essaie encore ! » dessous (ou rétablir la question après 1,5 s), et rejouer la question MP3 après la voix douce.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : question gardée à l’écran (questionHTML) avec « Essaie encore ! » dessous, et redite après la voix douce"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13a.erreur.revelation-apres-3-essais",
+      "moment": "erreur",
+      "quand": "3e mauvaise fiche : la bonne fiche est entourée de vert, la manche passe",
+      "fr": {
+        "ecran": "C’était le [162] (rouge sur fond rouge sombre #4a1a1a)",
+        "parle": "Un son du pool « error » seulement ; la bonne réponse n’est pas dite",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-13a.html:433-442"
+      },
+      "en": {
+        "ecran": "It was the [162]",
+        "parle": "Idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a).ui.cetaitLe"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "Au moment où la solution est montrée, rien n'est dit ; seul un son d'erreur sort.",
+          "correction": "Remplacer le son d'erreur par une voix douce générique : « Regarde, c’est celui-là ! » (EN « Look, it’s this one! »), à générer en sounds/voix/phrases/regarde-c-est-celui-la.mp3 (pas de nom de ligne, donc un seul MP3).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SoundPool.phrase(regarde-c-est-celui-la) à la révélation ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Texte rouge sur bandeau rouge sombre + « C’était le » (passé, tourne la page) : ton d'échec.",
+          "correction": "Bandeau neutre ou doré, « C’est le 162 ! » / « It’s the 162! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : bandeau doré neutre « C’est le [n°] » (clé cestLe) au lieu du rouge « C’était »"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13a.transition.manche-suivante",
+      "moment": "transition",
+      "quand": "1600 ms après une bonne réponse, 1800 ms après une révélation",
+      "fr": {
+        "ecran": "Nouvelle manche : nouveau panneau + question dite",
+        "parle": "Applaudissements (2,25 s) ou prout-long (2,45 s) encore en cours quand la question MP3 démarre",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/quel-bus-arrive-en-premier.mp3",
+        "source": "site/mj-13a.html:414-423,433-442"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Idem, avec TTS",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-13a.html:333"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Les sons joués par new Audio (applaudissements, prout-long, trombone) ne passent pas par le registre de voix : la question suivante (+1,6 s ou +1,8 s) démarre pendant que le bruit finit (≈ 0,65 s de recouvrement possible). Tada (1,73 s) ne gêne pas.",
+          "correction": "Joindre 300 ms de marge : rallonger les délais à 2,5 s, ou utiliser SoundPool.play (decorFile) pour que le bruit attende ou saute.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : plus de new Audio nu ; ding via quandLibre ; délai révélation 3 s ; test « une seule voix » vert"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13a.ui.fiches-et-chargement",
+      "moment": "ui",
+      "quand": "textes fixes : « min » sur chaque fiche, « BUS » sur la tête de poteau, « Chargement… » avant le 1er rendu",
+      "fr": {
+        "ecran": "min · BUS · Chargement…",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-13a.html:191,208,224,117"
+      },
+      "en": {
+        "ecran": "min · BUS · Loading…",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13a).ui.chargement"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "portee": "mj-24",
+  "titre_fr": "Trouve le dino",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-24.html",
+    "studio/minijeux/docs/jeux/figees/mj-24.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/dinos-ombres.js",
+    "site/js/gen/dinos-audio-manifest.js",
+    "site/js/gen/dinos-data.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.gagnee",
+    "commun.etoile.cadeau-fin-de-partie",
+    "commun.regle.chrome-panneau",
+    "commun.erreur.voix-doux",
+    "commun.erreur.sfx-pool-error"
+  ],
+  "synthese": "Le coeur du jeu est sain : l'annonce du nom passe bien par noms/<id>.mp3 (le bon format, 1,5 s), la consigne est variee (8 formulations) et les ombres sont les ombres canon. Trois defauts reels : (1) l'amorce « Trouve le … » est dite par la voix robot puis suivie de la vraie voix, et l'article « le » est faux devant 21 noms commencant par une voyelle (« le Allosaure ») ; (2) la bonne reponse ne dit jamais le nom (la figee 🔒 l'exige) et la 3e erreur ne dit rien non plus ; (3) en anglais, 7 dinos n'ont pas de MP3 de nom EN (voix robot) et aucun menu/regle n'a de voix EN. Priorite : elision de l'article + amorces enregistrees, puis dire le nom a la bonne reponse.",
+  "moments": [
+    {
+      "cle": "mj-24.titre.trouve-le-dino",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis l'accueil (titre-jeu.js), et en-tete de page",
+      "fr": {
+        "ecran": "🦕 Trouve le dino",
+        "parle": "inconnu : MP3 de titre non transcrit (le catalogue de transcriptions ne couvre que sounds/voix/f|h|wex|phrases)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-24.mp3",
+        "source": "site/mj-24.html:60-62 ; site/js/catalog.js:105"
+      },
+      "en": {
+        "ecran": "🦕 Find the Dino",
+        "parle": "inconnu : MP3 de titre EN non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-24.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-24.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-24.menu.carte-cache-cache",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / a l'accueil",
+      "fr": {
+        "ecran": "Le cache-cache des dinos — « Trouve le bon dino par son nom ! »",
+        "parle": "titre dit au toucher (voir mj-24.titre) ; description et libelle non dits",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-24.mp3",
+        "source": "site/js/catalog.js:105 (libelleMur, desc) ; site/js/mur.js:52"
+      },
+      "en": {
+        "ecran": "Le cache-cache des dinos (FR affiche en mode EN, aucune cle EN trouvee pour libelleMur/desc)",
+        "parle": "titre EN dit au toucher",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-24.mp3",
+        "source": "site/js/mur.js:52 (e.libelleMur brut) ; mj-strings.en.js mj-24 n'a que titre/regle/ui/voix"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "mur.js affiche libelleMur du catalogue tel quel ; je n'ai trouve aucun appel de traduction ni cle EN pour libelleMur/desc. En mode EN la carte reste en francais (a confirmer a l'ecran : hub hors portee de la lecture du jeu).",
+          "correction": "Ajouter libelleMur et desc au pack EN : libelleMur « Dino hide-and-seek », desc « Find the right dino by its name! » et les faire lire par mur.js via MJi18n.",
+          "fait": "2026-12-10 : carte du mur traduite (mur.js EN_TITRES + libelleMur du pack EN)",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.consigne.pool-trouve-le",
+      "moment": "consigne",
+      "quand": "debut de chaque question (affichee ET dite) ; la barre consigne rejoue la meme au tap",
+      "fr": {
+        "ecran": "Trouve le {n} ! | Où est le {n} ? | Et maintenant… le {n} ! | Tu me retrouves le {n} ? | Cherche le {n} ! | Montre-moi le {n} ! | À toi de jouer : le {n} ! | Vite, trouve le {n} !",
+        "parle": "amorce TTS (« Trouve le … », « Où est le … », etc., sans le nom) PUIS nom en MP3 (voir mj-24.nom.dino-cible)",
+        "canal": "mp3+tts",
+        "mp3": null,
+        "source": "site/mj-24.html:88-97, 134-149 ; site/js/dinos-ombres.js:annoncer"
+      },
+      "en": {
+        "ecran": "Find the {n}! | Where is the {n}? | And now… the {n}! | Can you find the {n} for me? | Look for the {n}! | Show me the {n}! | Your turn: the {n}! | Quick, find the {n}!",
+        "parle": "amorce TTS en-US puis nom EN en MP3 (72 dinos sur 79)",
+        "canal": "mp3+tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-24.ui.phrase)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'article n'est jamais elide : « Trouve le Allosaure ! », « Où est le Ankylosaure ? », « le Iguanodon », « le Oviraptor », « le Élasmosaure »… 21 des 79 noms commencent par une voyelle (Allosaure, Albertosaure, Afrovénator, Arcovénator, Invictibellatrix, Apatosaure, Amargasaure, Ankylosaure, Euoplocéphale, Edmontonia, Edmontosaure, Iguanodon, Utahraptor, Oviraptor, Hatzegopteryx, Archaeoptéryx, Édaphosaure, Élasmosaure, Ophthalmosaure, Archélon, Ichtyosaure), soit environ une question sur quatre. A l'oral l'amorce TTS finit sur « le » puis la vraie voix dit le nom : on entend « le … Allosaure ».",
+          "correction": "Elider cote affichage ET cote voix : si le nom commence par une voyelle ou un h muet, utiliser « l'{n} » et une amorce sans article. Ex. affichage « Trouve l'Allosaure ! », « Où est l'Ankylosaure ? », « Et maintenant… l'Iguanodon ! ». Cote voix, deux amorces par formulation (« Trouve le » / « Trouve l' ») ou amorce qui se termine sur le verbe (« Trouve… » + nom) pour les voyelles.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : élision affichée (remplir) et amorce sans article devant voyelle (amorce-<slug>-l) ; 8 MP3 « -l » FR listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "VOIX_INCOHERENTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'amorce (« Où est le… ») est dite par la voix robot du navigateur, le nom par la voix narrateur ElevenLabs : deux voix differentes dans la meme phrase. La figee 🔒 impose la vraie voix pour le nom (respectee) mais .claude/rules/sons.md demande des phrases entieres pre-generees, pas d'assemblage ; le choix a ete valide par Papa Yann le 2026-08-10 (annotation #6376), donc a traiter comme amelioration, pas comme regression.",
+          "correction": "Generer 8 amorces MP3 courtes en narrateur_h (eleven_v3, padding 250 ms) sous sounds/voix/phrases/amorce-<slug>.mp3 : « Trouve le », « Où est le », « Et maintenant… le », « Tu me retrouves le », « Cherche le », « Montre-moi le », « À toi de jouer : le », « Vite, trouve le » (+ variantes en « l' » pour les voyelles), et les jouer avant noms/<id>.mp3 via SoundPool.phrase avec onend.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : amorce jouée par SoundPool.phrase(amorce-<slug>) puis nom MP3 enchaîné (mj-24.html sayFr) ; 8 amorces FR listées | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le nom affiche pour apatosaurus est « Apatosaure (Brontosaure) » : la consigne devient « Trouve le Apatosaure (Brontosaure) ! » avec des parentheses, illisible pour un enfant de 4 ans (et lue telle quelle par le TTS en repli).",
+          "correction": "Dans les jeux, afficher/dire seulement « Apatosaure » (garder la parenthese pour la fiche encyclopedie).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nomCourt() : « Apatosaure » sans parenthèse"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En anglais l'amorce est en voix robot (aucun MP3 EN d'amorce, sounds/voix/en/phrases n'existe pas). Meme remarque que le FR.",
+          "correction": "Generer les 8 amorces EN en voix anglaise : « Find the », « Where is the », « And now… the », « Can you find the », « Look for the », « Show me the », « Your turn: the », « Quick, find the ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 8 amorces EN listées (sounds/voix/en/phrases/amorce-<slug>.mp3) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.consigne.bonus-langue-3-etoiles",
+      "moment": "consigne",
+      "quand": "au 3e niveau (3 etoiles), une consigne sur quatre est dite dans une autre langue",
+      "fr": {
+        "ecran": "Find the {genre}! | ¡Encuentra el {genre}! | Encontre o {genre}! | Finde den {genre}! | Trova il {genre}! | {genre} を探して！ | 找到{genre}！",
+        "parle": "TTS navigateur dans la langue etrangere, nom = genre scientifique dit par le TTS (pas de MP3)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-24.html:98-123, 143-146"
+      },
+      "en": {
+        "ecran": "meme liste ; en-US fait partie du tirage (c'est la langue de l'interface)",
+        "parle": "TTS ; pour en-US c'est la langue normale",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-24.html:99"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Decision de Papa Yann (2026-08-10, #6376) donc a garder, mais deux points : le texte affiche est en japonais/chinois/allemand que Max ne peut pas lire, et le genre scientifique est dit par une voix etrangere qui le massacre ; la figee 🔒 « jamais de TTS pour le nom » est contournee volontairement (documente dans la figee). Si la voix de la langue n'existe pas sur l'appareil, repli FR : aucun risque de silence.",
+          "correction": "Aucune action obligatoire. Option : afficher le nom en latin plutot que la phrase etrangere, et ne tirer qu'une langue deja enregistree (EN) tant qu'aucun MP3 n'existe.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : décision Papa Yann 2026-08-10 (#6376) : bonus multilingue par TTS navigateur, nom = genre scientifique ; contredit la règle « plus aucune voix par défaut » — à trancher par l’orchestrateur (voir rapport)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode EN, le tirage « autre langue » inclut en-US : une fois sur sept le « bonus » est simplement la langue de l'interface, et les six autres sont des langues etrangeres dites sans MP3.",
+          "correction": "Retirer l'entree en-US du tirage quand Lang.current() === 'en' (garder le francais comme langue bonus a la place).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en mode EN le tirage remplace en-US par le français (I18N_PHRASES)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.nom.dino-cible",
+      "moment": "nom",
+      "quand": "apres l'amorce de consigne, et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "(le nom est ecrit dans la consigne ; les cartes montrent seulement l'ombre)",
+        "parle": "inconnu : noms/<id>.mp3 non transcrits ; texte attendu = respelling du lexique (catalogue noms-dino.mjs, texte_verifie: false)",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/fr/noms/<id>.mp3 (79 fichiers presents, tous les dinos du pool)",
+        "source": "site/mj-24.html:134-138 ; site/js/dinos-ombres.js:annoncer/playNom ; site/js/gen/dinos-audio-manifest.js:12"
+      },
+      "en": {
+        "ecran": "nom EN (T. rex, Woolly Mammoth, Dire Wolf…)",
+        "parle": "MP3 EN pour 72 dinos ; TTS en-US pour 7",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/en/noms/<id>.mp3 (72 sur 79)",
+        "source": "site/js/gen/dinos-audio-manifest.js (DINO_NOM_AUDIO_BY_LANG.en)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "7 dinos n'ont pas de nom EN en MP3 : afrovenator, arcovenator, caletodraco, deinocheirus, invictibellatrix, jobaria, tsintaosaurus. Ils sortent en voix robot en-US (« Caletodraco ») alors que le FR a la vraie voix. Environ 9 % des questions.",
+          "correction": "Generer audio/dinos/en/noms/<id>.mp3 pour ces 7 ids (narrateur_h EN, [excited], padding 250 ms) puis regenerer le manifest (_gen-audio-manifest.cjs).",
+          "fait": "2026-12-10 : MP3 EN générés (noms des 7 dinos audio/dinos/en/noms, réactions douces sounds/voix/en/{f,h,wex}) ; playDinoNom suit la langue",
+          "statut": "corrige"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Non verifiable ici : ce que disent reellement les noms/<id>.mp3 (aucune transcription, texte reconstruit selon noms-dino.mjs). Les noms usuels « Loup terrible », « Rhino laineux », « T-Rex » affiches pourraient etre dits en latin (Aenocyon, Coelodonta, Tyrannosaurus).",
+          "correction": "Lancer le speech-to-text sur audio/dinos/fr/noms/*.mp3 et le verser dans transcriptions.json, puis comparer au nom affiche.",
+          "fait": "Pôle DINO : les noms/<id>.mp3 relèvent de la vérification audio dino, hors de cette campagne",
+          "statut": "accepte"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ ; lecture audio au tap du haut-parleur",
+      "fr": {
+        "ecran": "Écoute le nom, trouve le bon dino ! — J'écoute le nom du dino / Je regarde les ombres / Je tape la bonne ombre / Plus j'ai d'étoiles, plus c'est malin",
+        "parle": "Écoute le nom, trouve le bon dino. J'écoute le nom du dino. Une voix dit le nom. Trouve le tricératops. Je tape la consigne pour réécouter. Je regarde les ombres. Chaque carte montre l'ombre d'un dino. Une seule est le bon. Je tape la bonne ombre. Si je me trompe, j'écoute un indice et je peux réessayer. Plus j'ai d'étoiles, plus c'est malin. Plus d'ombres à comparer et parfois deux cousins de la même famille. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-24.mp3",
+        "source": "site/mj-24.html:155-168 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Listen to the name, find the right dino! — I listen to the dino's name / I look at the shadows / I tap the right shadow / The more stars I earn, the trickier it gets",
+        "parle": "TTS en-US du texte du pack (voix.regle-mj-24)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-24.voix.regle-mj-24)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La regle annonce « Si je me trompe, j'écoute un indice » : le code joue seulement une voix douce (« Presque ! » etc., SoundPool.voice('doux')) et grise la carte ; il n'y a pas d'indice. (Le texte est aussi dans le MP3 : corriger = regenerer.)",
+          "correction": "Reformuler en « Si je me trompe, une voix m'encourage et je peux réessayer. » (EN : « If I get it wrong, a voice cheers me on and I can try again. ») puis regenerer regle-mj-24.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : étape 3 : « une voix m’encourage » (mj-24.html) ; MP3 règle FR à regénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix (regle-mj-24.mp3), l'EN lit le texte avec la voix robot ; sounds/voix/en/phrases n'existe pas, le jeu tente d'abord un MP3 inexistant (404) puis le TTS.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-24.mp3 avec le texte du pack EN (voix.regle-mj-24).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN regle-mj-24 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.encouragement.bonne-reponse",
+      "moment": "encouragement",
+      "quand": "bonne reponse (premier ou 2e/3e essai)",
+      "fr": {
+        "ecran": "carte en vert, pip de progression",
+        "parle": "ding synthetise seulement ; le nom n'est pas redit ; pas de voix (decision « pas de Bravo a chaque bonne reponse », BANQUE §4)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-24.html:220-225"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-24.html:220-225"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La figee 🔒 dit « Bonne réponse → animation de célébration + dino nom dite + victoire ». Le code ne redit pas le nom a la bonne reponse (sndDing puis question suivante apres 950 ms). Max n'a donc aucune confirmation parlee de ce qu'il a trouve.",
+          "correction": "Apres le ding, rejouer le nom : DinoOmbres.playNom(target.id, target.name) et attendre sa fin (~1,5 s) avant nextQuestion ; ou, si la decision « pas de voix » prime, defiger explicitement la ligne dans figees/mj-24.md.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : enchainerApresNom : le nom est redit après le ding (figée 🔒), puis la suite"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.erreur.mauvaise-carte",
+      "moment": "erreur",
+      "quand": "1re et 2e erreur sur la question",
+      "fr": {
+        "ecran": "carte grisee (opacite .5, bordure rouge), desactivee",
+        "parle": "SFX du pool « error » (peut etre le prout) puis voix douce aleatoire (Presque ! / Essaie encore ! / Oups…)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/{oups,presque,essaie-encore,pas-tout-a-fait,hmm-non,tu-y-es-presque}.mp3",
+        "source": "site/mj-24.html:237-241 ; site/js/victory-sounds.js:154-160"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "SFX puis TTS en-US « Oops, try again » (emoji retire)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:_voixHorsFr ; mj-strings.en.js _commun.oupsReessaie"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le SFX d'erreur et la voix partent au meme instant (SoundPool.play puis voice) : la voix douce est jouee par-dessus le bruit. Le commentaire du code dit que c'est voulu pour qu'on entende la faute, mais pas la voix. Le nom du dino n'est pas redit pour relancer la recherche.",
+          "correction": "Jouer le SFX, puis la voix a la fin du SFX (~400 ms) ; option : redire le nom apres la voix.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : answer() coupe la voix en cours, SFX puis voix douce après le bruit (jusqu’à 3 s)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En EN la reaction douce est la voix robot ; sounds/voix/en/{f,h,wex} ne contient que 5 felicitations (well-done, awesome…), aucune reaction douce.",
+          "correction": "Generer 6 reactions douces EN x 3 voix : « Oops! », « Almost! », « Try again! », « Not quite! », « Hmm, not that one! », « You're so close! ».",
+          "fait": "2026-12-10 : MP3 EN générés (noms des 7 dinos audio/dinos/en/noms, réactions douces sounds/voix/en/{f,h,wex}) ; playDinoNom suit la langue",
+          "statut": "corrige"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "essaie-encore.mp3 (3 voix) est transcrit « Et c'est encore » par le speech-to-text alors que le texte attendu est « Essaie encore ! » ; le verdict dit « conforme » : a reecouter, la prononciation est peut-etre mauvaise (concerne tous les jeux qui tirent ce MP3).",
+          "correction": "Reecouter sounds/voix/{f,h,wex}/essaie-encore.mp3 ; si la diction est douteuse, regenerer avec « Essaie encore ! ».",
+          "fait": "2026-12-10 : essaie-encore régénéré pour les 3 voix, vérifié par transcription (« Essaie encore » / « Allez, essaie encore »)",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.erreur.troisieme-erreur-revelation",
+      "moment": "erreur",
+      "quand": "3e erreur : la bonne carte est mise en vert, question suivante apres 1,8 s",
+      "fr": {
+        "ecran": "bonne carte verte, la mauvaise grisee",
+        "parle": "SFX d'erreur seulement ; aucune voix, le nom n'est pas redit",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-24.html:226-236"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-24.html:226-236"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Au moment ou Max a le plus besoin d'apprendre (il vient d'echouer trois fois), on lui montre la bonne carte sans jamais dire le nom ; seul un bruit d'erreur sort, puis on enchaine 1,8 s plus tard.",
+          "correction": "Apres le SFX, redire « C'est le <nom> ! » avec le MP3 du nom (noms/<id>.mp3) avant nextQuestion ; ton doux, jamais « perdu ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : enchainerApresNom(900) : le nom est dit après le bruit d’erreur"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-24.bruitage.ding-et-erreur",
+      "moment": "bruitage",
+      "quand": "bonne reponse (ding), erreur (pool error)",
+      "fr": {
+        "ecran": null,
+        "parle": "ding synthe (sndDing) ; pool error : oups-doux, trombone-oups, prout-long, klaxon, boing",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/*.mp3 (pool error)",
+        "source": "site/mj-24.html:224, 233 ; BANQUE §1.a"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/*.mp3 (pool error)",
+        "source": "site/mj-24.html:233"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

@@ -83,7 +83,7 @@
 
     const shell = MJ.init({
       id: GAME_ID, emoji: '⚖️', titre: MJi18n.titre(GAME_ID, 'Équilibre'),
-      golden: true, consigne: true,
+      golden: true, consigne: true, questions: [4, 4, 4], // figée : UNE PARTIE = 4 puzzles
       regle: {
         picto: '🦕🥚',
         texte: 'Jamais 3 pareils qui se suivent ! Tapote pour changer.',
@@ -94,7 +94,7 @@
             d: 'En ligne ou en colonne : pas 3 dinos ni 3 œufs collés. Sinon ça s’allume orange !' },
           { t: 'Je corrige tranquillement 🧩',
             d: 'L’orange n’est pas grave : je retapote pour changer et ça repart.' },
-          { t: 'La grille pleine et juste = gagné ✨',
+          { t: 'Grille pleine et juste : gagné ✨',
             d: 'Plus tard, il faudra aussi autant de dinos que d’œufs sur chaque ligne et colonne !' }
         ]
       }
@@ -261,7 +261,7 @@
       roundLock = true;
       const finalAttempts = mistakeMade ? 2 : 1;
       const anyCell = gridEl.querySelector('.eq-cell.filled');
-      statusEl.textContent = T('bienJoue', 'Bien joué !');
+      statusEl.textContent = '🎉'; // jamais dit à voix haute : un enfant de 4 ans ne lit pas, le ding suffit
       try { sndDing(); } catch (e) {}
       G.notePip(qCount - 1, finalAttempts, anyCell);
       setTimeout(nextPuzzle, testMode ? 0 : 1400);
@@ -293,9 +293,9 @@
       grid = given.map(row => row.slice());
 
       shell.setConsigne(lv >= 2
-        ? T('consigneAvecEquilibre', 'Complète la grille : jamais 3 pareils, autant de dinos que d’œufs !')
+        ? T('consigneAvecEquilibre', 'Complète la grille : autant de dinos que d’œufs !')
         : T('consigneSimple', 'Complète la grille : jamais 3 pareils !'),
-        qCount === 1 ? undefined : true);
+        qCount === 1 ? undefined : false); // dite au 1er puzzle seulement (tap sur la barre = réécouter)
 
       buildGrid();
       refreshConflicts();

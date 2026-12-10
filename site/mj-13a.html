@@ -68,7 +68,7 @@ html, body {
   <link rel="manifest" href="manifest.json">
   <script src="js/sw-register.js"></script>
 </head>
-<body data-mp-intro-emoji="🚏" data-mp-intro-title="Quel bus arrive ?" data-mp-intro-hint="Touche le premier qui arrive" id="mjBody">
+<body data-mp-intro-emoji="🚏" data-mp-intro-title="Quel bus arrive en premier ?" data-mp-intro-hint="Touche le premier qui arrive" id="mjBody">
 
 <div id="app">
 <div class="hdr">
@@ -100,7 +100,7 @@ html, body {
     var stored = null; try { stored = localStorage.getItem('maxplay_lang'); } catch (e) {}
     if ((qs || stored) === 'en') {
       var b = document.getElementById('mjBody');
-      b.setAttribute('data-mp-intro-title', 'Which bus is coming?');
+      b.setAttribute('data-mp-intro-title', 'Which bus comes first?');
       b.setAttribute('data-mp-intro-hint', 'Tap the one arriving first');
     }
   })();
@@ -108,6 +108,7 @@ html, body {
 <script src="js/bus-svg.js"></script>
   <script src="js/intro-splash.js"></script>
 <script src="js/mj-kit.js"></script>
+<script src="js/say-nombres.js"></script>
 <script src="js/mj-shell.js"></script>
 <script>
 MJ.ready(function () {
@@ -122,16 +123,14 @@ MJ.ready(function () {
     consigne: false,
     regle: {
       picto: '🚏⏱️',
-      texte: 'Regarde les fiches et trouve le bus qui arrive en premier !',
+      texte: 'Trouve le bus qui arrive en premier !',
       etapes: [
-        { t: 'Je regarde les compteurs ⏱️',
-          d: 'Chaque fiche montre le nombre de minutes avant l’arrivée du bus. Le compteur descend tout seul.' },
+        { t: 'Je regarde les minutes ⏱️',
+          d: 'Chaque fiche dit dans combien de minutes le bus arrive.' },
         { t: 'Je cherche le plus petit nombre 🔎',
-          d: 'Le bus qui arrive en premier, c’est celui qui a le moins de minutes à attendre.' },
-        { t: 'Je tape sa fiche 👆',
-          d: 'Si je me trompe, je peux réessayer. Après 3 essais, la bonne fiche s’allume.' },
-        { t: 'Plus j’ai d’étoiles, plus il y a de bus 💪',
-          d: 'Au début il y a 2 bus avec un grand écart, puis de plus en plus de bus avec des écarts serrés.' }
+          d: 'Le bus qui arrive en premier a le moins de minutes.' },
+        { t: 'Je touche sa fiche 👆',
+          d: 'Si je me trompe, je peux réessayer.' }
       ]
     }
   });
@@ -301,18 +300,18 @@ function initRound(){
   stopAll();
   const n=nSchedule[round]||LV_N[level]; // nb de bus selon le palier (manche mixte)
   lines=shuffle(ALL_LINES).slice(0,n);
-  // timers : valeurs entières aléatoires entre 2 et 59, toutes différentes,
+  // timers : valeurs entières aléatoires entre 2 et 30, toutes différentes,
   // espacées d'au moins 3 minutes pour éviter les bus "quasi ex aequo".
   const pool=[];
   let attempts=0;
   while(pool.length<n && attempts<200){
-    const v=2+Math.floor(Math.random()*58); // 2..59
+    const v=2+Math.floor(Math.random()*29); // 2..30 (SayNombres a une voix MP3 pour 0-30)
     if(pool.every(x=>Math.abs(x-v)>=MIN_GAP))pool.push(v);
     attempts++;
   }
   // Fallback : si pas assez de valeurs espacées, on complète avec du random simple
   while(pool.length<n){
-    const v=2+Math.floor(Math.random()*58);
+    const v=2+Math.floor(Math.random()*29);
     if(!pool.includes(v))pool.push(v);
   }
   shuffle(pool);
@@ -328,12 +327,23 @@ function initRound(){
 }
 
 /* ══ QUESTION ══ */
-function renderQuestion(){
-  document.getElementById('q-text').innerHTML=`<span style="color:#ffe066;font-size:1.1rem;">🚌 ${MJi18n.t('mj-13a','quelBusPremier','Quel bus arrive en premier ?')}</span><br><span style="color:#aaa;font-size:0.85rem;">${MJi18n.t('mj-13a','appuieSaFiche','Appuie sur sa fiche !')}</span>`;
-  SoundPool.phrase('quel-bus-arrive-en-premier', MJi18n.t('mj-13a','quelBusPremier','Quel bus arrive en premier ?'));
+const QUESTION_TXT=()=>MJi18n.t('mj-13a','quelBusPremier','Quel bus arrive en premier ?');
+// Question affichée en permanence ; `extra` = 2e ligne (consigne tactile ou « Essaie encore »).
+function questionHTML(extra, couleur){
+  return `<span style="color:#ffe066;font-size:1.1rem;">🚌 ${QUESTION_TXT()}</span><br><span style="color:${couleur||'#aaa'};font-size:0.85rem;">${extra}</span>`;
 }
-
-function tts(t){ TTS.speak(t, { rate: 0.85, volume: 0.9 }); }
+function direQuestion(){ SoundPool.phrase('quel-bus-arrive-en-premier', QUESTION_TXT()); }
+function renderQuestion(){
+  document.getElementById('q-text').innerHTML=questionHTML(MJi18n.t('mj-13a','touchePremier','Touche le bus qui arrive en premier !'));
+  direQuestion();
+}
+// La barre de question se retouche pour réécouter.
+(function(){
+  const qbar=document.getElementById('q-bar');
+  qbar.style.cursor='pointer'; qbar.setAttribute('role','button'); qbar.setAttribute('tabindex','0');
+  qbar.addEventListener('click',()=>{ if(!answered) direQuestion(); });
+  qbar.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!answered) direQuestion(); });
+})();
 
 /* ══ TICK — toutes les 5s ══ */
 function startTick(){
@@ -411,8 +421,10 @@ function onFicheTap(num){
     G.notePip(round, res.attempts, el);
     round++;
     stopAll();
-    const pika=new Audio('sounds/'+(['fx/tada.mp3','fx/applaudissements.mp3'][Math.floor(Math.random()*2)]));
-    pika.volume=0.7; pika.play().catch(()=>{});
+    // Le nombre de minutes est dit, PUIS un ding discret (jamais par-dessus la voix).
+    SoundPool.toutCouper();  // le tap coupe la voix en cours : une seule voix à la fois
+    SayNombres.say(timers[num]);
+    SoundPool.quandLibre(()=>sndDing(),1500);
     qb.style.background='#1a4a1a';
     qt.innerHTML=`<span style="color:#4CAF50;font-size:1.3rem;">✓ ${MJi18n.t('mj-13a','bravo','Bravo !')}</span>
       <span style="background:${tl.color};color:${tl.textColor};border-radius:8px;padding:3px 14px;font-size:1.4rem;font-weight:900;margin-left:8px;">${tl.num}</span>`;
@@ -430,22 +442,25 @@ function onFicheTap(num){
     G.notePip(round, 4, tgt);
     round++;
     stopAll();
-    playErrorSound();
     if(typeof Tracker!=='undefined')Tracker.logAnswer(false);
-    qb.style.background='#4a1a1a';
-    qt.innerHTML=`<span style="color:#e53935;font-size:1.1rem;">${MJi18n.t('mj-13a','cetaitLe','C’était le')}</span>
+    SoundPool.phrase('regarde-c-est-celui-la', MJi18n.t('mj-13a','regardeCelui','Regarde, c’est celui-là !'));
+    qb.style.background='#3b3414';
+    qt.innerHTML=`<span style="color:#ffe066;font-size:1.1rem;">${MJi18n.t('mj-13a','cestLe','C’est le')}</span>
       <span style="background:${tl.color};color:${tl.textColor};border-radius:8px;padding:3px 14px;font-size:1.4rem;font-weight:900;margin-left:6px;">${tl.num}</span>`;
     setTimeout(()=>{
       qb.style.background='';
       document.getElementById('panel-zone').style.pointerEvents='';
       initRound();
-    },1800);
+    },3000);
   } else {
     // wrong — freeze timers, mark red, let Max retry
     if(tickId){clearInterval(tickId);tickId=null;}
     if(el){el.style.outline='3px solid #e53935';el.style.outlineOffset='2px';el.dataset.disabled='1';}
-    playErrorSound();
-    qt.innerHTML=`<span style="color:#ffb74d;font-size:1rem;">${MJi18n.t('mj-13a','essaieEncore','Essaie encore !')}</span>`;
+    // Voix douce (après le nombre dit), la question reste affichée et est redite ensuite.
+    SoundPool.toutCouper();  // le tap coupe la voix en cours : une seule voix à la fois
+    SayNombres.say(timers[num]);
+    SoundPool.quandLibre(()=>{ if(answered) return; SoundPool.voice('doux'); SoundPool.quandLibre(()=>{ if(!answered) direQuestion(); },3000); },1500);
+    qt.innerHTML=questionHTML(MJi18n.t('mj-13a','essaieEncore','Essaie encore !'),'#ffb74d');
   }
 }
 

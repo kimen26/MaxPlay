@@ -315,3 +315,18 @@ Quatrième amendement 2026-12-05 (PY : « un croco moche qui sort de nulle part,
 rejeté. Le refus doit venir d'un gardien original et surprenant qui fait partie du monde (le pont lui-même ou le
 décor). Cinq idées peintes sont proposées, PY choisit ; le croco reste dans le code en attendant (L-178).
 
+### D-046 – 2026-12-07 · Mode recette : noter tous les jeux à la suite, depuis l'application
+
+Demande PY 2026-12-06 : passer dans tous les jeux d'un coup et laisser, pour chacun, un avis sur les voix, la
+difficulté, la progression, le graphisme, garder ou non, la case de l'armoire, et les bugs ou idées.
+- **Entrée derrière la porte parents** (tuile « Recette des jeux » de l'Espace parents, page `site/recette.html`),
+  pas sur l'armoire : Max ne doit jamais tomber dessus.
+- **Un seul script `site/js/recette.js`, chargé par `mj-shell.js`** : inerte tant que le mode n'est pas actif
+  (`localStorage.maxplay_recette.actif`). Actif, il pose « 📝 Noter n / 32 » dans l'en-tête du jeu (en bas
+  d'écran il cachait « J'ai compris ! » à 360 px) et ouvre la fiche 3 s après l'écran de fin (`Golden.showEnd`).
+- **Ordre** = `catalogVisible()` des jeux `type:'html'`, figé au démarrage ; l'encyclopédie dino n'en fait pas partie.
+- **Les fiches partent par le circuit des commentaires** (`Comments.add`, texte « 🧪 RECETTE … ») : elles montent en
+  table `annotations` avec la reprise hors ligne existante et se lisent dans Retours. La page offre aussi « Copier
+  le bilan » pour le coller à Claude. Aucun nouveau circuit de synchro.
+- Pas de dictée dans la fiche : le micro du clavier Android suffit (pas de 2e copie de celle de `comments.js`).
+

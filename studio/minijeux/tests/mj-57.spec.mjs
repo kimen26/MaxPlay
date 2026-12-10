@@ -1,7 +1,7 @@
 // MJ-57 — Œufs Surprise (SameGame/Chain Shot enfant, pack DinoJeux 2026-07-31)
 // Vérifie : gabarit shell, grille générée avec au moins un groupe ≥2, pré-illumination
 // au survol, tap sur groupe ≥2 fait éclore (gravité + compactage), fin naturelle
-// "Tous les œufs ont éclos" (jamais de défaite), score en bébés (jamais chiffre brut),
+// "Bravo, cette grille est finie" (jamais de défaite), score en bébés (jamais chiffre brut),
 // 3 grilles par partie → écran de fin golden, zéro mot punitif.
 
 export async function run({ page, ok }) {
@@ -70,7 +70,7 @@ export async function run({ page, ok }) {
   const goldenBadge = await page.locator('.cell.golden').count();
   ok('N2 : les œufs dorés sont visuellement marqués', goldenBadge >= 1);
 
-  // ── Fin naturelle d'une grille : "Tous les œufs ont éclos" quand plus de groupe ≥2.
+  // ── Fin naturelle d'une grille : "Bravo, cette grille est finie" quand plus de groupe ≥2.
   //    clearGrid() vide TOUJOURS la grille courante puis nextGrid() en repeuple une
   //    nouvelle aussitôt (groupsRemaining repasse à ≥1) : on doit lire la consigne
   //    juste après le vidage, avant que la grille suivante ne s'affiche.
@@ -82,7 +82,7 @@ export async function run({ page, ok }) {
     { timeout: 8000 }
   );
   const { lastGridEndMsg } = await page.evaluate(() => window.__mjTest.state);
-  ok('fin naturelle annoncée ("éclos"), jamais de défaite', /éclos/i.test(lastGridEndMsg), `msg="${lastGridEndMsg}"`);
+  ok('fin naturelle annoncée ("grille finie"), jamais de défaite', /grille est finie/i.test(lastGridEndMsg), `msg="${lastGridEndMsg}"`);
 
   // ── Zones tap ≥ 64px (mesurée pendant qu'une grille est encore affichée) ──
   await page.evaluate(() => window.__mjTest.setLevel(0));

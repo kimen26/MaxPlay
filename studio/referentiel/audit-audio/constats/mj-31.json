@@ -1,0 +1,415 @@
+{
+  "portee": "mj-31",
+  "titre_fr": "Le voyage du temps",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-31.html",
+    "studio/minijeux/docs/jeux/figees/mj-31.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/i18n/dinos-strings.en.js",
+    "site/js/gen/dinos-data.js",
+    "site/js/gen/dinos-audio-manifest.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/dino-menu.mjs",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.gagnee",
+    "commun.etoile.cadeau-fin-de-partie",
+    "commun.regle.chrome-panneau",
+    "commun.erreur.voix-doux"
+  ],
+  "synthese": "La mecanique audio visee est bonne (nom, « Il vivait quand ? », puis l'epoque redite apres la bonne reponse, vignettes posees en direct) mais l'implementation a deux defauts majeurs. (1) Le nom du dino n'est JAMAIS dit en vraie voix : la garde du manifest utilise une regex qui capture « fr/triceratops » au lieu de « triceratops », donc le MP3 n'est pas joue et le TTS dit le nom, en violation de la figee 🔒 ; et si la garde etait reparee, le chemin vise est le segment de fiche de 29 s (<id>-nom.mp3), pas le nom seul. (2) En anglais la question « Il vivait quand ? » est dite en francais. Autres points : « d'ans » au lieu de « d'annees » dit par la voix robot a chaque epoque, la bande Permien annoncee « La Pangee ! », la carte du menu promet encore la meteorite, et taper une bande ne dit rien.",
+  "moments": [
+    {
+      "cle": "mj-31.titre.le-voyage-du-temps",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis l'accueil ; en-tete de page",
+      "fr": {
+        "ecran": "🌋 Le grand voyage du temps (en-tete) ; titre du menu : Le voyage du temps",
+        "parle": "inconnu : MP3 de titre non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-31.mp3",
+        "source": "site/mj-31.html:86-88 ; site/js/catalog.js:110"
+      },
+      "en": {
+        "ecran": "🌋 The Great Time Journey (en-tete) ; titre : The Time Journey",
+        "parle": "inconnu : MP3 de titre EN non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-31.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-31.titre, ui.htitreLong)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Deux titres : l'accueil dit « Le voyage du temps », l'en-tete du jeu affiche « Le grand voyage du temps » (idem EN The Time Journey / The Great Time Journey).",
+          "correction": "Garder « Le voyage du temps » (et « The Time Journey ») partout, supprimer la cle htitreLong.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : titre unique « Le voyage du temps » (MJi18n.titre) : mj-31.html:88, cle htitreLong abandonnee"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.menu.carte-machine-a-voyager",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / a l'accueil",
+      "fr": {
+        "ecran": "La machine à voyager dans le temps — « Trias, Jurassique, Crétacé… et la météorite ! »",
+        "parle": "titre dit au toucher ; description non dite",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-31.mp3",
+        "source": "site/js/catalog.js:110 ; site/js/mur.js:52"
+      },
+      "en": {
+        "ecran": "FR affiche en mode EN (aucune cle EN pour libelleMur/desc)",
+        "parle": "titre EN dit au toucher",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-31.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La description promet « … et la météorite ! » : la finale meteorite a ete supprimee le 2026-08-10 (defigeage #6381, sortie de jeu standard). Le jeu ne la montre plus.",
+          "correction": "desc = « Trias, Jurassique, Crétacé… dans quelle époque ? » (EN : « Triassic, Jurassic, Cretaceous… which time period? »).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : la description du menu vit dans site/js/catalog.js (fichier partage interdit) : voir BESOIN COMMUN, desc a changer en « Trias, Jurassique, Crétacé… dans quelle époque ? »"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucune cle EN pour libelleMur/desc ; mur.js affiche le FR (a confirmer a l'ecran).",
+          "correction": "Pack EN : libelleMur « The time machine ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : cles EN libelleMur/desc ecrites dans scratchpad/en/mj-31.json (mur)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.consigne.il-vivait-quand",
+      "moment": "consigne",
+      "quand": "apres l'annonce du nom, a chaque question ; et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "Il vivait quand ?",
+        "parle": "Il vivait quand ?",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/il-vivait-quand.mp3",
+        "source": "site/mj-31.html:238-246, 263 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "When did it live?",
+        "parle": "« Il vivait quand ? » en francais (le MP3 FR est joue meme en mode EN)",
+        "canal": "fr",
+        "mp3": "sounds/voix/phrases/il-vivait-quand.mp3",
+        "source": "site/mj-31.html:244 (playEl sur le chemin FR en dur)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le chemin « sounds/voix/phrases/il-vivait-quand.mp3 » est en dur : en mode EN, l'ecran dit « When did it live? » et la voix dit « Il vivait quand ? » en francais. Le commentaire du code l'admet (« reste en FR même en EN »). Le repli TTS traduit n'est joue que si le MP3 est absent, donc jamais.",
+          "correction": "Passer par SoundPool.phrase('il-vivait-quand', texte) qui choisit sounds/voix/<lang>/phrases/ et retombe sur le TTS EN, avec un callback de fin ; et generer sounds/voix/en/phrases/il-vivait-quand.mp3 : « When did it live? ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : annonceTarget passe par SoundPool.phrase('il-vivait-quand') (MP3 de la langue, repli TTS traduit) : mj-31.html announceTarget ; MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.nom.annonce-dino-mystere",
+      "moment": "nom",
+      "quand": "debut de chaque question, avant « Il vivait quand ? » ; au tap sur la barre consigne",
+      "fr": {
+        "ecran": "nom du dino a cote de son ombre (ex. Tricératops)",
+        "parle": "voix robot : le nom seul, ex. « Tricératops ! » (le MP3 n'est jamais joue, voir probleme)",
+        "canal": "tts",
+        "mp3": "audio/dinos/fr/<id>-nom.mp3 vise (segment de fiche de 29 s) ; le bon fichier noms/<id>.mp3 existe pour les 79 dinos",
+        "source": "site/mj-31.html:170-189 (regex ligne 173), 238-246"
+      },
+      "en": {
+        "ecran": "nom EN du dino (T. rex, Woolly Mammoth…)",
+        "parle": "voix robot en-US : le nom",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-31.html:173, 241"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Bug de regex : src = 'audio/dinos/fr/<id>-nom.mp3' et /audio\\/dinos\\/(.+)-nom\\.mp3$/ capture « fr/<id> » (verifie : « fr/triceratops »). DINO_NOM_AUDIO.has('fr/triceratops') est faux, donc playEl saute le MP3 et dit le nom en TTS pour TOUS les dinos. La figee 🔒 dit « NE JAMAIS utiliser TTS pour le nom dino » : le defaut est actif depuis le passage au chemin par langue (2026-07-10). Les noms longs (Carcharodontosaure, Pachycéphalosaure) sont massacres par la voix robot.",
+          "correction": "Remplacer par DinoOmbres.playNom(targetDino.id, targetDino.name, { then: … }) ou playDinoNom(id, name, { then }) : joue audio/dinos/<lang>/noms/<id>.mp3 avec garde par id, repli TTS en 404.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nom via playDinoNom (noms/<id>.mp3, garde par id) au lieu de la regex cassee : mj-31.html announceTarget"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Piege cache : le chemin vise est <id>-nom.mp3 a plat, c'est le segment de FICHE de 20-35 s (triceratops-nom.mp3 = 28,9 s), interdit en jeu (.claude/rules/sons.md, HO-N01). Le jour ou la regex sera corrigee sans changer le chemin, l'enfant entendra la fiche entiere a chaque question. Le nom seul (noms/triceratops.mp3) dure 1,5 s.",
+          "correction": "Viser audio/dinos/<lang>/noms/<id>.mp3 uniquement (playDinoNom). Ajouter un test qui interdit la chaine « -nom.mp3 » dans site/mj-*.html.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : plus aucune reference a <id>-nom.mp3 dans mj-31.html (noms/ seulement)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Meme bug en EN (le MP3 EN noms/<id>.mp3 existe pour 72 dinos) ; apres correction, 7 dinos resteront en voix robot : afrovenator, arcovenator, caletodraco, deinocheirus, invictibellatrix, jobaria, tsintaosaurus.",
+          "correction": "Corriger comme le FR et generer audio/dinos/en/noms/<id>.mp3 pour ces 7 ids.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : le tirage est restreint aux dinos dont le nom existe en MP3 dans la langue active (POOL) ; les 7 MP3 EN manquants sont listes (non bloquants)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Pour apatosaurus le nom affiche et dit en repli est « Apatosaure (Brontosaure) » (parentheses, aussi en EN).",
+          "correction": "Utiliser « Apatosaure » seul dans le jeu.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nomCourt() retire les parentheses : « Apatosaure » seul, affiche et dit : mj-31.html nomCourt"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ ; lecture audio au tap du haut-parleur",
+      "fr": {
+        "ecran": "Range le dino dans la bonne époque ! — J'écoute le nom du dino / Je regarde les bandes de couleur / Je tape la bonne bande / Plus j'ai d'étoiles, plus c'est costaud",
+        "parle": "Range le dino dans la bonne époque. J'écoute le nom du dino. Une voix annonce un dino mystère avec son ombre. Je tape la consigne pour réécouter. Je regarde les bandes de couleurs. Chaque bande est une époque : trias, jurassique, crétacé. Il y en a une bonne pour le dino. Je tape la bonne bande. Le dino se pose dedans. Si je me trompe, une voix m'aide et je peux réessayer. Plus j'ai d'étoiles, plus c'est costaud. De nouvelles bandes apparaissent et parfois, deux cousins vivaient à des époques très différentes. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-31.mp3",
+        "source": "site/mj-31.html:92-106 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Put the dino in the right time period! — I listen to the dino's name / I look at the colored bands / I tap the right band / The more stars I earn, the tougher it gets",
+        "parle": "TTS en-US du texte du pack (voix.regle-mj-31)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-31.voix.regle-mj-31)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l'EN lit le texte avec la voix robot.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-31.mp3 avec voix.regle-mj-31 du pack EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle deja branchee (slug regle-mj-31), MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.ui.bandes-epoques",
+      "moment": "ui",
+      "quand": "les 5 bandes de couleur de la frise, toujours visibles",
+      "fr": {
+        "ecran": "🟣 Avant les dinosaures (il y a 280 millions d'années) | 🟤 Trias (230) | 🟢 Jurassique (150) | 🟠 Crétacé (66 à 100) | 🔵 Après la météorite (après 66 millions d'années)",
+        "parle": "rien au tap sur une bande (seul le resultat est annonce apres la reponse)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-31.html:117-125, 146-158"
+      },
+      "en": {
+        "ecran": "🟣 Before the dinosaurs (280 million years ago) | 🟤 Triassic | 🟢 Jurassic | 🟠 Cretaceous (66 to 100 million years ago) | 🔵 After the meteor (after 66 million years ago)",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-31.ui.bande, ui.date) ; dinos-strings.en.js periodes"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Max ne lit pas : les noms des bandes ne sont dits qu'apres une bonne reponse. Quand il touche une bande, rien ne lui dit ce qu'elle est, alors que « Le Jurassique ! » et les 4 autres existent en MP3 (la fonction playPeriode du manifest les joue).",
+          "correction": "Au tap sur une bande, jouer audio/dinos/<lang>/periodes/<id>.mp3 (playPeriode) avant de valider la reponse, ou au moins au premier tap.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : au tap sur une mauvaise bande, la voix dit le nom de la bande (playPeriode) puis la reaction douce, apres le buzz ; au tap juste l'epoque est redite en entier (figee) : mj-31.html answer"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« after 66 million years ago » est maladroit (le « ago » contredit « after ») ; idem le FR « après 66 millions d'années ». La date Cretace « 66 to 100 million years ago » est a l'envers.",
+          "correction": "EN : « less than 66 million years ago » ; Cretace : « 100 to 66 million years ago » (FR : « il y a 100 à 66 millions d'années »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : dates : « il y a 100 à 66 millions d'années » / « il y a moins de 66 millions d'années » (FR) et pack EN corrige (scratchpad/en/mj-31.json ui.date)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.transition.epoque-redite",
+      "moment": "transition",
+      "quand": "apres chaque question (bonne reponse, ou 3e erreur) : le dino se pose sur la bande, l'epoque est redite, puis question suivante apres 0,6 s",
+      "fr": {
+        "ecran": "vignette d'ombre qui se pose sur la bande",
+        "parle": "« Le Crétacé ! » (MP3) puis, en voix robot, « il y a 66 millions d'ans. » ; pour un dino du Permien : « La Pangée ! » puis « il y a 280 millions d'ans (avant les dinos !). »",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/fr/periodes/{trias,jurassique,cretace,cenozoique,pangee}.mp3",
+        "source": "site/mj-31.html:328-350 ; catalogue dino-menu.mjs:150-172"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "404 sur audio/dinos/en/periodes/<id>.mp3 puis TTS : « T. rex. Cretaceous · 66 million years ago. » puis de nouveau « 66 million years ago. »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-31.html:336-349 ; audio/dinos/en/ n'a pas de dossier periodes"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le champ epoque des 79 dinos dit « il y a 66 millions d'ans » (et « 1 million d'ans », « 100 000 ans » est correct) : « d'ans » est une faute, c'est « d'années ». Le TTS le lit tel quel a chaque bonne reponse ; le texte est aussi affiche dans les fiches.",
+          "correction": "Remplacer « millions d'ans » par « millions d'années » et « million d'ans » par « million d'années » dans studio/dino (source de dinos-data.js) puis regenerer ; en attendant, corriger la chaine dite dans speakEpoquePhrase.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : gabarit complet « …millions d'années » ; le repli TTS legacy corrige aussi d'ans -> d'années (mj-31.html speakEpoquePhrase). Source dinos-data (studio/dino) non touchee, hors perimetre"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "PERIODE_MP3.permien = 'pangee' : pour Dimétrodon, Gorgonops, Lystrosaure… (bande « Avant les dinosaures »), la voix dit « La Pangée ! », un autre mot que la bande touchee. Or audio/dinos/fr/periodes/permien.mp3 existe sur le disque (6 fichiers, la doc BANQUE n'en compte que 5) et n'est appele par rien.",
+          "correction": "PERIODE_MP3.permien = 'permien' ; ecouter permien.mp3, le transcrire, le declarer dans le catalogue (periode('permien', 'Le Permien !')) et la banque.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : permien joue permien.mp3 (plus pangee) dans le repli et le gabarit epoque-permien dit « Le Permien ! » : mj-31.html"
+        },
+        {
+          "code": "VOIX_INCOHERENTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La phrase est coupee en deux voix : l'epoque en MP3 narrateur, la date en voix robot (« il y a 66 millions d'ans »), ce que .claude/rules/sons.md interdit (gabarits complets, pas d'assemblage). Parentheses lues : « (avant les dinos !) ».",
+          "correction": "Generer 5 gabarits complets (« Le Crétacé ! C'était il y a soixante-six millions d'années. », etc.) ; la date du dino precis n'est pas necessaire, la date de l'epoque suffit.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : speakEpoquePhrase joue le gabarit complet sounds/voix/phrases/epoque-<id>.mp3 (1 voix, plus d'assemblage, sans parentheses) ; 5 MP3 FR listes ; repli = MP3 periode + TTS date en attendant | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN d'epoque : le repli dit toute la chaine « T. rex. Cretaceous · 66 million years ago. » puis speakEpoquePhrase ajoute encore « 66 million years ago. » : la date est dite deux fois, et le « · » peut etre lu. Le dossier audio/dinos/en/periodes n'existe pas (404 a chaque reponse).",
+          "correction": "Generer audio/dinos/en/periodes/{trias,jurassique,cretace,cenozoique,permien}.mp3 (« The Cretaceous! ») et ne dire la date qu'une fois ; dans le repli, ne pas inclure la date quand suiteTxt la dit ensuite.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : gabarit EN sounds/voix/en/phrases/epoque-<id>.mp3 (date dite une seule fois) ; 5 MP3 EN listes ; periodes EN existent deja | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.erreur.mauvaise-bande",
+      "moment": "erreur",
+      "quand": "1re et 2e erreur : bande rouge 0,5 s ; 3e erreur : bonne bande en vert, epoque redite",
+      "fr": {
+        "ecran": "bande tapee en rouge puis normale",
+        "parle": "buzz synthetise puis voix douce aleatoire (Presque ! / Essaie encore ! / Oups…)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/{oups,presque,essaie-encore,pas-tout-a-fait,hmm-non,tu-y-es-presque}.mp3",
+        "source": "site/mj-31.html:293-306 ; site/js/victory-sounds.js:154-160"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "buzz puis TTS en-US « Oops, try again »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:_voixHorsFr"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Si Max touche une bande pendant que le nom ou « Il vivait quand ? » est en cours, SoundPool.voice('doux') ne coupe pas le MP3 de playEl (new Audio hors registre SoundPool) : les deux voix se superposent, et la consigne reste coupee a moitie ou continue de parler.",
+          "correction": "Dans answer(), appeler stopEl() et TTS.cancel() avant SoundPool.voice('doux').",
+          "statut": "corrige",
+          "fait": "2026-12-10 : answer() coupe voix + TTS au tap (voixToken, stopEl, TTS.cancel), voix douce apres le nom de bande : mj-31.html answer"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucune reaction douce EN enregistree (sounds/voix/en/{f,h,wex} = 5 felicitations seulement).",
+          "correction": "Generer 6 reactions douces EN x 3 voix (« Oops! », « Almost! », « Try again! », « Not quite! », « Hmm, not that one! », « You're so close! »).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : les reactions douces EN (sounds/voix/en/{f,h,wex}) relevent de victory-sounds.js (DOUX_HORS_FR), fichier partage : voir BESOIN COMMUN, 18 MP3 communs"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-31.bruitage.ding-buzz",
+      "moment": "bruitage",
+      "quand": "ding a la bonne bande ; buzz a chaque erreur ; animation de la vignette",
+      "fr": {
+        "ecran": null,
+        "parle": "sndDing / sndBuzz synthes (0,3 s, doux)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-31.html:285-307 ; site/js/sounds.js:184-228"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/sounds.js"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

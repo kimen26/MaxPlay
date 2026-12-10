@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>MJ-20 – Compte en 8 langues</title>
+  <title>MJ-20 – Compte avec le monde</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Fredoka+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
   <link rel="stylesheet" href="css/mp-theme.css">
@@ -281,7 +281,7 @@
 
   <div class="hdr">
     <a href="index.html" class="back">&#8592;</a>
-    <span class="htitle" id="htitle">🌍 Compte en 8 langues</span>
+    <span class="htitle" id="htitle">🌍 Compte avec le monde</span>
   </div>
 
   <div class="game-area">
@@ -320,7 +320,7 @@
       <div class="quiz-card">
         <div class="quiz-flag"><span class="fi" id="quizFlag"></span></div>
         <div class="quiz-lang-name" id="quizLangName">Français</div>
-        <div class="quiz-tier-badge" id="quizTierBadge">palier 1 · chiffres 1-3</div>
+        <div class="quiz-tier-badge" id="quizTierBadge">chiffres 1-3</div>
         <button class="quiz-speak-btn" onclick="speakQuiz()">
           <span>&#128266;</span>
           <span id="quizSpeakLabel">Réécouter</span>
@@ -351,26 +351,22 @@
     const GAME_ID = 'mj-20';
     const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t(GAME_ID, cle, fr, params) : fr);
 
-    document.title = 'MJ-20 – ' + MJi18n.titre(GAME_ID, 'Compte en 8 langues');
+    document.title = 'MJ-20 – ' + MJi18n.titre(GAME_ID, 'Compte avec le monde');
     const htitleEl20 = document.getElementById('htitle');
-    if (htitleEl20) htitleEl20.textContent = '🌍 ' + MJi18n.titre(GAME_ID, 'Compte en 8 langues');
+    if (htitleEl20) htitleEl20.textContent = '🌍 ' + MJi18n.titre(GAME_ID, 'Compte avec le monde');
 
     const shell = MJ.init({
-      id: GAME_ID, emoji: '🌍', titre: MJi18n.titre(GAME_ID, 'Compte en 8 langues'),
+      id: GAME_ID, emoji: '🌍', titre: MJi18n.titre(GAME_ID, 'Compte avec le monde'),
       golden: true,
       consigne: false, // pas de consigne unique : 3 modes (Apprendre / Quiz / Progression)
       regle: {
         picto: '🌍🔢',
-        texte: 'Apprends à compter jusqu’à 20 dans plein de langues différentes !',
+        texte: 'Écoute les chiffres, puis touche le bon ! Avec des étoiles, tu comptes aussi dans d’autres langues.',
         etapes: [
-          { t: 'Je choisis « Apprendre » pour écouter 👂',
-            d: 'Je choisis une langue (drapeau) et je tape un chiffre : une voix le dit dans cette langue !' },
-          { t: 'Je choisis « Quiz » pour jouer 🎮',
-            d: 'Une voix dit un chiffre dans une langue débloquée. Je tape le bon chiffre parmi les choix.' },
-          { t: 'Je gagne 3 bonnes réponses de suite pour débloquer la suite 🔓',
-            d: 'Chaque langue commence petit (1 à 3), puis j’avance jusqu’à 1-20 si je continue bien.' },
-          { t: 'Je regarde « Progression » pour voir où j’en suis 📊',
-            d: 'Chaque langue a ses pastilles : plus j’en remplis, plus je maîtrise de chiffres et de langues !' }
+          { t: 'Je touche « Apprendre » 👂',
+            d: 'Je touche un chiffre pour l’écouter.' },
+          { t: 'Je touche « Quiz » 🎮',
+            d: 'J’écoute, puis je touche le bon chiffre.' }
         ]
       }
     });
@@ -378,9 +374,9 @@
     // ─── Langues ────────────────────────────────────────────────────────────────
     const LANGS = [
       { code:'fr',    flag:'fr', nom:T('langues.fr', 'Français'),    lang:'fr-FR' },
-      { code:'en',    flag:'gb', nom:T('langues.en', 'Anglais'),     lang:'en-GB' },
+      { code:'en',    flag:'gb', nom:T('langues.en', 'Anglais'),     lang:'en-US' },
       { code:'es',    flag:'es', nom:T('langues.es', 'Espagnol'),    lang:'es-ES' },
-      { code:'pt-br', flag:'br', nom:T('langues.pt-br', 'Brésilien'), lang:'pt-BR' },
+      { code:'pt-br', flag:'br', nom:T('langues.pt-br', 'Portugais'), lang:'pt-BR' },
       { code:'de',    flag:'de', nom:T('langues.de', 'Allemand'),    lang:'de-DE' },
       { code:'ru',    flag:'ru', nom:T('langues.ru', 'Russe'),       lang:'ru-RU' },
       { code:'zh',    flag:'cn', nom:T('langues.zh', 'Chinois'),     lang:'zh-CN' },
@@ -467,7 +463,26 @@
     ];
     const ALLOWED = ALLOWED_BY_STARS[STAR_LVL];
     const TIER_CAP = [2, 3, 4, 4][STAR_LVL]; // 0★ → 1-5 · 1★ → 1-10 · 2★+ → 1-20
-    function isAllowed(code) { return ALLOWED.indexOf(code) !== -1; }
+    // Une langue n'est proposée que si on peut VRAIMENT l'entendre : le français
+    // a de vrais MP3 (SayNombres) ; les autres reposent sur une voix du navigateur
+    // (TTS.hasVoiceFor) — sans voix installée, le quiz serait muet ou lu en français.
+    const uiFr = () => !window.Lang || Lang.current() === 'fr';
+    // Langues dont les nombres existent en MP3 (sounds/nombres/<code>/n-<n>.mp3 ; le français est
+    // à la racine sounds/nombres/). À compléter dès que la banque d'une langue est générée
+    // (liste mp3/mj-20.json) : le jeu joue alors le MP3, la voix du navigateur ne sert plus que de filet.
+    const NOMBRES_MP3 = { fr: true, en: true, es: true, 'pt-br': true, de: true, ru: true, zh: true, ja: true };
+    function srcNombre(n, l, fete) {
+      if (!NOMBRES_MP3[l.code] || n < 1 || n > 20) return null;
+      if (l.code === 'fr') return 'sounds/nombres/n-' + n + (fete && n <= 10 ? '-fete' : '') + '.mp3';
+      return 'sounds/nombres/' + l.code + '/n-' + n + '.mp3';
+    }
+    function hasVoice(code) {
+      const l = LANGS.find(x => x.code === code);
+      if (!l) return false;
+      if (NOMBRES_MP3[code]) return true;
+      try { return !!(window.TTS && TTS.hasVoiceFor && TTS.hasVoiceFor(l.lang)); } catch (e) { return false; }
+    }
+    function isAllowed(code) { return ALLOWED.indexOf(code) !== -1 && hasVoice(code); }
 
     // ─── Helpers progression ──────────────────────────────────────────────────
     function getUnlockedTier(langCode) {
@@ -565,7 +580,7 @@
       document.getElementById('progressPanel').classList.toggle('hidden', m !== 'progress');
       document.getElementById('langScroll').classList.toggle('hidden', m !== 'learn');
 
-      if (m === 'learn')    renderLearn();
+      if (m === 'learn')    { renderLearn(); direConsigne('touche-un-chiffre-pour-lecouter', 'Touche un chiffre pour l’écouter !', 'consigneLearn'); }
       else if (m === 'quiz')     startQuiz();
       else if (m === 'progress') renderProgress();
     }
@@ -600,18 +615,17 @@
     }
 
     function sayNumber(n) {
-      const word = NUMBERS[currentLang.code][n - 1];
       const btn = document.querySelector(`.num-btn[data-n="${n}"]`);
       if (btn) {
         btn.classList.add('speaking');
         setTimeout(() => btn.classList.remove('speaking'), 900);
       }
-      TTS.speak(word, { lang: currentLang.lang, rate: 0.85 });
+      dire(n, currentLang);
     }
 
     async function readAll() {
       if (reading) {
-        TTS.cancel();
+        SoundPool.toutCouper();
         reading = false;
         const [a0, b0] = rangeBounds();
         document.getElementById('learnAllLabel').textContent = T('toutEcouter', `Tout écouter (${a0} à ${b0})`, { a: a0, b: b0 });
@@ -624,8 +638,7 @@
         if (!reading) break;
         const btn = document.querySelector(`.num-btn[data-n="${n}"]`);
         if (btn) btn.classList.add('speaking');
-        const word = NUMBERS[currentLang.code][n - 1];
-        await speakAsync(word, currentLang.lang);
+        await direAsync(n, currentLang);
         if (btn) btn.classList.remove('speaking');
         if (!reading) break;
         await wait(150);
@@ -634,17 +647,41 @@
       document.getElementById('learnAllLabel').textContent = T('toutEcouter', `Tout écouter (${a} à ${b})`, { a, b });
     }
 
-    // Version Promise de TTS.speak (brique partagée, voix par langue intégrée
-    // via TTS.pickVoice) — remplace l'ancien speechSynthesis maison (2026-08-11).
-    // Filet 2,5 s si onEnd ne revient jamais.
-    function speakAsync(text, lang) {
-      return new Promise(resolve => {
-        if (!window.TTS || !TTS.supported()) { resolve(); return; }
-        let done = false;
-        const fin = () => { if (!done) { done = true; resolve(); } };
-        TTS.speak(text, { lang: lang, rate: 0.85, onEnd: fin });
-        setTimeout(fin, 2500);
-      });
+    // Dit le chiffre n dans la langue l : MP3 réel si la langue en a (français toujours), sinon voix
+    // du navigateur de la bonne langue. fete = variante « réussite » (1-10, français). onEnd appelé UNE fois.
+    function dire(n, l, onEnd, fete) {
+      let done = false;
+      const fin = () => { if (!done) { done = true; if (onEnd) onEnd(); } };
+      setTimeout(fin, 2500);
+      let ttsFait = false; // 'error' ET play() rejeté peuvent tous deux arriver : une seule voix de repli
+      const tts = () => {
+        if (ttsFait) return; ttsFait = true;
+        if (!window.TTS || !TTS.supported()) { fin(); return; }
+        TTS.speak(NUMBERS[l.code][n - 1], { lang: l.lang, rate: 0.85, onEnd: fin });
+      };
+      const src = srcNombre(n, l, fete);
+      if (!src) { tts(); return; }
+      const a = new Audio(src);
+      a.volume = 0.95;
+      SoundPool.startVoice(a); // coupe la voix en cours, jamais deux voix ensemble
+      a.addEventListener('ended', fin, { once: true });
+      a.addEventListener('error', tts, { once: true }); // MP3 absent -> voix du navigateur
+      a.play().catch(tts);
+    }
+    function direAsync(n, l) { return new Promise(res => dire(n, l, res)); }
+
+    // Attend la fin de la voix en cours (MP3 ou TTS) avant cb ; passé maxMs, cb part quand même
+    // (le TTS prioritaire coupe l'ancien) — jamais deux voix en même temps, jamais de trou muet.
+    function apresVoix(cb, maxMs) {
+      const t0 = Date.now();
+      (function tick() {
+        const occ = window.SoundPool && SoundPool.occupe && SoundPool.occupe();
+        if (!occ || Date.now() - t0 >= maxMs) { cb(); return; }
+        setTimeout(tick, 150);
+      })();
+    }
+    function direConsigne(slug, fr, cle) {
+      try { SoundPool.phrase(slug, T(cle, fr)); } catch (e) {}
     }
 
     function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
@@ -674,7 +711,8 @@
       const maxNum = getTierMax(quizLang.code);
       quizNumber = 1 + Math.floor(Math.random() * maxNum);
 
-      const tierIdx = getUnlockedTier(quizLang.code) - 1;
+      const tierCur = getUnlockedTier(quizLang.code);
+      const tierIdx = tierCur - 1;
       const tierLabel = TIERS[tierIdx].label;
       const tierId    = TIERS[tierIdx].id;
       const consec    = progress.langs[quizLang.code].consecutiveCorrect || 0;
@@ -682,17 +720,23 @@
       document.getElementById('quizFlag').className = `fi fi-${quizLang.flag}`;
       document.getElementById('quizLangName').textContent = quizLang.nom;
       document.getElementById('quizTierBadge').textContent =
-        tierId < 4
-          ? T('palierBadgeSuite', `palier ${tierId} · chiffres ${tierLabel} · ${consec}/${UNLOCK_THRESHOLD} pour niveau suivant`, { tier: tierId, label: tierLabel, consec, seuil: UNLOCK_THRESHOLD })
-          : T('palierBadgeMax', `palier ${tierId} · chiffres ${tierLabel}`, { tier: tierId, label: tierLabel });
+        tierCur < TIER_CAP
+          ? T('palierBadgeSuite', `chiffres ${tierLabel} · ${consec}/${UNLOCK_THRESHOLD} pour continuer`, { tier: tierId, label: tierLabel, consec, seuil: UNLOCK_THRESHOLD })
+          : T('palierBadgeMax', `chiffres ${tierLabel}`, { tier: tierId, label: tierLabel });
 
       renderQuizChoices(maxNum);
-      setTimeout(speakQuiz, 500);
+      if (round === 0) {
+        // 1er tour : la consigne d'abord, le chiffre ensuite (une seule voix à la fois)
+        apresVoix(() => {
+          if (mode !== 'quiz') return;
+          direConsigne('ecoute-et-touche-le-bon-chiffre', 'Écoute, et touche le bon chiffre !', 'consigneQuiz');
+          setTimeout(() => apresVoix(speakQuiz, 4500), 300);
+        }, 6000);
+      } else setTimeout(speakQuiz, 500);
     }
 
     function speakQuiz() {
-      const word = NUMBERS[quizLang.code][quizNumber - 1];
-      TTS.speak(word, { lang: quizLang.lang, rate: 0.85 });
+      dire(quizNumber, quizLang);
     }
 
     function renderQuizChoices(maxNum) {
@@ -725,7 +769,7 @@
         document.querySelectorAll('.choice-btn').forEach(b => b.style.pointerEvents = 'none');
         if (res.points === 10) score++;
         if (typeof sndDing === 'function') sndDing();
-        showFeedback('');
+        showFeedback('🎉');
         G.notePip(round, res.attempts, btn);
 
         // Enregistrer progression
@@ -740,29 +784,26 @@
         // UNE seule confirmation courte, pas de re-lecture du mot avant.
         // Langue TTS de la confirmation : celle de l'UI active (HO-MJ-05), pas
         // toujours fr-FR — comportement FR inchangé car Lang.bcp47() vaut 'fr-FR' par défaut.
-        const uiLang = (window.Lang && Lang.bcp47) ? Lang.bcp47() : 'fr-FR';
-        setTimeout(() => TTS.speak(T('confirmNumero', `${quizNumber} !`, { n: quizNumber }), { lang:uiLang, rate:0.9, priority:false }), 350);
+        // Confirmation : le chiffre en MP3 « fête » (FR) ou voix de l'UI — jamais un re-lecture de mot
+        setTimeout(() => dire(quizNumber, quizLang, null, true), 350);
         round++;
-        setTimeout(nextQuizRound, 1800);
+        setTimeout(nextQuizRound, unlock.unlocked ? 4300 : 1800);
 
       } else if (res.outcome === 'reveal') {
         btn.classList.add('wrong'); btn.disabled = true;
         QcmRetry.revealCorrect(document.getElementById('choices'), 'correct');
         document.querySelectorAll('.choice-btn').forEach(b => b.style.pointerEvents = 'none');
-        if (typeof sndBuzz === 'function') sndBuzz();
-        if (typeof playErrorSound === 'function') playErrorSound();
-        showFeedback('');
+        if (typeof sndBuzz === 'function') sndBuzz(); // un seul son d'erreur, le doux
+        showFeedback('💡');
         recordWrong(quizLang.code);
         G.notePip(round, 4, document.querySelector('.choice-btn.correct'));
-        const uiLangReveal = (window.Lang && Lang.bcp47) ? Lang.bcp47() : 'fr-FR';
-        setTimeout(() => TTS.speak(T('cEtait', `C’était ${quizNumber}`, { n: quizNumber }), { lang:uiLangReveal, rate:0.85 }), 300);
+        setTimeout(() => dire(quizNumber, quizLang), 300); // le chiffre redit, doucement, jamais « c'était »
         round++;
         setTimeout(nextQuizRound, 2000);
 
       } else {
         btn.classList.add('wrong'); btn.disabled = true;
         if (typeof sndBuzz === 'function') sndBuzz();
-        showFeedback('');
         // Pas de recordWrong ici — QcmRetry gère les tentatives intermédiaires
         setTimeout(speakQuiz, 400);
       }
@@ -779,7 +820,9 @@
     let _toastTimer = null;
     function showUnlockToast(lang, tier) {
       const toast = document.getElementById('unlockToast');
-      toast.textContent = T('nouveauNiveauDebloque', `Nouveau niveau débloqué : ${lang.nom} chiffres ${tier.label} !`, { lang: lang.nom, tier: tier.label });
+      const nomLang = uiFr() ? lang.nom.toLowerCase() : lang.nom;
+      toast.textContent = T('niveauDebloque', `Bravo ! Tu sais compter jusqu’à ${tier.max} en ${nomLang} !`, { max: tier.max, lang: nomLang });
+      apresVoix(() => direConsigne('tu-comptes-plus-loin', 'Bravo ! Tu comptes plus loin !', 'unlockVoix'), 3000);
       toast.classList.add('show');
       clearTimeout(_toastTimer);
       _toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
@@ -802,7 +845,7 @@
           else if (dotTier === tier) cls = 'done';
           // Pour le tier courant, montrer progression partielle
           // (optionnel : toujours done si débloqué)
-          return `<div class="tier-dot ${cls}" title="Palier ${dotTier} : ${t.label}"></div>`;
+          return `<div class="tier-dot ${cls}"></div>`;
         }).join('');
 
         let subText = '';
@@ -810,10 +853,10 @@
         if (isLocked) {
           subText = T('verrouille', 'Verrouillé');
         } else {
-          subText = T('palierSub', `Palier ${tier}/4 · chiffres ${TIERS[tier-1].label}`, { tier, label: TIERS[tier-1].label });
-          if (tier < 4) {
-            nextText = T('palierNext', `${consec}/${UNLOCK_THRESHOLD} pour débloquer le palier ${tier+1}`, { consec, seuil: UNLOCK_THRESHOLD, next: tier + 1 });
-          } else {
+          subText = T('palierSub', `Chiffres ${TIERS[tier-1].label}`, { tier, label: TIERS[tier-1].label });
+          if (tier < TIER_CAP) {
+            nextText = T('palierNext', `${consec}/${UNLOCK_THRESHOLD} pour continuer`, { consec, seuil: UNLOCK_THRESHOLD, next: tier + 1 });
+          } else if (tier === 4) {
             nextText = T('maitrise', 'Maîtrisé !');
           }
         }
@@ -853,15 +896,18 @@
     // Chrome statique (boutons mode, bouton réécouter, titre progression) : posé
     // en dur en FR dans le HTML, jamais retraduit (H3, recette 2026-09-19) — même
     // motif que le htitle plus haut, ces éléments ne sont pas régénérés par mode.
-    document.getElementById('modeLearn').textContent    = T('modeLearn', 'Apprendre');
-    document.getElementById('modeQuiz').textContent     = T('modeQuiz', 'Quiz');
-    document.getElementById('modeProgress').textContent = T('modeProgress', 'Progression');
+    document.getElementById('modeLearn').textContent    = '👂 ' + T('modeLearn', 'Apprendre');
+    document.getElementById('modeQuiz').textContent     = '🎮 ' + T('modeQuiz', 'Quiz');
+    document.getElementById('modeProgress').textContent = '📊 ' + T('modeProgress', 'Progression');
     document.getElementById('quizSpeakLabel').textContent = T('reecouter', 'Réécouter');
     document.getElementById('progTitle').textContent = T('progTitle', 'Ta progression par langue');
 
     renderLangScroll();
     setRange('low');
     renderLearn();
+    // Les voix du navigateur arrivent en différé : on réaffiche les langues quand elles sont là
+    try { if (window.speechSynthesis) speechSynthesis.addEventListener('voiceschanged', () => { renderLangScroll(); if (mode === 'progress') renderProgress(); }); } catch (e) {}
+    setTimeout(() => apresVoix(() => { if (mode === 'learn') direConsigne('touche-un-chiffre-pour-lecouter', 'Touche un chiffre pour l’écouter !', 'consigneLearn'); }, 6000), 900);
   }); // fin MJ.ready
   </script>
 </body>

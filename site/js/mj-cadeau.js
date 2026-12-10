@@ -62,13 +62,19 @@
   function calme() { return !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function attendre(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
-  function dire(texte) {
+  function dire(texte, slug) {
     var brut = String(texte || '').replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '');
+    // Vraie voix d'abord (sounds/voix/phrases/<slug>.mp3, en : voix/en/phrases/), TTS en repli.
+    try { if (slug && global.SoundPool && global.SoundPool.phrase && brut) { global.SoundPool.phrase(slug, brut); return; } } catch (e) {}
     try { if (global.TTS && global.TTS.speak && brut) global.TTS.speak(brut, { pitch: 1.05, priority: true }); } catch (e) {}
   }
 
   function pop() {
-    try { var a = new Audio('sounds/fx/pop-apparition.mp3'); a.volume = 0.7; a.play().catch(function () {}); } catch (e) {}
+    // Jamais par-dessus une voix en cours (consigne du jeu…) : attend qu'elle ait fini (audit 2026-12).
+    try {
+      if (global.SoundPool && global.SoundPool.quandLibre) global.SoundPool.quandLibre(function () { global.SoundPool.file('sounds/fx/pop-apparition.mp3', 0.7); }, 1500);
+      else { var a = new Audio('sounds/fx/pop-apparition.mp3'); a.volume = 0.7; a.play().catch(function () {}); }
+    } catch (e) {}
   }
 
   function montrer(ov, c) {
@@ -82,7 +88,11 @@
         { transform: 'scale(1) rotate(0)', opacity: 1 }
       ], { duration: 600, easing: 'cubic-bezier(.34,1.56,.64,1)' });
     }
-    setTimeout(function () { dire(c.texte); }, DELAI_VOIX);
+    // La voix attend la fin du pop (et de toute voix en cours) : jamais deux sons ensemble.
+    setTimeout(function () {
+      if (global.SoundPool && global.SoundPool.quandLibre) global.SoundPool.quandLibre(function () { dire(c.texte, c.slug); }, 3500);
+      else dire(c.texte, c.slug);
+    }, DELAI_VOIX);
     return attendre(DUREE_CARTE);
   }
 

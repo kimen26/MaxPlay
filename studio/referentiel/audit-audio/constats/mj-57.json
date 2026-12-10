@@ -1,0 +1,416 @@
+{
+  "portee": "mj-57",
+  "titre_fr": "Œufs Surprise",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-57.html",
+    "studio/minijeux/docs/jeux/figees/mj-57.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "site/js/victory-sounds.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/sounds.js",
+    "site/js/mj-golden.js"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.panneau-chrome",
+    "commun.encouragement.reaction-fin-partie"
+  ],
+  "synthese": "Jeu d'éclosion simple, ton très positif, aucun mot d'échec, EN entièrement traduit. Trois consignes sur quatre n'ont pas de MP3 FR (voix robot), l'objectif des œufs dorés n'a ni voix ni retour (et la consigne qui l'annonce disparaît dès le premier tap), et le message de fin de grille « Tous les œufs ont éclos ! » est faux quand il reste des œufs isolés, ce qui est la règle (groupe ≥ 2). Priorité : corriger ce message de fin, puis générer les 2 MP3 de consigne manquants.",
+  "moments": [
+    {
+      "cle": "mj-57.titre.nom-du-jeu",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu depuis l'armoire (dit une fois, retient les autres sons ≤ 4 s)",
+      "fr": {
+        "ecran": "Œufs Surprise",
+        "parle": "Œufs Surprise (attendu : titre du catalogue ; MP3 non transcrit dans transcriptions.json)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-57.mp3",
+        "source": "site/mj-57.html:108 + site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "Surprise Eggs",
+        "parle": "Surprise Eggs (attendu ; MP3 non transcrit)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-57.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-57.titre) + site/js/titre-jeu.js:151"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-57.menu.carte-armoire",
+      "moment": "menu",
+      "quand": "carte du jeu dans l'armoire (vignette + titre) ; la description du catalogue n'est pas lue par armoire.js (non vérifié visuellement)",
+      "fr": {
+        "ecran": "Œufs Surprise",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:107"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/catalog.js:107 (aucune chaîne EN pour desc)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La description du catalogue « Tape les œufs de même couleur, les bébés éclosent ! » n'a aucun équivalent EN dans mj-strings.en.js. Si l'armoire ou une autre vue l'affiche en mode en, c'est du français. Non vérifié : armoire.js ne lit pas desc (grep), seul le titre est utilisé.",
+          "correction": "Si desc est affichée un jour : ajouter une clé EN. Sinon, ne rien faire (accepte).",
+          "statut": "accepte",
+          "fait": "La description du catalogue n’est affichée nulle part aujourd’hui (ni mur.js ni index.html) : pas de texte EN à montrer. À traduire le jour où une page l’affiche."
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "ouverture automatique à la 1re visite, puis au tap ❓ ; 🔊 lit tout",
+      "fr": {
+        "ecran": "Tapote un groupe d’œufs de la même couleur : ils éclosent ! | Je regarde la grille 👀 : Des œufs colorés, ronds ou mouchetés, remplissent la boîte. | Je touche un œuf ✋ : Le groupe entier de la même couleur s’illumine autour de mon doigt. | Je tapote 🎉 : Le groupe éclot : des bébés dinos s’envolent ! | La grille se réorganise 🔄 : Les œufs tombent, les colonnes vides se resserrent. Je continue jusqu’à ce que tout ait éclos !",
+        "parle": "Tapote un groupe d'œufs de la même couleur, ils éclosent. Je regarde la grille. Des œufs colorés, ronds ou mouchetés remplissent la boîte. Je touche un œuf. Le groupe entier de la même couleur s'illumine autour de mon doigt. Je tapote. Le groupe éclot. Des bébés dinos s'envolent. La grille se réorganise. Les œufs tombent, les colonnes vides se resserrent. Je continue jusqu'à ce que tout ait éclos. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-57.mp3",
+        "source": "site/mj-57.html:113-122"
+      },
+      "en": {
+        "ecran": "Tap a group of same-colored eggs: they hatch! | I look at the grid 👀 | I touch an egg ✋ | I tap it 🎉 | The grid resets 🔄",
+        "parle": "Pack voix[regle-mj-57] lu en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-57.regle, mj-57.voix.regle-mj-57)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le panneau ne dit pas qu'il faut au moins 2 œufs (un œuf seul ne bouge pas, juste un petit rebond) ni les œufs dorés du niveau 2+. Étape 4 : « jusqu'à ce que tout ait éclos » est faux, des œufs isolés restent toujours.",
+          "correction": "FR étape 4 : « Je continue jusqu’à ce qu’il n’y ait plus de groupes ! » Ajouter à l'étape 3 : « Il faut au moins deux œufs pareils côte à côte. » EN : « I keep going until there are no more groups! » / « You need at least two matching eggs side by side. »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : étape 2 « Il faut au moins deux œufs pareils côte à côte » et étape 4 « …jusqu’à ce qu’il n’y ait plus de groupes ! » mj-57.html ; EN en/mj-57.json ; MP3 règle listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-57.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN regle-mj-57 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le 🔊 du panneau lit TOUT (texte + 4 étapes + phrase d'étoile de champion), environ 40 à 50 s pour un enfant de 4 ans qui ne lit pas. Il décroche avant la fin.",
+          "correction": "Garder le MP3 mais en fin de piste dire seulement texte + 4 titres d'étapes (sans les 4 détails « d ») : regénérer sounds/voix/phrases/regle-mj-XX.mp3 en version courte (~15 s). Point commun à tous les panneaux, à trancher une fois pour tous.",
+          "statut": "accepte",
+          "fait": "point commun à tous les panneaux : le haut-parleur lit tout via site/js/regle-info.js (partagé) — BESOIN COMMUN, hors périmètre du correcteur"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.consigne.tapote-un-groupe",
+      "moment": "consigne",
+      "quand": "début de chaque grille aux niveaux 0 et 1 (3 grilles)",
+      "fr": {
+        "ecran": "Tapote un groupe de la même couleur !",
+        "parle": "Tapote un groupe de la même couleur ! (voix robot fr-FR, aucun MP3 : slug tapote-un-groupe-de-la-meme-couleur absent de sounds/voix/phrases/)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-57.html:399"
+      },
+      "en": {
+        "ecran": "Tap a group of the same color!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-57.ui.tapoteUnGroupe)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La consigne principale du jeu (aux niveaux 0 et 1) est en voix robot alors que mj-54/55/56/59 ont un MP3.",
+          "correction": "Générer sounds/voix/phrases/tapote-un-groupe-de-la-meme-couleur.mp3 : « Tapote un groupe de la même couleur ! » (narrateur_h, eleven_v3, padding 250 ms) ; brancher via le slug existant (aucun code à changer).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt (slug existant), MP3 FR tapote-un-groupe-de-la-meme-couleur listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Voix robot, comme tout l'EN hors titres.",
+          "correction": "Générer sounds/voix/en/phrases/tapote-un-groupe-de-la-meme-couleur.mp3 : « Tap a group of the same color! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.consigne.fais-eclore-surtout-les-dores",
+      "moment": "consigne",
+      "quand": "début de chaque grille au niveau 2 (œufs dorés)",
+      "fr": {
+        "ecran": "Fais éclore les œufs, surtout les dorés !",
+        "parle": "Fais éclore les œufs, surtout les dorés ! (voix robot fr-FR, aucun MP3 : slug fais-eclore-les-oeufs-surtout-les-dores absent)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-57.html:399"
+      },
+      "en": {
+        "ecran": "Hatch the eggs, especially the golden ones!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-57.ui.faisEcloreDores)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Consigne du niveau 2 en voix robot.",
+          "correction": "Générer sounds/voix/phrases/fais-eclore-les-oeufs-surtout-les-dores.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt (slug existant), MP3 FR fais-eclore-les-oeufs-surtout-les-dores listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/fais-eclore-les-oeufs-surtout-les-dores.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.consigne.continue-a-faire-eclore",
+      "moment": "consigne",
+      "quand": "après chaque éclosion si des groupes restent (affiché, pas dit ; rejoué si l'enfant touche la barre)",
+      "fr": {
+        "ecran": "Continue à faire éclore les œufs !",
+        "parle": "Continue à faire éclore les œufs (seulement au tap sur la barre ; setConsigne(…, false) ne la dit pas)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/continue-a-faire-eclore-les-oeufs.mp3",
+        "source": "site/mj-57.html:381"
+      },
+      "en": {
+        "ecran": "Keep hatching the eggs!",
+        "parle": "au tap sur la barre, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-57.ui.continueAFaireEclore)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Dès le 1er tap la consigne affichée (et rejouée au tap sur la barre) est remplacée par « Continue à faire éclore les œufs ! » : au niveau 2, « surtout les dorés » disparaît, l'objectif n'est plus rappelé.",
+          "correction": "Au niveau 2 garder la consigne dorés : ne remplacer que si !hasGoldenEggs (mj-57.html:381).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : au niveau 2 (œufs dorés) la consigne « surtout les dorés » n'est plus remplacée (mj-57.html checkGridEnd : else if (!hasGoldenEggs))"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/continue-a-faire-eclore-les-oeufs.mp3 : « Keep hatching the eggs! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN continue-a-faire-eclore-les-oeufs listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.victoire.fin-de-grille",
+      "moment": "victoire",
+      "quand": "plus aucun groupe de 2 œufs ou plus (fin de chacune des 3 grilles)",
+      "fr": {
+        "ecran": "Tous les œufs ont éclos !",
+        "parle": "Tous les œufs ont éclos",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/tous-les-oeufs-ont-eclos.mp3",
+        "source": "site/mj-57.html:371-372"
+      },
+      "en": {
+        "ecran": "All the eggs have hatched!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-57.ui.tousLesOeufsOntEclos)"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La grille se termine quand plus aucun groupe ≥ 2 n'existe, donc presque toujours avec des œufs isolés restants (la note attempts le prévoit : « ≤ 3 œufs restants »). Dire « Tous les œufs ont éclos ! » est faux et l'enfant voit encore des œufs.",
+          "correction": "FR : « Bravo, cette grille est finie ! » (nouveau MP3 sounds/voix/phrases/bravo-cette-grille-est-finie.mp3, et la clé tousLesOeufsOntEclos mise à jour). EN : « Great job, this grid is done! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : défigé par PY, fin de grille = « Bravo, cette grille est finie ! » (mj-57.html checkGridEnd, figée, spec, MP3 FR+EN vérifiés par transcription)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même contresens en EN.",
+          "correction": "EN « Great job, this grid is done! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : défigé par PY, fin de grille = « Bravo, cette grille est finie ! » (mj-57.html checkGridEnd, figée, spec, MP3 FR+EN vérifiés par transcription)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/bravo-cette-grille-est-finie.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : défigé par PY, fin de grille = « Bravo, cette grille est finie ! » (mj-57.html checkGridEnd, figée, spec, MP3 FR+EN vérifiés par transcription)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.etoile.oeuf-dore",
+      "moment": "etoile",
+      "quand": "éclosion d'un groupe contenant un œuf doré (niveau 2)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-57.html:308-309"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'objectif « œufs dorés » (goldenLeft, 3 œufs) n'a aucun retour : même ding qu'un groupe normal, aucun compteur à l'écran, aucune voix quand les 3 sont éclos (goldenLeft n'est lu que par le harnais).",
+          "correction": "À l'éclosion d'un doré : jouer SoundPool.play('collecte') et afficher ⭐ restant (3 → 0) dans score-line ; quand goldenLeft=0, dire SoundPool.voiceLine('etoile-gagnee') ou une voix positive.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : SoundPool.play(collecte) à l'éclosion d'un œuf doré (mj-57.html hatchGroup). Compteur étoile non ajouté : la figée 🔒 limite #score-line aux 🐣 ; pas de voix ajoutée (une seule voix à la fois, la consigne de fin parle déjà)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem en EN.",
+          "correction": "Idem.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : même correction : le son de collecte est indépendant de la langue"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-57.bruitage.eclosion",
+      "moment": "bruitage",
+      "quand": "éclosion d'un groupe (≥ 2 œufs)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-57.html:322 + site/js/sounds.js:184"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-57.ui.score-bebes",
+      "moment": "ui",
+      "quand": "après chaque éclosion",
+      "fr": {
+        "ecran": "🐣🐣🐣 (jusqu’à 12)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-57.html:264-266"
+      },
+      "en": {
+        "ecran": "🐣🐣🐣",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "sans-objet",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    }
+  ]
+}

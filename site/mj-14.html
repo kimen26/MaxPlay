@@ -178,23 +178,34 @@ document.title = 'MJ-14 – ' + (window.MJi18n ? MJi18n.titre(GAME_ID, 'Les case
 const shell = MJ.init({
   id: GAME_ID, emoji: '🔮', titre: (window.MJi18n ? MJi18n.titre(GAME_ID, 'Les cases mystères') : 'Les cases mystères'),
   golden: true, consigne: true,
+  onRepeat: () => direConsigneGrille(),
   regle: {
     picto: '🔮🧩',
-    texte: 'Une case manque dans la grille magique ! Trouve le motif caché en regardant les lignes et les colonnes.',
+    texte: 'Une case manque ! Cherche ce qui se répète.',
     etapes: [
       { t: 'Je regarde la grille 👀',
-        d: 'Il y a une case avec un point d’interrogation : c’est la case mystère !' },
-      { t: 'Je cherche la règle 🔍',
-        d: 'Regarde bien la ligne et la colonne de la case vide : un motif se répète.' },
+        d: 'Une case a un point d’interrogation.' },
+      { t: 'Je cherche 🔍',
+        d: 'Regarde la rangée et la colonne de la case vide.' },
       { t: 'Je choisis en bas ✅',
-        d: 'Tape le motif qui complète la grille parmi les 3 propositions.' },
-      { t: 'Plus je gagne d’étoiles, plus c’est malin 🧠',
-        d: 'D’abord une seule règle facile, puis deux règles à la fois : jusqu’au niveau expert !' }
+        d: 'Tape la bonne réponse.' }
     ]
   }
 });
 const G = shell.G;
 const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t(GAME_ID, cle, fr, params) : fr);
+
+// Consigne du mode en cours : texte affiché = texte du MP3 (slug FR stable, MP3 EN sous en/phrases/)
+let modeCourant = 'shapes';
+const consigneTexte = (type) => type === 'bus' ? T('consigneBus', 'Quel bus manque dans la grille ?')
+  : type === 'dino' ? T('consigneDino', 'Quel dino manque dans la grille ?')
+  : T('consigneFormes', 'Qu\'est-ce qui manque dans la grille ?');
+function direConsigneGrille(type) {
+  const t = type || modeCourant;
+  modeCourant = t;
+  const slug = t === 'bus' ? 'quel-bus-manque' : t === 'dino' ? 'quel-dino-manque' : 'qu-est-ce-qui-manque';
+  SoundPool.phrase(slug, consigneTexte(t));
+}
 
 // 🔒 8 manches fixes (indépendant du barème questions Golden 4/6/8 — voir figée mj-14.md)
 G.totalQ = 8;
@@ -359,10 +370,10 @@ function generateShapesPuzzle(roundNum) {
   const choices = [correct, ...distractors].sort(() => Math.random()-0.5);
 
   const hints = {
-    A: T('hintShapesA', 'Regarde : chaque ligne a la même forme !'),
-    B: T('hintShapesB', 'Regarde : chaque colonne a le même remplissage !'),
-    C: T('hintShapesC', 'Ligne = forme, colonne = remplissage. Trouve les deux !'),
-    D: T('hintShapesD', 'Chaque ligne et chaque colonne ont les 3 formes une seule fois. Laquelle manque ?'),
+    A: T('hintShapesA', 'Regarde : dans chaque rangée, la forme est la même !'),
+    B: T('hintShapesB', 'Regarde : dans chaque colonne, le dedans est pareil !'),
+    C: T('hintShapesC', 'La rangée donne la forme, la colonne donne le dedans. Trouve les deux !'),
+    D: T('hintShapesD', 'Dans chaque rangée et chaque colonne, il y a les 3 formes. Laquelle manque ?'),
   };
 
   return { grid, choices, hint: hints[level], level, type: 'shapes' };
@@ -523,14 +534,14 @@ function generateBusPuzzle(roundNum) {
   const choices = [correct, ...distractors].sort(() => Math.random()-0.5);
 
   const hints = {
-    A: T('hintBusA', 'Chaque ligne a toujours le même bus !'),
-    B: T('hintBusB', 'Chaque colonne a toujours le même bus !'),
+    A: T('hintBusA', 'Dans chaque rangée, c’est toujours le même bus !'),
+    B: T('hintBusB', 'Dans chaque colonne, c’est toujours le même bus !'),
     C: cVariant === 2
-        ? T('hintBusC2', 'La carrosserie change par ligne, le numéro par colonne !')
+        ? T('hintBusC2', 'La forme du bus change par rangée ; le numéro et le panneau, par colonne !')
         : cVariant === 3
-        ? T('hintBusC3', 'La couleur change par ligne, les roues par colonne !')
-        : T('hintBusC1', 'La couleur change par ligne, le numéro par colonne !'),
-    D: T('hintBusD', 'Chaque ligne et chaque colonne ont les 3 bus une seule fois. Lequel manque ?'),
+        ? T('hintBusC3', 'La couleur change par rangée ; le numéro et les roues, par colonne !')
+        : T('hintBusC1', 'La couleur change par rangée, le numéro par colonne !'),
+    D: T('hintBusD', 'Dans chaque rangée et chaque colonne, il y a les 3 bus. Lequel manque ?'),
   };
 
   return { grid, choices, hint: hints[level], level, type: 'bus' };
@@ -546,8 +557,8 @@ function generateBusPuzzle(roundNum) {
 const OMBRES = (window.DinoOmbres && typeof DINOS !== 'undefined') ? DinoOmbres.pool() : [];
 // Couleurs de pastille (gameplay sémantique, palette douce validée par l'annotation)
 const DINO_COLORS = [
-  { key:'olive', label:T('couleurOlive', 'olive'), bg:'#8ba656' },
-  { key:'coeur', label:T('couleurCoeur', 'cœur'),  bg:'#d94f63' },
+  { key:'olive', label:T('couleurOlive', 'vert'), bg:'#8ba656' },
+  { key:'coeur', label:T('couleurCoeur', 'rouge'),  bg:'#d94f63' },
   { key:'bleu',  label:T('couleurBleu', 'bleu'),  bg:'#5b8fff' },
 ];
 
@@ -600,10 +611,10 @@ function generateDinoPuzzle(roundNum) {
   const choices = DinoOmbres.shuffle([correct, ...distractors]);
 
   const hints = {
-    A: T('hintDinoA', 'Chaque ligne a le même dino et la même couleur !'),
-    B: T('hintDinoB', 'Chaque colonne a la même couleur !'),
-    C: T('hintDinoC', 'Ligne = dino, colonne = couleur. Trouve les deux !'),
-    D: T('hintDinoD', 'Chaque ligne et chaque colonne ont les 3 dinos une seule fois. Lequel manque ?'),
+    A: T('hintDinoA', 'Dans chaque rangée, c’est le même dino et la même couleur !'),
+    B: T('hintDinoB', 'Dans chaque colonne, c’est la même couleur !'),
+    C: T('hintDinoC', 'La rangée donne le dino, la colonne donne la couleur. Trouve les deux !'),
+    D: T('hintDinoD', 'Dans chaque rangée et chaque colonne, il y a les 3 dinos. Lequel manque ?'),
   };
 
   return { grid, choices, hint: hints[level], level, type: 'dino' };
@@ -623,12 +634,8 @@ function renderPuzzle(puzzle) {
   hintEl.style.color   = '';
   hintEl.style.fontSize = '';
 
-  shell.setConsigne(
-    type === 'bus' ? T('consigneBus', 'Quel bus manque dans la grille ?')
-      : type === 'dino' ? T('consigneDino', 'Quel dino manque dans la grille ?')
-      : T('consigneFormes', 'Qu\'est-ce qui manque dans la grille ?'),
-    round === 1 ? undefined : true
-  );
+  // Affichage seul (false) : la voix part une seule fois, par direConsigneGrille() plus bas
+  shell.setConsigne(consigneTexte(type), false);
 
   // Taille de grille
   const mainEl = document.getElementById('main');
@@ -696,9 +703,10 @@ function renderPuzzle(puzzle) {
     } else {
       key     = shapeKey(item.shape, item.fill);
       content = shapeSVG(item.shape, item.fill, item.color, Math.max(48, cFit));
-      const shapeNames = { circle: T('formeRond', 'Rond'), square: T('formeCarre', 'Carré'), diamond: T('formeLosange', 'Losange'), triangle: T('formeTriangle', 'Triangle') };
-      const fillNames  = { empty: T('remplissageVide', 'Vide'), solid: T('remplissagePlein', 'Plein'), striped: T('remplissageRaye', 'Rayé') };
-      label = `${shapeNames[item.shape]} ${fillNames[item.fill]}`;
+      const shapeNames = { circle: T('formeRond', 'rond'), square: T('formeCarre', 'carré'), diamond: T('formeLosange', 'losange'), triangle: T('formeTriangle', 'triangle') };
+      const fillNames  = { empty: T('remplissageVide', 'vide'), solid: T('remplissagePlein', 'plein'), striped: T('remplissageRaye', 'rayé') };
+      const lib = T('formeEtiquette', '{shape} {fill}', { shape: shapeNames[item.shape], fill: fillNames[item.fill] });
+      label = lib.charAt(0).toUpperCase() + lib.slice(1);
     }
 
     btn.dataset.key = key;
@@ -708,20 +716,22 @@ function renderPuzzle(puzzle) {
     choicesEl.appendChild(btn);
   });
 
-  if (type === 'bus') SoundPool.phrase('quel-bus-manque', T('consigneBusGrille', 'Quel bus manque dans la grille ?'));
-  else if (type === 'dino') SoundPool.phrase('quel-dino-manque', T('consigneDinoGrille', 'Quel dino manque dans la grille ?'));
-  else SoundPool.phrase('qu-est-ce-qui-manque', T('consigneFormesGrille', "Qu'est-ce qui manque dans la grille ?"));
+  direConsigneGrille(type);
 }
 
 // ─────────────────────────────────────────────────────────────
 //  INTERACTION
 // ─────────────────────────────────────────────────────────────
 // Indice fort par niveau — parlé à voix haute sur erreur (🔒 retry natif figé)
+const STRONG = {
+  A: ['indice-grille-rangee', 'strongHintA', 'Regarde la case vide : dans sa rangée, ils sont tous pareils !'],
+  B: ['indice-grille-colonne', 'strongHintB', 'Regarde la case vide : dans sa colonne, ils sont tous pareils !'],
+  C: ['indice-grille-deux', 'strongHintC', 'Regarde la rangée et la colonne de la case vide. La réponse prend un peu des deux !'],
+  D: ['indice-grille-trois', 'strongHintD', 'Dans chaque rangée et chaque colonne, il y a 3 choses différentes. Cherche celle qui manque !']
+};
 function strongHint(level) {
-  if (level === 'A') return T('strongHintA', 'Regarde bien : dans chaque ligne horizontale, tous les motifs sont pareils. Trouve la ligne de la case vide.');
-  if (level === 'B') return T('strongHintB', 'Regarde bien : dans chaque colonne verticale, tous les motifs sont pareils. Trouve la colonne de la case vide.');
-  if (level === 'D') return T('strongHintD', 'Regarde bien : dans chaque ligne il y a 3 motifs différents, et dans chaque colonne aussi. Trouve celui qui manque dans la dernière ligne ET la dernière colonne.');
-  return T('strongHintC', 'Regarde la ligne de la case vide et la colonne de la case vide. La bonne réponse combine les deux.');
+  const e = STRONG[level] || STRONG.C;
+  return { slug: e[0], texte: T(e[1], e[2]) };
 }
 
 function onChoice(key, btn, puzzle) {
@@ -764,11 +774,12 @@ function onChoice(key, btn, puzzle) {
     // 🔒 1ère erreur : PAS de révélation, indice fort parlé, retry possible
     const hintEl = document.getElementById('pattern-hint');
     const strong = strongHint(puzzle.level);
-    hintEl.textContent = '💡 ' + strong;
+    hintEl.textContent = '💡 ' + strong.texte;
     hintEl.style.opacity = '1';
     hintEl.style.color   = 'var(--gold)';
     hintEl.style.fontSize = '0.88rem';
-    shell.say(strong);
+    // l'indice attend la fin du bruit d'erreur (jamais deux sons à la fois)
+    SoundPool.quandLibre(() => SoundPool.phrase(strong.slug, strong.texte), 2500);
     setTimeout(() => {
       btn.classList.remove('wrong');
       btn.disabled = true;

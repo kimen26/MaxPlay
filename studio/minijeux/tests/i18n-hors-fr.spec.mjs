@@ -7,6 +7,7 @@
 //
 // Usage : node studio/minijeux/tests/i18n-hors-fr.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 

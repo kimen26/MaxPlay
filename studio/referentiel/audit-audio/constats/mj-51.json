@@ -1,0 +1,347 @@
+{
+  "portee": "mj-51",
+  "titre_fr": "Le tri des lettres",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-51.html",
+    "studio/minijeux/docs/jeux/figees/mj-51.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-51, _commun)",
+    "site/js/mj-kit.js (PHONEMES, sayPhoneme)",
+    "site/js/mj-shell.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.piste-golden-pastilles",
+    "commun.etoile.etoile-gagnee",
+    "commun.cadeau.fin-partie",
+    "commun.regle.panneau-regle-info",
+    "commun.titre.titre-dit-a-l-arrivee",
+    "commun.bruitage.qcm-ding-buzz",
+    "commun.erreur.pool-error"
+  ],
+  "synthese": "Le jeu n'a aucune consigne parlée : la seule instruction (« Glisse chaque lettre dans sa boîte ») est un petit texte gris en majuscules que l'enfant ne lit pas, et le pack EN n'a aucun bloc ui parce que ce texte n'a jamais été traduit : c'est bien un manque, pas un choix. Le son de la lettre au rangement est la bonne idée de la décision figée, mais la lettre h n'a pas de MP3 et le repli dit « h muet » (le niveau 2 range justement b/d/h/k). Une erreur de rangement déclenche deux sons d'erreur en même temps (buzz + pool error, qui contient un prout et un trombone) alors que la décision parle de « retour doux ». Priorité : consigne parlée, puis h, puis le double son d'erreur.",
+  "moments": [
+    {
+      "cle": "mj-51.titre.le-tri-des-lettres",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu et en-tête",
+      "fr": {
+        "ecran": "🔠 Le tri des lettres",
+        "parle": "Le tri des lettres (MP3 de titre, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-51.mp3",
+        "source": "site/mj-51.html:76,102 ; site/js/catalog.js:127"
+      },
+      "en": {
+        "ecran": "🔠 Sort the Letters",
+        "parle": "Sort the Letters (MP3 de titre EN, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-51.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:1188"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-51.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / menu",
+      "fr": {
+        "ecran": "🔠 Le tri des lettres (desc : « a attaché, a détaché, A MAJUSCULE : range chaque costume ! »)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:127"
+      },
+      "en": {
+        "ecran": "Probablement « Le tri des lettres » en FR sur la carte (non vérifié dans le navigateur)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le titre de la carte vient du catalogue FR sans passer par le pack (lecture du code, à confirmer à l'écran en ?lang=en).",
+          "correction": "Voir mj-49 : faire lire MJi18n.titre par mur.js.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : carte du mur EN : entrée « 'mj-NN' » présente dans en/_mur.json de l'agent commun (libelleMur EN) ; pas de code dans ce jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-51.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ (ouverture auto à la 1re visite) et lecture 🔊",
+      "fr": {
+        "ecran": "La même lettre a plusieurs costumes : range-les toutes dans leur boîte ! + 4 étapes (Je regarde bien la lettre / Je la glisse dans sa boîte / Si je me trompe, elle revient / Plus j’ai d’étoiles, plus c’est costaud)",
+        "parle": "La même lettre a plusieurs costumes. Range-les toutes dans leur boîte. (…) La boîte s'allume en vert quand je suis au bon endroit. J'entends son son. Si je me trompe, elle revient. Pas grave, je réessaie autant de fois que je veux. (…) comme B, D, H et K. Réponds juste du premier coup (…)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-51.mp3",
+        "source": "site/mj-51.html:120-133 ; site/js/gen/textes-jeux.js:87"
+      },
+      "en": {
+        "ecran": "The same letter wears many costumes: sort them all into their box! + 4 steps",
+        "parle": "Même texte EN, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1189-1214"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« J'entends son son ! » (étape 2) est une répétition maladroite que la voix lit telle quelle (« son son »). Le MP3 de la règle épelle aussi « B, D, H et K » par leur nom, alors que la règle du jeu est de ne jamais dire le nom.",
+          "correction": "« J'entends le son de la lettre ! » ; dernière étape : « les lettres qui se ressemblent très fort : b, d, h, k » sans les épeler (ou dire « les lettres jumelles »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « le son de la lettre », « les lettres jumelles » : texte réécrit ; regle-mj-51.mp3 FR à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Règle FR en vraie voix, règle EN en voix robot.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-51.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN dans en/mj-51.json ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« a print a » est confus à l'oral (« a, print a ») ; « the tougher it gets » est correct mais abstrait.",
+          "correction": "« A cursive a, a small printed a, a big capital A… it's always the letter a! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « A cursive a, a small printed a, a big capital A… » dans en/mj-51.json"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-51.consigne.glisse-chaque-lettre",
+      "moment": "consigne",
+      "quand": "pendant toute la partie : texte gris dans la zone du chaos (consigne: false, aucune barre consigne ni voix)",
+      "fr": {
+        "ecran": "← Glisse chaque lettre dans sa boîte",
+        "parle": null,
+        "canal": "muet",
+        "mp3": "sounds/voix/phrases/range-dans-la-bonne-boite.mp3 (existe, dit « Range chaque mot dans la bonne boîte », non appelé)",
+        "source": "site/mj-51.html:79,119"
+      },
+      "en": {
+        "ecran": "← Glisse chaque lettre dans sa boîte",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-51.html:79 (texte en dur, pas de T() ; aucun bloc ui pour mj-51 dans mj-strings.en.js)"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Aucune consigne dite : consigne: false dans MJ.init, aucun appel à shell.say / SoundPool.phrase. Un enfant de 4 ans qui ne lit pas arrive sur un écran de lettres éparpillées et de boîtes sans qu'on lui dise quoi faire. Seul le panneau de règle (auto-ouvert à la 1re visite seulement, à lire en 40 s) l'explique. Le texte écrit est en majuscules gris à 50 % d'opacité (contraste insuffisant, text-transform:uppercase), non lisible pour un enfant lecteur débutant. [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : regle-mj-51.mp3 existe et se lit via le panneau auto-ouvert.]",
+          "correction": "Activer la consigne standard (consigne: true) et la dire à chaque manche : « Range chaque lettre dans sa boîte ! » (nouveau MP3 sounds/voix/phrases/range-chaque-lettre-dans-sa-boite.mp3, car range-dans-la-bonne-boite.mp3 dit « mot » et non « lettre »). Garder la flèche seule à l'écran.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne dite au départ via SoundPool.phrase range-chaque-lettre-dans-sa-boite (MP3 FR+EN listés). consigne:false conservé (pas de barre texte ajoutée au layout drag) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "range-dans-la-bonne-boite.mp3 (« Range chaque mot dans la bonne boîte ») n'est appelé par aucun jeu et ne conviendrait pas ici (« mot » au lieu de « lettre »).",
+          "correction": "Soit le garder pour un futur jeu de mots, soit le supprimer lors du prochain nettoyage de banque.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : range-dans-la-bonne-boite.mp3 dit « mot », ne convient pas ici ; nettoyage de banque hors périmètre"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Seul texte du jeu à l'écran : en mode en il reste en français. C'est la raison pour laquelle le pack EN n'a pas de bloc ui pour mj-51 : ce n'est pas un oubli du pack seul, le texte du jeu n'est jamais passé par T() donc il n'y a aucune clé à traduire.",
+          "correction": "Dans mj-51.html : const T = (cle, fr) => MJi18n.t(GAME_ID, cle, fr) ; zone-label = T('glisseChaqueLettre', '← Glisse chaque lettre dans sa boîte') ; pack EN : mj-51.ui.glisseChaqueLettre = « Drag each letter into its box ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : zone-label en T('glisseChaqueLettre') ; clé EN dans en/mj-51.json"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "L'étiquette est écrite en majuscules (text-transform), alors que le jeu apprend justement que a, a et A sont la même lettre ; elle ne doit pas ajouter une 4e allure parasite.",
+          "correction": "Retirer text-transform:uppercase de .zone-label (mj-51.html:20).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : text-transform:uppercase retiré de .zone-label, contraste relevé à 0,85"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-51.phoneme.son-au-rangement",
+      "moment": "phoneme",
+      "quand": "bonne boîte : tuile posée, ding, puis 120 ms plus tard le son de la lettre (a, o, m, s au niveau 0 et 1 ; b, d, h, k au niveau 2)",
+      "fr": {
+        "ecran": null,
+        "parle": "a (a), o (o), mmm (èm), sss (ès), be, de, h (« h muet »), ke",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-a.mp3, son-o.mp3, son-me.mp3, son-se.mp3, son-be.mp3, son-de.mp3, son-ke.mp3 (h : aucun MP3)",
+        "source": "site/mj-51.html:167-169,288 ; site/js/mj-kit.js:171-225"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "ah, aw, mmm, sss, buh, duh, huh, kuh lus par la voix robot en-US (graphies provisoires)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:195-199"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Niveau 2 : la boîte h dit, au rangement, « h muet » par la voix robot (pas de son-h.mp3, PHONEMES.h = « h muet »). La décision figée dit « le SON, jamais le nom d'école » : ici l'enfant entend un nom d'école avec un mot d'adulte, juste après avoir réussi, et la voix change (MP3 puis robot). Le h est l’une des 4 boîtes du niveau final.",
+          "correction": "Remplacer la boîte h par une lettre qui a un son simple (par exemple p ou t) dans NIVEAUX[2] ; garder b/d (confusables) et k. Ou générer un MP3 « silence + souffle » pour h et le faire valider par Papa Yann.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : contredit la figée 🔒 « N2 confusables b/d/h/k » : h reste dans les boîtes ; en FR on ne dit plus rien pour h (plus de « h muet »), en EN le /h/ est dit"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "À la dernière tuile, le son est lancé à 120 ms et l'écran de fin (fanfare puis voix) à 500 ms (mj-51.html:318). Le MP3 de phonème (environ 1 s) chevauche le début de la fanfare.",
+          "correction": "Retarder G.showEnd de 1300 ms dans finish() (mj-51.html:318).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : showEnd retardé à 1500 ms (mj-51.html finish)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le son de la lettre est le cœur du jeu : en anglais il sort en voix robot à partir de graphies provisoires (voir mj-50).",
+          "correction": "Générer sounds/phonemes/en/son-<lettre>.mp3 (lettres a, o, m, s, b, d, h, k au minimum pour ce jeu).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : MJLecture.phoneme joue les MP3 EN ; MP3 listés dans mp3/mj-50.json (mêmes fichiers) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-51.erreur.tuile-qui-revient",
+      "moment": "erreur",
+      "quand": "tuile déposée dans la mauvaise boîte : secousse, la tuile revient à sa place",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": "pool 'error' de victory-sounds.js (oups-doux, trombone-oups, prout-long, ui/klaxon, boing) + buzz synthétisé",
+        "source": "site/mj-51.html:171,303"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": "idem",
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "sans-objet"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "sndKo() joue le buzz synthétisé ET playErrorSound() en même temps : deux sons d'erreur superposés pour un simple « essaie encore », alors que la décision figée parle de « retour doux » et que la doctrine est zéro pénalité. Le pool 'error' contient en plus un trombone et un klaxon.",
+          "correction": "Ne garder que sndBuzz() (doux, 0,3 s) dans sndKo(), comme mj-50 et mj-52 ; supprimer playErrorSound() (mj-51.html:171).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : sndKo() = sndBuzz() seul, playErrorSound retiré"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Après une erreur, aucune voix ne dit quoi faire (contrairement à mj-50 qui rejoue le son cible). La tuile revient seule.",
+          "correction": "Option : rejouer le son de la lettre de la tuile (sayPhoneme(t.lettre)) pour rappeler quelle lettre c'est.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : sur erreur la tuile redit le son de sa lettre (sauf h en FR)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-51.ui.etiquette-boite-et-compteur",
+      "moment": "ui",
+      "quand": "en tête de chaque boîte : la lettre en cursive et le nombre de tuiles déjà rangées",
+      "fr": {
+        "ecran": "a / o (niveau 0) ; a / m / s (niveau 1) ; b / d / h / k (niveau 2), en cursive, + compteur numérique",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-51.html:110-113,182"
+      },
+      "en": {
+        "ecran": "idem (lettres, pas de texte)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-51.transition.fin-du-tri",
+      "moment": "transition",
+      "quand": "dernière tuile rangée : écran de fin standard après 500 ms (commun)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-51.html:316-319 (G.showEnd, voir commun)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    }
+  ]
+}

@@ -220,7 +220,7 @@
       var child = raw && JSON.parse(raw);
       if (child && child.nickname) return child.nickname;
     } catch (e) {}
-    return 'Champion';
+    return (global.Lang && Lang.current && Lang.current() === 'en') ? 'Champ' : 'Champion';
   }
 
   // ── Décor : posé une seule fois, jamais reconstruit ─────────────────
@@ -245,12 +245,19 @@
            objHtml(slot.obj);
   }
 
+  // Étiquettes d'armoire en EN (aria-label seulement, non visibles ; audit 2026-12).
+  var LABELS_EN = { 'Dessin': 'Drawing', 'Couleurs': 'Colors', 'Chiffres': 'Numbers', 'Lettres': 'Letters',
+    'Dino': 'Dino', 'Puzzle': 'Puzzle', 'Grilles': 'Grids', 'Cherche': 'Seek', 'Pays': 'Countries',
+    'Musique': 'Music', 'Histoires': 'Stories', 'Surprise': 'Surprise', 'Dinos': 'Dinos', 'Monde': 'World', 'Œufs': 'Eggs' };
+  function labelLoc(fr) {
+    return (global.Lang && Lang.current && Lang.current() === 'en' && LABELS_EN[fr]) || fr;
+  }
   function makeSlot(cls, id, label) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = cls;
     if (id) b.id = id;
-    b.setAttribute('aria-label', label);
+    b.setAttribute('aria-label', labelLoc(label));
     return b;
   }
 
@@ -387,7 +394,7 @@
     //    comportement, jamais une icône flottante en plus.
     var tiroirG = root.querySelector('.am-tiroir.tiroir-g');
     var tiroirD = root.querySelector('.am-tiroir.tiroir-d');
-    if (tiroirG) { tiroirG.id = 'hdr-padidi'; tiroirG.setAttribute('aria-label', 'Mon album de photos'); }
+    if (tiroirG) { tiroirG.id = 'hdr-padidi'; tiroirG.setAttribute('aria-label', (global.Lang && Lang.current && Lang.current() === 'en') ? 'My photo album' : 'Mon album de photos'); }
 
     // 5. le prénom, gravé sur l'arche
     var nom = document.createElement('div');

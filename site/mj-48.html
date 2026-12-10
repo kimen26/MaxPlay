@@ -59,6 +59,7 @@
       transition:transform .15s, border-color .2s;
     }
     .file .perso img { width:88%; height:88%; object-fit:contain; border-radius:50%; }
+    .file .perso.guide { border-color:#ffe066; box-shadow:0 0 14px rgba(255,224,102,.85); }
     .file .perso.ok { border-color:#7fe7c4; background:rgba(47,191,143,.25); }
     .file .perso.ko { animation:persoShake .38s ease; opacity:.6; }
     @keyframes persoShake { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-9deg)} 60%{transform:rotate(8deg)} }
@@ -85,7 +86,7 @@
 
   <div class="hdr">
     <a href="index.html" class="back">&#8592;</a>
-    <span class="htitle" id="htitle">🚌 Tout le monde monte !</span>
+    <span class="htitle" id="htitle">🚌 Tout le monde monte</span>
   </div>
 
   <div class="stage">
@@ -96,7 +97,7 @@
         <div class="rangee" id="rangee2"></div>
       </div>
       <div class="arret-zone">
-        <img class="arret" src="img/decor/arret_bus.png" alt="Arrêt de bus">
+        <img class="arret" src="img/decor/arret_bus.png" alt="" id="arret-img">
         <div class="file" id="file"></div>
         <div class="file-fleche" id="file-fleche" style="display:none"></div>
       </div>
@@ -125,28 +126,32 @@
     const GAME_ID = 'mj-48';
     document.title = 'MJ-48 – ' + MJi18n.titre(GAME_ID, 'Tout le monde monte');
     const htitleEl = document.getElementById('htitle');
-    if (htitleEl) htitleEl.textContent = '🚌 ' + MJi18n.titre(GAME_ID, 'Tout le monde monte !');
+    if (htitleEl) htitleEl.textContent = '🚌 ' + MJi18n.titre(GAME_ID, 'Tout le monde monte');
     const SEATS = 10;
 
     // Passagers = AVATARS low-poly (règle 🔒 2026-07-21) — pool via mj-kit
     const TETES = MJKit.avatarPool();
     const ORDINAUX = ['premier', 'deuxième', 'troisième', 'quatrième', 'cinquième'];
 
+    // Dernière phrase dite (slug FR + texte de la langue courante) : toucher la consigne la redit
+    // avec SON MP3, y compris en anglais (le slug ne se déduit pas d'un texte à nombre variable).
+    let derniere = null;
     const shell = MJ.init({
       id: GAME_ID, emoji: '🚌', titre: MJi18n.titre(GAME_ID, 'Tout le monde monte'),
       golden: true, consigne: true,
+      onRepeat: () => { if (derniere) parler(derniere.slug, derniere.txt); },
       regle: {
         picto: '🚌🔢',
-        texte: 'Des passagers montent et descendent du bus. À toi de bien compter !',
+        texte: 'Des passagers montent et descendent du bus. Compte bien !',
         etapes: [
-          { t: 'Je regarde les sièges du bus 🪑',
-            d: 'Le bus a 2 rangées de 5 places, comme un domino. Une rangée pleine, c’est 5 d’un coup !' },
+          { t: 'Je regarde les sièges 🪑',
+            d: 'Deux rangées de 5 places.' },
           { t: 'Des passagers montent ou descendent 🚏',
-            d: 'À l’arrêt, des dinos attendent dans la file. Certains montent, d’autres descendent.' },
-          { t: 'Je tape le bon nombre 🔢',
-            d: 'Combien dans le bus ? Combien de places libres ? Si je me trompe, on recompte ensemble.' },
+            d: 'Ils attendent à l’arrêt, dans la file.' },
+          { t: 'Je touche le bon nombre 🔢',
+            d: 'Si je me trompe, on recompte ensemble.' },
           { t: 'La file a un ordre 🥇',
-            d: 'Le premier de la file est juste à côté de l’arrêt ! On me demande parfois de toucher le 2ᵉ ou le 3ᵉ.' }
+            d: 'Je touche parfois le deuxième ou le troisième de la file.' }
         ]
       }
     });
@@ -158,6 +163,9 @@
     const _ordEntry = window.MJ_STRINGS && window.MJ_STRINGS[GAME_ID] && window.MJ_STRINGS[GAME_ID].ui;
     const ORDINAUX_I18N = (_ordEntry && Array.isArray(_ordEntry.ordinaux) && _ordEntry.ordinaux.length === ORDINAUX.length)
       ? _ordEntry.ordinaux : ORDINAUX;
+    // textes alternatifs : dans la langue courante (lecteur d'écran)
+    const ALT_PASSAGER = T('altPassager', 'passager dino'), ALT_FILE = T('altFile', 'dino dans la file');
+    document.getElementById('arret-img').alt = T('altArret', 'Arrêt de bus');
     document.getElementById('file-fleche').textContent = T('leFPremierPresArret', '← le 1ᵉʳ est près de l\'arrêt');
 
     // ── Bus SVG canonique — couleur via LIGNES (jamais de hex en dur) ──
@@ -194,6 +202,33 @@
 
     const shuffleA = a => MJCompte.distractors ? a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]) : a;
     function sfx(src, vol) { try { const a = new Audio(src); a.volume = vol || 0.5; a.play().catch(() => {}); } catch (e) {} }
+    // « ! » collé en anglais, précédé d'une espace en français.
+    const bang = () => ((window.Lang && Lang.current && Lang.current() !== 'fr') ? '!' : ' !');
+    // Slug de la banque de voix = texte FR canonique slugifié (même règle que mj-shell).
+    const slugify = t => String(t || '').toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019']/g, ' ')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    // Dit UNE phrase : MP3 (sounds/voix[/en]/phrases/<slug>.mp3) sinon TTS de la langue courante.
+    function parler(slug, txt) {
+      derniere = { slug, txt };
+      try { SoundPool.phrase(slug, txt); } catch (e) { shell.say(txt); }
+    }
+
+    // Dit UNE phrase fixe (MP3 si elle existe, sinon TTS) puis appelle suite() quand elle est
+    // finie, une seule fois (plafond de sécurité : le TTS n'a pas toujours de 'onend').
+    function direPuis(slug, texte, suite) {
+      let fini = false, t = null;
+      const fin = () => { if (fini) return; fini = true; clearTimeout(t); if (suite) suite(); };
+      if (testMode) { setTimeout(fin, 0); return; }
+      const estime = 900 + texte.length * 70;       // durée d'un TTS à 0,9
+      t = setTimeout(fin, 7000);
+      let a = null;
+      try { a = SoundPool.phrase(slug, texte); } catch (e) { a = null; }
+      if (a) {
+        a.addEventListener('ended', fin);
+        a.addEventListener('error', () => { clearTimeout(t); t = setTimeout(fin, estime); });
+      } else { clearTimeout(t); t = setTimeout(fin, estime); }
+    }
 
     let avatarPool = [];
     function nextAvatar() {
@@ -211,7 +246,7 @@
           s.classList.add('occupe');
           const img = document.createElement('img');
           img.src = nextAvatar();
-          img.alt = 'passager dino';
+          img.alt = ALT_PASSAGER;
           s.appendChild(img);
           if (animate) {
             setTimeout(() => { s.classList.add('pop'); if (soundsOn) sndCount(); }, i * 90);
@@ -226,7 +261,7 @@
         const p = document.createElement('div');
         p.className = 'perso';
         p.dataset.rank = i + 1; // 1 = le plus près du bus (à gauche)
-        p.innerHTML = '<img src="' + nextAvatar() + '" alt="dino dans la file">';
+        p.innerHTML = '<img src="' + nextAvatar() + '" alt="' + ALT_FILE + '">';
         if (tappable) p.addEventListener('click', () => tapPerso(p));
         fileEl.appendChild(p);
       }
@@ -275,6 +310,7 @@
       qCount++;
       qcm = MJCompte.beginQuestion();
       roundLock = false;
+      nFauxOrd = 0;
       MJKit.calcReset(calcEl);
       choicesEl.classList.add('hidden'); choicesEl.innerHTML = '';
       sieges.forEach(s => s.classList.remove('pop'));
@@ -287,7 +323,7 @@
         correctAnswer = n;
         fillSeats(n, true);
         buildFile(0, false);
-        ask(T('combienPassagersBus', 'Combien de passagers dans le bus ?'), n * 100 + 500);
+        ask('combienPassagersBus', 'Combien de passagers dans le bus ?', n * 100 + 500);
 
       } else if (curType === 'monte') {
         const k = rand(1, 2);
@@ -295,8 +331,13 @@
         correctAnswer = Math.min(SEATS, s0 + k);
         fillSeats(s0, false);
         buildFile(k, false);
-        shell.setConsigne('' + k + ' ' + plural(k, T('passagerMonte', 'passager monte'), T('passagersMontent', 'passagers montent')) + ' !', qCount === 1 ? false : undefined);
+        const txtMonte = '' + k + ' ' + plural(k, T('passagerMonte', 'passager monte'), T('passagersMontent', 'passagers montent')) + bang();
+        shell.setConsigne(txtMonte, false);
         sfx('sounds/ui/porte-bus.mp3', 0.4);
+        // la voix part APRÈS le bruit de porte (jamais au même instant), dès la 1re question
+        const qMonte = qCount, slugMonte = k + (k === 1 ? '-passager-monte' : '-passagers-montent');
+        derniere = { slug: slugMonte, txt: txtMonte };
+        if (!testMode) setTimeout(() => { if (qMonte === qCount) parler(slugMonte, txtMonte); }, 500);
         // les k de la file montent un par un
         const persos = [...fileEl.children];
         persos.forEach((p, i) => {
@@ -305,12 +346,12 @@
             fly(p, target, () => {
               p.style.visibility = 'hidden';
               target.classList.add('occupe', 'pop');
-              target.innerHTML = '<img src="' + p.querySelector('img').src + '" alt="passager dino">';
+              target.innerHTML = '<img src="' + p.querySelector('img').src + '" alt="' + ALT_PASSAGER + '">';
               if (soundsOn) sndCount();
             });
           }, 300 + i * 550);
         });
-        setTimeout(() => ask(T('combienPassagersMaintenant', 'Combien de passagers maintenant ?')), 300 + k * 550 + 1000);
+        setTimeout(() => ask('combienPassagersMaintenant', 'Combien de passagers maintenant ?'), 300 + k * 550 + 1000);
 
       } else if (curType === 'descend') {
         const s0 = rand(5, 10);
@@ -318,9 +359,13 @@
         correctAnswer = s0 - b;
         fillSeats(s0, false);
         buildFile(0, false);
-        shell.setConsigne('' + b + ' ' + plural(b, T('passagerDescend', 'passager descend'), T('passagersDescendent', 'passagers descendent')) + ' !');
+        const txtDescend = '' + b + ' ' + plural(b, T('passagerDescend', 'passager descend'), T('passagersDescendent', 'passagers descendent')) + bang();
+        shell.setConsigne(txtDescend, false);
         document.getElementById('bus-top').classList.add('roule');
         sfx('sounds/ui/porte-bus.mp3', 0.4);
+        const qDescend = qCount, slugDescend = b + (b === 1 ? '-passager-descend' : '-passagers-descendent');
+        derniere = { slug: slugDescend, txt: txtDescend };
+        if (!testMode) setTimeout(() => { if (qDescend === qCount) parler(slugDescend, txtDescend); }, 500);
         const partants = sieges.slice(s0 - b, s0);
         partants.forEach((s, i) => {
           setTimeout(() => {
@@ -330,7 +375,7 @@
         });
         setTimeout(() => {
           document.getElementById('bus-top').classList.remove('roule');
-          ask(T('combienIlEnReste', 'Combien il en reste dans le bus ?'));
+          ask('combienIlEnReste', 'Combien il en reste dans le bus ?');
         }, 300 + b * 450 + 1000);
 
       } else if (curType === 'places') {
@@ -338,14 +383,14 @@
         correctAnswer = SEATS - s0;
         fillSeats(s0, true);
         buildFile(0, false);
-        ask(T('combienDePlacesLibres', 'Combien de places libres ?'), s0 * 90 + 500);
+        ask('combienDePlacesLibres', 'Combien de places libres ?', s0 * 90 + 500);
 
       } else if (curType === 'manque') {
         const s0 = rand(3, 9);
         correctAnswer = SEATS - s0;
         fillSeats(s0, true);
         buildFile(0, false);
-        ask(T('ilManqueCombien', 'Il manque combien de passagers pour remplir le bus ?'), s0 * 90 + 500);
+        ask('ilManqueCombien', 'Combien de passagers pour remplir le bus ?', s0 * 90 + 500);
 
       } else if (curType === 'ordinal') {
         const q = rand(3, 5);
@@ -353,39 +398,53 @@
         correctAnswer = ordRank;
         fillSeats(rand(0, 3), false);
         buildFile(q, true);
-        shell.setConsigne(T('toucheLeOrdinal', 'Touche le {ord} de la file !', { ord: ORDINAUX_I18N[ordRank - 1] }));
+        const txtOrd = T('toucheLeOrdinal', 'Touche le {ord} de la file !', { ord: ORDINAUX_I18N[ordRank - 1] });
+        shell.setConsigne(txtOrd, false);
+        parler('touche-le-' + slugify(ORDINAUX[ordRank - 1]) + '-de-la-file', txtOrd);
       }
     }
 
-    function ask(txt, delay) {
+    function ask(cle, fr, delay) {
+      const q = qCount, txt = T(cle, fr), slug = slugify(fr);
       setTimeout(() => {
-        shell.setConsigne(txt);
+        // le QCM s'affiche tout de suite ; la voix attend la fin de la précédente
+        // (« 2 passagers montent ! » puis « Combien… ? » : jamais l'une sur l'autre)
+        shell.setConsigne(txt, false);
+        derniere = { slug, txt };
         showChoices();
+        if (testMode) { parler(slug, txt); return; }
+        const dire = () => { if (q === qCount && !roundLock) parler(slug, txt); };
+        if (window.SoundPool && SoundPool.quandLibre) SoundPool.quandLibre(dire, 4000); else dire();
       }, testMode ? 0 : (delay || 0));
     }
 
     // QCM = bibliothèque d'actions mj-kit (boutons + retry + révélation)
     function showChoices() {
-      const opts = MJCompte.distractors(correctAnswer, { count: 3, min: 0, max: 12, spread: 2 });
+      const opts = MJCompte.distractors(correctAnswer, { count: 3, min: 0, max: SEATS, spread: 2 });
       MJKit.qcm(choicesEl, {
         options: opts, correct: correctAnswer,
         onCorrect: (attempts, btn) => {
           roundLock = true;
           G.notePip(qCount - 1, attempts, btn);
-          speakCalc();
-          setTimeout(nextQuestion, testMode ? 0 : 2600);
+          finDeQuestion(speakCalc());
         },
         onReveal: (okEl) => {
           roundLock = true;
           G.notePip(qCount - 1, 4, okEl);
-          speakCalc();
-          setTimeout(nextQuestion, testMode ? 0 : 2800);
+          finDeQuestion(speakCalc());
         },
         onWrong: () => recount(),
       });
     }
 
+    // La phrase du calcul est dite en entier (MP3 si dispo), puis seulement la question suivante.
+    function finDeQuestion(spec) {
+      if (testMode) { setTimeout(nextQuestion, 0); return; }
+      direPuis(spec.slug, spec.parle, () => setTimeout(nextQuestion, 600));
+    }
+
     // ── Tap dans la file (questions ordinales) ──
+    let nFauxOrd = 0;
     function tapPerso(p) {
       if (roundLock || curType !== 'ordinal' || p.classList.contains('ko')) return;
       const good = parseInt(p.dataset.rank, 10) === ordRank;
@@ -396,43 +455,66 @@
         roundLock = true;
         target.classList.add('ok');
         target.insertAdjacentHTML('beforeend', '<span class="rang">' + ordRank + '</span>');
-        try { res.outcome === 'correct' ? sndDing() : sndBuzz(); } catch (e) {}
+        try { res.outcome === 'correct' ? sndDing() : SoundPool.play('error', 0.5); } catch (e) {}
         G.notePip(qCount - 1, res.outcome === 'correct' ? res.attempts : 4, target);
         // le bon dino monte dans le bus (le plan est rangé en mode ordinal → vol vers le bus)
         fly(target, document.getElementById('bus-top'), () => {
           target.style.visibility = 'hidden';
         });
-        MJKit.calcLine(calcEl, T('leOrdinalMonte', 'Le {ord} monte dans le bus !', { ord: ORDINAUX_I18N[ordRank - 1] }));
-        setTimeout(nextQuestion, testMode ? 0 : 2400);
+        const phraseOrd = T('leOrdinalMonte', 'Le {ord} monte dans le bus !', { ord: ORDINAUX_I18N[ordRank - 1] });
+        MJKit.calcLine(calcEl, phraseOrd, false);
+        finDeQuestion({ slug: 'le-' + slugify(ORDINAUX[ordRank - 1]) + '-monte-dans-le-bus', parle: phraseOrd });
       } else {
         p.classList.add('ko');
-        try { sndBuzz(); } catch (e) {}
-        shell.say(T('lePremierCEstCelui', 'Le premier, c’est celui qui est juste à côté de l’arrêt. Compte : un, deux, trois…'));
+        try { SoundPool.play('error', 0.5); } catch (e) {}
+        if (testMode) return;
+        // 1er faux tap : le repère (le 1er est près du bus) + les 2 premiers clignotent ;
+        // ensuite seulement « Compte encore ! » (jamais la même longue phrase 3 fois).
+        const qOrd = qCount;
+        if (nFauxOrd++ === 0) {
+          setTimeout(() => {
+            if (qOrd !== qCount || roundLock) return;
+            try { SoundPool.phrase('le-premier-est-pres-du-bus', T('lePremierCEstCelui', 'Le premier est tout près du bus. On compte : un, deux…')); } catch (e) {}
+            const premiers = [...fileEl.querySelectorAll('.perso')].filter(x => +x.dataset.rank <= 2);
+            premiers.forEach((x, i) => {
+              setTimeout(() => x.classList.add('guide'), 1400 + i * 900);
+              setTimeout(() => x.classList.remove('guide'), 1400 + i * 900 + 700);
+            });
+          }, 450);
+        } else {
+          setTimeout(() => { try { SoundPool.phrase('compte-encore', T('compteEncore', 'Compte encore !')); } catch (e) {} }, 450);
+        }
       }
     }
 
     // ── La phrase du calcul (CRA : les fenêtres de 5 s'illuminent) ──
+    // Renvoie { slug, parle } : la voix dit la phrase entière (gabarit MP3), l'écran l'affiche.
     function speakCalc() {
-      let sentence = '';
+      let sentence = '', slug = '';
       const n = correctAnswer;
       if (curType === 'count' || curType === 'monte') {
         if (n > 5) {
           rangees[0].classList.add('lit');
           setTimeout(() => rangees[1].classList.add('lit'), 700);
           sentence = T('cinqEtNCaFait', '5 et {reste}, ça fait {n} !', { reste: n - 5, n });
+          slug = '5-et-' + (n - 5) + '-ca-fait-' + n;
         } else {
           rangees[0].classList.add('lit');
-          sentence = n + ' ' + plural(n, T('passagerSing', 'passager'), T('passagerPlur', 'passagers')) + ' !';
+          sentence = n + ' ' + plural(n, T('passagerSing', 'passager'), T('passagerPlur', 'passagers')) + bang();
+          slug = n + (n === 1 ? '-passager' : '-passagers');
         }
       } else if (curType === 'descend') {
         sentence = T('ilEnResteN', 'Il en reste {n} !', { n });
+        slug = 'il-en-reste-' + n;
         rangees[0].classList.add('lit');
       } else if (curType === 'places' || curType === 'manque') {
         const s0 = seatCount();
         sentence = T('sEtNCaFaitDixPlein', '{s0} et {n}, ça fait 10 ! Le bus est plein !', { s0, n });
+        slug = s0 + '-et-' + n + '-ca-fait-10-le-bus-est-plein';
         rangees.forEach(r => r.classList.add('lit'));
       }
-      MJKit.calcLine(calcEl, sentence);
+      MJKit.calcLine(calcEl, sentence, false);   // affichage seul : la voix passe par finDeQuestion
+      return { slug, parle: sentence };
     }
 
     // ── Recompte guidé (sur erreur) : les sièges s'allument un par un ──
@@ -441,12 +523,13 @@
       const list = (curType === 'places' || curType === 'manque')
         ? sieges.filter(s => !s.classList.contains('occupe'))
         : occ;
-      shell.say(T('recomptonsEnsembleExcl', 'Recomptons ensemble !'));
+      // buzz doux (MJKit.qcm) seul → voix « Compte encore ! » → puis les tics du recompte
+      if (!testMode) setTimeout(() => { try { SoundPool.phrase('compte-encore', T('compteEncore', 'Compte encore !')); } catch (e) {} }, 400);
       list.forEach((s, i) => {
         setTimeout(() => {
           s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
           if (soundsOn) sndCount();
-        }, i * 250);
+        }, (testMode ? 0 : 1400) + i * 250);
       });
     }
 

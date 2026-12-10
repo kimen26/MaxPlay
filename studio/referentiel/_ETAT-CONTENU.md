@@ -2,11 +2,11 @@
 
 > **FICHIER GÉNÉRÉ — ne jamais éditer à la main.**
 > Régénérer : `node studio/referentiel/build.mjs`
-> Plan d'ensemble : [`memory/ARCHI-REFERENTIEL-CONTENU.md`](../../memory/ARCHI-REFERENTIEL-CONTENU.md) · généré le 2026-11-04
+> Plan d'ensemble : [`memory/ARCHI-REFERENTIEL-CONTENU.md`](../../memory/ARCHI-REFERENTIEL-CONTENU.md) · généré le 2026-12-10
 
 ---
 
-## 🔴 Dettes ouvertes — 130
+## 🔴 Dettes ouvertes — 132
 
 Une dette ne se résout **jamais toute seule** : un humain tranche entre
 `node studio/referentiel/acquitter.mjs <clé> <canal> --propage` (canal régénéré)
@@ -54,7 +54,7 @@ Base de référence : [`empreintes.json`](empreintes.json) (versionnée).
 - **dino.scelidosaurus.regime** · canal `mp3` — champs sources modifiés depuis la dernière empreinte de référence
 - **dino.stegosaurus.funfact** · canal `el` — champs sources modifiés depuis la dernière empreinte de référence
 
-_… et 90 autres — détail complet dans `registre.json`._
+_… et 92 autres — détail complet dans `registre.json`._
 
 ---
 
@@ -62,18 +62,18 @@ _… et 90 autres — détail complet dans `registre.json`._
 
 | Indicateur | Nombre |
 |---|---|
-| Clés recensées | **872** |
-| — domaine DINO | 355 |
-| — domaine JEU | 517 |
-| Lignes suivies par le moteur de dette (clé × canal) | 639 |
-| 🔴 Dettes ouvertes | **130** |
-| Clés vérifiables automatiquement | 230 |
+| Clés recensées | **1461** |
+| — domaine DINO | 395 |
+| — domaine JEU | 1066 |
+| Lignes suivies par le moteur de dette (clé × canal) | 711 |
+| 🔴 Dettes ouvertes | **132** |
+| Clés vérifiables automatiquement | 238 |
 | 🔴 Dérives de fait confirmées | **0** |
 | 🟠 Audio en retard sur son script | **0** |
 | 🟡 Canaux manquants au contrat | 0 |
-| 🟡 Consignes lues sans voix réelle | 4 |
-| ⚪ Voix dont le texte verbatim n'est pas tracé | 0 |
-| 🔴 Voix à refaire (la transcription ne dit pas le bon texte) | 4 |
+| 🟡 Consignes lues sans voix réelle | 1 |
+| ⚪ Voix dont le texte verbatim n'est pas tracé | 579 |
+| 🔴 Voix à refaire (la transcription ne dit pas le bon texte) | 2 |
 
 ## 🔴 Dérives de fait
 
@@ -101,22 +101,29 @@ Le Lot 0 les recense là où ils sont ; le Lot 3 leur en donnera un.
 
 | Famille | Clés |
 |---|---|
-| entrepot-vise | 358 |
-| voix-produite | 159 |
+| voix-produite | 738 |
+| entrepot-vise | 328 |
 
-**4 consignes** sont lues à l'enfant par le moteur du navigateur, sans voix réelle enregistrée.
-**0 fichiers de voix** sont documentés dans [`site/sounds/_BANQUE-SONS.md`](../../site/sounds/_BANQUE-SONS.md)
+**1 consignes** sont lues à l'enfant par le moteur du navigateur, sans voix réelle enregistrée.
+**579 fichiers de voix** sont documentés dans [`site/sounds/_BANQUE-SONS.md`](../../site/sounds/_BANQUE-SONS.md)
 (rôle, voix, méthode de génération), mais le **texte verbatim** envoyé à ElevenLabs — avec ses tags v3 —
 n'est stocké nulle part. On ne peut donc ni les régénérer à l'identique, ni les traduire, ni vérifier
 ce que l'enfant entend sans les écouter un par un.
 
 **159 fichiers de voix** ont été transcrits (ElevenLabs speech-to-text, [`catalogue/fr/transcriptions.json`](catalogue/fr/transcriptions.json)) : on sait ce que l'enfant entend.
-155 disent le texte du catalogue ; 4 sont à refaire :
+157 disent le texte du catalogue ; 2 sont à refaire :
 
-- `site/sounds/voix/phrases/regle-mj-13c.mp3` — le son dit l'ancienne règle ; à refaire avec REGLES-SIMPLIFIER
 - `site/sounds/voix/phrases/regle-mj-19.mp3` — le son dit l'ancienne règle ; à refaire avec REGLES-SIMPLIFIER
-- `site/sounds/voix/phrases/regle-mj-34.mp3` — le son dit l'ancienne règle ; à refaire avec REGLES-SIMPLIFIER
 - `site/sounds/voix/phrases/regle-mj-39.mp3` — le son dit l'ancienne règle ; à refaire avec REGLES-SIMPLIFIER
+
+Répartition :
+
+| Dossier | Fichiers |
+|---|---|
+| `site/sounds/voix/phrases/` | 576 |
+| `site/sounds/voix/f/` | 1 |
+| `site/sounds/voix/h/` | 1 |
+| `site/sounds/voix/wex/` | 1 |
 
 ---
 

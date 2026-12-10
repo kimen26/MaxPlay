@@ -1,0 +1,386 @@
+{
+  "portee": "mj-15",
+  "titre_fr": "L’intrus",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-15.html",
+    "studio/minijeux/docs/jeux/figees/mj-15.md",
+    "site/js/gen/i18n/mj-strings.en.js (entrée mj-15 + _commun)",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/regle-info.js",
+    "site/js/data.js (getLineDisplayName)",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "sondage navigateur (Playwright, journal des play/pause/speak, FR et EN) : probe-mj-15"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (G.showEnd standard + playEndSound)",
+    "commun.etoile.pastille-manche (G.notePip, 5 manches)",
+    "commun.etoile.etoile-niveau-fin",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge, bouton J'ai compris)",
+    "commun.erreur.pool-error (SoundPool.play error : playErrorSound)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "La consigne parlée est correcte : un seul appel, MP3 « Lequel ne va pas avec les autres ? » conforme (mesuré dans le navigateur, pas de coupure). Le point faible est tout ce qui est écrit sans être dit : l'indice affiché au début et après une erreur n'est jamais parlé, alors que la règle promet « un indice s'affiche pour m'aider » et que Max ne lit pas ; il n'y a pas de réécoute de la question. La règle (texte écrit et MP3 de 41 s) parle de « 5 bus » alors que les paliers 0 à 2 montrent aussi des émojis et des ombres de dinos. En anglais rien n'est enregistré à part le titre : consigne, règle et indices sortent en voix robot en-US, et la règle EN dit « does not belong » ici, « doesn't belong » ailleurs. Quelques indices sont maladroits (« 4 vont avec le ciel et la terre », « famille Bus standard »). Priorité : faire dire un indice après une erreur (le MP3 cherche-bien.mp3 existe déjà).",
+  "moments": [
+    {
+      "cle": "mj-15.titre.l-intrus",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une seule fois, retient les autres sons jusqu'à sa fin, plafond 4 s)",
+      "fr": {
+        "ecran": "🔍 L’intrus",
+        "parle": "L'intrus (attendu ; MP3 titre non transcrit dans transcriptions.json, durée 1,61 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-15.mp3",
+        "source": "site/mj-15.html:128, 155-159 ; site/js/titre-jeu.js:151-155"
+      },
+      "en": {
+        "ecran": "🔍 The Odd One Out",
+        "parle": "The Odd One Out (attendu ; MP3 non transcrit, durée 1,69 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-15.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-15.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-15.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au mur / à l'armoire du hub",
+      "fr": {
+        "ecran": "L'intrus (libelleMur identique ; desc catalogue « Lequel est l'intrus ? », non affichée par mur.js)",
+        "parle": "Le titre est dit à l'ouverture (voir moment titre)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-15.mp3",
+        "source": "site/js/catalog.js:139 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "L'intrus (FR) : mur.js lit libelleMur/titre du catalogue sans passer par MJ_STRINGS",
+        "parle": "The Odd One Out (dit à l'ouverture)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-15.mp3",
+        "source": "site/js/mur.js:52 (déduit du code, non vérifié à l'écran ; relève du hub)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Le nom écrit sur la carte reste français en mode anglais alors que la voix dit « The Odd One Out » (déduit du code de mur.js, à confirmer côté hub).",
+          "correction": "Dans mur.js entry(), en langue non-FR, prendre MJ_STRINGS[id].titre.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : relève du hub (mur.js, partagé) : voir BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-15.regle.panneau-et-lecture",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re visite) ; le bouton 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Regarde les 5 bus, trouve celui qui ne va pas avec les autres ! | J’écoute la question 👂 : « Lequel ne va pas avec les autres ? » Un indice s’affiche pour m’aider à savoir quoi regarder. | Je compare les 5 bus 👀 : 4 bus se ressemblent (même couleur, même famille…), 1 seul est différent : c’est l’intrus ! | Je tape l’intrus 👆 : Si je me trompe, le bus tremble et je peux réessayer avec un indice — l’intrus n’est jamais révélé tout seul. | Plus j’ai d’étoiles, plus c’est subtil 💪 : Au début c’est la couleur, puis les roues, puis la famille de ligne… et même deux indices en même temps !",
+        "parle": "Regarde les cinq bus, trouve celui qui ne va pas avec les autres. J'écoute la question. Lequel ne va pas avec les autres ? Un indice s'affiche pour m'aider à savoir quoi regarder. Je compare les cinq bus. Quatre bus se ressemblent. Même couleur, même famille. Un seul est différent, c'est l'intrus. Je tape l'intrus. Si je me trompe, le bus tremble et je peux réessayer avec un indice. L'intrus n'est jamais révélé tout seul. Plus j'ai d'étoiles, plus c'est subtil. Au début, c'est la couleur, puis les roues, puis la famille de ligne et même deux indices en même temps. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion (transcription, verdict conforme ; durée 41,05 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-15.mp3",
+        "source": "site/mj-15.html:162-175 ; site/js/regle-info.js:166-181 ; site/js/gen/textes-jeux.js:68"
+      },
+      "en": {
+        "ecran": "Look at the 5 buses, find the one that doesn't belong! | I listen to the question 👂 : “Which one doesn't belong?” A hint shows up to help me know what to look at. | I compare the 5 buses 👀 : 4 buses look alike (same color, same family…), only 1 is different: that's the odd one out! | I tap the odd one out 👆 : If I get it wrong, the bus shakes and I can try again with a hint — the answer is never just given away. | The more stars I earn, the trickier it gets 💪 : At first it's the color, then the wheels, then the line family… and even two clues at once!",
+        "parle": "Même texte lu par la voix robot en-US (pack voix['regle-mj-15'], environ 40 s)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-15.regle, mj-15.voix.regle-mj-15)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La règle (écrite et MP3) ne parle que de bus : « Regarde les 5 bus », « Je compare les 5 bus », « Quatre bus se ressemblent ». Or le palier 0 montre aussi des émojis (niveau F), le palier 1 des ombres de dinos (G) et le palier 2 des ombres avec leur nom (G, H : régime, époque, famille). L'enfant qui voit 5 ombres de dinos entend « Regarde les 5 bus ». La décision du 2026-08-10 (annotation #6308) a ajouté ces niveaux sans mettre la règle à jour.",
+          "correction": "Texte d'accroche : « Regarde bien : trouve celui qui ne va pas avec les autres ! » ; étape 2 : « Je compare les 5 images » ; étape 2 d : « Quatre se ressemblent, un seul est différent : c'est l'intrus ! » ; étape 4 : « Au début c'est la couleur, puis les roues, puis les familles, et même les dinos ! ». Régénérer regle-mj-15.mp3 et le pack EN (étapes et voix).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-15.html:163-173 règle sans « bus » (« Regarde les images »)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Lecture de 41 s (la plus longue des trois jeux), phrases de 20 à 25 mots (« Si je me trompe, le bus tremble et je peux réessayer avec un indice, l'intrus n'est jamais révélé tout seul »).",
+          "correction": "Version courte à ~12 s : « Regarde les images. Quatre se ressemblent, un seul est différent. Tape l'intrus ! Si ce n'est pas lui, tu peux réessayer. » (même slug regle-mj-15).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle courte ~35 mots ; MP3 regle-mj-15 à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucun MP3 EN : 40 s de voix robot en-US en mode anglais.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-15.mp3 avec la version courte : « Look at the pictures. Four look alike, one is different. Tap the odd one out! If it's not that one, you can try again. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Le pack dit « I tap the odd one out » et « that's the odd one out » alors que la question posée dans le jeu est « Which one does not belong? » (forme pleine, voir la consigne) : trois formulations pour la même idée.",
+          "correction": "Uniformiser : question « Which one doesn't belong? », réponse « the odd one out ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pack EN uniformisé (en/mj-15.json : odd one out / doesn't belong)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-15.consigne.lequel-ne-va-pas",
+      "moment": "consigne",
+      "quand": "début de chacune des 5 manches (la barre consigne est désactivée : consigne:false)",
+      "fr": {
+        "ecran": "Lequel ne va pas avec les autres ?",
+        "parle": "Lequel ne va pas avec les autres ? (MP3 conforme, 2,09 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/lequel-ne-va-pas.mp3",
+        "source": "site/mj-15.html:194 (texte), 666 (SoundPool.phrase)"
+      },
+      "en": {
+        "ecran": "Which one does not belong?",
+        "parle": "Which one does not belong? (voix robot en-US ; sondé : le MP3 EN demandé est introuvable, repli TTS une seule fois)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-15.ui.quiNeVaPas)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN (sounds/voix/en/phrases/ n'existe pas) alors que le FR a une vraie voix.",
+          "correction": "Générer sounds/voix/en/phrases/lequel-ne-va-pas.mp3 : « Which one doesn't belong? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« does not belong » est la forme écrite, solennelle ; à l'oral un enfant américain entend « doesn't ».",
+          "correction": "Remplacer ui.quiNeVaPas (pack EN) par « Which one doesn't belong? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : quiNeVaPas = « Which one doesn't belong? »"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La question n'est pas rejouable : consigne:false et #q-label n'a pas de gestionnaire de tap, alors que toutes les autres consignes du site se réécoutent en tapant la barre. Même question dite 5 fois à l'identique (REPETITIF).",
+          "correction": "Brancher un tap sur #q-label qui rappelle SoundPool.phrase('lequel-ne-va-pas', texte) ; dire la question en entier seulement en manche 1, ensuite « Cherche bien. » (cherche-bien.mp3 existe).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-15.html : tap sur #q-label rejoue la question (direQuestion), manches 2+ : « Cherche bien »/indice court"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-15.indice.indice-ecrit-de-manche",
+      "moment": "indice",
+      "quand": "affiché en petit (13 px, opacité 55 %) sous la question à chaque manche, jamais dit",
+      "fr": {
+        "ecran": "Regarde les couleurs ! | Regarde bien les roues ! | 4 bus sont de la famille {Valouette|Noctilien|Métro|RER|Bus standard}… | Couleur ET numéro… deux choses à voir ! | 4 vont avec {le ciel et la terre|les fruits|les animaux de la ferme|les véhicules qui roulent|les fleurs et les arbres|les jouets|la mer|les desserts}… | Regarde bien la couleur des ombres ! | Regarde bien la forme de l’ombre ! | 4 mangent de la viande… | 4 mangent des plantes… | 4 mangent du poisson… | 4 mangent la même chose… | 4 sont du {Crétacé|Jurassique|Trias…}… | 4 sont de la même famille de dinos…",
+        "parle": "Rien : texte seulement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-15.html:269, 310, 333, 345-351, 444, 516, 537, 580, 626"
+      },
+      "en": {
+        "ecran": "Look at the colors! | Look closely at the wheels! | 4 buses belong to the {Valouette|Night bus|Subway|Express train|Regular bus} family… | Color AND number… two things to check! | 4 go with {the sky and the earth|fruits|farm animals|things that roll|flowers and trees|toys|the sea|desserts}… | Look closely at the shadow colors! | Look closely at the shadow shape! | 4 eat meat… | 4 eat plants… | 4 eat fish… | 4 eat the same thing… | 4 are from the {Cretaceous…}… | 4 are from the same dino family…",
+        "parle": "Rien : texte seulement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-15.ui.hint*, famille*, theme*)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Texte d'aide jamais dit : Max ne lit pas. La règle du pôle interdit le « texte silencieux sans son ». Le moment critique est après l'erreur (voir mj-15.erreur.mauvais-bus) ; ici l'indice de début de manche est de la lecture pour adulte.",
+          "correction": "Le garder pour l'adulte (statut accepte) ou le faire dire au début seulement pour les niveaux simples (couleurs, roues) avec la phrase « Regarde bien les couleurs ! » / « Regarde bien les roues ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-15.html : indice dit pour couleurs/roues (hintVoix) et après la 1re erreur (direAide)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« 4 vont avec le ciel et la terre… » : phrase elliptique (4 quoi ?), et le thème « le ciel et la terre » (🌍 🌙 ☀️) n'est pas un thème d'enfant : ce sont des astres, et la tortue 🐢 de l'intrus est un animal de la terre. « 4 bus sont de la famille Bus standard » est une tautologie ; « 4 sont du Crétacé » ne dit pas ce qui est du Crétacé.",
+          "correction": "hintF : « Il y en a 4 qui vont ensemble : {theme} ! » ; themeCiel : « le ciel » (ou « les astres : soleil, lune, terre »). hintFamilleBus pour la famille standard : « 4 sont des bus tout simples… » (clé à part). hintEpoque : « 4 dinos vivaient au {v}… ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-15.html : hintF, themeCiel, hintFamilleBusStandard, hintEpoque"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« 4 go with the sky and the earth… » n'est pas de l'anglais naturel. « 4 buses belong to the Regular bus family… » est lourd. Incohérence interne : les étiquettes des bus disent « Metro 1 » (data.js:146) alors que l'indice dit « Subway » (familleMetro) ; « Express train » pour RER est approximatif.",
+          "correction": "hintF EN : « 4 of these go together: {theme}! » ; themeCiel : « the sky » ; familleMetro : « Metro » (comme l'étiquette) ; familleRer : « RER » ; familleStandard : « Regular bus » avec un hint dédié « 4 are plain buses… ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/mj-15.json : the sky, Metro, RER, Regular bus + hint dédié"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-15.erreur.mauvais-bus",
+      "moment": "erreur",
+      "quand": "l'enfant tape une carte qui n'est pas l'intrus (autant d'essais qu'il veut, l'intrus n'est jamais révélé)",
+      "fr": {
+        "ecran": "La carte tremble en rouge (0,4 s) ; l'indice écrit est ré-affiché avec « 💡 » devant",
+        "parle": "Bruit d'erreur tiré au hasard dans le pool error (oups-doux, trombone-oups, prout-long, ui/klaxon, boing), volume 0,7 ; aucune parole",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/ (pool error)",
+        "source": "site/mj-15.html:687-695 ; site/js/victory-sounds.js:544-546"
+      },
+      "en": {
+        "ecran": "idem, indice EN",
+        "parle": "idem (bruits seulement)",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/ (pool error)",
+        "source": "site/mj-15.html:692"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La règle promet « Un indice s'affiche pour m'aider » : l'indice n'est qu'écrit. Max entend un bruit d'erreur, voit trembler la carte, et ne reçoit aucune parole pour savoir quoi faire. À l'inverse, mj-14 dit son indice après une erreur.",
+          "correction": "Après la 1re erreur de la manche : SoundPool.quandLibre(() => SoundPool.phrase('cherche-bien', 'Cherche bien.'), 2500) (le MP3 sounds/voix/phrases/cherche-bien.mp3 « Cherche bien. » existe et est conforme). Pour des indices ciblés, générer deux MP3 : « Regarde bien les couleurs ! » et « Regarde bien les roues ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-15.html : SoundPool.quandLibre(direAide) après 1re erreur ; MP3 cherche-bien existe (FR), regarde-bien-* à créer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même silence en anglais. Attention : si le slug cherche-bien est réutilisé, le pack EN (_commun.voix) le lit « Nope, not that one. Keep looking. », ton sec (« Nope ») contraire au zéro pénalité ; et il ne correspond pas au FR « Cherche bien. ».",
+          "correction": "Dans le pack EN, remplacer par « Look closely! » et générer sounds/voix/en/phrases/cherche-bien.mp3 avec ce texte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN cherche-bien (« Look closely! ») listé ; pack EN corrigé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-15.encouragement.bon-intrus",
+      "moment": "encouragement",
+      "quand": "l'enfant tape le bon intrus : la carte flashe en vert, puis disparaît, puis manche suivante",
+      "fr": {
+        "ecran": "Carte verte qui pulse puis s'efface vers le haut",
+        "parle": "Arpège de 3 notes produit en direct (523, 659, 784 Hz), aucune parole",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-15.html:674-685, 700-715"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-15.html:681"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-15.nom.etiquettes-des-cartes",
+      "moment": "nom",
+      "quand": "petite étiquette sous chaque carte (bus : nom de la ligne ; niveau H : nom du dino), jamais dite",
+      "fr": {
+        "ecran": "Bus : « Bus 162 », « Valouette V2 », « Noctilien 12 », « Métro 4 », « RER A »… ; niveau H (palier 2) : nom du dino sous chaque ombre ; niveaux émoji et ombre simple : pas d'étiquette",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-15.html:641-652 ; site/js/data.js:145-154"
+      },
+      "en": {
+        "ecran": "« Bus 162 », « Valouette V2 », « Metro 4 »… ; dinos : noms EN du pack dino (« T. rex »…)",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/data.js:146 ; site/js/gen/i18n/dinos-strings.en.js"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Niveau H (régime, époque, famille) : toute la difficulté est dans les noms écrits sous les ombres (décision PY 2026-08-10 : « tâche de connaissance »), mais aucun nom n'est dit alors que 70 MP3 de noms seuls existent (site/audio/dinos/fr/noms/<id>.mp3, 1,5-2 s, seul format légitime pour un tap en jeu court). Un enfant qui ne lit pas ne peut pas jouer ce niveau.",
+          "correction": "À trancher avec Papa Yann : dire le nom de la carte tapée (playDinoNom via noms/<id>.mp3) juste avant le résultat, ou dire les 5 noms au début de la manche. Sans cela, assumer que le palier 2 est réservé aux lecteurs et l'écrire dans la figée.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-15.html : niveau H, DinoOmbres.playNom dit le nom de l'ombre tapée (bonne ou mauvaise) ; arpège supprimé sur ce cas (un seul son)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-15.ui.bandeau-niveau",
+      "moment": "ui",
+      "quand": "bandeau sous l'en-tête (rappel du palier)",
+      "fr": {
+        "ecran": "NIVEAU 1 / 3 (majuscules par CSS)",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-15.html:739"
+      },
+      "en": {
+        "ecran": "LEVEL 1 / 3",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-15.ui.niveauSur3)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

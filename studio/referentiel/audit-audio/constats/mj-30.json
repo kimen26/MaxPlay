@@ -1,0 +1,495 @@
+{
+  "portee": "mj-30",
+  "titre_fr": "Range-les par taille",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-30.html",
+    "studio/minijeux/docs/jeux/figees/mj-30.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/dinos-data.js",
+    "site/js/gen/dinos-audio-manifest.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.gagnee",
+    "commun.etoile.cadeau-fin-de-partie",
+    "commun.regle.chrome-panneau"
+  ],
+  "synthese": "Le noyau (tap = nom en vraie voix, consignes en MP3, « Regardons ensemble » en MP3) est bon. Le gros de la dette est dans la revelation et l'anglais : la liste des 60 dinos est codee en dur dans le HTML avec des noms francais et des mesures qui divergent du referentiel (Patagotitan 37 m / 70 t au lieu de 31 m / 57 t, Pentaceratops 5 t au lieu de 2,5 t…), ce qui contredit la figee « echelle honnete » ; les mesures sont dites par la voix robot (« 9 virgule 5 mètres », « 1 tonnes », noms mal prononces) ; et en mode anglais les noms francais sont lus par une voix anglaise (« Tricératops », « Loup terrible »). Priorite : s'appuyer sur DINOS (noms, mesures, langue) et enregistrer la phrase de revelation.",
+  "moments": [
+    {
+      "cle": "mj-30.titre.range-les-par-taille",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis l'accueil, et en-tete",
+      "fr": {
+        "ecran": "📏 Range-les par taille",
+        "parle": "inconnu : MP3 de titre non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-30.mp3",
+        "source": "site/mj-30.html:190 ; site/js/catalog.js:109"
+      },
+      "en": {
+        "ecran": "📏 Sort Them by Size",
+        "parle": "inconnu : MP3 de titre EN non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-30.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-30.menu.carte-par-taille",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / a l'accueil",
+      "fr": {
+        "ecran": "Du plus petit au plus grand — « Du plus petit au plus grand, en vrais mètres ! »",
+        "parle": "titre dit au toucher ; description non dite",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-30.mp3",
+        "source": "site/js/catalog.js:109 ; site/js/mur.js:52"
+      },
+      "en": {
+        "ecran": "FR affiche en mode EN (aucune cle EN pour libelleMur/desc)",
+        "parle": "titre EN dit au toucher",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-30.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucune cle EN pour libelleMur/desc (mj-30 : titre/regle/ui/voix) ; mur.js affiche le FR. La description FR parle de « mètres » alors que le jeu EN annonce des pieds.",
+          "correction": "Pack EN : libelleMur « Smallest to biggest », desc « From smallest to biggest, in real feet! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : cle EN libelleMur/desc ecrites dans scratchpad/en/mj-30.json (mur)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.consigne.range-taille",
+      "moment": "consigne",
+      "quand": "debut de chaque manche en mode taille (dite toute seule), tap sur la barre = rejouer",
+      "fr": {
+        "ecran": "Range-les du plus petit au plus grand !",
+        "parle": "Range-les du plus petit au plus grand",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/range-les-du-plus-petit-au-plus-grand.mp3",
+        "source": "site/mj-30.html:292-296, 309 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Sort them from smallest to biggest!",
+        "parle": "Sort them from smallest to biggest! (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.ui.consigne.taille)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN ; voix robot (404 sur sounds/voix/en/phrases/… avant le repli).",
+          "correction": "Generer sounds/voix/en/phrases/range-les-du-plus-petit-au-plus-grand.mp3 : « Sort them from smallest to biggest! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code deja sur SoundPool.phrase via mj-shell (EN = sounds/voix/en/phrases/<slug>.mp3), MP3 liste dans mp3/mj-30.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le texte du code (« … grand ! ») et celui de la table textes-jeux.js (« … grand. ») different par la ponctuation : la table gagne pour le repli TTS et un avertissement console est emis a chaque manche (bruit, pas de defaut audible).",
+          "correction": "Aligner le texte du code sur la table (« … plus grand. »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte du code aligne sur la table textes-jeux : « … plus grand. » (mj-30.html consigne.taille/poids)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.consigne.range-poids",
+      "moment": "consigne",
+      "quand": "au 3e niveau (3 etoiles), une manche sur deux : tri par poids",
+      "fr": {
+        "ecran": "Range-les du plus léger au plus lourd !",
+        "parle": "Range-les du plus léger au plus lourd",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/range-les-du-plus-leger-au-plus-lourd.mp3",
+        "source": "site/mj-30.html:293-295 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Sort them from lightest to heaviest!",
+        "parle": "Sort them from lightest to heaviest! (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.ui.consigne.poids)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La figee 🔒 dit « Le tri se fait sur taille_m ». Au 3e niveau le code tire poids_t une manche sur deux (mj-30.html:271). La regle affichee annonce bien le poids, mais la figee n'a jamais ete mise a jour.",
+          "correction": "Soit defiger explicitement (Papa Yann) en ajoutant « niveau 3 : tri par poids une fois sur deux » a figees/mj-30.md, soit revenir a la taille seule.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : comportement poids au niveau 3 conserve (regle affichee et pack EN l'annoncent) ; la figee mj-30.md ne dit que « le tri se fait sur taille_m » : a mettre a jour par Papa Yann, je ne touche pas aux figees"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN pour cette consigne.",
+          "correction": "Generer sounds/voix/en/phrases/range-les-du-plus-leger-au-plus-lourd.mp3 : « Sort them from lightest to heaviest! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code pret (meme API), MP3 liste dans mp3/mj-30.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ ; lecture audio au tap du haut-parleur",
+      "fr": {
+        "ecran": "Range les dinos mystères du plus petit au plus GRAND ! — Je regarde les ombres / Je glisse chaque ombre dans une case / Je tape « C'est bon ! » / Plus j'ai d'étoiles, plus c'est costaud",
+        "parle": "Range les dinos mystères du plus petit au plus grand. Je regarde les ombres. Des dinos mystères. Il y a un petit, un moyen et un géant. Je glisse chaque ombre dans une case, le plus petit à gauche, le plus grand à droite. Je peux échanger deux cases si je change d'avis. Je tape : c'est bon. Les dinos sortent de l'ombre. On découvre leur vraie taille en mètres à côté d'un enfant comme toi. Plus j'ai d'étoiles, plus c'est costaud, plus de dinos à ranger et parfois, il faut les ranger par poids. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-30.mp3",
+        "source": "site/mj-30.html:192-205 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Sort the mystery dinos from the smallest to the BIGGEST! — I look at the shadows / I drag each shadow into a slot / I tap “Done!” / The more stars I earn, the tougher it gets",
+        "parle": "TTS en-US du texte du pack (voix.regle-mj-30)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.voix.regle-mj-30)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l'EN lit le texte avec la voix robot.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-30.mp3 avec voix.regle-mj-30 du pack EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle deja branchee (RegleInfo slug regle-mj-30), MP3 EN liste dans mp3/mj-30.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.ui.etiquettes-boutons",
+      "moment": "ui",
+      "quand": "ecran de jeu : fleche petit -> GRAND, badge de mode, boutons « C'est bon ! » et « Suivant → »",
+      "fr": {
+        "ecran": "🔹 petit → 🔷 GRAND | 📏 Par taille / ⚖️ Par poids | C'est bon ! | Suivant →",
+        "parle": "rien",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-30.html:103-106, 289-290, 305-307"
+      },
+      "en": {
+        "ecran": "🔹 small → 🔷 BIG | 📏 By size / ⚖️ By weight | Done! | Next →",
+        "parle": "rien",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.ui)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-30.nom.tap-ombre-et-case",
+      "moment": "nom",
+      "quand": "tap sur une ombre, ou pose d'une ombre dans une case",
+      "fr": {
+        "ecran": "(le nom n'est pas ecrit : seulement l'ombre)",
+        "parle": "inconnu : noms/<id>.mp3 non transcrits ; texte attendu = respelling du lexique",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/fr/noms/<id>.mp3 (60 sur 60 presents, bon format nom seul)",
+        "source": "site/mj-30.html:330-336, 388-395 ; site/js/gen/dinos-audio-manifest.js:12"
+      },
+      "en": {
+        "ecran": "(idem)",
+        "parle": "MP3 EN, 60 sur 60 presents",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/en/noms/<id>.mp3",
+        "source": "site/js/gen/dinos-audio-manifest.js"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le jeu declare patagotitan sous le nom « Titanosaure » (c'est ce nom que dit le TTS a la revelation) alors que le referentiel l'appelle « Patagotitan » et que le MP3 noms/patagotitan.mp3 dit tres probablement « Patagotitan » (non verifiable : pas de transcription). Max entend deux noms pour la meme ombre. Meme risque pour « Loup terrible » (aenocyon) et « Rhino laineux » (coelodonta) si le MP3 dit le nom latin.",
+          "correction": "Supprimer les noms du tableau DINO_POOL et lire DINOS[id].name (donnees uniques) ; transcrire noms/*.mp3 pour confirmer.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pool construit depuis DINOS (noms de l'encyclopedie : Patagotitan, Dire wolf etc.), plus de table de noms en dur : mj-30.html DINO_POOL"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.erreur.comparaison-et-echange",
+      "moment": "erreur",
+      "quand": "validation fausse aux essais 1 et 2 : le jeu echange les deux ombres mal placees et dit pourquoi",
+      "fr": {
+        "ecran": "les deux cases s'echangent (animation)",
+        "parle": "buzz synthetise puis, en voix robot, « Le {grand} est PLUS GRAND que le {petit} ! » (ou « plus LOURD »)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-30.html:556-607"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "buzz puis TTS en-US « The {noms FR} is BIGGER than the {noms FR}! »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.ui.comparaison)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Meme defaut d'elision : « Le Allosaure est plus grand que le Ankylosaure ! » (noms voyelle : Allosaure, Albertosaure, Amargasaure, Ankylosaure, Euoplocéphale, Edmontonia, Edmontosaure, Iguanodon, Utahraptor, Oviraptor, Archaeoptéryx, Élasmosaure, Ophthalmosaure, Archélon, Ichtyosaure). Et « T-Rex » devient « Le T-Rex ».",
+          "correction": "Fonction d'article : « l'{nom} » devant voyelle/h muet ; ou tournure sans article : « {grand} est plus grand que {petit} ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : phrase « Le X est plus grand que le Y » supprimee : on redit les deux noms (MP3) petit puis grand, plus d'elision a gerer : mj-30.html fixWorstSwap/direNoms"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "mj-30 n'utilise pas DINOS/dinos-i18n : les noms sont ceux du tableau en dur (« Tricératops », « Loup terrible », « Rhino laineux », « Mégathérium », « Mammouth »…). En mode EN la phrase anglaise contient donc des noms francais lus par une voix anglaise.",
+          "correction": "Charger js/lang.js, js/gen/dinos-data.js et js/dinos-i18n.js (comme mj-24) et prendre DINOS[id].name ; sinon ajouter les 60 noms EN au pack (ui.noms).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : noms pris dans DINOS apres dinos-i18n (EN : noms anglais), dits par MP3 audio/dinos/en/noms : mj-30.html (scripts lang/dinos-data/dinos-i18n ajoutes)"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La phrase est entierement en TTS, noms de dinos compris (« Kéntrosaure », « Euoplocéphale »), contraire a la regle « les noms de dinos viennent des MP3 noms/<id>.mp3 ».",
+          "correction": "Remplacer par une sequence : MP3 noms/<id>.mp3 du grand, puis un MP3 « est plus grand que », puis le MP3 du petit (3 clips courts, voir correction du moment suivant), ou simplement rejouer les deux noms et laisser l'animation d'echange parler.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : plus aucune phrase TTS : suite de MP3 noms/<id>.mp3 enchaines par then, apres le buzz (SoundPool.quandLibre) : mj-30.html direNoms · 2026-12-10 : mesures dites aussi en MP3 (go PY), 168 fichiers FR+EN."
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Majuscules incoherentes dans le texte : « plus LOURD » mais « PLUS GRAND » (le TTS les ignore, mais le pack EN et le code se contredisent).",
+          "correction": "« plus lourd » / « plus grand » en minuscules, ou les deux en capitales.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : les mots plus LOURD / PLUS GRAND ne sont plus dits ni utilises dans le code actif (cles EN restent dans le pack, inutilisees)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.erreur.regardons-ensemble",
+      "moment": "erreur",
+      "quand": "3e erreur : le jeu passe a la revelation",
+      "fr": {
+        "ecran": "ecran de revelation apres 0,9 s",
+        "parle": "Regardons ensemble",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regardons-ensemble.mp3",
+        "source": "site/mj-30.html:559-564 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "Let's look together! (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (_commun.voix.regardons-ensemble)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN (le FR dure 1,45 s).",
+          "correction": "Generer sounds/voix/en/phrases/regardons-ensemble.mp3 : « Let's look together! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code pret ; la phrase part maintenant 450 ms apres le buzz ; MP3 EN liste dans mp3/mj-30.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.nombre.mesures-revelation",
+      "moment": "nombre",
+      "quand": "ecran de revelation : etiquette sous chaque dino puis lecture a voix haute dans l'ordre petit -> grand",
+      "fr": {
+        "ecran": "9 virgule 5 m | 15 m | 80 kilos | 1 tonnes | 2 t | 0 virgule 8 m …",
+        "parle": "TTS robot : « Le T-Rex : 13 mètres ! Le Spinosaure : 15 mètres ! … » (3 ou 4 phrases d'affilee, 6 a 10 s)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-30.html:222-237, 626-665"
+      },
+      "en": {
+        "ecran": "30 ft | 43 ft | 0 lb | 2 tons …",
+        "parle": "TTS en-US : « The Tricératops: 30 feet! The T-Rex: 43 feet! … » avec noms francais",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-30.html:663 ; mj-strings.en.js (mj-30.ui.annonceMesure, ui.unite)"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "La figee 🔒 impose des mesures « tirées du référentiel dino ». Le tableau en dur diverge pour 15 dinos : patagotitan 37 m / 70 t (referentiel : 31 m / 57 t), pentaceratops 5 t (2,5 t), centrosaurus 2,5 t (1,8 t), coelodonta 2,5 t (1,75 t), titanis 0,3 t (0,15 t), ceratosaurus 0,7 t (0,9 t), paraceratherium 8 m (7,4 m), archelon 4,6 m (4 m), protoceratops 1,9 m (2,2 m), ankylosaurus 7 m (7,5 m), glyptodon 3,3 m (3 m), kentrosaurus 1 t (1,1 t), utahraptor 0,5 t (0,425 t), smilodon 0,25 t (0,22 t). Max apprend et entend des chiffres que la fiche dino contredit.",
+          "correction": "Supprimer les valeurs du tableau et lire DINOS[id].taille_m / poids_t (une seule source) ; ajouter un test qui compare.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mesures lues dans DINOS.taille_m / poids_t (une seule source) : mj-30.html DINO_POOL"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Trois fautes d'affichage et de voix : (1) decimales ecrites « 9 virgule 5 m » a l'ecran (fr() sert aussi a l'etiquette courte) ; (2) pas de singulier : « 1 tonnes » (kentrosaurus, glyptodon) et « 1 kilos » (microraptor, archaeopteryx) ; (3) arrondi : 1,6 / 1,7 / 2 / 2,2 t s'affichent tous « 2 t » (et 2,5 devient « 3 t »), donc des dinos classes dans l'ordre affichent la meme valeur, ce qui contredit visiblement le tri.",
+          "correction": "Etiquette ecran : « 9,5 m » (virgule), voix : « neuf virgule cinq mètres » ; accorder : « 1 tonne », « 1 kilo » ; au-dessus de 1 t garder une decimale quand elle departage (« 1,6 t », « 1,7 t », « 2,2 t »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : etiquette « 9,5 m » (virgule), unites courtes seulement (t/kg, plus de 1 tonnes), une decimale conservee >= 1 t (1,6 t / 2,2 t) : mj-30.html fmtTaille/fmtPoids"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Toute la revelation (noms des dinos, nombres a virgule, unites) est dite en voix robot, d'un seul trait de 6 a 10 s, alors que c'est le moment d'apprentissage du jeu. Les nombres entiers existent en MP3 (banque SayNombres 0-30, 40, 50, 100, 1000) mais ne sont pas utilises ; les noms existent en MP3 aussi.",
+          "correction": "Dire, pour chaque dino, le nom MP3 (noms/<id>.mp3) puis la mesure en gabarit complet « {n} mètres » via SayNombres (arrondir les mesures a l'entier ou a la demi-unite) ; prevoir un clip « mètres » / « tonnes » / « kilos » ; garder le TTS seulement en repli.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : revelation = noms en MP3 (noms/<id>.mp3) enchaines dans l'ordre petit->grand ; les mesures restent ECRITES, non dites : 79 dinos x 2 mesures x 2 langues = plus de 300 gabarits, hors budget (decision, signalee au rapport) · 2026-12-10 : mesures dites aussi en MP3 (go PY), 168 fichiers FR+EN."
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En EN les noms lus par la voix anglaise sont francais (« Tricératops », « Ptéranodon », « Loup terrible », « Rhino laineux », « Mammouth »).",
+          "correction": "Voir mj-30.erreur.comparaison-et-echange : utiliser DINOS[id].name (EN : « Woolly Mammoth », « Dire Wolf »…).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : noms EN issus de DINOS (Woolly mammoth etc.), voix = MP3 EN des noms"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En EN la conversion de livres donne « 0 pounds / 0 lb » pour microraptor et archaeopteryx (1 kg arrondi a la dizaine de livres = 0) : un dino qui pese « 0 ». « 3 ft (you) » comme repere enfant est correct (1 m).",
+          "correction": "Arrondir au demi-livre ou afficher « 2 lb » : Math.max(1, Math.round(kg * 2.205)).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : livres : Math.max(1, round(kg*2.205)), plus de « 0 lb » : mj-30.html fmtPoids"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-30.ui.repere-enfant",
+      "moment": "ui",
+      "quand": "ecran de revelation en mode taille : silhouette d'enfant de reference",
+      "fr": {
+        "ecran": "1 m (toi)",
+        "parle": "rien",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-30.html:652-657"
+      },
+      "en": {
+        "ecran": "3 ft (you)",
+        "parle": "rien",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-30.ui.unite.reperEnfant)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-30.bruitage.ding-buzz",
+      "moment": "bruitage",
+      "quand": "ding a la bonne validation ; buzz a chaque validation fausse",
+      "fr": {
+        "ecran": null,
+        "parle": "sndDing / sndBuzz synthes ; le buzz part en meme temps que la voix « Regardons ensemble » ou la comparaison",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-30.html:553-566"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-30.html:553-566"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le pool de dinos est code en dur : 60 dinos sur 79 de l'encyclopedie (absents : Minmi, Scutellosaure, Scélidosaure, Kosmocératops, Corythosaure, Maiasaura, Saurolophe, Hatzegopteryx, Édaphosaure, Gorgonops, Lystrosaure, Moschops, Afrovénator, Arcovénator, Calétodraco, Invictibellatrix, Jobaria, Tsintaosaure, Deinocheirus). Pas un defaut audible, mais le jeu ne suit pas les nouveaux dinos.",
+          "correction": "Construire le pool depuis DINOS (taille_m et png existent) comme mj-24.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pool = DINOS filtres sur les dinos ayant un MP3 de nom dans la langue active (79 FR, 72 EN) : mj-30.html DINO_POOL"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

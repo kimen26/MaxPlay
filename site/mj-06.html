@@ -97,8 +97,9 @@
     }
     
     .choice-btn.ko {
-      background: #ff4757;
-      border-color: #ff4757;
+      background: var(--retry);
+      border-color: var(--retry);
+      color: #3a2000;
     }
     
     .question-counter {
@@ -165,43 +166,68 @@
     // Max doit trouver le mot manqué [?] dans une phrase simple
     // Phase 1 : mots courts que Max sait lire (BUS, TRAM, PAPA, MAMAN, VÉLO...)
 
-    const PHRASES = [
-      { before: "Le", answer: "CHAT", after: "dort sur le canapé.", options: ["CHAT", "CHIEN", "LAPIN", "OURS"], emoji: "🐱" },
-      { before: "Mimi mange une", answer: "POMME", after: "rouge.", options: ["POMME", "POIRE", "FRAISE", "BANANE"], emoji: "🍎" },
-      { before: "Le", answer: "LOUP", after: "est dans la forêt.", options: ["LOUP", "RENARD", "LION", "OURS"], emoji: "🐺" },
-      { before: "Papa dit", answer: "BRAVO", after: "à Nono.", options: ["BRAVO", "MERCI", "SALUT", "COUCOU"], emoji: "👏" },
-      { before: "Lulu boit du", answer: "LAIT", after: "le matin.", options: ["LAIT", "JUS", "CAFÉ", "THÉ"], emoji: "🥛" },
-      { before: "Le ciel est", answer: "BLEU", after: "aujourd’hui.", options: ["BLEU", "ROUGE", "VERT", "NOIR"], emoji: "☀️" },
-      { before: "Maman fait un", answer: "GÂTEAU", after: "au chocolat.", options: ["GÂTEAU", "PAIN", "SUCRE", "YAOURT"], emoji: "🎂" },
-      { before: "Le", answer: "CHIEN", after: "aboie fort !", options: ["CHIEN", "CHAT", "LAPIN", "CANARD"], emoji: "🐶" },
-      { before: "Mimi aime la", answer: "NEIGE", after: "en hiver.", options: ["NEIGE", "PLUIE", "GRÊLE", "SOLEIL"], emoji: "❄️" },
-      { before: "La", answer: "LUNE", after: "brille la nuit.", options: ["LUNE", "ÉTOILE", "SOLEIL", "NUAGE"], emoji: "🌙" },
-      { before: "Le", answer: "LION", after: "rugit très fort.", options: ["LION", "TIGRE", "OURS", "LOUP"], emoji: "🦁" },
-      { before: "Nono saute dans la", answer: "MER", after: "avec papa.", options: ["MER", "PISCINE", "RIVIÈRE", "LAC"], emoji: "🏖️" },
-      { before: "La", answer: "PLUIE", after: "tombe du ciel.", options: ["PLUIE", "NEIGE", "GRÊLE", "BRUME"], emoji: "🌧️" },
-      { before: "Juju dit", answer: "MERCI", after: "à maman.", options: ["MERCI", "BRAVO", "COUCOU", "SALUT"], emoji: "😊" },
-      { before: "Le", answer: "CANARD", after: "nage dans l’eau.", options: ["CANARD", "LAPIN", "CHAT", "CHIEN"], emoji: "🦆" },
+    // Chaque phrase porte un `id` : MP3 « trouée » = sounds/voix/phrases/lis-<id>-trou.mp3,
+    // MP3 « complète » = sounds/voix/phrases/lis-<id>.mp3 (EN : même slug sous voix/en/phrases/).
+    // Réponse unique : les mauvais choix sont clairement faux (un seul mot juste).
+    const PHRASES_FR = [
+      { id: 'chat', before: "Le", answer: "CHAT", after: "dort sur le canapé.", options: ["CHAT", "CHIEN", "LAPIN", "OURS"], emoji: "🐱" },
+      { id: 'pomme', before: "Mimi mange une", answer: "POMME", after: "rouge et ronde.", options: ["POMME", "LUNE", "VALISE", "PAPA"], emoji: "🍎" },
+      { id: 'loup', before: "Le", answer: "LOUP", after: "hurle dans la forêt.", options: ["LOUP", "CHAT", "CANARD", "LAPIN"], emoji: "🐺" },
+      { id: 'bravo', before: "Papa dit", answer: "BRAVO", after: "quand Nono gagne.", options: ["BRAVO", "LUNE", "BUS", "LIT"], emoji: "👏" },
+      { id: 'lait', before: "Lulu boit du", answer: "LAIT", after: "avec une paille.", options: ["LAIT", "PAIN", "LIT", "SAC"], emoji: "🥛" },
+      { id: 'bleu', before: "Le ciel est", answer: "BLEU", after: "aujourd’hui.", options: ["BLEU", "ROUGE", "VERT", "NOIR"], emoji: "☀️" },
+      { id: 'gateau', before: "Maman fait un", answer: "GÂTEAU", after: "au chocolat.", options: ["GÂTEAU", "TRAIN", "LIT", "OURS"], emoji: "🎂" },
+      { id: 'chien', before: "Le", answer: "CHIEN", after: "aboie fort !", options: ["CHIEN", "CHAT", "LAPIN", "CANARD"], emoji: "🐶" },
+      { id: 'neige', before: "Mimi aime la", answer: "NEIGE", after: "en hiver.", options: ["NEIGE", "PLUIE", "GRÊLE", "SOLEIL"], emoji: "❄️" },
+      { id: 'lune', before: "La", answer: "LUNE", after: "brille la nuit.", options: ["LUNE", "SOLEIL", "TRAIN", "LIT"], emoji: "🌙" },
+      { id: 'lion', before: "Le", answer: "LION", after: "rugit très fort.", options: ["LION", "TIGRE", "OURS", "LOUP"], emoji: "🦁" },
+      { id: 'mer', before: "Nono nage dans la", answer: "MER", after: "avec papa.", options: ["MER", "LUNE", "PAPA", "BUS"], emoji: "🏖️" },
+      { id: 'pluie', before: "La", answer: "PLUIE", after: "tombe des nuages.", options: ["PLUIE", "LUNE", "PAIN", "LIT"], emoji: "🌧️" },
+      { id: 'merci', before: "Juju dit", answer: "MERCI", after: "quand on lui donne un cadeau.", options: ["MERCI", "LUNE", "BUS", "LIT"], emoji: "😊" },
+      { id: 'canard', before: "Le", answer: "CANARD", after: "nage dans l’eau.", options: ["CANARD", "LAPIN", "CHAT", "CHIEN"], emoji: "🦆" },
 
       // ─── Thème DINO ───
-      { before: "Le", answer: "REX", after: "a de grandes dents.", options: ["REX", "LOUP", "CHAT", "OURS"], emoji: "🦖" },
-      { before: "Le dino sort d’un", answer: "OEUF", after: "tout rond.", options: ["OEUF", "NID", "SAC", "LIT"], emoji: "🥚" },
-      { before: "Le dino a un grand", answer: "OS", after: "dans la main.", options: ["OS", "SAC", "LIT", "POT"], emoji: "🦴" },
-      { before: "Le dino a une longue", answer: "QUEUE", after: "pointue.", options: ["QUEUE", "PATTE", "TETE", "DENT"], emoji: "🦕" },
-      { before: "Le dino a une grosse", answer: "GRIFFE", after: "sur le pied.", options: ["GRIFFE", "CORNE", "PLUME", "AILE"], emoji: "🐾" },
-      { before: "Le dino a une", answer: "CORNE", after: "sur le nez.", options: ["CORNE", "GRIFFE", "QUEUE", "BOSSE"], emoji: "🦏" },
-      { before: "Le", answer: "DINO", after: "marche dans la forêt.", options: ["DINO", "LOUP", "OURS", "CHAT"], emoji: "🦕" },
-      { before: "Le dino vole avec ses", answer: "AILES", after: "immenses.", options: ["AILES", "PATTES", "DENTS", "GRIFFES"], emoji: "🦅" },
+      { id: 'rex', before: "Le", answer: "REX", after: "a de grandes dents.", options: ["REX", "LOUP", "CHAT", "OURS"], emoji: "🦖" },
+      { id: 'oeuf', before: "Le dino sort d’un", answer: "OEUF", after: "tout rond.", options: ["OEUF", "NID", "SAC", "LIT"], emoji: "🥚" },
+      { id: 'os', before: "Le dino a un grand", answer: "OS", after: "dans la main.", options: ["OS", "SAC", "LIT", "POT"], emoji: "🦴" },
+      { id: 'queue', before: "Le dino a une longue", answer: "QUEUE", after: "pointue.", options: ["QUEUE", "SAC", "LIT", "POT"], emoji: "🦕" },
+      { id: 'griffe', before: "Le dino a une grosse", answer: "GRIFFE", after: "sur le pied.", options: ["GRIFFE", "CORNE", "PLUME", "AILE"], emoji: "🐾" },
+      { id: 'corne', before: "Le dino a une", answer: "CORNE", after: "sur le nez.", options: ["CORNE", "GRIFFE", "QUEUE", "BOSSE"], emoji: "🦏" },
+      { id: 'dino', before: "Le", answer: "DINO", after: "marche dans la forêt.", options: ["DINO", "LUNE", "BUS", "LIT"], emoji: "🦕" },
+      { id: 'ailes', before: "Le ptérosaure vole avec ses", answer: "AILES", after: "immenses.", options: ["AILES", "PATTES", "DENTS", "GRIFFES"], emoji: "🦇" },
 
       // ─── Thème VOYAGE ───
-      { before: "Le", answer: "TRAIN", after: "roule sur les rails.", options: ["TRAIN", "BUS", "VÉLO", "BATEAU"], emoji: "🚂" },
-      { before: "L’", answer: "AVION", after: "vole dans le ciel.", options: ["AVION", "TRAIN", "BUS", "VÉLO"], emoji: "✈️" },
-      { before: "Le", answer: "BATEAU", after: "flotte sur la mer.", options: ["BATEAU", "TRAIN", "AVION", "VÉLO"], emoji: "🚢" },
-      { before: "Lulu va dans un autre", answer: "PAYS", after: "en vacances.", options: ["PAYS", "PARC", "BUS", "LIT"], emoji: "🌍" },
-      { before: "La", answer: "FUSÉE", after: "part dans l’espace.", options: ["FUSÉE", "AVION", "VOITURE", "MOTO"], emoji: "🚀" },
-      { before: "Nono regarde la", answer: "LUNE", after: "dans le ciel.", options: ["LUNE", "ÉTOILE", "SOLEIL", "NUAGE"], emoji: "🌙" },
-      { before: "Mimi porte une grosse", answer: "VALISE", after: "pour le voyage.", options: ["VALISE", "SAC", "BOÎTE", "CAISSE"], emoji: "🧳" },
-      { before: "Le", answer: "PILOTE", after: "conduit l’avion.", options: ["PILOTE", "CHAUFFEUR", "CAPITAINE", "FACTEUR"], emoji: "👨‍✈️" },
+      { id: 'train', before: "Le", answer: "TRAIN", after: "roule sur les rails.", options: ["TRAIN", "BUS", "VÉLO", "BATEAU"], emoji: "🚂" },
+      { id: 'avion', before: "Un", answer: "AVION", after: "vole dans le ciel.", options: ["AVION", "TRAIN", "BUS", "VÉLO"], emoji: "✈️" },
+      { id: 'bateau', before: "Le", answer: "BATEAU", after: "flotte sur la mer.", options: ["BATEAU", "TRAIN", "AVION", "VÉLO"], emoji: "🚢" },
+      { id: 'pays', before: "Lulu va dans un autre", answer: "PAYS", after: "en vacances.", options: ["PAYS", "PARC", "BUS", "LIT"], emoji: "🌍" },
+      { id: 'fusee', before: "La", answer: "FUSÉE", after: "part dans l’espace.", options: ["FUSÉE", "AVION", "VOITURE", "MOTO"], emoji: "🚀" },
+      { id: 'lune2', before: "Nono regarde la", answer: "LUNE", after: "dans le ciel.", options: ["LUNE", "SOLEIL", "TRAIN", "LIT"], emoji: "🌙" },
+      { id: 'valise', before: "Mimi porte une grosse", answer: "VALISE", after: "pour le voyage.", options: ["VALISE", "LUNE", "PAIN", "BUS"], emoji: "🧳" },
+      { id: 'pilote', before: "Le", answer: "PILOTE", after: "conduit l’avion.", options: ["PILOTE", "CHAT", "LIT", "SAC"], emoji: "👨‍✈️" },
     ];
+
+    // Anglais : jeu de phrases PROPRE (pas de FR lu par une voix anglaise). Mots courts et
+    // phonétiques (3-5 lettres), un seul mot juste par phrase.
+    const PHRASES_EN = [
+      { id: 'cat', before: "The", answer: "CAT", after: "says meow!", options: ["CAT", "BUS", "SUN", "HAT"], emoji: "🐱" },
+      { id: 'dog', before: "The", answer: "DOG", after: "says woof!", options: ["DOG", "CAT", "DUCK", "COW"], emoji: "🐶" },
+      { id: 'sun', before: "The", answer: "SUN", after: "is hot today.", options: ["SUN", "MOON", "RAIN", "SNOW"], emoji: "☀️" },
+      { id: 'apple', before: "I eat a red", answer: "APPLE", after: "for lunch.", options: ["APPLE", "BUS", "MOON", "HAT"], emoji: "🍎" },
+      { id: 'milk', before: "I drink", answer: "MILK", after: "in the morning.", options: ["MILK", "BUS", "HAT", "SUN"], emoji: "🥛" },
+      { id: 'train', before: "The", answer: "TRAIN", after: "goes choo choo!", options: ["TRAIN", "CAT", "HAT", "MILK"], emoji: "🚂" },
+      { id: 'fish', before: "A", answer: "FISH", after: "swims in the sea.", options: ["FISH", "BUS", "HAT", "CAT"], emoji: "🐟" },
+      { id: 'bird', before: "The", answer: "BIRD", after: "can fly.", options: ["BIRD", "DOG", "HAT", "BUS"], emoji: "🐦" },
+      { id: 'moon', before: "The", answer: "MOON", after: "shines at night.", options: ["MOON", "SUN", "BUS", "HAT"], emoji: "🌙" },
+      { id: 'hat', before: "I wear a", answer: "HAT", after: "on my head.", options: ["HAT", "BUS", "CAT", "SUN"], emoji: "🎩" },
+      { id: 'cow', before: "The", answer: "COW", after: "says moo!", options: ["COW", "BUS", "HAT", "SUN"], emoji: "🐮" },
+      { id: 'pig', before: "The", answer: "PIG", after: "says oink!", options: ["PIG", "DOG", "CAT", "DUCK"], emoji: "🐷" },
+    ];
+
+    // Langue active : jamais de FR lu par la voix anglaise (et inversement).
+    const EN = (window.Lang && Lang.current && Lang.current() !== 'fr');
+    const PHRASES = EN ? PHRASES_EN : PHRASES_FR;
+    const MOT_TROU = 'hmm';   // pause neutre dite à la place du mot manquant
 
     let score = 0;
     let streak = 0;
@@ -222,16 +248,14 @@
       onRepeat: function () { speakQuestion(false); },
       regle: {
         picto: '📖❓',
-        texte: 'Trouve le mot qui manque dans la phrase !',
+        texte: 'Trouve le mot qui manque !',
         etapes: [
           { t: 'J’écoute la phrase 👂',
-            d: 'Une voix lit la phrase avec un petit trou. Je tape la consigne pour réécouter.' },
+            d: 'Une voix lit la phrase avec un trou. Je touche la consigne pour réécouter.' },
           { t: 'Je regarde le dessin 👀',
-            d: 'Un emoji donne un indice sur le mot qui manque.' },
-          { t: 'Je tape le bon mot 👆',
-            d: 'Si je me trompe, la voix dit la bonne réponse et la phrase complète.' },
-          { t: 'Je continue avec 5 phrases 💪',
-            d: 'Bus, dinos, voyages… à chaque fois une nouvelle phrase à compléter !' }
+            d: 'Il m’aide à trouver le mot.' },
+          { t: 'Je touche le bon mot 👆',
+            d: 'Si je me trompe, la voix me dit la bonne réponse.' }
         ]
       }
     });
@@ -242,16 +266,26 @@
     G.buildPips();
     const MAX_QUESTIONS = G.totalQ;
 
-    // TTS (via js/tts.js)
+    // Une seule voix à la fois : MP3 préenregistré si présent (SoundPool.phrase coupe la
+    // voix précédente), sinon repli TTS dans la langue courante (jamais de FR en voix EN).
     function speakQuestion(full) {
       if (!currentPhrase) return;
-      const text = full
-        ? `${currentPhrase.before} ${currentPhrase.answer} ${currentPhrase.after}`
-        // "quelque chose" reste en FR : PHRASES (before/after) est un contenu de lecture
-        // phonétique FR non traduit (hors périmètre HO-MJ-03, cf. rapport) — mélanger un
-        // mot EN dans une phrase FR serait un charabia audible pire que rien.
-        : `${currentPhrase.before} quelque chose ${currentPhrase.after}`;
-      TTS.speak(text, { rate: 0.85 });
+      const p = currentPhrase;
+      const texte = full
+        ? `${p.before} ${p.answer} ${p.after}`
+        : `${p.before}… ${MOT_TROU}… ${p.after}`;
+      SoundPool.phrase(`lis-${p.id}${full ? '' : '-trou'}`, texte);
+    }
+
+    // Enchaîne cb quand la voix a FINI (plancher minMs, plafond maxMs) : la phrase révélée
+    // n'est plus coupée par la question suivante.
+    function apresVoix(cb, minMs) {
+      let fait = false;
+      const go = () => { if (fait) return; fait = true; cb(); };
+      setTimeout(() => {
+        SoundPool.quandLibre(go, 6000);
+        setTimeout(go, 6200);
+      }, minMs);
     }
 
     function init() {
@@ -289,7 +323,8 @@
       // Afficher la phrase avec case [?]
       const sentenceText = document.getElementById('sentenceText');
       sentenceText.innerHTML = `${currentPhrase.before} <span class="blank" id="blank">?</span> ${currentPhrase.after}`;
-      shell.setConsigne(MJi18n.t('mj-06', 'quelMotManque', 'Quel mot manque dans la phrase ?'), false);
+      const quelMot = MJi18n.t('mj-06', 'quelMotManque', 'Quel mot manque dans la phrase ?');
+      shell.setConsigne(quelMot, false);
 
       // Afficher les 4 choix (grands boutons texte en majuscules)
       const choicesDiv = document.getElementById('choices');
@@ -302,8 +337,16 @@
         choicesDiv.appendChild(btn);
       });
 
-      // TTS auto
-      setTimeout(() => speakQuestion(false), 400);
+      // Voix auto : à la 1re question, d'abord la question « Quel mot manque ? »,
+      // puis (à la fin de sa voix) la phrase trouée. Ensuite la phrase trouée seule.
+      if (questionCount === 1) {
+        setTimeout(() => {
+          SoundPool.phrase('quel-mot-manque-dans-la-phrase', quelMot);
+          apresVoix(() => speakQuestion(false), 1200);
+        }, 400);
+      } else {
+        setTimeout(() => speakQuestion(false), 400);
+      }
     }
 
     function answer(isCorrect, btn, chosenOption) {
@@ -322,8 +365,6 @@
         sndDing();
         showFB(true);
         G.notePip(questionCount - 1, 1, btn);
-        // TTS lit la phrase complète
-        setTimeout(() => speakQuestion(true), 300);
       } else {
         btn.classList.add('ko');
         const buttons = Array.from(document.querySelectorAll('#choices .choice-btn'));
@@ -336,11 +377,10 @@
         // Une seule tentative par question (pas de retry ici) : la réponse est
         // révélée directement → même convention que "aidé" (attempts=4).
         G.notePip(questionCount - 1, 4, correctBtn);
-        // TTS lit la bonne réponse
-        setTimeout(() => speakQuestion(true), 300);
       }
-
-      setTimeout(nextQuestion, 2200);
+      // La voix lit la phrase complète ; la question suivante attend la FIN de la voix.
+      setTimeout(() => speakQuestion(true), 300);
+      apresVoix(nextQuestion, 2200);
     }
 
     function showEndScreen() {

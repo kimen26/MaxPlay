@@ -109,7 +109,7 @@
   <script src="js/mj-dice.js"></script>
   <script src="js/mj-kit.js"></script>
   <script src="js/say-nombres.js"></script>
-  <script src="js/mj-compte.js"</script>
+  <script src="js/mj-compte.js"></script>
   <script src="js/gen/dinos-assets.js"></script>
   <!-- manifeste têtes de bébés dinos (éclosion des barquettes pleines, PY 2026-07-28) -->
   <!-- LE GABARIT : charge tout le cadre standard (thème, golden, panneau ?, tracking, cloud) -->
@@ -131,18 +131,19 @@
     const shell = MJ.init({
       id: GAME_ID, emoji: '🥚', titre: MJi18n.titre(GAME_ID, 'Les barquettes de 10'),
       golden: true, consigne: true,
+      onRepeat: () => { if (derniere) parler(derniere.slug, derniere.txt); },
       regle: {
         picto: '🥚🔟',
-        texte: 'Une barquette pleine, c’est 10 ! Avec elle, les grands nombres deviennent faciles.',
+        texte: 'Une boîte pleine, ça fait 10 !',
         etapes: [
-          { t: 'Je regarde la barquette 👀',
-            d: 'La boîte a 2 rangées de 5 : pleine, ça fait 10 œufs. Pas besoin de recompter !' },
-          { t: 'Je réponds direct si je sais 🔢',
-            d: 'Sinon je tapote les œufs (ou les trous !) pour compter : une pastille se pose dessus.' },
+          { t: 'Je regarde la boîte 👀',
+            d: 'Deux rangées de 5 : pleine, ça fait 10 œufs.' },
+          { t: 'Je réponds si je sais 🔢',
+            d: 'Sinon je tapote les œufs pour les compter.' },
           { t: 'Le calcul s’affiche ✨',
-            d: '« 10 et 4, ça fait 14 ! » — la barquette brille, et je vois la dizaine.' },
+            d: '« 10 et 4, ça fait 14 ! »' },
           { t: 'Plus j’ai d’étoiles, plus c’est grand 💪',
-            d: 'D’abord une barquette, puis 10 et encore, puis DEUX barquettes : jusqu’à plus de 20 !' }
+            d: 'Jusqu’à deux boîtes !' }
         ]
       }
     });
@@ -156,7 +157,45 @@
     const choicesEl = document.getElementById('choices');
 
     const rand = MJDice.randInt;
-    function sfx(src, vol) { try { const a = new Audio(src); a.volume = vol || 0.5; a.play().catch(() => {}); } catch (e) {} }
+
+    // Slug de la banque de voix = texte FR canonique slugifié (même règle que mj-shell).
+    const slugify = t => String(t || '').toLowerCase().replace(/\u0153/g, 'oe').replace(/\u00e6/g, 'ae')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019']/g, ' ')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    // Dernière phrase dite : toucher la consigne la redit avec SON MP3 (aussi en anglais).
+    let derniere = null;
+    function parler(slug, txt) {
+      derniere = { slug, txt };
+      try { SoundPool.phrase(slug, txt); } catch (e) { shell.say(txt); }
+    }
+
+    // Dit UNE phrase fixe (MP3 si elle existe, sinon TTS) puis appelle suite() quand elle est
+    // finie — une seule fois. Plafond de sécurité si 'ended' ne vient jamais (TTS sans onend).
+    // Jamais deux voix en même temps : on n'enchaîne qu'après la fin de la précédente.
+    function direPuis(slug, texte, suite) {
+      let fini = false, t = null;
+      const fin = () => { if (fini) return; fini = true; clearTimeout(t); if (suite) suite(); };
+      if (testMode) { setTimeout(fin, 0); return; }
+      const estime = 900 + texte.length * 70;       // durée d'un TTS à 0,9
+      t = setTimeout(fin, 7000);
+      let a = null;
+      try { a = SoundPool.phrase(slug, texte); } catch (e) { a = null; }
+      if (a) {
+        a.addEventListener('ended', fin);
+        a.addEventListener('error', () => { clearTimeout(t); t = setTimeout(fin, estime); });
+      } else { clearTimeout(t); t = setTimeout(fin, estime); }
+    }
+    // Idem pour le nombre annoncé par SayNombres (Audio renvoyé, null = TTS de repli).
+    // Pas de fichier (null / erreur) : SayNombres a basculé sur le TTS du nombre, on lui laisse
+    // le temps de finir avant la phrase (TTS.speak coupe la voix précédente).
+    function attendreAudio(a, suite) {
+      let fini = false;
+      const fin = () => { if (fini) return; fini = true; suite(); };
+      if (!a) { setTimeout(fin, 1100); return; }
+      a.addEventListener('ended', fin);
+      a.addEventListener('error', () => setTimeout(fin, 1100));
+      setTimeout(fin, 4500);
+    }
 
     // Têtes de bébés dinos (éclosion des barquettes pleines) — clé = nom latin
     // capitalisé (norme dino), défensif si le manifeste ou l'asset manque.
@@ -235,6 +274,13 @@
       choicesEl.classList.add('hidden'); choicesEl.innerHTML = '';
     }
 
+    // Consigne = texte affiché + MP3 (slug FR) ; l'écran suit la langue courante.
+    function consigne(cle, fr) {
+      const txt = T(cle, fr);
+      shell.setConsigne(txt, false);
+      parler(slugify(fr), txt);
+    }
+
     // ── Une question ──
     function nextQuestion() {
       if (qCount >= G.totalQ) return endRound();
@@ -255,10 +301,8 @@
         const filled = rand(5, 9);
         correctAnswer = 10 - filled;
         barquettesEl.appendChild(barquetteHtml(filled, 46));
-        const consigneManque = (qCount % 2 === 0)
-          ? T('ilEnFautCombien', 'Il en faut combien pour faire 10 ?')
-          : T('ilEnManqueCombien', 'Il en manque combien pour remplir la boîte ?');
-        shell.setConsigne(consigneManque, qCount === 1 ? undefined : true);
+        if (qCount % 2 === 0) consigne('ilEnFautCombien', 'Il en faut combien pour faire 10 ?');
+        else consigne('ilEnManqueCombien', 'Il en manque combien pour remplir la boîte ?');
         showChoices({ min: 1, max: 6 });
 
       } else if (curSub === 'dix-plus') {
@@ -267,7 +311,7 @@
         correctAnswer = 10 + n;
         barquettesEl.appendChild(barquetteHtml(10, 40));
         looseHtml(n, 40);
-        shell.setConsigne(T('combienDoeufsEnTout', 'Combien d’œufs en tout ?'), qCount === 1 ? undefined : true);
+        consigne('combienDoeufsEnTout', 'Combien d’œufs en tout ?');
         showChoices({ min: 10, max: 20 });
 
       } else if (curSub === 'deux-barquettes') {
@@ -277,7 +321,7 @@
         barquettesEl.appendChild(barquetteHtml(10, 30));
         barquettesEl.appendChild(barquetteHtml(10, 30));
         looseHtml(n, 34);
-        shell.setConsigne(T('deuxBoitesPleines', 'Deux boîtes pleines… combien en tout ?'), qCount === 1 ? undefined : true);
+        consigne('deuxBoitesPleines', 'Deux boîtes pleines… combien en tout ?');
         showChoices({ min: 18, max: 28 });
 
       } else if (curSub === 'atteindre') {
@@ -286,7 +330,16 @@
         correctAnswer = target - 10;
         targetEl.innerHTML = T('ilMeFautN', 'Il me faut <b>{n}</b> œufs !', { n: target });
         barquettesEl.appendChild(barquetteHtml(10, 40));
-        shell.setConsigne(T('boiteEstPleine', 'La boîte est pleine. Il faut encore combien d’œufs ?'), qCount === 1 ? undefined : true);
+        // Le nombre à atteindre est DIT (l'enfant ne lit pas) puis la consigne, jamais ensemble.
+        const FR_ATT = 'La boîte est pleine. Il faut encore combien d’œufs ?';
+        if (testMode) {
+          consigne('boiteEstPleine', FR_ATT);
+        } else {
+          const qMoi = qCount;
+          shell.setConsigne(T('boiteEstPleine', FR_ATT), false);
+          direPuis('il-me-faut-' + target + '-oeufs', T('ilMeFautNVoix', 'Il me faut {n} œufs !', { n: target }),
+            () => { if (qMoi === qCount && !roundLock) consigne('boiteEstPleine', FR_ATT); });
+        }
         showChoices({ min: 1, max: 9 });
       }
     }
@@ -299,29 +352,54 @@
         onCorrect: (attempts, btn) => {
           roundLock = true;
           G.notePip(qCount - 1, attempts, btn);
-          // Annonce de la réponse en vraie voix (banque nombres C6, gabarits complets)
-          if (window.SayNombres && !testMode) {
-            if (curSub === 'manque' || curSub === 'atteindre') SayNombres.manque(correctAnswer);
-            else SayNombres.say(correctAnswer, { fete: true });
-          }
-          celebrateAnswer();
-          setTimeout(nextQuestion, testMode ? 0 : 2700);
+          finDeQuestion(celebrateAnswer());
         },
         onReveal: (okEl) => {
           roundLock = true;
           G.notePip(qCount - 1, 4, okEl);
-          celebrateAnswer();
-          setTimeout(nextQuestion, testMode ? 0 : 2900);
+          finDeQuestion(celebrateAnswer());
         },
-        onWrong: () => {
-          shell.say(curSub === 'manque' ? 'Tapote les trous vides pour les compter !' : 'Tapote les œufs pour les compter !');
-        },
+        onWrong: () => indice(),
       });
     }
 
+    // Une SEULE voix à la fois : le nombre (vraie voix, FR) PUIS la phrase du calcul, et la
+    // question suivante seulement après la fin de la phrase (jamais coupée au milieu).
+    function finDeQuestion(spec) {
+      if (testMode) { setTimeout(nextQuestion, 0); return; }
+      const suite = () => setTimeout(nextQuestion, 600);
+      const phrase = () => direPuis(spec.slug, spec.parle, suite);
+      if (window.SayNombres) {
+        const a = (curSub === 'manque' || curSub === 'atteindre')
+          ? SayNombres.manque(correctAnswer) : SayNombres.say(correctAnswer, { fete: true });
+        attendreAudio(a, phrase);
+      } else phrase();
+    }
+
+    // Indice sur erreur : dit une seule fois, variantes, jamais « tapote » quand rien n'est tapable.
+    let nIndice = 0;
+    function indice() {
+      if (testMode) return;
+      const k = nIndice++ % 2;
+      let slug, fr;
+      if (curSub === 'manque') {
+        slug = k ? 'compte-avec-ton-doigt-tape-chaque-trou' : 'tapote-les-trous-vides-pour-les-compter';
+        fr = k ? T('tapoteTrous2', 'Compte avec ton doigt : tape chaque trou !')
+               : T('tapoteTrous', 'Tapote les trous vides pour les compter !');
+      } else if (vracEl.querySelectorAll('.loose').length) {
+        slug = k ? 'compte-avec-ton-doigt-tape-chaque-oeuf' : 'tapote-les-oeufs-pour-les-compter';
+        fr = k ? T('tapoteOeufs2', 'Compte avec ton doigt : tape chaque œuf !')
+               : T('tapoteOeufs', 'Tapote les œufs pour les compter !');
+      } else { slug = 'compte-encore'; fr = T('compteEncore', 'Compte encore !'); }
+      // le buzz de MJKit.qcm dure ~300 ms : la voix part après lui
+      setTimeout(() => parler(slug, fr), 400);
+    }
+
     // ── La phrase du calcul + le geste visuel de la dizaine ──
+    // Renvoie { slug, parle } : ce que la voix dira (affichage = chiffres, voix = phrase du MP3).
     function celebrateAnswer() {
       let sentence = '';
+      let slug = '', parle = '';
       if (curSub === 'manque') {
         // les œufs manquants arrivent un par un → la boîte se remplit → « 10 ! »
         const holes = [...barquettesEl.querySelectorAll('.cell:not(.plein)')];
@@ -339,18 +417,29 @@
             }
           }, testMode ? 0 : 350 + i * 320);
         });
-        sentence = T('ilEnManquaitNEtDix', 'Il en manquait {n} ! Et 10, la boîte est pleine !', { n: correctAnswer });
-      } else if (curSub === 'dix-plus') {
-        sentence = T('dixEtNCaFait', '10 et {reste}, ça fait {n} !', { reste: correctAnswer - 10, n: correctAnswer });
+        // affichage : « 1 was missing » / « 3 were missing » (deux clés, le pluriel EN diffère)
+        sentence = T(correctAnswer === 1 ? 'ilEnManquaitUnEtDix' : 'ilEnManquaitNEtDix',
+          'Il en manquait {n} ! Maintenant, ça fait 10 : la boîte est pleine !', { n: correctAnswer });
+        // voix : « Il en manque N ! » vient d'être dit (SayNombres) ; la phrase enchaîne sans le répéter.
+        slug = 'maintenant-ca-fait-10-la-boite-est-pleine';
+        parle = T('maintenantDixPlein', 'Maintenant, ça fait 10 : la boîte est pleine !');
+      } else if (curSub === 'dix-plus' || curSub === 'atteindre') {
+        const k = curSub === 'atteindre' ? correctAnswer : correctAnswer - 10;
+        const total = 10 + k;
+        if (curSub === 'atteindre') looseHtml(correctAnswer, 40);
+        sentence = curSub === 'atteindre'
+          ? T('dixEtNCaFaitTotal', '10 et {n}, ça fait {total} !', { n: correctAnswer, total })
+          : T('dixEtNCaFait', '10 et {reste}, ça fait {n} !', { reste: k, n: correctAnswer });
+        slug = 'dix-et-' + k + '-ca-fait-' + total; parle = sentence;
       } else if (curSub === 'deux-barquettes') {
-        sentence = correctAnswer > 20
-          ? T('dixVingtEtNCaFait', '10, 20… et {reste}, ça fait {n} !', { reste: correctAnswer - 20, n: correctAnswer })
+        const k = correctAnswer - 20;
+        sentence = k > 0
+          ? T('dixVingtEtNCaFait', '10, 20… et {reste}, ça fait {n} !', { reste: k, n: correctAnswer })
           : T('dixVingtCaFait', '10, 20, ça fait {n} !', { n: correctAnswer });
-      } else if (curSub === 'atteindre') {
-        looseHtml(correctAnswer, 40);
-        sentence = T('dixEtNCaFaitTotal', '10 et {n}, ça fait {total} !', { n: correctAnswer, total: 10 + correctAnswer });
+        slug = k > 0 ? 'dix-vingt-et-' + k + '-ca-fait-' + correctAnswer : 'dix-vingt-ca-fait-20'; parle = sentence;
       }
-      MJKit.calcLine(calcEl, sentence);
+      MJKit.calcLine(calcEl, sentence, false);   // affichage seul : la voix est gérée par finDeQuestion
+      return { slug, parle };
     }
 
     // ── Fin de manche : célébration bocal au niveau 2 (les paquets de 10 descendent) ──
@@ -359,7 +448,7 @@
         [...barquettesEl.querySelectorAll('.barquette')].forEach((b, i) => {
           setTimeout(() => b.classList.add('bocal-out'), i * 220);
         });
-        sfx('sounds/fx/magie.mp3', 0.5);
+        try { SoundPool.file('sounds/fx/magie.mp3', 0.5); } catch (e) {}
         setTimeout(showEnd, 1400);
       } else {
         showEnd();

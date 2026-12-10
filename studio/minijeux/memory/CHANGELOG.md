@@ -2,6 +2,15 @@
 
 > Point de vue utilisateur (Papa Yann / Max), pas technique. Alimenté à la clôture d'un ticket TODO.md.
 
+## 2026-12
+
+- Tous les mini-jeux parlent avec nos voix enregistrées, en français et en anglais : consignes, règles, fins de partie, encouragements, nombres, sons des lettres, noms des lignes de bus et des dinos. La voix robot du navigateur ne sert plus que de secours si un fichier manque.
+- Plus de double son : les petits bruitages (pop, ding, fanfare) attendent la fin de la voix.
+- L'accueil, le nid et les écrans de fin sont traduits en anglais ; la langue se choisit avant la question pour les grands.
+- « Range-les par taille » dit la mesure de chaque dino après son nom (« 9,5 mètres ! », « 31 feet! »).
+- « Œufs Surprise » finit une grille par « Bravo, cette grille est finie ! » (il reste souvent des œufs).
+- Mode recette dans l'Espace parents : enchaîner tous les jeux et noter chacun.
+
 ## 2026-11
 
 - Le nid est refait : trois nids côte à côte qu'on construit caillou par caillou, un œuf par nid, un lit de fougère, de mousse ou de plumes, puis des bonnets, écharpes et capes posés sur l'œuf (drapeau Brésil ou France, bonnet loup ou bus). Les cadeaux alternent : environ une partie sur deux, jamais trois parties de suite sans rien, plus beaux après un sans-faute, et parfois deux d'un coup. Un jeu déjà maîtrisé donne encore des cadeaux.

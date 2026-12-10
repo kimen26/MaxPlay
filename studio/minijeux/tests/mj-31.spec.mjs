@@ -33,6 +33,9 @@ export async function run({ page, ok }) {
   ok('panneau refermé', (await page.locator('#ri-panneau.on').count()) === 0);
 
   ok('DINOS chargé', await page.evaluate(() => typeof DINOS !== 'undefined' && DINOS.length >= 40));
+  // HO-N01 : jamais le segment de fiche <id>-nom.mp3 (20-35 s) en jeu ; le NOM SEUL passe par playDinoNom.
+  ok("le jeu n'appelle jamais <id>-nom.mp3 (segment de fiche)",
+    await page.evaluate(() => !/-nom\.mp3/.test(Array.from(document.scripts).map(x => x.textContent).join(' '))));
   ok('Niveau 1 = 4 billes (standard golden : 4/6/8 selon etoiles)', (await page.locator('.pip').count()) === 4);
   ok('1re bille marquée courante', (await page.locator('.pip.cur').count()) === 1);
 

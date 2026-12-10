@@ -1,0 +1,423 @@
+{
+  "portee": "mj-52",
+  "titre_fr": "La boîte à mots",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-52.html",
+    "studio/minijeux/docs/jeux/figees/mj-52.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-52, _commun)",
+    "site/js/mj-kit.js (PHONEMES, sayPhoneme)",
+    "site/js/mj-shell.js",
+    "site/js/tts.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.piste-golden-pastilles",
+    "commun.etoile.etoile-gagnee",
+    "commun.cadeau.fin-partie",
+    "commun.regle.panneau-regle-info",
+    "commun.titre.titre-dit-a-l-arrivee",
+    "commun.bruitage.qcm-ding-buzz",
+    "commun.bruitage.confetti"
+  ],
+  "synthese": "Le principe « la voix dit un mot, l'enfant le construit » est juste, mais le mot lui-même, qui est la consigne du jeu, n'est dit que par la voix robot du navigateur (14 mots, aucun MP3), et la phrase de fin « Tu as écrit papa ! » aussi. En mode anglais c'est pire : le mot français est lu par une voix anglaise (« lit », « mur », « tapis » deviennent d'autres mots) et tous les textes écran (consigne, sous-titre) restent en français : le pack EN n'a pas de bloc ui pour mj-52 parce que ces chaînes n'ont jamais été câblées sur T(), c'est un vrai manque. Le dernier son de lettre est de plus couvert par la phrase de fin. La banque de mots contient aussi des lettres muettes ou des graphèmes complexes (maman, mamie, lit, tapis) que la décision figée excluait. Priorité : MP3 des 14 mots, langue du mot, chevauchement de fin.",
+  "moments": [
+    {
+      "cle": "mj-52.titre.la-boite-a-mots",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu et en-tête",
+      "fr": {
+        "ecran": "📮 La boîte à mots",
+        "parle": "La boîte à mots (MP3 de titre, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-52.mp3",
+        "source": "site/mj-52.html:90,121 ; site/js/catalog.js:126"
+      },
+      "en": {
+        "ecran": "📮 The Word Box",
+        "parle": "The Word Box (MP3 de titre EN, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-52.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:1216"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-52.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / menu",
+      "fr": {
+        "ecran": "📮 La boîte à mots (desc : « Écoute le mot, construis-le avec les lettres mobiles ! »)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:126"
+      },
+      "en": {
+        "ecran": "Probablement « La boîte à mots » en FR sur la carte (non vérifié dans le navigateur)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le titre de la carte vient du catalogue FR sans passer par le pack (lecture du code, à confirmer en ?lang=en).",
+          "correction": "Voir mj-49 : faire lire MJi18n.titre par mur.js.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : carte du mur EN : entrée « 'mj-NN' » présente dans en/_mur.json de l'agent commun (libelleMur EN) ; pas de code dans ce jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ (ouverture auto à la 1re visite) et lecture 🔊",
+      "fr": {
+        "ecran": "Écoute le mot, et construis-le avec les lettres mobiles ! + 4 étapes (J’écoute le mot / Je regarde la boîte / Je pose les lettres dans l’ordre / Le mot est construit)",
+        "parle": "Écoute le mot et construis-le avec les lettres mobiles. J'écoute le mot. La voix dit un mot que je connais. Papa, maman, moto. Je regarde la boîte. Le mot est découpé en morceaux. Pa, pa. (…) Elle saute dans sa case et fait son son. (…) La voix relit mon mot. (…)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-52.mp3",
+        "source": "site/mj-52.html:142-155 ; site/js/gen/textes-jeux.js:88"
+      },
+      "en": {
+        "ecran": "Listen to the word, and build it with the moving letters! + 4 steps (“mom, dad, car…”, “ca | r”)",
+        "parle": "Même texte EN, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1217-1242"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« elle saute dans sa case et fait son son » : « son son » répété, lu tel quel par la voix. Aussi « lettres pièges » est un mot d'adulte.",
+          "correction": "« elle saute dans sa case et dit son bruit ! » ; « plus il y a de lettres en plus ». (regénérer regle-mj-52.mp3)",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « dit son bruit », « lettres en plus » ; regle-mj-52.mp3 FR à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Règle FR en vraie voix, EN en voix robot.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-52.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN dans en/mj-52.json ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La règle EN donne des exemples anglais (« mom, dad, car », « ca | r ») alors que le jeu pose toujours les mots français (papa, maman, moto, sac, lit…). « car » n'existe pas dans la banque ; l'enfant anglophone lit « ca | r » dans la règle puis voit « pa | pa » dans le jeu.",
+          "correction": "Aligner la règle EN sur la banque réelle (« papa, maman, moto… », « pa | pa »), ou créer une banque de mots EN (mom, dad, sun, bus, cat, dog) et la brancher quand Lang.current() === 'en'.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN alignée sur la banque EN réelle (mom, dad, sun…)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.consigne.construis-le-mot",
+      "moment": "consigne",
+      "quand": "barre consigne affichée à chaque manche ; elle n'est pas dite (setConsigne(…, false)), c'est le mot qui est dit",
+      "fr": {
+        "ecran": "Construis le mot !",
+        "parle": "(rien : seul le mot est dit 400 ms après l'affichage) ; le MP3 existant dit « Construis le mot »",
+        "canal": "muet",
+        "mp3": "sounds/voix/phrases/construis-le-mot.mp3 (existe, non appelé)",
+        "source": "site/mj-52.html:233-234"
+      },
+      "en": {
+        "ecran": "Construis le mot !",
+        "parle": "(rien : seul le mot est dit)",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-52.html:233 (texte en dur, pas de T() ; _commun.voix:72 a « Build the word! » mais ne sert pas à l'écran)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'enfant entend « papa » sans savoir qu'il doit construire le mot : la consigne n'est dite nulle part (setConsigne(…, false)), alors que le MP3 construis-le-mot.mp3 existe. La consigne est une barre écrite que l'enfant ne lit pas.",
+          "correction": "Dire SoundPool.phrase('construis-le-mot') à la 1re manche seulement, avant le mot (prévoir 1,5 s), puis le mot seul.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 1re manche : MP3 existant construis-le-mot dit avant le mot"
+        },
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "construis-le-mot.mp3 n'est appelé par aucun jeu (seule la page dev-sounds-ui.html le liste). Sa transcription est « Construit le mot » (STT : ambiguïté sans conséquence à l'oral).",
+          "correction": "Le brancher comme ci-dessus.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : construis-le-mot.mp3 branché"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "La barre consigne reste en français en mode en. Il n'existe aucun bloc ui pour mj-52 dans le pack EN : c'est un vrai manque (3 chaînes jamais câblées sur T(), pas un choix).",
+          "correction": "const T = (cle, fr) => MJi18n.t(GAME_ID, cle, fr) ; shell.setConsigne(T('construisLeMot', 'Construis le mot !'), false) ; pack EN mj-52.ui.construisLeMot = « Build the word! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('construisLeMot') ; clé EN dans en/mj-52.json"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.nom.mot-dit-a-construire",
+      "moment": "nom",
+      "quand": "début de manche (400 ms), tap sur la zone haut-parleur ou la barre consigne, après chaque erreur (1re et 2e)",
+      "fr": {
+        "ecran": "Haut-parleur (le mot n'est pas écrit) ; mots : papa, maman, papi, mamie, dodo, moto (niveau 0) + bus, sac, lit, mur, ami, tapis, domino, salami (niveaux 1 et 2)",
+        "parle": "Le mot lu par la voix robot du navigateur (fr-FR, rate 0,9)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-52.html:124-132,176-179,234"
+      },
+      "en": {
+        "ecran": "Haut-parleur (idem)",
+        "parle": "Le mot français lu par la voix anglaise (en-US) : « papa », « maman », « lit » (= lit en anglais), « mur », « tapis », « sac »…",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-52.html:178 (shell.say → TTS.speak, langue = Lang.bcp47())"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le mot est la donnée du jeu : l'enfant doit découper ce qu'il entend pour trouver les lettres. Il est dit uniquement par la synthèse vocale du navigateur, dont la prononciation de « sac », « lit », « mur », « tapis », « ami » varie selon l'appareil et la voix installée (tablette de Max, téléphone des grands-parents). Un mot mal prononcé rend la manche impossible.",
+          "correction": "Générer 14 MP3 narrateur_h, [warmly], padding 250 ms : sounds/voix/mots/papa.mp3, maman.mp3, papi.mp3, mamie.mp3, dodo.mp3, moto.mp3, bus.mp3, sac.mp3, lit.mp3, mur.mp3, ami.mp3, tapis.mp3, domino.mp3, salami.mp3, et appeler SoundPool.phrase('mot-<mot>', mot) (ou module dédié comme SayNombres).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : MJLecture.mot → SoundPool.phrase mot-<mot> (sounds/voix/phrases/, convention tolérée par le harnais) ; 14 FR + 14 EN listés, repli TTS | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode en, le mot FR est dit avec une voix anglaise : « lit » devient l'adjectif anglais « lit », « mur » « mer », « tapis » « tapis », « bus » « buss ». L'enfant ne peut plus faire le lien avec les syllabes affichées (pa | pa) ni avec les sons de lettres (anglais aussi). Le jeu est inutilisable en EN.",
+          "correction": "Court terme : TTS.speak(word, { lang: 'fr-FR' }) pour ce jeu (décision PY 2026-09-05 « le contenu pédagogique reste FR »). Cible : banque EN de mots (mom, dad, sun, bus, cat, dog…) avec ses MP3 sounds/voix/en/mots/ et ses syllabes.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : banque EN par langue (mom, dad, nap, sun, bus, dog…) ; plus de mot FR lu par une voix anglaise"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La décision figée exclut « les graphèmes complexes ». Or maman (an nasal), mamie (ie, e muet), lit (t muet), tapis (s muet, is), ami, salami contiennent des lettres muettes ou nasales, et le jeu fait dire à chaque lettre posée son phonème (t « te » dans lit, s « ès » dans tapis, n « èn » dans maman, e « eu » dans mamie) : le son dit contredit le mot entendu.",
+          "correction": "Retirer maman, mamie, lit, tapis du jeu ; les remplacer par mots CV(C) à lettres sonores : mala, lune, vélo (accent exclu), sofa, dodo, nana, rat (t muet exclu), ali, mimi, mur, bus, sac.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mamie, lit, tapis retirés, nana/sofa/lama ajoutés ; maman conservé car nommé par la figée 🔒 N0 (papa/maman/dodo)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.ui.touche-pour-reecouter-le-mot",
+      "moment": "ui",
+      "quand": "sous-titre sous le haut-parleur et aria-label de la zone",
+      "fr": {
+        "ecran": "Touche pour réécouter le mot",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-52.html:94,96"
+      },
+      "en": {
+        "ecran": "Touche pour réécouter le mot (en FR) ; aria-label « Réécouter le mot »",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-52.html:94,96 (en dur, pas de T())"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Sous-titre et aria-label en français en mode en.",
+          "correction": "T('touchePourReecouterMot', 'Touche pour réécouter le mot') ; EN « Tap to hear the word again » ; aria EN « Hear the word again ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : sous-titre et aria en T() ; clés EN fournies"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.phoneme.son-de-la-lettre-posee",
+      "moment": "phoneme",
+      "quand": "chaque lettre bien posée dans sa case ; aussi après 3 erreurs, pour la lettre à poser (aide)",
+      "fr": {
+        "ecran": null,
+        "parle": "Le son de la lettre : a, eu, i, o, u, èm, ès, èf, èl, èr, èv, jeu, èz, èn, be, de, pe, te, ke, gue",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-*.mp3",
+        "source": "site/mj-52.html:180-182,255,269 ; site/js/mj-kit.js:171-225"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "ah, eh, ih, aw, uh, mmm, sss… (voix robot, graphies provisoires)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:195-199"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Les sons de lettres sont le retour sonore principal du jeu ; en EN ils sont lus par la voix robot à partir de graphies provisoires.",
+          "correction": "Générer sounds/phonemes/en/ (voir mj-50).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : MJLecture.phoneme joue les MP3 EN ; listés dans mp3/mj-50.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le son dit pour une lettre muette est faux : « te » pour le t de lit, « ès » pour le s de tapis, « eu » pour le e de mamie, « èn » pour le n de maman (le mot dit [mɑ̃mɑ̃]).",
+          "correction": "Voir mj-52.nom.mot-dit-a-construire : retirer ces mots.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mots à lettres muettes retirés (voir 4.2) ; maman garde son n (figée)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.erreur.mauvaise-lettre",
+      "moment": "erreur",
+      "quand": "tuile fausse : secousse, buzz doux, et le mot est redit (1re et 2e erreur) ; à la 3e, la bonne tuile s'illumine et son son est dit",
+      "fr": {
+        "ecran": null,
+        "parle": "Le mot redit par la voix robot ; à la 3e erreur le son de la lettre à poser (MP3)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-*.mp3",
+        "source": "site/mj-52.html:260-273"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Le mot FR en voix anglaise ; le son EN en voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le mot redit sur erreur est la voix robot (mêmes mots que ci-dessus).",
+          "correction": "Voir les MP3 de mots.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mot redit via MJLecture.mot (MP3 listés) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-52.victoire.tu-as-ecrit-le-mot",
+      "moment": "victoire",
+      "quand": "dernière lettre posée : mot affiché en grand, confetti, phrase dite, manche suivante 2,6 s plus tard",
+      "fr": {
+        "ecran": "papa (mot en grand, cursif)",
+        "parle": "papa ! Tu as écrit papa ! (voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-52.html:276-288"
+      },
+      "en": {
+        "ecran": "papa (idem)",
+        "parle": "« papa ! Tu as écrit papa ! » en français lu par la voix anglaise",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-52.html:284 (texte en dur, absent du pack)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "À la pose de la dernière lettre, tap() lance sayPhoneme(expected) (MP3 de phonème) puis, dans le même tick, wordDone() appelle shell.say(...). Le MP3 de phonème n'est pas coupé par TTS.speak (Audio séparé de MJKit) : le son de la dernière lettre et « papa ! Tu as écrit papa ! » se superposent exactement au moment le plus important du jeu. S'y ajoutent le ding et le confetti. [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : chevauchement reel (sayPhoneme Audio separe non coupe par TTS, mj-52.html:255-284) mais phoneme < 1 s et latence TTS : recouvrement bref.]",
+          "correction": "Dans wordDone(), attendre la fin du phonème (setTimeout 900 ms) avant de dire la phrase ; ou ne pas dire le phonème de la dernière lettre (mj-52.html:255 : if (pos + 1 < letters.length)).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : wordDone attend 1100 ms (fin du son) puis dit la phrase, manche suivante en callback"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La phrase de réussite est la voix robot. Le texte est correct (« Tu as écrit papa ! »), mais le mot est répété deux fois en 3 secondes.",
+          "correction": "Un MP3 par mot, gabarit complet : sounds/voix/mots/tu-as-ecrit-papa.mp3 (« Tu as écrit papa ! ») ; supprimer le premier « papa ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : phrase gabarit tu-as-ecrit-<mot> (14 FR listés) ; le premier « papa ! » supprimé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "La phrase de fin est en dur en français et lue par la voix anglaise.",
+          "correction": "T('tuAsEcrit', 'Tu as écrit {mot} !', { mot }) ; EN « You wrote {mot}! » ; MP3 EN sounds/voix/en/mots/you-wrote-<mot>.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('tuAsEcrit') + 14 MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le mot affiché en grand (.bravo-mot) a white-space:nowrap + overflow:hidden + text-overflow:ellipsis : un mot long (domino, salami) agrandi par la police système peut être tronqué à 320 px. Contraire à la règle « zéro overflow:hidden sur du texte ».",
+          "correction": "Retirer overflow:hidden et white-space:nowrap de .bravo-mot (mj-52.html:77).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : white-space:nowrap/overflow:hidden retirés de .bravo-mot"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

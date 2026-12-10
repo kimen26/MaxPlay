@@ -4,6 +4,7 @@
 // Collection.configure({rng}) (générateur à graine) : les tests sont déterministes.
 //   node studio/minijeux/tests/collection.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';

@@ -112,6 +112,10 @@
     </div>
   </div>
 
+  <!-- lang.js AVANT dinos-i18n.js (lecture synchrone de Lang) : noms de dinos dans la langue du jeu -->
+  <script src="js/lang.js"></script>
+  <script src="js/gen/dinos-data.js"></script>
+  <script src="js/dinos-i18n.js"></script>
   <script src="js/gen/dinos-audio-manifest.js"></script>
   <script src="js/mj-kit.js"></script>
   <!-- LE GABARIT : charge tout le cadre standard (thème, golden, panneau ?, tracking, cloud) -->
@@ -119,69 +123,16 @@
   <script>
     MJ.ready(function () {
     // ─── MJ-30 — Range-les par taille (échelle honnête) ───
-    // Pool complet 60 dinos (tous ont une ombre dans img/dinos/ombres/).
-    const DINO_POOL = [
-      {id:'tyrannosaurus',name:'T-Rex',taille_m:13,hauteur_m:4,poids_t:8,png:'Tyrannosaurus.jpg'},
-      {id:'spinosaurus',name:'Spinosaure',taille_m:15,hauteur_m:4,poids_t:7,png:'Spinosaurus.jpg'},
-      {id:'giganotosaurus',name:'Giganotosaure',taille_m:13,hauteur_m:4,poids_t:7,png:'Giganotosaurus.jpg'},
-      {id:'carcharodontosaurus',name:'Carcharodontosaure',taille_m:13,hauteur_m:3.8,poids_t:7,png:'Carcharodontosaurus.jpg'},
-      {id:'allosaurus',name:'Allosaure',taille_m:9.5,hauteur_m:3.5,poids_t:2,png:'Allosaurus.jpg'},
-      {id:'tarbosaurus',name:'Tarbosaure',taille_m:12,hauteur_m:4.5,poids_t:5,png:'Tarbosaurus.jpg'},
-      {id:'albertosaurus',name:'Albertosaure',taille_m:9.5,hauteur_m:3,poids_t:2,png:'Albertosaurus.jpg'},
-      {id:'ceratosaurus',name:'Cératosaure',taille_m:6,hauteur_m:2,poids_t:0.7,png:'Ceratosaurus.jpg'},
-      {id:'dilophosaurus',name:'Dilophosaure',taille_m:7,hauteur_m:2.4,poids_t:0.35,png:'Dilophosaurus.jpg'},
-      {id:'carnotaurus',name:'Carnotaure',taille_m:8,hauteur_m:2.5,poids_t:1.6,png:'Carnotaurus.jpg'},
-      {id:'cryolophosaurus',name:'Cryolophosaure',taille_m:6.5,hauteur_m:2.5,poids_t:0.4,png:'Cryolophosaurus.jpg'},
-      {id:'brachiosaurus',name:'Brachiosaure',taille_m:22,hauteur_m:13,poids_t:47,png:'Brachiosaurus.jpg'},
-      {id:'diplodocus',name:'Diplodocus',taille_m:26,hauteur_m:4.5,poids_t:12,png:'Diplodocus.jpg'},
-      {id:'apatosaurus',name:'Apatosaure',taille_m:22,hauteur_m:4.5,poids_t:23,png:'Apatosaurus.jpg'},
-      {id:'camarasaurus',name:'Camarasaure',taille_m:15,hauteur_m:6,poids_t:18,png:'Camarasaurus.jpg'},
-      {id:'amargasaurus',name:'Amargasaure',taille_m:10,hauteur_m:2.5,poids_t:3,png:'Amargasaurus.jpg'},
-      {id:'plateosaurus',name:'Plateosaure',taille_m:8,hauteur_m:2.8,poids_t:2,png:'Plateosaurus.jpg'},
-      {id:'ankylosaurus',name:'Ankylosaure',taille_m:7,hauteur_m:1.8,poids_t:6,png:'Ankylosaurus.jpg'},
-      {id:'euoplocephalus',name:'Euoplocéphale',taille_m:6,hauteur_m:1.5,poids_t:2.2,png:'Euoplocephalus.jpg'},
-      {id:'edmontonia',name:'Edmontonia',taille_m:6.6,hauteur_m:1.5,poids_t:3,png:'Edmontonia.jpg'},
-      {id:'stegosaurus',name:'Stégosaure',taille_m:9,hauteur_m:2.8,poids_t:4,png:'Stegosaurus.jpg'},
-      {id:'kentrosaurus',name:'Kéntrosaure',taille_m:4.5,hauteur_m:1.5,poids_t:1,png:'Kentrosaurus.jpg'},
-      {id:'triceratops',name:'Tricératops',taille_m:9,hauteur_m:3,poids_t:9,png:'Triceratops.jpg'},
-      {id:'torosaurus',name:'Torosaure',taille_m:8,hauteur_m:3,poids_t:8,png:'Torosaurus.jpg'},
-      {id:'protoceratops',name:'Protocératops',taille_m:1.9,hauteur_m:0.6,poids_t:0.08,png:'Protoceratops.jpg'},
-      {id:'pentaceratops',name:'Pentacératops',taille_m:6,hauteur_m:2,poids_t:5,png:'Pentaceratops.jpg'},
-      {id:'parasaurolophus',name:'Parasaurolophus',taille_m:10,hauteur_m:3.5,poids_t:2.5,png:'Parasaurolophus.jpg'},
-      {id:'edmontosaurus',name:'Edmontosaure',taille_m:12,hauteur_m:3.5,poids_t:4,png:'Edmontosaurus.jpg'},
-      {id:'iguanodon',name:'Iguanodon',taille_m:10,hauteur_m:2.7,poids_t:3,png:'Iguanodon.jpg'},
-      {id:'pachycephalosaurus',name:'Pachycéphalosaure',taille_m:4.5,hauteur_m:1.5,poids_t:0.45,png:'Pachycephalosaurus.jpg'},
-      {id:'velociraptor',name:'Vélociraptor',taille_m:2,hauteur_m:0.5,poids_t:0.015,png:'Velociraptor.jpg'},
-      {id:'deinonychus',name:'Deinonychus',taille_m:3.4,hauteur_m:0.9,poids_t:0.08,png:'Deinonychus.jpg'},
-      {id:'utahraptor',name:'Utahraptor',taille_m:6,hauteur_m:2,poids_t:0.5,png:'Utahraptor.jpg'},
-      {id:'microraptor',name:'Microraptor',taille_m:0.77,hauteur_m:0.3,poids_t:0.001,png:'Microraptor.jpg'},
-      {id:'troodon',name:'Troodon',taille_m:2.2,hauteur_m:0.9,poids_t:0.05,png:'Troodon.jpg'},
-      {id:'gallimimus',name:'Gallimimus',taille_m:6,hauteur_m:2,poids_t:0.44,png:'Gallimimus.jpg'},
-      {id:'oviraptor',name:'Oviraptor',taille_m:2,hauteur_m:0.9,poids_t:0.035,png:'Oviraptor.jpg'},
-      {id:'pteranodon',name:'Ptéranodon',taille_m:6,hauteur_m:1.8,poids_t:0.025,png:'Pteranodon.jpg'},
-      {id:'quetzalcoatlus',name:'Quetzalcoatlus',taille_m:11,hauteur_m:5,poids_t:0.2,png:'Quetzalcoatlus.jpg'},
-      {id:'archaeopteryx',name:'Archaeoptéryx',taille_m:0.5,hauteur_m:0.3,poids_t:0.001,png:'Archaeopteryx.jpg'},
-      {id:'mosasaurus',name:'Mosasaure',taille_m:17,hauteur_m:2,poids_t:10,png:'Mosasaurus.jpg'},
-      {id:'baryonyx',name:'Baryonyx',taille_m:9,hauteur_m:2.5,poids_t:1.7,png:'Baryonyx.jpg'},
-      {id:'therizinosaurus',name:'Therizinosaurus',taille_m:10,hauteur_m:5,poids_t:5,png:'Therizinosaurus.jpg'},
-      {id:'dimetrodon',name:'Dimétrodon',taille_m:3.5,hauteur_m:1.8,poids_t:0.25,png:'Dimetrodon.jpg'},
-      {id:'elasmosaurus',name:'Élasmosaure',taille_m:13,hauteur_m:1,poids_t:2.5,png:'Elasmosaurus.jpg'},
-      {id:'ophthalmosaurus',name:'Ophthalmosaure',taille_m:4,hauteur_m:1,poids_t:0.95,png:'Ophthalmosaurus.jpg'},
-      {id:'liopleurodon',name:'Liopleurodon',taille_m:7,hauteur_m:1.5,poids_t:5,png:'Liopleurodon.jpg'},
-      {id:'archelon',name:'Archélon',taille_m:4.6,hauteur_m:1.2,poids_t:2.2,png:'Archelon.jpg'},
-      {id:'shonisaurus',name:'Shonisaure',taille_m:14,hauteur_m:2,poids_t:25,png:'Shonisaurus.jpg'},
-      {id:'patagotitan',name:'Titanosaure',taille_m:37,hauteur_m:12,poids_t:70,png:'Patagotitan.jpg'},
-      {id:'centrosaurus',name:'Centrosaure',taille_m:5.5,hauteur_m:1.8,poids_t:2.5,png:'Centrosaurus.jpg'},
-      {id:'ichthyosaurus',name:'Ichtyosaure',taille_m:2,hauteur_m:0.5,poids_t:0.15,png:'Ichthyosaurus.jpg'},
-      {id:'mammuthus',name:'Mammouth',taille_m:5.5,hauteur_m:3.3,poids_t:5,png:'Mammuthus.jpg'},
-      {id:'smilodon',name:'Smilodon',taille_m:1.75,hauteur_m:1,poids_t:0.25,png:'Smilodon.jpg'},
-      {id:'megatherium',name:'Mégathérium',taille_m:6,hauteur_m:3.5,poids_t:4,png:'Megatherium.jpg'},
-      {id:'paraceratherium',name:'Paracérathérium',taille_m:8,hauteur_m:5,poids_t:17,png:'Paraceratherium.jpg'},
-      {id:'glyptodon',name:'Glyptodon',taille_m:3.3,hauteur_m:1.5,poids_t:1,png:'Glyptodon.jpg'},
-      {id:'aenocyon',name:'Loup terrible',taille_m:1.7,hauteur_m:0.85,poids_t:0.07,png:'Aenocyon.jpg'},
-      {id:'coelodonta',name:'Rhino laineux',taille_m:3.5,hauteur_m:1.9,poids_t:2.5,png:'Coelodonta.jpg'},
-      {id:'titanis',name:'Titanis',taille_m:1.9,hauteur_m:1.9,poids_t:0.3,png:'Titanis.jpg'},
-    ];
+    // Pool = l'encyclopédie (DINOS : noms dans la langue, mesures du référentiel — UNE seule
+    // source, jamais de valeur recopiée ici). Seuls les dinos dont le NOM existe en MP3 dans la
+    // langue active sont tirés : aucun nom ne part jamais en voix par défaut.
+    const DINO_POOL = (function () {
+      const nomMp3 = window.DINO_NOM_AUDIO;
+      const tous = DINOS.filter(d => d.taille_m > 0 && d.poids_t > 0)
+        .map(d => ({ id: d.id, name: d.name, taille_m: d.taille_m, hauteur_m: d.hauteur_m, poids_t: d.poids_t, png: d.png }));
+      const voises = nomMp3 ? tous.filter(d => nomMp3.has(d.id)) : tous;
+      return voises.length >= 8 ? voises : tous;
+    })();
     function shadowSrc(d){ return 'img/dinos/ombres/' + d.png.replace(/\.(jpg|png|webp)$/i,'') + '_ombre.png'; }
 
     document.title = 'MJ-30 – ' + MJi18n.titre('mj-30', 'Range-les par taille');
@@ -218,28 +169,97 @@
     let currentDinoAudio = null; // réf unique : stoppe le son en cours avant d'en jouer un nouveau
 
     const shuffle = MJKit.shuffle;
-    function speak(t){ TTS.speak(t,{pitch:1.05,priority:true}); }
-    function fr(n){ return (Math.round(n*10)/10).toString().replace('.', ' virgule '); }
-    // Mesures affichées / dites : l'EN parle en pieds et en livres (charte i18n dino, chiffres ronds,
-    // pas de décimale), toute autre langue reste en métrique — les données taille_m / poids_t ne bougent pas.
+    // Mesures affichées (« 9,5 m ») ET dites (PY 2026-12-10) : une phrase par VALEUR
+    // (« 9,5 mètres ! »), partagée par tous les dinos qui ont la même mesure, dite juste après
+    // le nom. La liste des MP3 se tire de ce code (MJ30_MESURES_DITES, plus bas) : une donnée
+    // qui change dans l'encyclopédie suit toute seule. Virgule décimale à l'écran. L'EN parle en pieds et en livres (charte i18n dino,
+    // chiffres ronds) ; toute autre langue reste en métrique — les données taille_m / poids_t ne bougent pas.
     const IMPERIAL = !!(window.Lang && Lang.current && Lang.current() === 'en');
-    function fmtTaille(d, court){
-      if (IMPERIAL) return Math.round(d.taille_m * 3.281) + ' ' + MJi18n.t('mj-30', court ? 'unite.mCourt' : 'unite.metres', court ? 'm' : 'mètres');
-      return fr(d.taille_m) + ' ' + MJi18n.t('mj-30', court ? 'unite.mCourt' : 'unite.metres', court ? 'm' : 'mètres');
+    function nombre(x){ return (Math.round(x*10)/10).toString().replace('.', IMPERIAL ? '.' : ','); }
+    function fmtTaille(d){
+      if (IMPERIAL) return Math.round(d.taille_m * 3.281) + ' ' + MJi18n.t('mj-30', 'unite.mCourt', 'm');
+      return nombre(d.taille_m) + ' ' + MJi18n.t('mj-30', 'unite.mCourt', 'm');
     }
-    function fmtPoids(d, court){
-      const kT = court ? 'unite.tCourt' : 'unite.tonnes', kKg = court ? 'unite.kgCourt' : 'unite.kilos';
-      if (d.poids_t >= 1) return Math.round(d.poids_t * (IMPERIAL ? 1.1 : 1)) + ' ' + MJi18n.t('mj-30', kT, court ? 't' : 'tonnes');
+    function fmtPoids(d){
+      // ≥ 1 t : une décimale quand elle départage (1,6 t / 1,7 t / 2,2 t), jamais « 0 ».
+      if (d.poids_t >= 1) return nombre(d.poids_t * (IMPERIAL ? 1.1 : 1)) + ' ' + MJi18n.t('mj-30', 'unite.tCourt', 't');
       const kg = d.poids_t * 1000;
-      return (IMPERIAL ? Math.round(kg * 2.205 / 10) * 10 : Math.round(kg)) + ' ' + MJi18n.t('mj-30', kKg, court ? 'kg' : 'kilos');
+      return (IMPERIAL ? Math.max(1, Math.round(kg * 2.205)) : Math.round(kg)) + ' ' + MJi18n.t('mj-30', 'unite.kgCourt', 'kg');
     }
 
-    // Joue le nom du dino (voix réelle, fallback TTS), en stoppant le son en cours.
+    // Mesure DITE : mêmes valeurs que l'étiquette, unité en toutes lettres et accordée
+    // (FR : singulier sous 2, « 1,5 mètre » ; EN : singulier pour 1 seul, « 1 foot »).
+    function unite(cle, valeur) {
+      const un = IMPERIAL ? valeur === 1 : valeur < 2;
+      return MJi18n.t('mj-30', 'unite.' + cle + (un ? 'Un' : ''), {
+        metres: 'mètres', metresUn: 'mètre', tonnes: 'tonnes', tonnesUn: 'tonne', kilos: 'kilos', kilosUn: 'kilo',
+      }[cle + (un ? 'Un' : '')]);
+    }
+    const POINT = IMPERIAL ? '!' : ' !'; // espace insécable avant « ! » en français seulement
+    function mesureDite(d, mesure) {
+      if (mesure === 'poids_t') {
+        if (d.poids_t >= 1) {
+          const t = Math.round(d.poids_t * (IMPERIAL ? 1.1 : 1) * 10) / 10;
+          return nombre(t) + ' ' + unite('tonnes', t) + POINT;
+        }
+        const kg = d.poids_t * 1000;
+        const v = IMPERIAL ? Math.max(1, Math.round(kg * 2.205)) : Math.round(kg);
+        return v + ' ' + unite('kilos', v) + POINT;
+      }
+      const m = IMPERIAL ? Math.round(d.taille_m * 3.281) : Math.round(d.taille_m * 10) / 10;
+      return nombre(m) + ' ' + unite('metres', m) + POINT;
+    }
+    // Slug du MP3 = la mesure dite, slugifiée dans la langue jouée (les valeurs EN, en pieds,
+    // ne sont pas celles du FR) : sounds/voix/phrases/mesure-9-5-metres.mp3,
+    // sounds/voix/en/phrases/mesure-31-feet.mp3.
+    function slugMesure(texte) {
+      return 'mesure-' + texte.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+    // Toutes les mesures que ce jeu peut dire dans la langue active (outil de génération
+    // des MP3 : studio/minijeux/tests/_capture-mesures-mj30.mjs). Pas d'effet sur le jeu.
+    window.MJ30_MESURES_DITES = () => {
+      const vus = new Map();
+      DINO_POOL.forEach((d) => ['taille_m', 'poids_t'].forEach((m) => {
+        const texte = mesureDite(d, m);
+        vus.set(slugMesure(texte), texte);
+      }));
+      return [...vus].map(([slug, texte]) => ({ slug, texte }));
+    };
+
+    // Joue le nom du dino (MP3 de la langue, repli TTS seulement si le fichier manque).
+    // Une seule voix à la fois : coupe consigne / nom précédent, puis s'enregistre comme voix
+    // (SoundPool.quandLibre l'attend).
     function playDinoNomExclusive(id, fallbackName, opts) {
       if (currentDinoAudio) {
         try { currentDinoAudio.pause(); currentDinoAudio.currentTime = 0; } catch (e) { /* noop */ }
       }
+      try { if (window.SoundPool && SoundPool.toutCouper) SoundPool.toutCouper(); } catch (e) { /* noop */ }
       currentDinoAudio = playDinoNom(id, fallbackName, opts);
+      if (currentDinoAudio && typeof currentDinoAudio.addEventListener === 'function' && window.SoundPool && SoundPool.registerVoice) SoundPool.registerVoice(currentDinoAudio);
+    }
+
+    // Dit une suite de noms (MP3 enchaînés par `then`, jamais superposés), APRÈS tout son en cours
+    // (buzz, ding, consigne). Un nouveau jeton annule la suite précédente.
+    let nomsToken = 0;
+    function direNoms(liste, delaiMs){
+      const tok = ++nomsToken;
+      const pas = (i) => {
+        if (tok !== nomsToken || i >= liste.length) return;
+        const suite = () => setTimeout(() => pas(i + 1), 150);
+        // Le nom, puis sa mesure (dans la dimension triée), puis le dino suivant.
+        const mesure = () => {
+          if (tok !== nomsToken) return;
+          const texte = mesureDite(liste[i], curMeasure);
+          SoundPool.phrasePuis(slugMesure(texte), texte, suite);
+        };
+        playDinoNomExclusive(liste[i].id, liste[i].name, { then: () => setTimeout(mesure, 120) });
+      };
+      setTimeout(() => {
+        if (tok !== nomsToken) return;
+        if (window.SoundPool && SoundPool.quandLibre) SoundPool.quandLibre(() => pas(0), 6000);
+        else pas(0);
+      }, delaiMs || 0);
     }
 
     // ── Tirage d'un set respectant un ratio minimal entre voisins triés ──
@@ -286,12 +306,13 @@
 
     function currentInstruction(){
       return curMeasure === 'poids_t'
-        ? MJi18n.t('mj-30', 'consigne.poids', 'Range-les du plus léger au plus lourd !')
-        : MJi18n.t('mj-30', 'consigne.taille', 'Range-les du plus petit au plus grand !');
+        ? MJi18n.t('mj-30', 'consigne.poids', 'Range-les du plus léger au plus lourd.')
+        : MJi18n.t('mj-30', 'consigne.taille', 'Range-les du plus petit au plus grand.');
     }
 
     function nextQuestion(){
       if (qCount >= MAX_Q) return showEnd();
+      nomsToken++;
       qcm = QcmRetry.create();
       buildQuestionSet();
       selected = null;
@@ -559,7 +580,8 @@
       } else if (res.outcome === 'reveal'){
         sndBuzz();
         G.notePip(qCount, 4, document.getElementById('validateBtn'));
-        SoundPool.phrase('regardons-ensemble', MJi18n.t('mj-30', 'regardonsEnsemble', 'Regardons ensemble !'));
+        // la voix attend la fin du buzz (jamais superposée)
+        setTimeout(() => SoundPool.phrase('regardons-ensemble', MJi18n.t('mj-30', 'regardonsEnsemble', 'Regardons ensemble !')), 450);
         setTimeout(showReveal, 900);
       } else {
         // Erreur douce : échange les deux mal placés avec explication, sans buzz punitif
@@ -598,12 +620,11 @@
         if (slotJ) slotJ.classList.remove('swap-anim');
       }, 500);
 
+      // Le buzz finit, puis on redit les deux noms dans le BON ordre (petit puis grand) : MP3 de nom,
+      // jamais de phrase assemblée ni de voix par défaut.
       const big = dinoI[curMeasure] > dinoJ[curMeasure] ? dinoI : dinoJ;
       const small = big === dinoI ? dinoJ : dinoI;
-      const wordBig = curMeasure === 'poids_t'
-        ? MJi18n.t('mj-30', 'plusLourd', 'plus LOURD')
-        : MJi18n.t('mj-30', 'plusGrand', 'PLUS GRAND');
-      speak(MJi18n.t('mj-30', 'comparaison', 'Le {big} est {mot} que le {small} !', { big: big.name, mot: wordBig, small: small.name }));
+      direNoms([small, big], 450);
     }
 
     // ── Révélation à l'échelle honnête ──
@@ -632,7 +653,7 @@
         item.appendChild(img);
         const label = document.createElement('div');
         label.className = 'm-label';
-        label.textContent = curMeasure === 'poids_t' ? fmtPoids(d, true) : fmtTaille(d, true);
+        label.textContent = curMeasure === 'poids_t' ? fmtPoids(d) : fmtTaille(d);
         item.appendChild(label);
         ground.appendChild(item);
 
@@ -657,12 +678,9 @@
         ground.appendChild(kid);
       }
 
-      // TTS : énonce les vraies mesures dans l'ordre petit→grand
-      const phrase = curSet.map(d => {
-        const val = curMeasure === 'poids_t' ? fmtPoids(d, false) : fmtTaille(d, false);
-        return MJi18n.t('mj-30', 'annonceMesure', 'Le {nom} : {val} !', { nom: d.name, val: val });
-      }).join(' ');
-      setTimeout(() => speak(phrase), 700);
+      // Voix : les noms des dinos dans l'ordre petit→grand, au rythme où les mesures apparaissent
+      // (MP3 de nom enchaînés, après le ding / « Regardons ensemble »). Les mesures restent écrites.
+      direNoms(curSet, 700);
 
       document.getElementById('nextBtn').classList.add('show');
     }

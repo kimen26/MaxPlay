@@ -1,0 +1,441 @@
+{
+  "portee": "mj-28",
+  "titre_fr": "La lampe du dino",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-28.html",
+    "studio/minijeux/docs/jeux/figees/mj-28.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/dinos-ombres.js",
+    "site/js/gen/dinos-audio-manifest.js",
+    "site/js/gen/dinos-data.js",
+    "site/js/gen/i18n/dinos-strings.en.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.gagnee",
+    "commun.etoile.cadeau-fin-de-partie",
+    "commun.regle.chrome-panneau"
+  ],
+  "synthese": "Un jeu tres visuel (lampe dans le noir) dont le son de revelation est le point faible. A la bonne reponse (et aussi apres la 3e erreur) le code lance en meme temps « Bravo ! » en voix robot et le nom en MP3 : les deux voix se chevauchent ; puis le fait amusant (MP3 de 15 a 20 s) est coupe moins d'une seconde apres son depart par le passage a la question suivante (2,4 s), alors que le commentaire du code dit qu'on ne peut pas le couper. Apres trois erreurs, le jeu dit « Bravo ! » a un enfant qui n'a pas trouve. Cote anglais, l'indice « Bouge ton doigt » reste en francais, les menus n'ont pas d'EN et 7 noms de dinos n'ont pas de MP3 EN. Priorite : sequencer revelation (nom, puis fait, sans le couper).",
+  "moments": [
+    {
+      "cle": "mj-28.titre.la-lampe-du-dino",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis l'accueil, et en-tete",
+      "fr": {
+        "ecran": "🔦 La lampe du dino",
+        "parle": "inconnu : MP3 de titre non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-28.mp3",
+        "source": "site/mj-28.html:239 ; site/js/catalog.js:108"
+      },
+      "en": {
+        "ecran": "🔦 The Dino's Flashlight",
+        "parle": "inconnu : MP3 de titre EN non transcrit",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-28.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-28.titre)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le jeu a trois noms : « La lampe du dino » (titre, entete), « La lampe magique » (libelleMur du menu) et « La lampe du paleontologue » (commentaires du code et figee). Max entend l'un puis voit l'autre.",
+          "correction": "Garder « La lampe du dino » partout : libelleMur = « La lampe du dino ».",
+          "fait": "2026-12-10 : nom aligné (catalog.js titre/libelleMur/desc, mur.js, MP3 de titre FR/EN régénérés)",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.menu.carte-lampe",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / a l'accueil",
+      "fr": {
+        "ecran": "La lampe magique — « Fouille le noir, devine le dino caché ! »",
+        "parle": "titre dit au toucher ; description non dite",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-28.mp3",
+        "source": "site/js/catalog.js:108 ; site/js/mur.js:52"
+      },
+      "en": {
+        "ecran": "FR affiche en mode EN (aucune cle EN pour libelleMur/desc)",
+        "parle": "titre EN dit au toucher",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-28.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "mur.js affiche libelleMur du catalogue tel quel ; aucune cle EN pour libelleMur/desc dans mj-strings.en.js (mj-28 : titre/regle/ui/voix). A confirmer a l'ecran.",
+          "correction": "Ajouter au pack EN : libelleMur « The Dino's Flashlight », desc « Search the dark and guess the hidden dino! » et les lire dans mur.js.",
+          "fait": "2026-12-10 : carte du mur traduite (mur.js EN_TITRES + libelleMur du pack EN)",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.consigne.quel-dino-se-cache",
+      "moment": "consigne",
+      "quand": "debut de chaque manche (dite toute seule) et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "Quel dino se cache dans le noir ?",
+        "parle": "Quel dino se cache dans le noir ?",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/quel-dino-se-cache-dans-le-noir.mp3",
+        "source": "site/mj-28.html:248 ; textes-jeux.js:56 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Which dino is hiding in the dark?",
+        "parle": "Which dino is hiding in the dark? (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-28.ui.consigne ; _commun.voix.quel-dino-se-cache-dans-le-noir)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l'EN retombe sur la voix robot ; le jeu essaie d'abord sounds/voix/en/phrases/quel-dino-se-cache-dans-le-noir.mp3 (dossier inexistant, 404) avant le TTS.",
+          "correction": "Generer sounds/voix/en/phrases/quel-dino-se-cache-dans-le-noir.mp3 : « Which dino is hiding in the dark? ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN quel-dino-se-cache-dans-le-noir listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.ui.indice-bouge-ton-doigt",
+      "moment": "ui",
+      "quand": "au debut de chaque manche, sur la zone noire, jusqu'au premier toucher",
+      "fr": {
+        "ecran": "👆 Bouge ton doigt dans le noir…",
+        "parle": "rien : texte seulement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-28.html:99"
+      },
+      "en": {
+        "ecran": "👆 Bouge ton doigt dans le noir… (reste en francais)",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-28.html:99 (texte en dur, pas de cle MJi18n)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "C'est la seule explication du geste (promener le doigt dans le noir) et elle n'est qu'ecrite : Max ne lit pas. Seule la fleche 👆 l'aide, et la regle ❓ n'est lue qu'a la demande. La consigne parlee dit « Quel dino se cache… » sans dire quoi faire.",
+          "correction": "Ajouter une voix de lancement de la premiere manche : « Bouge ton doigt dans le noir ! » (MP3 narrateur_h, slug bouge-ton-doigt-dans-le-noir) jouee apres la consigne ; ou animer un doigt fantome qui traverse la zone.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : voix bouge-ton-doigt-dans-le-noir à la 1re manche, après la consigne (mj-28.html) ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le texte est en dur dans le HTML, sans cle MJi18n.t : en mode anglais il s'affiche en francais.",
+          "correction": "Passer par MJi18n.t('mj-28','indiceDoigt','Bouge ton doigt dans le noir…') et ajouter EN : « 👆 Move your finger in the dark… ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : #digHint via MJi18n.t(indiceDoigt)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ ; lecture audio au tap du haut-parleur",
+      "fr": {
+        "ecran": "Cherche le dino caché dans le noir avec ta lampe ! — Je bouge mon doigt dans le noir / Je regarde bien la forme de l'ombre / Je tape le bon nom savant / Plus j'ai d'étoiles, plus les noms se ressemblent",
+        "parle": "Cherche le dino caché dans le noir avec ta lente. (sic, transcription) Je bouge mon doigt dans le noir. Une lumière suit mon doigt et éclaire une ombre cachée. Je regarde bien la forme de l'ombre. Chaque dino a une silhouette différente : corne, dos épineux, long cou. Je tape le bon nom savant. Si je me trompe, le bon nom s'allume en vert et le dino apparaît en couleur avec un fait rigolo. Plus j'ai d'étoiles, plus les noms se ressemblent. Au début, les dinos sont très différents. Avec les étoiles, des cousins de la même famille. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-28.mp3",
+        "source": "site/mj-28.html:216-229 ; transcriptions.json (conforme)"
+      },
+      "en": {
+        "ecran": "Search for the dino hiding in the dark with your flashlight! — I move my finger in the dark / I look closely at the shadow's shape / I tap the right scientific name / The more stars I earn, the more the names look alike",
+        "parle": "TTS en-US du texte du pack (voix.regle-mj-28)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-28.voix.regle-mj-28)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La transcription du MP3 donne « avec ta lente » au lieu de « ta lampe » et « corne » au lieu de « cornes ». Probablement une erreur du speech-to-text mais le verdict du catalogue reste « conforme » : a reecouter, la phrase d'ouverture est la plus entendue du panneau.",
+          "correction": "Reecouter regle-mj-28.mp3 aux 3 premieres secondes ; si « lente », regenerer (ecrire « lampe » en toutes lettres).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle regénérée (lampe en toutes lettres) : MP3 FR à regénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Si je me trompe, le bon nom s'allume en vert, et le dino apparaît en couleur » : vrai seulement apres la 3e erreur. Aux erreurs 1 et 2, seule la carte choisie se grise et une voix dit « Essaie encore ! ».",
+          "correction": "« Si je me trompe, je peux réessayer. Après trois essais, le bon nom s'allume et le dino apparaît en couleur avec un fait rigolo ! » (+ EN : « If I get it wrong, I can try again. After three tries, the right name lights up and the dino appears in color with a fun fact! ») puis regenerer.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : étape 3 : réessayer, puis après trois essais le nom s’allume ; MP3 FR+EN à regénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l'EN lit le texte avec la voix robot (404 sur sounds/voix/en/phrases/regle-mj-28.mp3 avant le repli).",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-28.mp3 avec voix.regle-mj-28 du pack EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN regle-mj-28 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.nom.choix-qcm",
+      "moment": "nom",
+      "quand": "tap sur la pastille 🔊 d'un choix",
+      "fr": {
+        "ecran": "boutons avec le nom FR (T-Rex, Tricératops, Mammouth, Loup terrible, Apatosaure (Brontosaure)…) et une pastille 🔊 48x48",
+        "parle": "inconnu : noms/<id>.mp3 non transcrits (respelling du lexique)",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/fr/noms/<id>.mp3 (bon format : nom seul, pas le <id>-nom.mp3 de fiche)",
+        "source": "site/mj-28.html:255-263"
+      },
+      "en": {
+        "ecran": "noms EN (T. rex, Woolly Mammoth, Dire Wolf…)",
+        "parle": "MP3 EN pour 72 dinos, TTS pour 7",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/en/noms/<id>.mp3",
+        "source": "site/js/gen/dinos-audio-manifest.js"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le tap sur 🔊 appelle playDinoNom directement (pas DinoOmbres.playNom) : plusieurs taps rapprochees superposent les noms, et la consigne en cours n'est pas coupee.",
+          "correction": "Remplacer par DinoOmbres.playNom(o.d.id, o.d.name) (coupe le son precedent et le TTS).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 🔊 -> direNom() (DinoOmbres.playNom, coupe la voix en cours)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le bouton d'apatosaurus affiche « Apatosaure (Brontosaure) », parentheses comprises (idem EN « Apatosaurus (Brontosaurus) »).",
+          "correction": "Afficher « Apatosaure » seul dans les jeux.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nomCourt() sur le pool"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "7 dinos sans nom EN en MP3 : afrovenator, arcovenator, caletodraco, deinocheirus, invictibellatrix, jobaria, tsintaosaurus (voix robot).",
+          "correction": "Generer audio/dinos/en/noms/<id>.mp3 pour ces 7 ids et regenerer le manifest.",
+          "fait": "2026-12-10 : MP3 EN générés (noms des 7 dinos audio/dinos/en/noms, réactions douces sounds/voix/en/{f,h,wex}) ; playDinoNom suit la langue",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.erreur.essaie-encore",
+      "moment": "erreur",
+      "quand": "1re et 2e erreur",
+      "fr": {
+        "ecran": "nom grise",
+        "parle": "buzz synthetise (triangle 200 Hz) puis « Essaie encore ! » en voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-28.html:290-293"
+      },
+      "en": {
+        "ecran": "nom grise",
+        "parle": "buzz puis « Try again! » en TTS",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-28.ui.essaieEncore)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La reaction d'erreur est en voix robot alors que sounds/voix/{f,h,wex}/essaie-encore.mp3 existe et que mj-24 et mj-31 utilisent SoundPool.voice('doux') (vraie voix, 6 variantes). Dans le meme jeu on entend ensuite le nom en narrateur ElevenLabs : deux voix.",
+          "correction": "Remplacer speak('Essaie encore !') par SoundPool.voice('doux') et le buzz par SoundPool.play('error', 0.85).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SoundPool.voice('doux') (vraie voix)"
+        },
+        {
+          "code": "VOIX_INCOHERENTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le son d'erreur est un buzz synthetise (sndBuzz) alors que mj-24 joue le pool partage « error » ; meme famille de jeux, deux identites sonores d'erreur.",
+          "correction": "Utiliser le pool « error » comme mj-24.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SoundPool.play('error') comme mj-24"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En EN aucune reaction douce enregistree (sounds/voix/en/ ne contient que 5 felicitations) : TTS « Try again! ». Acceptable tant que le pool EN doux n'existe pas.",
+          "correction": "Generer les 6 reactions douces EN x 3 voix (voir mj-24.erreur.mauvaise-carte).",
+          "fait": "2026-12-10 : MP3 EN générés (noms des 7 dinos audio/dinos/en/noms, réactions douces sounds/voix/en/{f,h,wex}) ; playDinoNom suit la langue",
+          "statut": "corrige"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.encouragement.bravo-et-nom",
+      "moment": "encouragement",
+      "quand": "bonne reponse, ET aussi apres la 3e erreur (revealWin est appelee dans les deux cas)",
+      "fr": {
+        "ecran": "silhouette qui passe en couleur, nom en vert, fait amusant affiche",
+        "parle": "ding, puis en meme temps « Bravo ! » (TTS) et le nom (MP3), puis le fait amusant (MP3 <id>-funfact.mp3, 15-20 s)",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/fr/noms/<id>.mp3 puis audio/dinos/fr/<id>-funfact.mp3",
+        "source": "site/mj-28.html:279-290, 296-311"
+      },
+      "en": {
+        "ecran": "idem avec fait EN",
+        "parle": "ding, « Well done! » (TTS) et nom EN en MP3 en meme temps, puis funfact EN (72 dinos)",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/en/noms/<id>.mp3 puis audio/dinos/en/<id>-funfact.mp3",
+        "source": "site/mj-28.html:296-311 ; mj-strings.en.js (mj-28.ui.bravo)"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "revealWin enchaine speak('Bravo !') puis playDinoNom(...) sans attendre la fin du TTS : le commentaire du code dit que le nom est enchaine par callback, mais le callback `then` ne lance que le fait amusant. « Bravo ! » en voix robot et le nom en narrateur partent donc ensemble ; TTS.speak ne coupe que les MP3 de SoundPool, pas ce MP3 (new Audio). Le moment clé d'apprentissage (le nom) est brouille.",
+          "correction": "Remplacer le TTS « Bravo ! » par une vraie voix (SoundPool.voice('positif')) ou le supprimer (decision BANQUE §4 : pas de voix a chaque bonne reponse) et jouer d'abord le nom : DinoOmbres.playNom(id, name, {then: fait}).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : revealWin : ding -> nom (direNom) -> fait MP3, chaîné par callback ; plus de TTS « Bravo »"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le fait amusant (MP3 de 15 a 20 s) demarre apres le nom (~1,5 s) mais nextQuestion est programme a 2,4 s (correct) ou 2,6 s (3e erreur) et commence par stopCurrentFait() : le fait est coupe apres moins d'une seconde, en pleine phrase, et le texte affiche est efface. Le commentaire d'EP-124 pretend l'inverse (« qu'on ne peut pas couper »). Conclusion tiree de la lecture du code, a confirmer a l'oreille.",
+          "correction": "Attendre la fin reelle du fait : nextQuestion appele dans le onended du MP3 (filet 22 s), ou bouton « Suivant » apres le fait ; sinon retirer le fait audio et le laisser seulement affiche.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : revealWin : ding -> nom (direNom) -> fait MP3, chaîné par callback ; plus de TTS « Bravo »"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Apres 3 erreurs (outcome « reveal »), le jeu appelle quand meme revealWin et dit « Bravo ! » : l'enfant entend une felicitation fausse apres l'echec (et le ding de victoire sndDing retentit).",
+          "correction": "Dans la branche reveal, ne pas jouer sndDing ni « Bravo ! » : dire « C'est le <nom> ! » (MP3 du nom) ; mettre « Bravo ! » seulement dans la branche correct.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : branche reveal : plus de ding ni de félicitation, le nom est dit doucement"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "« Bravo ! » est dit par la voix robot alors que sounds/voix/{f,h,wex}/bravo.mp3 existe.",
+          "correction": "SoundPool.voiceLine('bravo') ou SoundPool.voice('positif').",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Bravo ! » TTS supprimé (décision BANQUE §4 : pas de voix à chaque bonne réponse)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Well done! » en voix robot ; sounds/voix/en/{f,h,wex}/well-done.mp3 existe pourtant (+ awesome, brilliant, way-to-go, you-did-it). Aussi, 7 dinos n'ont ni nom ni fait EN en MP3 : le TTS lit alors toute la phrase du fait (longue).",
+          "correction": "Jouer sounds/voix/en/<voix>/well-done.mp3 en mode EN ; generer les 7 noms EN et funfacts EN manquants.",
+          "fait": "2026-12-10 : MP3 EN générés (noms des 7 dinos audio/dinos/en/noms, réactions douces sounds/voix/en/{f,h,wex}) ; playDinoNom suit la langue",
+          "statut": "corrige"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La cle EN ui.bravoNom (« Well done! It’s the {nom}! ») n'est utilisee nulle part dans le code : elle est orpheline.",
+          "correction": "Soit l'utiliser (« Bravo ! C'est le <nom> ! » en FR et EN), soit la retirer du pack.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : clé du pack EN ui.bravoNom orpheline : le pack est hors périmètre, sans effet sur le jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-28.bruitage.ding-buzz",
+      "moment": "bruitage",
+      "quand": "ding a la revelation ; buzz a chaque erreur",
+      "fr": {
+        "ecran": null,
+        "parle": "sndDing (accord synthe) ; sndBuzz (triangle 200 -> 150 Hz, 0,3 s, doux)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-28.html:279, 287, 291 ; site/js/sounds.js:184-228"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/sounds.js"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

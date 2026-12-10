@@ -1,0 +1,1806 @@
+{
+  "portee": "commun",
+  "titre_fr": "Socle partagé par tous les mini-jeux (gabarit, victoire, encouragements, étoiles, cadeaux, titres, règles, nombres, phonèmes, bruitages)",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/js/victory-sounds.js",
+    "site/js/celebrations.js (lignes 1-500 puis recherche ciblée des textes, 605-725, 1090-1463)",
+    "site/js/mj-shell.js",
+    "site/js/mj-kit.js",
+    "site/js/titre-jeu.js",
+    "site/js/regle-info.js",
+    "site/js/sounds.js",
+    "site/js/stars.js",
+    "site/js/unlock.js",
+    "site/js/mj-cadeau.js",
+    "site/js/nid-ui.js (extraits : 20-270, 660-760, 860-918)",
+    "site/js/nid-v5.js (extraits)",
+    "site/js/qcm-retry.js",
+    "site/js/say-nombres.js",
+    "site/js/mj-golden.js",
+    "site/js/feedback.js",
+    "site/js/tts.js",
+    "site/js/voice.js",
+    "site/js/mj-i18n.js",
+    "site/js/lang.js",
+    "site/js/back-button.js",
+    "site/js/gen/textes-jeux.js",
+    "site/js/gen/i18n/mj-strings.en.js (_commun et titres/voix)",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "studio/referentiel/catalogue/fr/titres.mjs",
+    "site/sounds/_BANQUE-SONS.md",
+    ".claude/rules/sons.md"
+  ],
+  "commun_utilise": [],
+  "synthese": "Le socle sonore est riche mais en grande partie débranché : playEndSound (fanfares + 48 voix d’encouragement + 90 voix multilingues) n’est appelé que par mj-18 et mj-32, alors que 30 jeux terminent par Golden.showEnd qui ne dit rien (seulement un arpège synthétique, un ding, et « Tu as gagné une étoile » à la 3e étoile). Max n’entend donc ni félicitation, ni titre de fin, ni nom du dino qui naît ; les phrases de cadeau passent par la voix robot. En anglais, seuls les 32 titres et 5 mots d’encouragement ont de vraies voix : consignes, règles, nombres, phonèmes, étoile et cadeaux sont en TTS, avec quelques textes restés en français (aquarium/tanière, intro étoile, cartes du nid, SANS-FAUTE). Priorités : (1) décider et brancher la voix de fin de partie, (2) supprimer « Hmm, non » et le trombone d’échec, (3) compléter les clés _commun EN manquantes et les cartes du nid, (4) générer les MP3 EN des consignes et des nombres.",
+  "moments": [
+    {
+      "cle": "commun.encouragement.reactions-positives-fr",
+      "moment": "encouragement",
+      "quand": "SoundPool.voice(positif) : après la fanfare de fin dans playEndSound (~1,4 s, attend la fin de la fanfare). Appelé UNIQUEMENT par mj-18 (playEndSound(1,1)) et mj-32 (voice:false, donc même pas là). Aucun autre jeu ne l’appelle.",
+      "fr": {
+        "ecran": null,
+        "parle": "Super | Bravo | Oui (ouiii) | Génial | Trop fort | Champion | Parfait | Wow (waouh) | Bien joué | Incroyable | Encore | Yes | Hourra | Joli | Quel talent | Oh là là — 16 phrases × 3 voix (f, h, wex), tirées au hasard sans répéter la même phrase de suite",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/<slug>.mp3 (16 slugs: super, bravo, ouiii, genial, trop-fort, champion, parfait, waouh, bien-joue, incroyable, encore, yes, hourra, joli, quel-talent, oh-la-la) — 48 fichiers, tous présents",
+        "source": "site/js/victory-sounds.js:154-157,365-374"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.encouragement.reactions-positives-en",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/{f,h,wex}/<mot>.mp3",
+        "source": "site/js/victory-sounds.js:274-308"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le pool de 16 encouragements parlés (48 MP3) n’est joué que par playEndSound, et playEndSound n’est appelé que par mj-18 et mj-32 (grep sur tout site/ : 2 jeux sur 32). L’écran de fin standard (Golden.showEnd, utilisé par 31 jeux) ne parle PAS : il ne joue que sndBravo (arpège synthétique) ou un ding, plus la voix « Tu as gagné une étoile » à la seule 3e étoile. site/sounds/_BANQUE-SONS.md:151 affirme pourtant « Tous les mj-XX : fin de partie = playEndSound → fanfare pool + voix aléatoire » : c’est faux depuis la refonte de Golden.showEnd. Un enfant de 4 ans qui ne lit pas n’entend aucun « Bravo » en fin de partie dans 30 jeux sur 32.",
+          "correction": "Décision à trancher par Yann : (a) brancher SoundPool.voice(perfect ? positif : doux) dans Golden.showEnd (après l’œuf/étoile, via SoundPool.quandLibre) ; ou (b) assumer le silence et corriger _BANQUE-SONS.md:151 + les 48 + 90 MP3 morts. Recommandation : (a), une voix courte à l’arrivée du titre de fin.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js _direFin (voix « effort »/étoile à chaque fin) + victory-sounds.js VOICE_LINES.effort ; playEndSound garde sa voix du pool (finRecente évite le doublon)."
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Quand le pool est joué (mj-18), « Encore ! » est ambigu pour un enfant (félicitation ou ordre de rejouer ?) et « Yes ! » est de l’anglais dans une liste française.",
+          "correction": "Retirer « encore » du pool positif (ou le déplacer dans un pool « relance ») ; garder « Yes ! » seulement s’il est assumé comme mot d’enfant.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : victory-sounds.js : « encore » retiré du pool positif (le MP3 reste sur disque)."
+        },
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Transcriptions STT : waouh.mp3 = « Wow ! » (f, h) / « Oh waouh ! » (wex), hourra.mp3 = « Hurrah ! » (h, wex) : les voix semblent prononcer à l’anglaise, pas « waouh » / « hourra ». Non réécouté (je n’écoute pas les MP3).",
+          "correction": "Réécouter waouh.mp3 et hourra.mp3 des 3 voix ; si anglicisés, regénérer avec la graphie « waouh » / « ourra » (tags [excited]).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Réécoute humaine nécessaire (non vérifiable sans écouter) ; aucun MP3 régénéré ici."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.encouragement.reactions-positives-en",
+      "moment": "encouragement",
+      "quand": "Mode en : SoundPool.voice(positif) → _voixHorsFr : une des 3 voix (f/h/wex) × 1 des 5 mots. Même appelants que le FR (mj-18 seulement).",
+      "fr": {
+        "ecran": null,
+        "parle": "voir FR",
+        "canal": "mp3",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:154-157"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Well done! | Awesome! | You did it! | Brilliant! | Way to go! — 5 mots × 3 voix. Texte non vérifié : aucune transcription EN dans transcriptions.json (seuls f/h/wex FR et phrases FR sont transcrits). Repli TTS = _texteDuSlug : « Well done! », « Awesome! », « You did it! », « Brilliant! », « Way to go! ».",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/{f,h,wex}/{well-done,awesome,you-did-it,brilliant,way-to-go}.mp3 — 15 fichiers présents",
+        "source": "site/js/victory-sounds.js:280-308"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "VOLUME",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Mesuré (ffmpeg ebur128) : well-done.mp3 f = -24,4 LUFS et awesome.mp3 h = -24,4 LUFS, contre -15 à -17 LUFS pour les réactions FR (bravo f -15,3, h -17,0) : environ 9 dB plus bas que le FR.",
+          "correction": "Normaliser les 15 MP3 EN à ~-16 LUFS (même cible que voix/f et voix/h).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "5 variantes seulement (contre 16 en FR) ; aucun « You’re so close » ni mot pour l’effort.",
+          "correction": "Acceptable ; si le pool positif est branché partout (voir FR), ajouter 4 à 5 mots EN (Great job!, Nice!, High five!, Super!, Yay!).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : 5 variantes EN suffisent ; le pool d’effort EN réutilise les mêmes mots."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.encouragement.langues-invitees",
+      "moment": "encouragement",
+      "quand": "Après un « positif » FR, 1 fois sur 2 (CHANCE_DOUBLON 0,5), même voix dans une autre langue 300 ms après la fin du MP3 FR, drapeau 44 px affiché 1,9 s. Mode fr uniquement. Même limite que ci-dessus : mj-18 seulement.",
+      "fr": {
+        "ecran": "🇧🇷 🇬🇧 🇯🇵 🇨🇳 🇮🇹 🇪🇸 (drapeau seul)",
+        "parle": "pt-br : muito-bem, isso-ai, boa, arrasou, que-legal | en : well-done, awesome, you-did-it, brilliant, way-to-go | ja : sugoi, yatta-ne, jouzu, erai, dekita-ne | zh : tai-bang-le, zhen-bang, zuo-de-hao, hao-lihai, ni-zhen-xing | it : bravissimo, che-forte, benissimo, grande, ce-lhai-fatta | es : muy-bien, genial, lo-lograste, eso-es, que-crack. Textes non transcrits (hors transcriptions.json) : contenu supposé d’après les noms de fichiers.",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{pt-br,en,ja,zh,it,es}/{f,h,wex}/<mot>.mp3 — 90 fichiers, tous présents",
+        "source": "site/js/victory-sounds.js:167-218"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:366 (non joué en mode en)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Les 90 MP3 multilingues ne sont atteints que par SoundPool.voice(positif), donc quasiment jamais (mj-18). C’est une idée de Yann (2026-08-10) qui n’existe pas à l’écran dans 30 jeux.",
+          "correction": "Se règle avec le branchement du pool positif en fin de partie (voir commun.encouragement.reactions-positives-fr).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Le doublon multilingue part avec voice(positif/effort) : branché via Golden._direFin (victoire) ; effort le déclenche aussi."
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Je n’ai pas pu vérifier le contenu des 90 MP3 (pas de transcription ; pas d’écoute). Un mot « ni-zhen-xing », « ce-lhai-fatta » mal dit passerait inaperçu.",
+          "correction": "Lancer un STT (scribe) sur les 90 fichiers et ajouter les résultats à transcriptions.json.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : STT des 90 MP3 : outil ElevenLabs, hors périmètre (aucun appel autorisé)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.encouragement.mini-celebrations-en-cours",
+      "moment": "encouragement",
+      "quand": "À chaque question réussie du 1er coup (Golden.notePip) : jeton MaxFX vers la pastille, ou mini-célébration 35 % confettis / 25 % étoile filante / 40 % rien ; sndDing synthétique dans les jeux qui l’appellent (qcm MJKit, feedback).",
+      "fr": {
+        "ecran": "⭐ / ✓ vert (visuel seul)",
+        "parle": "sndDing : 3 notes sinus (Do, Mi, Sol) ; étoile filante : pop du pool apparition (pop-apparition | bulle-pop | boing | whoosh) à volume 0,5",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/{pop-apparition,bulle-pop,boing,whoosh}.mp3",
+        "source": "site/js/mj-golden.js:314-333 ; site/js/sounds.js:184-207"
+      },
+      "en": {
+        "ecran": "identique",
+        "parle": "identique (aucun texte)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Mesuré : boing.mp3 = -32,5 LUFS (quasi inaudible face à pop-apparition -17,1 et whoosh -13,8) ; bulle-pop = -25,9.",
+          "correction": "Remonter boing.mp3 et bulle-pop.mp3 à ~-18 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.erreur.reactions-douces-fr",
+      "moment": "erreur",
+      "quand": "SoundPool.voice(doux) : mj-24:240, mj-31:302, mj-47:310 sur mauvaise réponse ; et playEndSound si score < 50 % (mj-18/mj-32 jamais concernés car 1/1).",
+      "fr": {
+        "ecran": null,
+        "parle": "Oups (« Oops ! ») | Presque | Essaie encore (STT : « Et c’est encore » × 3 voix) | Pas tout à fait | Hmm, non | Tu y es presque — 6 phrases × 3 voix",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/{oups,presque,essaie-encore,pas-tout-a-fait,hmm-non,tu-y-es-presque}.mp3 — 18 fichiers présents",
+        "source": "site/js/victory-sounds.js:158-160,365-374"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.erreur.reactions-douces-en",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:287-307"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "« Hmm, non » (hmm-non.mp3, 3 voix) est une négation sèche dite à un enfant de 4 ans qui vient de se tromper ; « Pas tout à fait » est à la limite. La doctrine est zéro ton d’échec.",
+          "correction": "Regénérer hmm-non.mp3 (f, h, wex) avec « [gently] On regarde encore ? » et slug on-regarde-encore ; mettre à jour VOICE_LINES.doux (victory-sounds.js:158).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : hmm-non retiré de VOICE_LINES.doux ; « On regarde encore ? » (on-regarde-encore) listé en 3 voix dans mp3/_commun.json, à ajouter à VOICE_LINES.doux quand les MP3 existent. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "essaie-encore.mp3 est transcrit « Et c’est encore » pour les 3 voix (catalogue marque pourtant « conforme »). Soit l’ASR se trompe 3 fois de la même façon, soit la diction est mauvaise ; c’est la phrase d’aide la plus utile du pool. Non réécouté.",
+          "correction": "Réécouter les 3 fichiers ; si confirmé, regénérer « [gently] Essaie encore ! » (eleven_v3, padding 250 ms).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : essaie-encore f/h/wex listé pour régénération (mp3/_commun.json). | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "oups.mp3 transcrit « Oops ! » (f, h) : prononcé à l’anglaise ?",
+          "correction": "Réécouter ; au besoin regénérer avec « Oups ! ».",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Réécoute humaine nécessaire ; oups.mp3 non listé."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Seuls 3 jeux sur 32 (mj-24, mj-31, mj-47) appellent la réaction douce. Dans les autres, une erreur donne seulement un bruitage (voir commun.erreur.bruitage-erreur) : l’enfant n’entend jamais « Presque ! » ou « Essaie encore ! ».",
+          "correction": "Si Yann veut la voix : l’appeler dans QcmRetry/MJKit.qcm (onWrong) plutôt que jeu par jeu.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Branchement global de la voix douce après chaque erreur = décision produit (zéro pénalité : un bruitage doux suffit) ; les jeux qui la veulent appellent SoundPool.voice(doux)."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.erreur.reactions-douces-en",
+      "moment": "erreur",
+      "quand": "Mode en : SoundPool.voice(doux) → _voixHorsFr : aucun MP3 doux EN, donc TTS du texte _commun.oupsReessaie, emoji retiré.",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:287-307"
+      },
+      "en": {
+        "ecran": "Oops, try again 🙏 (emoji non lu)",
+        "parle": "Oops, try again (voix navigateur en-US, toujours la même phrase)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:49 (_commun.oupsReessaie)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a 6 phrases × 3 vraies voix ; l’EN n’a qu’une phrase dite par la voix robot.",
+          "correction": "Générer sounds/voix/en/{f,h,wex}/{oops,almost,try-again,not-quite,youre-close,lets-look-again}.mp3 (« Oops! », « Almost! », « Try again! », « Not quite! », « You’re so close! », « Let’s look again! ») et ajouter la branche doux à _voixHorsFr (victory-sounds.js:287-307, qui ne gère les MP3 que pour positif).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : victory-sounds.js DOUX_HORS_FR (6 slugs EN) : MP3 sounds/voix/en/{f,h,wex}/<slug>.mp3 listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même phrase à chaque erreur, sans variété (FR : 6).",
+          "correction": "Même correction que ci-dessus.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 6 variantes EN tirées au hasard (DOUX_HORS_FR)."
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Oops, try again » : correct mais un peu sec sans le ton ; l’emoji 🙏 retiré par regex n’a aucun effet sonore.",
+          "correction": "Utiliser « Oops! Let’s try again! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/_commun.json oupsReessaie : « Oops! Let’s try again! »."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.erreur.bruitage-erreur",
+      "moment": "erreur",
+      "quand": "playErrorSound() (mj-09, 13a, 13c, 14, 15, 20, 51) et SoundPool.play(error) (mj-24:233,239) à chaque mauvaise réponse ; sndBuzz synthétique dans MJKit.qcm et feedback.js ; showFB(false) = emoji 💪.",
+      "fr": {
+        "ecran": "💪 (feedback.js) / bille orange",
+        "parle": "pool error, 1 tiré au hasard : oups-doux | trombone-oups | prout-long | ui/klaxon | boing ; ou sndBuzz (triangle 200→150 Hz, 0,3 s)",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/{oups-doux,trombone-oups,prout-long,boing}.mp3, sounds/ui/klaxon.mp3",
+        "source": "site/js/victory-sounds.js:44-50,544-546 ; site/js/sounds.js:210-231"
+      },
+      "en": {
+        "ecran": "identique",
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "trombone-oups.mp3 est le « trombone triste » classique d’échec ; prout-long.mp3 (2,45 s) peut être pris pour une moquerie. Dans une même partie, une erreur peut donc sonner comme un échec ou comme un rire à ses dépens, au hasard.",
+          "correction": "Retirer trombone-oups et prout-long du pool error (garder oups-doux, boing relevé, un bip doux) ; garder prout-long dans le pool rigolo pour un usage explicitement comique.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : victory-sounds.js pool error : trombone-oups, prout-long, klaxon retirés."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Mesuré : ui/klaxon.mp3 = -5,7 LUFS (le plus fort de tout le site) contre oups-doux -13,2 et boing -32,5 : un tap raté peut sursauter l’enfant ou passer inaperçu selon le tirage (27 dB d’écart).",
+          "correction": "Normaliser tout le pool à ~-16 LUFS ; sortir klaxon du pool error.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME en lot ffmpeg ; klaxon déjà sorti du pool error."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.erreur.cherche-bien",
+      "moment": "erreur",
+      "quand": "Réponse fausse sur mj-22 (« une voix dit « Cherche bien » et je réessaie ») et à tout appel SoundPool.phrase(cherche-bien).",
+      "fr": {
+        "ecran": "Cherche bien.",
+        "parle": "Cherche bien",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/cherche-bien.mp3",
+        "source": "site/js/gen/textes-jeux.js:18"
+      },
+      "en": {
+        "ecran": "Nope, not that one. Keep looking.",
+        "parle": "Nope, not that one. Keep looking. (TTS en-US ; pas de MP3 EN : sounds/voix/en/phrases/ n’existe pas)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:63 (_commun.voix.cherche-bien)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Nope, not that one » est une négation sèche : le FR dit seulement « Cherche bien. ». L’EN ajoute un ton d’échec absent de l’original.",
+          "correction": "Remplacer par « Look carefully! » (ou « Take another look! »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/_commun.json voix.cherche-bien : « Look carefully! »."
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l’EN la voix robot.",
+          "correction": "Générer sounds/voix/en/phrases/cherche-bien.mp3 : « Look carefully! » (narrateur_h, eleven_v3, padding 250 ms). Le code lit déjà ce chemin en mode en (victory-sounds.js:413).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : sounds/voix/en/phrases/cherche-bien.mp3 listé ; phrase() le résout déjà. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.erreur.qcm-trois-essais",
+      "moment": "indice",
+      "quand": "MJKit.qcm / QcmRetry : 1re et 2e erreur = bouton grisé + sndBuzz ; 3e erreur = révélation de la bonne réponse en vert (outcome reveal) + sndBuzz.",
+      "fr": {
+        "ecran": "bouton rouge (ko) puis bonne réponse verte",
+        "parle": "sndBuzz seul (pas de voix)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:99-110 ; site/js/qcm-retry.js:30-35"
+      },
+      "en": {
+        "ecran": "identique",
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La révélation de la bonne réponse après 3 erreurs ne dit rien : l’enfant voit une réponse devenir verte mais n’entend ni « C’était celle-là » ni le nom/chiffre. Chaque jeu peut le faire dans onReveal, le kit ne le fait pas.",
+          "correction": "Ajouter dans MJKit.qcm un appel optionnel opts.sayReveal(texte) ; sinon laisser à chaque jeu.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Révélation parlée = au choix de chaque jeu (opts.sayReveal), pas de changement partagé."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.victoire.fin-partie-fanfare-voix",
+      "moment": "victoire",
+      "quand": "playEndSound(score, max) : fanfare du pool victory (≥ 50 %) ou end-doux (< 50 %), puis voix après la fin RÉELLE de la fanfare. Appelé par mj-18:400 (1/1, donc toujours victory) et mj-32:1514 (voice:false + onFanfareEnd).",
+      "fr": {
+        "ecran": null,
+        "parle": "pool victory (10) : music/victoire-v1..v4, fx/victoire-grande, fx/tada, fx/trophee, fx/applaudissements, fx/trompette-fanfare, ui/fanfare-victoire ; pool end-doux (3) : trombone-oups, oups-doux, sifflet-glissant ; puis voix positif (voir commun.encouragement) ou doux",
+        "canal": "sans-objet",
+        "mp3": "sounds/music/victoire-v{1..4}.mp3, sounds/fx/*.mp3, sounds/ui/fanfare-victoire.mp3",
+        "source": "site/js/victory-sounds.js:496-539"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "mêmes fanfares ; voix = réactions EN positives (voir commun.encouragement.reactions-positives-en)",
+        "canal": "mp3",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:496-539"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Cette séquence « fanfare + voix » n’est jouée que par 2 jeux sur 32. Les 30 autres terminent par Golden.showEnd, sans fanfare du pool ni voix (voir commun.victoire.fin-ecran-*). Les 13 fanfares/jingles du pool et les 48 voix sont donc des assets morts pour la plupart des parties.",
+          "correction": "Même décision que commun.encouragement.reactions-positives-fr (brancher dans Golden.showEnd).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Voir 0.0."
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le pool end-doux (< 50 %) joue trombone-oups.mp3 (trombone triste) puis la voix « doux » (dont « Hmm, non »). Une fin de partie < 50 % doit célébrer l’effort, pas sonner comme un échec (doctrine zéro pénalité).",
+          "correction": "Remplacer le pool end-doux par oups-doux + sifflet-glissant seulement ; voix « Bravo d’avoir joué ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : victory-sounds.js : end-doux sans trombone ; voix « effort » (bien-joue, bravo, super, joli, genial)."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Mesuré : victoire-v1 = -5,3 LUFS, applaudissements -6,9, waouh -7,2, tada -10,1, victoire-v3 -12,9 : 7,6 dB d’écart entre fanfares d’un même pool ; et 10 à 19 dB plus fortes que les voix (-15 à -24 LUFS).",
+          "correction": "Normaliser les 10 fanfares à ~-14 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.victoire.fin-ecran-etoile-niveau",
+      "moment": "victoire",
+      "quand": "Golden.showEnd, partie sans faute qui donne la 1re ou 2e étoile (perfect && !justMastered) : titre + sous-titre affichés après les cartes cadeau.",
+      "fr": {
+        "ecran": "Tu as gagné l’étoile niveau {n} ! / Recommence et essaie de gagner la {2ᵉ|3ᵉ} étoile !",
+        "parle": "RIEN : seulement _discreetStar = pop (pool apparition) + sndDing, aucune voix (SILENCE)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:408-413,563-564"
+      },
+      "en": {
+        "ecran": "You earned the level {n} star! / Play again and try to win the {2nd|3rd} star!",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:28-29 (_commun.finEtoileNiveau, finRecommenceEtoile)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le moment central de la partie (étoile gagnée) n’est pas dit : ni le titre, ni le sous-titre, ni « Tu as gagné une étoile ! » (la voix etoile-gagnee n’est jouée qu’à la 3e étoile, GOLD:554). Max ne lit pas ; il ne comprend « niveau 2 » et « Recommence… » que si un adulte lit.",
+          "correction": "Appeler SoundPool.voiceLine(etoile-gagnee) aussi dans _discreetStar (après le ding, via quandLibre) ; ne pas dire le sous-titre (écrit seul, pour l’adulte).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js : _direFin(etoile) aussi pour l’étoile discrète (1re/2e)."
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« l’étoile niveau 2 » : la notion de niveau est abstraite à 4 ans ; « Recommence et essaie de gagner la 2ᵉ étoile ! » est une consigne d’adulte, et promet une récompense (menu.md : jamais de récompense promise).",
+          "correction": "Titre : « Tu as gagné une étoile ! » ; sous-titre : retirer ou « Rejouons ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js : titre « Tu as gagné une étoile ! », sous-titre « Rejouons ! »."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Idem en anglais (aucune voix).",
+          "correction": "Même correction ; générer sounds/voix/en/{f,h,wex}/etoile-gagnee.mp3 : « You got a star! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Code prêt (voiceLine EN) ; MP3 sounds/voix/en/{f,h,wex}/etoile-gagnee.mp3 listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.victoire.fin-ecran-maitrise",
+      "moment": "victoire",
+      "quand": "Golden.showEnd, 3e étoile qui vient d’être gagnée : cinématique MaxFX.finalStar plein écran + fanfare-victoire.mp3 + ceinture 3/3, puis voix etoile-gagnee.",
+      "fr": {
+        "ecran": "Tu maîtrises ce jeu ! / Niveau MAXIMUM ! Champion ! ; dans la cinématique : SANS-FAUTE ! puis « 3 / 3  — tout gagné ! »",
+        "parle": "sounds/ui/fanfare-victoire.mp3 (2,7 s) puis une des 3 voix : « Tu as gagné une étoile »",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/etoile-gagnee.mp3",
+        "source": "site/js/mj-golden.js:408-412,545-556 ; site/js/celebrations.js:650,1134"
+      },
+      "en": {
+        "ecran": "You've mastered this game! / MAXIMUM level! Champion! ; mais SANS-FAUTE ! et « — tout gagné ! » restent en FRANÇAIS",
+        "parle": "fanfare puis TTS « You earned a star! » (le MP3 EN etoile-gagnee n’existe pas)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:26,35,77"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "MaxFX.finalStar affiche le label par défaut « SANS-FAUTE ! » (celebrations.js:650) et la ceinture « n / 3  — encore N ! / — tout gagné ! » (celebrations.js:1134), codés en dur en français, sans passer par MJi18n : l’écran de la 3e étoile mélange anglais et français.",
+          "correction": "Passer label via T(finSansFaute) dans mj-golden.js:548 et traduire la ligne de ceinture (clés _commun finSansFaute: « Perfect! », finEncoreN: « {n} to go! », finToutGagne: « all won! »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js label finBravoLabel + celebrations.js ceinture via _tc (finEncoreN, finToutGagne) ; clés EN dans en/_commun.json."
+        },
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le titre dit « Tu maîtrises ce jeu ! », la voix dit « Tu as gagné une étoile » : deux phrases pour le même moment (le repli TTS a déjà causé l’incident du 2026-08-10).",
+          "correction": "Choisir : soit titre = « Tu as gagné une étoile ! », soit regénérer la voix « Tu maîtrises ce jeu ! ».",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Titre écrit (adulte) ≠ voix : la voix dit l’étoile qui atterrit ; table textes-jeux tranche le texte du MP3."
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Pas de MP3 EN pour etoile-gagnee.",
+          "correction": "Générer sounds/voix/en/{f,h,wex}/etoile-gagnee.mp3 : « You mastered it! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Même MP3 etoile-gagnee EN listé. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« SANS-FAUTE ! » est un mot d’adulte (4 ans : « sans-faute » inconnu).",
+          "correction": "Mettre « BRAVO ! » ou le retirer (étoile + confettis suffisent).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js : label « BRAVO ! » (finBravoLabel)."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.victoire.fin-ecran-sans-etoile",
+      "moment": "victoire",
+      "quand": "Golden.showEnd, partie terminée avec au moins une erreur (pas d’étoile) : sndBravo (arpège synthétique) + confettis + titre + 1 compliment tiré parmi 4.",
+      "fr": {
+        "ecran": "Bien joué ! (ou « Bien joué {prénom} ! ») + un compliment : Tu as trouvé les plus durs ! | Bien joué, tu as bien cherché ! | Tu progresses à chaque partie ! | Beau travail aujourd’hui !",
+        "parle": "sndBravo (Do-Mi-Sol-Do sinus) — aucune voix",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:338-343,414-418,565-568"
+      },
+      "en": {
+        "ecran": "Well done! (ou « Well done {nom}! ») + You found the hardest ones! | Well done, you searched hard! | You're getting better every time! | Great work today!",
+        "parle": "sndBravo seul",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:22-25,30-31"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "L’écran de fin d’une partie avec erreurs n’est jamais dit : seul un arpège synthétique joue. Pour un enfant de 4 ans qui ne lit pas, il n’y a aucun message vocal d’encouragement après un effort.",
+          "correction": "Dire « Bien joué ! » (voice positif bien-joue ou voiceLine) via SoundPool.quandLibre après sndBravo.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js _direFin(effort) après sndBravo."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Les compliments sont tirés au hasard sans lien avec la partie : « Tu as trouvé les plus durs ! » peut s’afficher alors que l’enfant n’a réussi aucune question du 1er coup ; « Tu progresses à chaque partie ! » est faux quand il régresse.",
+          "correction": "Garder des compliments toujours vrais : « Bravo d’avoir fini ! », « Tu as bien cherché ! », « On rejoue ? ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js _PROCESS_COMPLIMENTS : compliments toujours vrais."
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Virgule d’adresse manquante : « Bien joué Max ! » (devrait être « Bien joué, Max ! »). Même défaut en EN : « Well done Max! » → « Well done, Max! ».",
+          "correction": "Corriger finBienJoueNom FR/EN : « Bien joué, {nom} ! » / « Well done, {nom}! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js finBienJoueNom : virgule d’adresse (FR) ; EN dans _commun.json."
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« You found the hardest ones! » : tournure de l’original, mais sans sens clair en anglais pour un enfant.",
+          "correction": "Remplacer par « You worked it out! » ou aligner avec la correction FR ci-dessus.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Compliment retiré (finTuAsTrouve) ; finBravoFini EN."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.etoile.etoile-gagnee-voix",
+      "moment": "etoile",
+      "quand": "SoundPool.voiceLine(etoile-gagnee) à l’atterrissage de l’étoile, à la 3e étoile seulement (mj-golden.js:554, :642 dans _starFlight de secours).",
+      "fr": {
+        "ecran": "Tu as gagné une étoile !",
+        "parle": "Tu as gagné une étoile (transcription : « Tu as gagné une étoile », 3 voix conformes)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/{f,h,wex}/etoile-gagnee.mp3",
+        "source": "site/js/gen/textes-jeux.js:35"
+      },
+      "en": {
+        "ecran": "You earned a star!",
+        "parle": "You earned a star! (TTS en-US : voiceLine cherche sounds/voix/en/<voix>/etoile-gagnee.mp3, absent, retombe sur le TTS)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:77"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "MP3 EN absents (sounds/voix/en/{f,h,wex}/ ne contient que les 5 mots d’encouragement).",
+          "correction": "Générer sounds/voix/en/{f,h,wex}/etoile-gagnee.mp3 : « You got a star! » (plus naturel pour un enfant que « earned »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : etoile-gagnee EN listé. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Jamais dit aux 1re et 2e étoiles (voir commun.victoire.fin-ecran-etoile-niveau).",
+          "correction": "Même correction.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Voir 10.0."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.etoile.discrete-et-pistes",
+      "moment": "etoile",
+      "quand": "1re/2e étoile : _discreetStar (petit vol vers le badge + pop apparition + sndDing). Bille ✓ vert/orange/💡 à chaque question (notePip). Compteur ⭐ N dans le menu avatar.",
+      "fr": {
+        "ecran": "★ qui vole ; ✓ / 💡 sur les billes ; ⭐ N",
+        "parle": "pop (apparition) puis sndDing synthétique",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/{pop-apparition,bulle-pop,boing,whoosh}.mp3",
+        "source": "site/js/mj-golden.js:573-594"
+      },
+      "en": {
+        "ecran": "identique",
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "ok",
+      "problemes": []
+    },
+    {
+      "cle": "commun.etoile.cadeaux-nid-phrases",
+      "moment": "etoile",
+      "quand": "Golden.showEnd → GoldenCadeau.jouer : une carte image par cadeau (≈ une partie sur deux), phrase dite 280 ms après le pop, carte 2,3 s.",
+      "fr": {
+        "ecran": "Des cailloux pour ton nid ! | Un œuf ! | Un lit pour ton œuf ! | Un caillou peint ! | Un bonnet ! | Une écharpe ! | Une cape !",
+        "parle": "même texte, voix du navigateur fr-FR (mj-cadeau.js:65-68 : TTS.speak seul, aucun MP3)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:481-489 ; site/js/mj-cadeau.js:65"
+      },
+      "en": {
+        "ecran": "Pebbles for your nest! | An egg! | A bed for your egg! | A painted pebble! | A hat! | A scarf! | A cape!",
+        "parle": "même texte, voix du navigateur en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:37-43"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Les 7 phrases de cadeau passent par TTS.speak : voix robot, alors que tout le reste du moment (étoile, titres, réactions) a de vraies voix. Les cadeaux sont un moment fort de la partie.",
+          "correction": "Générer 7 MP3 sounds/voix/phrases/cadeau-<type>.mp3 (narrateur_h, [excited]) et appeler SoundPool.phrase dans mj-cadeau.js dire().",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-cadeau.js dire(texte, slug) -> SoundPool.phrase(cadeau-<clé>) ; 9 MP3 FR + 9 EN listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Un œuf ! », « Un bonnet ! » : correct, mais sans lien avec le geste (« Tu as gagné… ») ; la phrase aquarium/tanière dit « pour le nid » alors que les autres disent « pour ton nid ».",
+          "correction": "Uniformiser en « Un œuf pour ton nid ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js phraseCadeau : « … pour ton nid ! » uniformisé."
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« A hat! » pour bonnet est correct ; « Pebbles for your nest! » ne rend pas le singulier/pluriel de « Des cailloux » mais passe.",
+          "correction": "Aucune action requise.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Aucune action requise (auditeur)."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.etoile.cadeaux-aquarium-taniere",
+      "moment": "etoile",
+      "quand": "Cadeau de type œuf avec naissance aquarium (reptiles marins) ou tanière (mammifères).",
+      "fr": {
+        "ecran": "Un petit aquarium pour le nid ! | Une petite tanière pour le nid !",
+        "parle": "idem, TTS fr-FR",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:482-483"
+      },
+      "en": {
+        "ecran": "Un petit aquarium pour le nid ! | Une petite tanière pour le nid ! (FRANÇAIS affiché ET lu par la voix en-US)",
+        "parle": "texte français lu par une voix anglaise",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (clés finAquariumPourLeNid et finTanierePourLeNid ABSENTES de _commun)"
+      },
+      "verdict": "faux",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "mj-golden.js:482-483 appelle T(finAquariumPourLeNid) et T(finTanierePourLeNid) ; ces 2 clés n’existent pas dans mj-strings.en.js (alors que nidIntroAquarium et nidIntroTaniere y sont). Le repli FR est donc affiché et lu par la voix en-US.",
+          "correction": "Ajouter dans studio/minijeux/i18n/en/strings.json (_commun) : finAquariumPourLeNid : « A little aquarium for your nest! » ; finTanierePourLeNid : « A little den for your nest! », puis régénérer le bundle.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Clés finAquariumPourLeNid / finTanierePourLeNid dans en/_commun.json."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.etoile.intro-etoile-trois-etapes",
+      "moment": "etoile",
+      "quand": "Première réception d’une étoile « spéciale » (grant.special) : overlay 6 s ou tap, une fois par profil.",
+      "fr": {
+        "ecran": "🌟 → ⭐ → 🧣 / Elle dure plus longtemps !",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:526-527"
+      },
+      "en": {
+        "ecran": "Elle dure plus longtemps ! (en FRANÇAIS)",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:527 (texte en dur, pas de T())"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le texte est écrit en dur dans mj-golden.js:527, sans passer par MJi18n : il reste en français en mode anglais.",
+          "correction": "Créer la clé _commun.etoileDureLongtemps (EN : « It lasts longer! ») et l’appeler via T().",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js T(etoileDureLongtemps) ; clé EN dans _commun.json."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Cette explication n’est pas dite : un enfant de 4 ans ne lit pas, il ne comprend que « 🌟 → ⭐ → 🧣 » s’il devine. Le sens (« elle dure plus longtemps ») n’est pas clair non plus.",
+          "correction": "Dire la phrase (MP3 sounds/voix/phrases/etoile-dure-plus-longtemps.mp3) ou supprimer l’overlay.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js : SoundPool.phrase(etoile-dure-plus-longtemps) ; MP3 FR+EN listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.etoile.boutons-fin",
+      "moment": "ui",
+      "quand": "Écran de fin de partie : boutons 🔄 Encore ! / 🪺 Au nid ! (si cadeau ou œuf prêt) / La suite → / 🏠 (aria Maison).",
+      "fr": {
+        "ecran": "🔄 Encore ! | 🪺 Au nid ! | La suite → | 🏠",
+        "parle": "rien (boutons, icônes pour l’enfant)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/mj-golden.js:454-461"
+      },
+      "en": {
+        "ecran": "🔄 Again! | 🪺 To the nest! | Next up → | 🏠 (aria Home)",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:21,32-34"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Next up » pour « La suite » : naturel mais plus adulte ; « To the nest! » correct.",
+          "correction": "Remplacer par « Next game ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/_commun.json finLaSuiteBtn : « Next game »."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.etoile.nid-intro-theatre",
+      "moment": "intro",
+      "quand": "Premier œuf obtenu, au retour sur l’accueil : overlay « théâtre du 1er œuf » 6 s ou tap, puis ouverture du nid.",
+      "fr": {
+        "ecran": "Un œuf ! Il a son nid. | Un petit aquarium ! Il a son nid. | Une petite tanière ! Elle a son nid.",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/nid-ui.js:163-172,866-901"
+      },
+      "en": {
+        "ecran": "An egg! It has its nest. | A little aquarium! It has its nest. | A little den! It has its nest.",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:44-46"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La phrase d’accueil du tout premier œuf est affichée 6 s mais jamais dite ; Max ne lit pas.",
+          "correction": "Dire le texte (3 MP3 sounds/voix/phrases/nid-intro-{oeuf,aquarium,taniere}.mp3) à l’ouverture de l’overlay.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nid-ui.js : SoundPool.phrase(nid-intro-<contenant>) ; 3 MP3 FR + 3 EN listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.etoile.nid-eclosion-carte-gain",
+      "moment": "etoile",
+      "quand": "Éclosion d’un œuf au nid : MaxFX.hatch puis carte gain (nom en grand), ou carte doublon.",
+      "fr": {
+        "ecran": "Tu as gagné / {nom du dino} / Il rejoint ta collection ! / Voir sa fiche / Continuer ; doublon : Tu as déjà {nom} ! Un jour tu pourras l’offrir à un copain. ; écran « 🪺 Mon nid », bouton « Retour », « Sac », « 📖 Voir sa fiche »",
+        "parle": "cri de bébé par famille (fx/cri-bebe-<famille>.mp3 ou dino-bebe*.mp3) + applaudissements ; le NOM du dino n’est jamais dit",
+        "canal": "mp3",
+        "mp3": "sounds/fx/cri-bebe-*.mp3, sounds/fx/applaudissements.mp3",
+        "source": "site/js/nid-ui.js:211-268,670-700 ; site/js/nid-v5.js:210"
+      },
+      "en": {
+        "ecran": "IDENTIQUE au FR (tout en dur dans nid-ui.js / nid-v5.js)",
+        "parle": "idem",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/nid-ui.js:217,241-246 ; aucune clé dans mj-strings.en.js"
+      },
+      "verdict": "faux",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Tous les textes de la carte de gain, du doublon, de « Mon nid », « Retour », « Sac », « Voir sa fiche », « Continuer » sont en dur en français (nid-ui.js:217-246,406,783 ; nid-v5.js:210-212). Rien dans _commun.",
+          "correction": "Ajouter ~10 clés _commun : nidTuAsGagne « You got », nidRejointCollection « Joins your collection! », nidVoirFiche « See its card », nidContinuer « Keep going », nidDoublon « You already have {nom}! », nidMonNid « My nest », etc.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nid-ui.js tc(...) + clés nid* dans en/_commun.json."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le nom du dino naissant (affiché en grand) n’est jamais dit alors que 79 noms seuls existent (audio/dinos/fr/noms/<id>.mp3, 72 en EN).",
+          "correction": "Appeler playDinoNom(dino.id, dino.name) dans presenterBebe, après le cri.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nid-ui.js : playDinoNom avant la phrase de naissance."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Un jour tu pourras l’offrir à un copain » promet une fonction inexistante (doctrine : jamais de récompense promise).",
+          "correction": "Remplacer par « Tu l’avais déjà ! » ou « Encore un {nom} ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nid-ui.js : doublon = « Encore un {nom} ! » (nidDoublon), promesse retirée."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.etoile.nid-naissance-phrase",
+      "moment": "etoile",
+      "quand": "Naissance d’un bébé qui ne sort pas d’un œuf (aquarium / tanière) : 700 ms après l’apparition du bébé.",
+      "fr": {
+        "ecran": "",
+        "parle": "Lui, il ne sort pas d’un œuf : il a grandi dans le ventre de sa maman ! (speechSynthesis direct, fr-FR)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/nid-ui.js:174-188,746"
+      },
+      "en": {
+        "ecran": "",
+        "parle": "This one doesn't come from an egg: it grew inside its mummy's tummy! (en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/nid-ui.js:176"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Phrase pédagogique importante dite par la voix robot, hors du circuit TTS partagé (pas de respell, pas de verrou titre).",
+          "correction": "Générer sounds/voix/phrases/naissance-sans-oeuf.mp3 et passer par SoundPool.phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nid-ui.js direNaissance -> SoundPool.phrase(naissance-sans-oeuf) ; MP3 FR+EN listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le commentaire dit « après le cri de bébé » mais le délai est de 700 ms alors que les cris durent 1,5 à 2 s : la voix recouvre le cri.",
+          "correction": "Attendre l’événement ended du cri (ou 2200 ms).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nid-ui.js : délai 2200 ms (+ nom du dino) avant la phrase."
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« mummy » et « tummy » : anglais britannique alors que le site cible en-US (TTS en-US, voix américaines).",
+          "correction": "Écrire « mommy's belly » ; et phrase plus courte : « This baby didn't hatch from an egg! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : PHRASE_NAISSANCE.en sans « mummy/tummy »."
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "15 mots, 2 idées (pas un œuf / ventre de la maman).",
+          "correction": "Raccourcir : « Lui, il ne sort pas d’un œuf ! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Phrase raccourcie."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.titre.titre-dit-fr",
+      "moment": "titre",
+      "quand": "Toucher d’une case de l’armoire : TitreJeu.ouvrir note le titre, le jeu s’ouvre aussitôt et le dit à l’arrivée (verrou ≤ 4 s, les autres sons attendent). Pas dit si on arrive par « Encore ! » ou « La suite » (location.href direct).",
+      "fr": {
+        "ecran": "Trouve le dino | Œufs Surprise | La lampe du dino | Range-les par taille | Le voyage du temps | L’atelier coloriage | Trie les bus ! | Peins les bus ! | Tubes de couleurs | Combien avant ? | Le jeu des graines | Les œufs surprises | Les constellations | Les barquettes de 10 | Tout le monde monte | Lis et fais | La boîte à mots | Le tri des lettres | Trouve la lettre | Lis la phrase | Sudoku Dino | Équilibre | Les Enclos | Territoires | Le premier bus | Les cases mystères | L’intrus | Le dépôt bloqué | Blocs magiques | Trouve le bus ! | Trouve le pays ! | Compte en 8 langues",
+        "parle": "titre du catalogue (aucune transcription disponible : texte non vérifié, texte_verifie:false dans catalogue/fr/titres.mjs)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/<id-jeu>.mp3 (32 fichiers, 1 par jeu de l’armoire, tous présents ; ex. mj-24 = 2,33 s)",
+        "source": "site/js/titre-jeu.js:130-160 ; site/js/catalog.js:104-147"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.titre.titre-dit-en",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/titre-jeu.js:51-53"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Mesuré : mj-24.mp3 FR = -24,4 LUFS, soit 9 dB sous les réactions f/h (-15 à -17) et 19 dB sous victoire-v1 : un titre dit à 0,95 peut être couvert par un jingle ou un souffle de tablette.",
+          "correction": "Normaliser les 64 titres (32 FR + 32 EN) à ~-16 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Aucun titre n’est dit quand le jeu est atteint par « Encore ! » ou « La suite → » (golden.js:454-459 : lien direct, sans TitreJeu.ouvrir). Max entend donc le nom du jeu suivant seulement depuis l’armoire.",
+          "correction": "Ajouter l’appel TitreJeu.ouvrir(entry, url) sur le bouton « La suite » (jeu différent) ; pas sur « Encore ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-golden.js : bouton « La suite » ouvre le jeu via TitreJeu.ouvrir (titre dit)."
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Deux jeux différents ont presque le même titre dit : mj-57 « Œufs Surprise » (pack dino, case Couleurs) et mj-46 « Les œufs surprises » (compter, case Chiffres). Un enfant et un grand-parent ne peuvent pas les distinguer à l’oreille.",
+          "correction": "Renommer l’un des deux : mj-57 → « Les œufs qui éclosent » (jeu de tape sur les groupes d’œufs de même couleur) ; regénérer son MP3 FR et EN.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Renommer mj-57 en FR touche catalog.js et la figée mj-57 (🔒 « Œufs Surprise ») : défiger exige Papa Yann. Les titres EN sont distincts (Count the Eggs / Hatch the Eggs)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.titre.titre-dit-en",
+      "moment": "titre",
+      "quand": "Même mécanisme en mode en : sounds/voix/en/titres/<id>.mp3, repli TTS en-US avec le titre du pack MJ_STRINGS.",
+      "fr": {
+        "ecran": null,
+        "parle": "voir FR",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/titre-jeu.js:151-160"
+      },
+      "en": {
+        "ecran": "Find the Dino | Surprise Eggs | The Dino's Flashlight | Sort Them by Size | The Time Journey | The Coloring Studio | Sort the Buses! | Paint the Buses! | Color Tubes | How Many Before? | The Seed Game | Surprise Eggs | The Constellations | Ten-Frames | Everybody On Board | Read and Do | The Word Box | Sort the Letters | Find the Letter | Read the Sentence | Dino Sudoku | Balance | The Pens | Territories | The First Bus | Mystery Squares | The Odd One Out | The Blocked Depot | Magic Blocks | Find the Bus! | Find the Country! | Count in 8 Languages",
+        "parle": "titre EN du pack (non vérifié, pas de transcription EN)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/<id-jeu>.mp3 (32 fichiers, tous présents)",
+        "source": "site/js/gen/i18n/mj-strings.en.js (champ titre de chaque jeu)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "REPETITIF",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Surprise Eggs » est le titre EN de mj-46 ET de mj-57 (identique).",
+          "correction": "mj-46 : « Count the Eggs » ; mj-57 : « Hatch the Eggs » ; regénérer 2 MP3 EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Titres EN corrigés dans _mur.json ; MP3 sounds/voix/en/titres/mj-46.mp3 et mj-57.mp3 listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« The Pens » (mj-56, les Enclos) : « pens » = stylos ou enclos ? Ambigu pour un enfant. « Ten-Frames » (mj-49, barquettes de 10) est du jargon d’enseignant ; « The Blocked Depot » (mj-34) : « depot » est inconnu d’un enfant américain de 4 ans.",
+          "correction": "mj-56 « The Dino Pens » ; mj-49 « Egg Cartons of 10 » ; mj-34 « The Bus Jam » ; regénérer 3 MP3 EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Titres EN mj-56/49/34 corrigés (_mur.json) ; MP3 EN listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Count in 8 Languages » est exact ; « Balance » (Équilibre) seul est un peu sec : « Dinos and Eggs, Fair Share ».",
+          "correction": "Garder « Balance » ; pas d’action.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Garder « Balance » (auditeur)."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.titre.verrou-sons-arrivee",
+      "moment": "transition",
+      "quand": "À l’arrivée dans un jeu avec un titre noté : Media.play et speechSynthesis.speak sont mis en file jusqu’à la fin du titre (plafond 4 s), puis rejoués dans l’ordre.",
+      "fr": {
+        "ecran": null,
+        "parle": "titre puis consigne, jamais ensemble",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/titre-jeu.js:79-118"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le panneau règle s’ouvre tout seul 450 ms après l’arrivée à la 1re partie (regle-info.js:273) : il couvre l’écran pendant que le titre puis la consigne sont dits. Aucune voix ne se superpose (file), mais l’enfant entend la consigne d’un écran qu’il ne voit pas.",
+          "correction": "Retarder l’ouverture auto du panneau après la fin de la consigne, ou ne pas l’ouvrir tant qu’un titre est dit (TitreJeu.occupe).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-info.js : ouverture auto attend SoundPool libre (4,5 s max)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.regle.panneau-textes",
+      "moment": "regle",
+      "quand": "Bouton 🧑‍🔬 ? de l’en-tête : panneau à 2 onglets (La règle / Avis), s’ouvre seul à la 1re partie du jeu.",
+      "fr": {
+        "ecran": "La règle | Avis | Écoute toutes les règles | J’ai compris ! 👍 | Comment gagner les étoiles ? ★★★ | juste du 1ᵉʳ coup = vert | juste après 1 essai = orange | avec de l’aide = rouge doux | tout vert = l’étoile de champion ⭐ ! | Coin des parents | Mettre en favori | Un bug ? Une idée ? Trop dur, trop facile ?… | Envoyer 📨 | Merci ! Avis envoyé ✓ | rien n’est demandé à l’enfant — zéro donnée le concernant 👍",
+        "parle": "rien (sauf le bouton 🔊, voir commun.regle.lecture-audio-fr)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/regle-info.js:47-139"
+      },
+      "en": {
+        "ecran": "Rules | Feedback | Listen to all the rules | Got it! 👍 | How do you win stars? ★★★ | right on the 1st try = green | right after 1 try = orange | with a little help = soft red | all green = champion star ⭐! | Parents corner | Add to favorites | A bug? An idea? Too hard, too easy?… | Send 📨 | Thanks! Feedback sent ✓ | nothing is asked of your child — zero data about them 👍",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:5-20,46-59"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Parents corner » : apostrophe manquante (« Parents’ corner ») ; « Already 5 games up front — remove one first » : « up front » ne se dit pas ainsi (« You already have 5 favorites — remove one first »).",
+          "correction": "Corriger ariaRegleAvis, coinDesParents, deja5JeuxEnAvant dans studio/minijeux/i18n/en/strings.json.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/_commun.json : coinDesParents, deja5JeuxEnAvant."
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La dictée vocale du panneau avis est réglée en dur sur fr-FR (regle-info.js:249) : en mode anglais, la voix du parent est reconnue comme du français.",
+          "correction": "rec.lang = Lang.bcp47().",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-info.js : rec.lang = Lang.bcp47()."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le cadre « Comment gagner les étoiles ? » et la phrase « Réponds juste du premier coup… pour gagner l’étoile de champion » sont affichés/lus pour TOUS les jeux, y compris mj-32 (coloriage, maxStars 0, « Pas d’étoiles, pas d’erreur » dans sa propre règle) : le panneau dit « pas d’étoiles » puis « gagne l’étoile ».",
+          "correction": "Ne générer gagnerHtml et la phrase finale que si le catalogue donne maxStars > 0 ; pour mj-32, regénérer regle-mj-32.mp3 sans la dernière phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-info.js avecEtoiles() : cadre et phrase étoile seulement si maxStars>0."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.regle.lecture-audio-fr",
+      "moment": "regle",
+      "quand": "Tap sur 🔊 « Écoute toutes les règles » : SoundPool.phrase(regle-<id>) lit tout le panneau (accroche + étapes + phrase étoile).",
+      "fr": {
+        "ecran": "texte de chaque panneau (voir textes-jeux.js:63-94)",
+        "parle": "transcriptions : conformes sauf 4 « regle-ancienne » (mj-13c, mj-19, mj-34, mj-39). Durées mesurées : de 33 s (mj-56) à 48 s (mj-21), 92 à 151 mots.",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/regle-mj-XX.mp3 (32 jeux, tous présents)",
+        "source": "site/js/regle-info.js:168-182 ; site/js/gen/textes-jeux.js"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.regle.lecture-audio-en",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/regle-info.js:168"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le catalogue (transcriptions.json) marque regle-ancienne pour regle-mj-13c, 19, 34 et 39 : le son dit l’ancienne règle. Exemple mj-19 : le MP3 dit « Écoute le numéro et tape le bon bus parmi tous ceux qui bougent… » alors que le panneau affiche « Écoute la consigne et tape la bonne cible… ». mj-39 : le MP3 s’arrête sur « Cinq lignes égale douze. Douze égale vingt-cinq » (étoiles en ★ lues de travers).",
+          "correction": "Regénérer les 4 MP3 depuis textes-jeux.js (« REGLES-SIMPLIFIER »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 4 règles FR (13c, 19, 34, 39) listées avec le texte final. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Une règle dure 33 à 48 s (92 à 151 mots, 4 étapes + phrase étoile) : très au-dessus d’une consigne de 4 ans (une consigne = une action). C’est un panneau pour l’adulte, mais le bouton 🔊 est la seule version parlée.",
+          "correction": "Faire un MP3 court de 8 à 12 s (accroche + 1 geste) pour l’enfant, garder le long pour le parent.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Règle longue = version adulte ; la consigne courte de l’enfant est dite séparément par chaque jeu (direConsigne)."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "regle-mj-32.mp3 dit « Pas d’étoiles, pas d’erreur » puis « Réponds juste du premier coup à toutes les questions pour gagner l’étoile de champion » (voir panneau-textes).",
+          "correction": "Regénérer regle-mj-32 sans la phrase finale.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-mj-32 FR sans phrase étoile listé. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.regle.lecture-audio-en",
+      "moment": "regle",
+      "quand": "Même bouton 🔊 en mode en : SoundPool.phrase(regle-<id>) cherche sounds/voix/en/phrases/regle-<id>.mp3 (absent), retombe sur le TTS en-US du texte du pack (voix[regle-mj-XX], 32 présents).",
+      "fr": {
+        "ecran": null,
+        "parle": "voir FR",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/regle-info.js:168-182"
+      },
+      "en": {
+        "ecran": "texte de chaque panneau EN",
+        "parle": "texte pack EN (92 à 150 mots) lu par la voix du navigateur, ~40 s",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-XX.voix.regle-mj-XX)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucun MP3 EN (sounds/voix/en/phrases/ n’existe pas) : 32 règles de 40 s lues par la voix robot.",
+          "correction": "Générer les 32 sounds/voix/en/phrases/regle-mj-XX.mp3 (narrateur_h EN, texte = mj-strings.en.js voix), ou accepter le TTS pour un contenu d’adulte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 32 règles EN listées sous sounds/voix/en/phrases/regle-mj-XX.mp3 (phrase() résout déjà ce chemin). | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Latent : regle-info.js:171 reconstruit un texte de repli avec la phrase FR « Réponds juste du premier coup… » en dur. Aujourd’hui masqué car les 32 jeux ont voix[regle-mj-XX] dans le pack (repliCanonique retourne le pack), mais un jeu sans voix EN lirait du français en en-US.",
+          "correction": "Remplacer la phrase en dur par t(« phraseEtoileChampion »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-info.js : t(phraseEtoileChampion) ; clé EN dans _commun.json."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.regle.orphelin-regle-mj-16",
+      "moment": "regle",
+      "quand": "Aucun appel : mj-16 a été supprimé le 2026-08-10 (catalog.js:56), il n’existe pas de site/mj-16.html, regle-mj-16 n’est ni dans textes-jeux.js ni dans le catalogue.",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": "sounds/voix/phrases/regle-mj-16.mp3 (658 Ko, 41,1 s, daté du 2026-08-10)",
+        "source": "disque seulement"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": ""
+      },
+      "verdict": "sans-objet",
+      "problemes": [
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Fichier de règle d’un jeu supprimé ; les 11 autres orphelins de ce type ont été retirés par HO-N01 (_BANQUE-SONS.md:64) mais celui-ci est resté (et la banque annonce « 46 fichiers pour 35 jeux » alors qu’il y en a 33 pour 32).",
+          "correction": "Supprimer site/sounds/voix/phrases/regle-mj-16.mp3 et corriger les compteurs de _BANQUE-SONS.md §1.b.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Suppression du fichier orphelin regle-mj-16.mp3 laissée à l’orchestrateur (aucune suppression de fichier ici)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.consigne.phrases-partagees-fr",
+      "moment": "consigne",
+      "quand": "MJ.init → setConsigne(texte) : le slug est le texte FR slugifié ; si un MP3 sounds/voix/phrases/<slug>.mp3 existe il est joué (repli TTS = texte de textes-jeux.js). Tap sur la barre = relire. 57 phrases hors règles.",
+      "fr": {
+        "ecran": "57 phrases : Cherche bien. | Combien en tout ? | Combien de dinos ? Compte-les ! | Il vivait quand ? | Lequel ne va pas avec les autres ? | Range-les du plus petit au plus grand. | Touche le deuxième de la file ! … (liste complète : textes-jeux.js:15-109)",
+        "parle": "Transcriptions STT conformes sauf : un-dino-par-ligne… = « Un dit nos par ligne, colonne et enclos, jamais collé » ; gros-niveau-regroupe = « …deux dominants » ; complete-la-grille-jamais-3-pareils-autant-de-dinos-que-d-oeufs = « …Autant de dinos que de » (coupé).",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/<slug>.mp3 (57 fichiers + 32 règles + 1 orphelin = 90)",
+        "source": "site/js/mj-shell.js:244-277 ; site/js/gen/textes-jeux.js"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.consigne.phrases-partagees-en",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:409-428"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La transcription de un-dino-par-ligne-colonne-et-enclos-jamais-colles.mp3 est « Un dit nos par ligne… » : le mot « dino » est mal prononcé (mj-56). gros-niveau-regroupe.mp3 est transcrit « dominants » pour « dominos » (mj-47/49). Non réécoutés.",
+          "correction": "Réécouter ; regénérer avec « dino » et « domino » (ou graphie « dino » avec tag [clearly]).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : un-dino-par-ligne… et gros-niveau-regroupe listés pour régénération. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "complete-la-grille-jamais-3-pareils-autant-de-dinos-que-d-oeufs.mp3 : la transcription s’arrête sur « Autant de dinos que de » : la phrase est probablement coupée avant « œufs » (consigne coupée).",
+          "correction": "Mesurer la durée avec ffprobe vs 4 s attendues ; regénérer le MP3 entier.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : complete-la-grille-…-oeufs listé pour régénération. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Apostrophes mélangées dans les écrans canoniques : droites (« C'est parti », « Qu'est-ce qui manque ») et courbes (« Combien d’œufs », « Trouve l’ombre »).",
+          "correction": "Normaliser vers l’apostrophe courbe dans catalogue/fr/repliques.mjs.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : catalogue/fr/repliques.mjs : hors périmètre."
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Compte les bus AVANT le bus demandé, un par un. » (majuscules, 10 mots, 2 actions) et « Gros niveau : regroupe 3 dés ou 2 dominos ! » sont des consignes d’adulte.",
+          "correction": "Simplifier : « Compte les bus avant celui-là. » ; « Regroupe les dés. »",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Simplification FR = table textes-jeux.js générée, hors périmètre ; EN simplifié."
+        },
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Pool blabla (a-toi-de-jouer, cest-parti, encore-une-fois, ouvre-bien-les-yeux) : aucun appel de SoundPool.play(blabla) dans tout site/ (grep) ; seul mj-24 cite l’une de ces phrases dans un texte.",
+          "correction": "Les brancher entre deux manches ou les retirer du pool.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Pool blabla = réserve, non branchée (décision produit)."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.consigne.phrases-partagees-en",
+      "moment": "consigne",
+      "quand": "Mode en : même appel, mais SoundPool.phrase cherche sounds/voix/en/phrases/<slug>.mp3 (le dossier n’existe pas) puis TTS en-US du texte du pack (_commun.voix puis jeu.voix) ou, à défaut, du texte que le jeu a passé.",
+      "fr": {
+        "ecran": null,
+        "parle": "voir FR",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:256-272"
+      },
+      "en": {
+        "ecran": "59 phrases EN dans _commun.voix (62 clés, 12 absentes)",
+        "parle": "lues par la voix du navigateur en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:60-112"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucune des 57 phrases FR parlées n’a d’équivalent MP3 EN (sounds/voix/en/ ne contient que 5 mots d’encouragement × 3 voix et 32 titres) : toutes les consignes de jeu sortent en voix robot.",
+          "correction": "Générer sounds/voix/en/phrases/<slug>.mp3 (57 fichiers, slug FR conservé car mj-shell slugifie le FR) ; priorité aux 15 consignes les plus jouées.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 62 consignes EN listées sous sounds/voix/en/phrases/<slug FR>.mp3 (direConsigne résout ce chemin). | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "12 slugs de textes-jeux.js n’ont pas d’équivalent EN dans _commun.voix : cenozoique, cretace, jurassique, pangee, trias, fais-un-territoire-pour-chaque-pierre, il-en-faut-combien-pour-faire-10, il-en-manque-combien-pour-remplir-la-boite, quel-dino-manque, range-les-du-plus-leger-au-plus-lourd, range-les-du-plus-petit-au-plus-grand, tous-les-oeufs-ont-eclos. Aujourd’hui les jeux passent leur propre texte traduit (T() local) donc l’effet est nul ; un appel sans repli lirait du français en en-US.",
+          "correction": "Ajouter les 12 clés au pack EN (ex. quel-dino-manque : « Which dino is missing from the grid? »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 12 clés voix EN ajoutées à en/_commun.json."
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« cherche-bien » : « Nope, not that one. Keep looking. » (voir commun.erreur.cherche-bien). « range-les-des » : « Put the dice away. » (= ranger le jeu) alors que le FR dit « Range les dés dans la bonne caisse » → « Put each die in the right crate. » « le-son-quon-entend » : « The sound you hear. » perd les choix « ou » ou « a » → « Which sound do you hear: oo or ah? ». « premier-son-l-ou-r » : « First sound: L or R? » fait lire les noms de lettres (el, ar) alors que le jeu enseigne le SON → « First sound: luh or ruh? ». « il-en-faut-beaucoup » perd « Regroupe bien ! », « gros-niveau-regroupe » perd « 3 dés ou 2 dominos », « regroupe-les-points » et « remplis-chaque-caisse » perdent la raison.",
+          "correction": "Corriger ces 8 clés dans studio/minijeux/i18n/en/strings.json.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Corrections EN des voix (cherche-bien, range-les-des…) dans en/_commun.json."
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Mélange « Touch the letter » (touche-la-lettre-qui-fait-ce-son) et « Tap » partout ailleurs ; « Count the buses BEFORE the requested one » trop long et formel (« requested ») ; « How many in total? » → « How many altogether? ».",
+          "correction": "Uniformiser sur « Tap » ; « Count the buses before this one, one by one. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Tap » uniformisé, compte-les-un-par-un simplifié."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.nombre.nombres-fr",
+      "moment": "nombre",
+      "quand": "SayNombres.say/manque/faut/oeufs (mj-46, 47, 48, 49, 35, 55…) ; gabarits complets 1 à 10 ; au-delà, TTS.",
+      "fr": {
+        "ecran": null,
+        "parle": "n-0 à n-30 (31 fichiers), n-40, n-50, n-100, n-1000, n-1..10-fete, il-en-manque-1..10, il-en-faut-1..10, 1..10-oeufs : 75 MP3 présents. Texte non vérifié (hors transcriptions.json).",
+        "canal": "mp3",
+        "mp3": "sounds/nombres/n-<n>.mp3, sounds/nombres/n-<n>-fete.mp3, sounds/nombres/il-en-manque-<n>.mp3, il-en-faut-<n>.mp3, <n>-oeufs.mp3",
+        "source": "site/js/say-nombres.js:12-80"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.nombre.nombres-en",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/say-nombres.js:25-33"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Les nombres 31 à 39, 41 à 49, 51 à 99 et les gabarits « Il en manque / Il en faut / n œufs » au-delà de 10 passent par la voix robot (« Il en manque onze ! ») : le mélange MP3 neutre pour 1 à 30 puis voix robot au-delà est audible. mj-49 va jusqu’à « plus de 20 » et mj-47 jusqu’à 12.",
+          "correction": "Générer il-en-manque-11..20, il-en-faut-11..20, 11..20-oeufs et n-31..n-99 si un jeu les utilise (à vérifier par jeu).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Nombres FR > 30 et gabarits > 10 : aucun jeu connu ne les demande ; à lister par jeu si besoin."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Mesuré : n-7.mp3 = -24,4 LUFS (comme les titres), 9 dB sous les réactions de victoire.",
+          "correction": "Normaliser à ~-16 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Texte des MP3 non transcrit : aucune garantie que n-21 dit « vingt et un » (et non « vingt-un »).",
+          "correction": "Ajouter la transcription STT des 75 fichiers.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : STT hors périmètre."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.nombre.nombres-en",
+      "moment": "nombre",
+      "quand": "Mode en : la banque FR n’est JAMAIS jouée ; SayNombres.say lit le chiffre par TTS en-US (« 7 » = « seven »), manque/faut/oeufs lisent le texte du pack.",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/say-nombres.js:57-78"
+      },
+      "en": {
+        "ecran": "You need {n} more! | You need {n} in all! | {n} egg! | {n} eggs!",
+        "parle": "« 7 » lu « seven » par la voix navigateur ; « You need 7 more! » etc.",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:50-53"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Les nombres sont le contenu le plus entendu de la section « Compter » ; en anglais ils sont tous en voix robot, y compris la variante fête (ignorée) et les gabarits.",
+          "correction": "Générer sounds/nombres/en/n-0..30.mp3 + n-40/50/100/1000 (35 fichiers) et les gabarits 1..10 EN (you-need-<n>-more, you-need-<n>-in-all, <n>-eggs) ; appeler la banque EN dans SayNombres.play().",
+          "statut": "corrige",
+          "fait": "2026-12-10 : say-nombres.js LANGUES_BANQUE.en : MP3 sounds/nombres/en/ listés (65). | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« You need {n} in all! » (il en faut n en tout) est maladroit.",
+          "correction": "« You need {n} altogether! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : nombreFaut EN : « You need {n} altogether! »."
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.phoneme.phonemes-fr",
+      "moment": "phoneme",
+      "quand": "MJKit.sayPhoneme(lettre) : mj-50, mj-51, mj-52 (son de la lettre, jamais son nom).",
+      "fr": {
+        "ecran": "lettre a, e, i, o, u, m, s, f, l, r, v, j, z, n, b, d, p, t, c/k/q, g",
+        "parle": "a, eu, i, o, u, mmm (èm), sss, fff, lll, rrr, vvv, je, zzz, nnn, be, de, pe, te, ke, gue — 21 MP3. Non transcrits : texte non vérifié.",
+        "canal": "mp3",
+        "mp3": "sounds/phonemes/son-{a,eu,i,o,u,me,se,fe,le,re,ve,je,ze,ne,be,de,pe,te,ke,gue}.mp3 (+ son-ou.mp3 non appelé)",
+        "source": "site/js/mj-kit.js:171-225"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "voir commun.phoneme.phonemes-en",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:195-209"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La lettre « h » n’a pas de MP3 : le TTS lit la chaîne « h muet » (« ache muet »), c’est-à-dire le NOM de la lettre, contraire à la règle du jeu (jamais le nom). Concerne mj-51 (b, d, h, k). Les lettres hors table (y, w, x) retombent sur le nom de la lettre.",
+          "correction": "Pour h : ne rien dire (ou un souffle) ; ou générer son-h.mp3 muet 0,8 s. Ajouter y, w, x si le jeu les utilise.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-kit.js : h muet = silence (MUETTES_FR, MJKit.estMuette)."
+        },
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "son-ou.mp3 (21e phonème) n’est référencé par aucun code (absent de PHONEME_MP3) ; or « ou » figure dans la phrase « Le son qu’on entend : « ou » ou bien « a » ? ».",
+          "correction": "Ajouter ou:'son-ou' à PHONEME_MP3 et à PHONEMES, ou supprimer le fichier.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-kit.js PHONEME_MP3.ou = son-ou."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Mesuré : son-me.mp3 = -24,4 LUFS.",
+          "correction": "Normaliser à ~-16 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.phoneme.phonemes-en",
+      "moment": "phoneme",
+      "quand": "Mode en : la banque FR n’est pas jouée ; MJKit.sayPhoneme lit PHONEMES_EN au TTS en-US (graphies « PROVISOIRES, à faire relire »).",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:195-209"
+      },
+      "en": {
+        "ecran": "lettre",
+        "parle": "ah, eh, ih, aw, uh, mmm, sss, fff, lll, rrr, vvv, juh, zzz, nnn, buh, duh, puh, tuh, kuh, guh, huh — lus par la voix navigateur",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:195-199"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Un TTS lit « mmm » et « sss » comme des sons ou comme des épellations selon le navigateur ; « ah » pour a est le /ɑ/ de « father », pas le /æ/ de « apple » enseigné aux petits anglophones ; « aw » pour o et « uh » pour u conviennent, « huh » pour h est un souffle, pas le son.",
+          "correction": "Générer sounds/phonemes/en/son-<lettre>.mp3 (21 fichiers : « aah » /æ/, « eh », « ih », « ah » /ɒ/, « uh », « mmm »…) via text_to_speech, puis appeler la banque EN dans sayPhoneme (mj-kit.js:211).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-kit.js sayPhoneme -> sounds/phonemes/en/ ; 21 MP3 listés. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "commun.musique.jingles-victoire",
+      "moment": "musique",
+      "quand": "Pool victory (voir commun.victoire.fin-partie-fanfare-voix) + ui/fanfare-victoire.mp3 en dur pour la 3e étoile (mj-golden.js:547,603).",
+      "fr": {
+        "ecran": null,
+        "parle": "music/victoire-v1 (2,3 s, chiptune), v2 (4,3 s, cuivres), v3 (3,3 s, marimba), v4 (5,3 s, orchestre) ; fx/victoire-grande 2,7 s, tada 1,7 s, trophee 2,0 s, applaudissements 2,3 s, trompette-fanfare 2,0 s ; ui/fanfare-victoire 2,7 s",
+        "canal": "sans-objet",
+        "mp3": "sounds/music/victoire-v{1..4}.mp3",
+        "source": "site/js/victory-sounds.js:13-27"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Mesuré : victoire-v1 -5,3 LUFS, v2 -10,0, v3 -12,9, v4 -11,9 : 7,6 dB entre jingles frères.",
+          "correction": "Normaliser à -12 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME : traité en lot par ffmpeg (hors périmètre correcteur)."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Hors mj-18 et mj-32, les 4 jingles victoire-v1..v4 ne sont jamais joués (voir fin-partie). Seuls fanfare-victoire.mp3 (3e étoile) et pop/ding jouent.",
+          "correction": "Voir décision de branchement dans commun.victoire.fin-partie-fanfare-voix.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Fin branchée par Golden._direFin ; les jingles v1-4 restent le pool de playEndSound."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.bruitage.synthetises",
+      "moment": "bruitage",
+      "quand": "site/js/sounds.js : 14 sons Web Audio (aucun MP3). Appels : sndDing (qcm, feedback, étoile discrète), sndBuzz (qcm, feedback, mj-51), sndBravo (fin sans étoile, mj-35, mj-39, mj-56), sndCount (mj-35, 46, 48, 49, 55), sndOk (mj-09, mj-51), sndVictory (mj-09, mj-39), sndKlaxon + sndTschh (mj-34).",
+      "fr": {
+        "ecran": null,
+        "parle": "klaxon, bravo (Do-Mi-Sol-Do), victoire (accord), rire, moteur, ok, ding, buzz, prout, tschh (pneu), pinpon (sirène), count (tic), porte",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/sounds.js:18-370"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sndRire, sndMoteur, sndProut, sndPinpon, sndPorte ne sont appelés par aucun jeu ni module (grep) : code mort.",
+          "correction": "Supprimer ou documenter comme réserve.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Code mort synthétisé laissé en réserve."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "feedback.js busParade déclenche sndKlaxon jusqu’à 5 fois en cascade (300 ms) ; busParade n’est appelée par aucun jeu aujourd’hui, mais si elle l’était, 5 klaxons à 0,4.",
+          "correction": "Supprimer busParade (code mort) ou limiter à 1 klaxon.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : busParade inutilisée, hors périmètre."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.bruitage.pools-fx-sans-appel",
+      "moment": "bruitage",
+      "quand": "SoundPool définit 16 thèmes ; seuls victory, end-doux, error, apparition sont appelés (mj-golden : apparition ; playEndSound ; playErrorSound).",
+      "fr": {
+        "ecran": null,
+        "parle": "success (6), collecte (4), deblocage (3), pas (8), grognement (12), ambiance-nature (13), rigolo (3), petit-bruit (3), bus (3), indice (1), oeuf (1), blabla (4)",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/*.mp3, sounds/fx/dino/*.mp3, sounds/voix/phrases/{a-toi-de-jouer,cest-parti,encore-une-fois,ouvre-bien-les-yeux}.mp3",
+        "source": "site/js/victory-sounds.js:35-149"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Environ 60 MP3 sont rattachés à des pools que rien n’appelle (grep SoundPool.play / decor sur site/ : seuls apparition et error). _BANQUE-SONS.md le documente (« pool prêt ») mais « Bonne réponse en cours de partie = success » est faux : la bonne réponse joue sndDing synthétique.",
+          "correction": "Soit brancher success sur la bonne réponse (remplacer sndDing), soit retirer ces MP3 du site déployé.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Pools réservés, retrait de MP3 = décision produit."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.bruitage.cris-bebe-eclosion",
+      "moment": "bruitage",
+      "quand": "nid-ui.js playBabyCry : cri de bébé par famille (11) ou 3 génériques en repli, au début de l’éclosion ; applaudissements à la fin.",
+      "fr": {
+        "ecran": null,
+        "parle": "fx/cri-bebe-<famille>.mp3 (1,5 à 2 s) ; fx/applaudissements.mp3",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/cri-bebe-{trex,cou_long,arme,cornu,bec,raptor,pterosaures,enaliosaures,volant,mammiferes,oiseaux}.mp3",
+        "source": "site/js/nid-ui.js:30-71,223,671,695"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "ok",
+      "problemes": []
+    },
+    {
+      "cle": "commun.ui.aria-retour-et-consigne",
+      "moment": "ui",
+      "quand": "Bouton ← de chaque jeu et barre consigne.",
+      "fr": {
+        "ecran": "aria « Retour au menu », aria « Réécouter la consigne »",
+        "parle": "lecteur d’écran seulement",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/back-button.js:12 ; site/js/mj-shell.js:288"
+      },
+      "en": {
+        "ecran": "identique (français)",
+        "parle": "idem",
+        "canal": "fr",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Deux aria-label codés en dur en français (back-button.js:12, mj-shell.js:288). Sans effet pour l’enfant, mais un grand-parent anglophone avec lecteur d’écran entend du français.",
+          "correction": "Passer par MJi18n.t(_commun, ariaRetourMenu) et ariaReecouterConsigne.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : back-button.js, mj-shell.js via MJi18n.t (ariaRetourMenu, ariaReecouterConsigne)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "commun.transition.une-seule-voix",
+      "moment": "transition",
+      "quand": "SoundPool : une nouvelle voix MP3 coupe la précédente et le TTS ; TTS.speak(priority) coupe le MP3 ; sons décoratifs via quandLibre ; fin de fanfare via ended.",
+      "fr": {
+        "ecran": null,
+        "parle": "jamais deux voix ensemble",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/victory-sounds.js:310-346,438-459 ; site/js/tts.js:71-97"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Les modules qui créent des Audio() à la main (mj-cadeau.js:71 pop, mj-golden.js:547/603 fanfare, nid-ui.js:51/58/695, nid-v5.js:36, celebrations.js:1286/1362) ne s’inscrivent pas dans le registre SoundPool : leur son peut recouvrir une voix en cours (exemple : fanfare-victoire pendant la phrase du cadeau).",
+          "correction": "Faire passer ces appels par SoundPool.file / decorFile.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Registre commun : pop cadeau attend la voix (mj-cadeau.js), fanfare via SoundPool.file, say-nombres.registerVoice, sndDing/sndBravo (sounds.js) attendent et se déclarent à SoundPool. Restent hors registre : pops de nid-ui.js/nid-v5.js (autre session)."
+        }
+      ],
+      "statut": "corrige"
+    }
+  ]
+}

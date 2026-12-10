@@ -39,8 +39,23 @@ function blocRegle(src) {
   return null;
 }
 
-/** Reconstruit le texte que regle-info.js prononce pour ce jeu. */
-export function texteParle(src) {
+/**
+ * Jeux SANS étoile (catalog.js maxStars:0) : regle-info.js n'ajoute pas la phrase « étoile de
+ * champion » pour eux (fonction avecEtoiles). Doit suivre la même condition.
+ */
+export function jeuxSansEtoile() {
+  const out = new Set();
+  try {
+    const cat = fs.readFileSync(path.join(SITE, 'js', 'catalog.js'), 'utf8');
+    const re = /\{\s*id\s*:\s*'([^']+)'[^\n]*?maxStars\s*:\s*(\d+)/g;
+    let m;
+    while ((m = re.exec(cat)) !== null) if (m[2] === '0') out.add(m[1]);
+  } catch (e) { /* catalogue illisible : tous les jeux gardent la phrase (comportement historique) */ }
+  return out;
+}
+
+/** Reconstruit le texte que regle-info.js prononce pour ce jeu (`avecEtoile` faux = jeu libre). */
+export function texteParle(src, avecEtoile = true) {
   const bloc = blocRegle(src);
   if (!bloc) return null;
   const mT = bloc.match(/texte\s*:\s*(['"])((?:\\.|(?!\1)[^\\])*)\1/);
@@ -64,7 +79,7 @@ export function texteParle(src) {
     }
   }
 
-  return [accroche, ...etapes, PHRASE_ETOILE].join('. ').replace(EMOJI_RE, '').replace(/\s+/g, ' ').trim();
+  return [accroche, ...etapes, ...(avecEtoile ? [PHRASE_ETOILE] : [])].join('. ').replace(EMOJI_RE, '').replace(/\s+/g, ' ').trim();
 }
 
 const INTERDITS = /\b(max|doudou|peluche)\b/i;
@@ -76,9 +91,10 @@ const INTERDITS = /\b(max|doudou|peluche)\b/i;
  */
 export function listerRegles() {
   const regles = [];
+  const sansEtoile = jeuxSansEtoile();
   for (const f of fs.readdirSync(SITE).filter((x) => /^mj-.*\.html$/.test(x)).sort()) {
     const id = f.replace(/\.html$/, '');
-    const texte = texteParle(fs.readFileSync(path.join(SITE, f), 'utf8'));
+    const texte = texteParle(fs.readFileSync(path.join(SITE, f), 'utf8'), !sansEtoile.has(id));
     if (!texte || texte.length < 30) continue;
     if (INTERDITS.test(texte)) { regles.push({ id, ignore: 'mot interdit' }); continue; }
     regles.push({ id, slug: `regle-${id}`, texte });

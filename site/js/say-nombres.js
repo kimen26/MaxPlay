@@ -33,15 +33,24 @@
   }
   function stopCourant() {
     try { if (current) { current.pause(); current.currentTime = 0; } } catch (e) { /* noop */ }
+    current = null;
   }
 
   // Joue BASE+slug.mp3 (exclusif : coupe le nombre en cours), repli TTS sur fallbackText.
+  // Hors FR : banque sounds/nombres/<lang>/ (EN : n-<n>.mp3, you-need-<n>-more.mp3,
+  // you-need-<n>-in-all.mp3, <n>-eggs.mp3 — à générer, cf. audit 2026-12) ; MP3 absent ->
+  // TTS de la langue (repli ci-dessous), jamais la banque FR.
+  var LANGUES_BANQUE = { en: true };
+  function base() { return hors() ? BASE + langue() + '/' : BASE; }
   function play(slug, fallbackText, vol) {
     stopCourant();
-    if (hors()) { ttsFallback(fallbackText); return null; }
+    if (hors() && !(LANGUES_BANQUE[langue()] && slug)) { ttsFallback(fallbackText); return null; }
     try {
-      var a = new Audio(BASE + slug + '.mp3');
+      var a = new Audio(base() + slug + '.mp3');
       a.volume = vol || 0.95;
+      // enregistré dans le registre de voix : TTS.speak/TTS.cancel le coupent, et
+      // SoundPool.occupe()/quandLibre() l'attendent (sans couper la voix en cours).
+      if (global.SoundPool && SoundPool.registerVoice) SoundPool.registerVoice(a);
       a.onerror = function () { ttsFallback(fallbackText); };
       a.play().catch(function () { ttsFallback(fallbackText); });
       current = a;
@@ -56,26 +65,31 @@
     // Le nombre seul. opts.fete = variante réussite (1-10 seulement, sinon neutre).
     say: function (n, opts) {
       var fete = opts && opts.fete && n >= 1 && n <= 10;
-      if (hors()) { stopCourant(); ttsFallback(String(n)); return null; }
+      if (hors()) {
+        if (LANGUES_BANQUE[langue()] && known(n)) return play('n-' + n, String(n));
+        stopCourant(); ttsFallback(String(n)); return null;
+      }
       if (!known(n)) { ttsFallback(mot(n)); return null; }
       return play('n-' + n + (fete ? '-fete' : ''), mot(n));
     },
     // Phrases-gabarits complètes (1-10) — repli TTS phrase entière au-delà.
     manque: function (n) {
-      if (hors()) return play('', pack('nombreManque', n, 'Il en manque ' + n + ' !'));
+      if (hors()) return play((n >= 1 && n <= 10) ? 'you-need-' + n + '-more' : '', pack('nombreManque', n, 'Il en manque ' + n + ' !'));
       if (n >= 1 && n <= 10) return play('il-en-manque-' + n, 'Il en manque ' + mot(n) + ' !');
       ttsFallback('Il en manque ' + mot(n) + ' !'); return null;
     },
     faut: function (n) {
-      if (hors()) return play('', pack('nombreFaut', n, 'Il en faut ' + n + ' en tout !'));
+      if (hors()) return play((n >= 1 && n <= 10) ? 'you-need-' + n + '-in-all' : '', pack('nombreFaut', n, 'Il en faut ' + n + ' en tout !'));
       if (n >= 1 && n <= 10) return play('il-en-faut-' + n, 'Il en faut ' + mot(n) + ' en tout !');
       ttsFallback('Il en faut ' + mot(n) + ' en tout !'); return null;
     },
     oeufs: function (n) {
-      if (hors()) return play('', pack(n === 1 ? 'nombreOeuf' : 'nombreOeufs', n, n + (n === 1 ? ' œuf !' : ' œufs !')));
+      if (hors()) return play((n >= 1 && n <= 10) ? n + '-eggs' : '', pack(n === 1 ? 'nombreOeuf' : 'nombreOeufs', n, n + (n === 1 ? ' œuf !' : ' œufs !')));
       if (n >= 1 && n <= 10) return play(n + '-oeufs', mot(n) + (n === 1 ? ' œuf !' : ' œufs !'));
       ttsFallback(mot(n) + ' œufs !'); return null;
     },
+    // Coupe le nombre en cours (appelé par TTS.speak(priority) / TTS.cancel).
+    stop: stopCourant,
     mot: mot,
   };
 })(window);

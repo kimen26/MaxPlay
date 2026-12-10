@@ -367,9 +367,9 @@
       "verdict": "conforme"
     },
     "sounds/voix/phrases/regle-mj-13c.mp3": {
-      "transcription": "Compte les bus qui passent avant le bus demandé. J'écoute quel bus chercher. La voix demande : « Combien de bus avant le cent soixante-deux ? » Le numéro est aussi affiché en couleur. Je compte les fiches avant lui. Les fiches sont rangées par ordre d'arrivée. Je compte celles qui arrivent avant le bus demandé, une par une. Je tape le bon chiffre. Des boutons zéro, un, deux apparaissent. Si je me trompe, j'ai un indice pour recompter, puis je réessaie. Plus j'ai d'étoiles, plus il y a de bus. Au début, il y a trois bus à compter, puis de plus en plus, jusqu'à dix. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
-      "verdict": "regle-ancienne",
-      "note": "le son dit l'ancienne règle ; à refaire avec REGLES-SIMPLIFIER"
+      "transcription": "Compte les bus qui passent avant. J'écoute quel bus chercher. La voix dit un numéro. Je touche la question pour réécouter. Je compte les fiches avant lui. Les fiches qui ont moins de minutes que lui passent avant. Je touche le bon chiffre. Si je me trompe, j'ai un indice. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
+      "verdict": "conforme",
+      "note": "Retranscrit 2026-12-10 après régénération (audit son) : similarité 100 % / 98,5 %."
     },
     "sounds/voix/phrases/regle-mj-14.mp3": {
       "transcription": "Une case manque dans la grille magique. Trouve le motif caché en regardant les lignes et les colonnes. Je regarde la grille. Il y a une case avec un point d'interrogation. C'est la case mystère. Je cherche la règle. Regarde bien la ligne et la colonne de la case vide. Un motif se répète. Je choisis en bas. Tape le motif qui complète la grille parmi les trois propositions. Plus je gagne d'étoiles, plus c'est malin. D'abord, une seule règle facile, puis deux règles à la fois jusqu'au niveau expert. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
@@ -425,9 +425,9 @@
       "verdict": "conforme"
     },
     "sounds/voix/phrases/regle-mj-34.mp3": {
-      "transcription": "Fais glisser les bus pour libérer le bus jaune. Je repère le bus jaune. Il clignote au début du niveau. Il doit sortir par la porte sortie à droite. Je fais glisser les autres bus. Chaque bus ne bouge que dans un sens, à plat ou debout. Je les pousse pour dégager le chemin. Si un bus ne peut pas bouger, il rebondit doucement. Pas de souci. Je réessaie dans l'autre sens. Il n'y a jamais d'erreur qui compte contre moi. Le bus jaune sort, puis tous les autres suivent. Plus de niveaux. La grille grandit quatre fois quatre, puis cinq fois cinq et il y a plus de bus à déplacer. Trois niveaux gagnés égal une étoile. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
-      "verdict": "regle-ancienne",
-      "note": "le son dit l'ancienne règle ; à refaire avec REGLES-SIMPLIFIER"
+      "transcription": "Fais glisser les bus pour libérer le bus jaune. Je repère le bus jaune. Il clignote. Il doit sortir par la porte, à droite. Je fais glisser les autres bus. Je fais de la place pour le bus jaune. Si un bus ne bouge pas, il rebondit. Pas de souci, j'essaie autrement. Le bus jaune sort. C'est gagné. Trois niveaux gagnés, une étoile.",
+      "verdict": "conforme",
+      "note": "Retranscrit 2026-12-10 après régénération (audit son) : similarité 100 % / 98,5 %."
     },
     "sounds/voix/phrases/regle-mj-35.mp3": {
       "transcription": "Trouve le trou qui remplit le nid pile-poil. Je regarde les œufs dans les trous. Chaque trou a des œufs de dino dedans. Je compte avec mes doigts si je veux. Je cherche le bon trou. Un seul trou a juste assez d'œufs pour arriver pile dans le nid, pas avant, pas après. Je tape le trou, les œufs sautent. Ils sautent un par un vers le nid. Si le dernier tombe pile dedans, pile. Je me trompe ? Pas grave, je recompte. Rien n'est perdu. Le plateau se réarrange et je réessaie. Trois piles réussies, la partie est gagnée. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",

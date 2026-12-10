@@ -368,3 +368,25 @@ function sndPorte() {
     src.start(t);
   } catch (e) {}
 }
+
+// ─── Bruitages de récompense synthétisés dans le registre commun (audit 2026-12) ───
+// sndBravo (arpège de fin) et sndDing (réussite) : (1) n'écrasent jamais une voix en cours
+// (ils attendent via SoundPool.quandLibre, 1,2 s max, immédiat si rien ne parle) ;
+// (2) se déclarent à SoundPool (_sfxJusqua) : une voix qui les suit (« Tu as gagné une
+// étoile ! », encouragement de fin) attend leur fin au lieu de les recouvrir.
+(function () {
+  var DUREES = { sndBravo: 600, sndDing: 450 };
+  Object.keys(DUREES).forEach(function (nom) {
+    var orig = window[nom];
+    if (typeof orig !== 'function') return;
+    window[nom] = function () {
+      var sp = window.SoundPool;
+      var jouer = function () {
+        if (sp) sp._sfxJusqua = Date.now() + DUREES[nom];
+        orig();
+      };
+      if (sp && sp.quandLibre && sp.occupe && sp.occupe()) sp.quandLibre(jouer, 1200);
+      else jouer();
+    };
+  });
+})();

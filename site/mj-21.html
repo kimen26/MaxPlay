@@ -166,6 +166,7 @@ MJ.ready(function () {
   document.getElementById('lblJaune').textContent = MJi18n.t('mj-21', 'pot.jaune', 'JAUNE');
   document.getElementById('lblBleu').textContent = MJi18n.t('mj-21', 'pot.bleu', 'BLEU');
   document.getElementById('lblBlanc').textContent = MJi18n.t('mj-21', 'pot.blanc', 'BLANC');
+  document.getElementById('btn-mixer').innerHTML = '&#128256; ' + MJi18n.t('mj-21', 'mixer', 'Mixer !');
   document.getElementById('viderBtn').innerHTML = '&#128703; ' + MJi18n.t('mj-21', 'vider', 'Vider');
   document.getElementById('indiceBtn').innerHTML = '&#128161; ' + MJi18n.t('mj-21', 'indice', 'Indice');
   document.getElementById('laverBtn').innerHTML = '&#128703; ' + MJi18n.t('mj-21', 'laver', 'Laver !');
@@ -179,16 +180,14 @@ MJ.ready(function () {
     consigne: false,
     regle: {
       picto: '🎨🚌',
-      texte: 'Mélange les couleurs pour peindre le bon bus !',
+      texte: 'Regarde la couleur du rond, puis fabrique-la !',
       etapes: [
-        { t: 'Je regarde la couleur à trouver 👀',
-          d: 'À côté du bus tout blanc, il y a un rond de couleur : c’est la couleur que je dois fabriquer !' },
-        { t: 'Je verse les pots dans le tube 🧪',
-          d: 'Rouge, Jaune, Bleu, Blanc : je tape sur les pots pour les verser dans le tube. Une seule couleur ? C’est gagné tout de suite !' },
-        { t: 'Je tape Mixer pour mélanger 🔄',
-          d: 'Si j’ai versé plusieurs couleurs, je tape « Mixer ! » pour les mélanger. Si ça devient marron, pas grave, je lave le tube et je recommence !' },
-        { t: 'Le tube verse la couleur sur le bus 🚌',
-          d: 'Si c’est la bonne couleur, le tube se renverse et peint le bus ! Un indice 💡 m’aide si je cherche.' }
+        { t: 'Je verse des pots dans le tube 🧪',
+          d: 'Une seule couleur ? C’est gagné !' },
+        { t: 'Je tape Mixer 🔀',
+          d: 'Si ça devient marron, je lave le tube.' },
+        { t: 'Le tube peint le bus 🚌',
+          d: 'Un indice 💡 m’aide si besoin.' }
       ]
     }
   });
@@ -203,10 +202,10 @@ const DEFIS = [
   { r:0, j:1, b:1, w:1, hex:'#75CE89', label:'vert clair', num:'380',   textColor:'#333'  },
   { r:0, j:0, b:3, w:1, hex:'#4FA3DC', label:'bleu ciel',  num:'RER B', textColor:'#fff'  },
   { r:1, j:1, b:0, w:0, hex:'#F58443', label:'orange',     num:'185',   textColor:'#333'  },
-  { r:1, j:3, b:0, w:0, hex:'#DCAC27', label:'or',         num:'184',   textColor:'#333'  },
-  { r:1, j:0, b:0, w:2, hex:'#FA9ABA', label:'rose pâle',  num:'M7',    textColor:'#333'  },
+  { r:1, j:3, b:0, w:0, hex:'#DCAC27', label:'doré',       num:'184',   textColor:'#333'  },
+  { r:1, j:0, b:0, w:2, hex:'#FA9ABA', label:'rose clair',  num:'M7',    textColor:'#333'  },
   { r:1, j:0, b:1, w:2, hex:'#C9A2CD', label:'lavande',    num:'286',   textColor:'#333'  },
-  { r:2, j:2, b:1, w:0, hex:'#8D653A', label:'brun',       num:'131',   textColor:'#fff'  },
+  { r:2, j:2, b:1, w:0, hex:'#8D653A', label:'marron',      num:'131',   textColor:'#fff'  },
 ];
 
 // Couleurs primaires = défi à 1 seule couleur, pas besoin de Mixer
@@ -217,7 +216,7 @@ const PRIMAIRES = new Set(DEFIS.filter(d => (d.r>0)+(d.j>0)+(d.b>0)+(d.w>0) === 
 const COULEUR_LABEL_KEYS = {
   'rouge':'rouge', 'jaune':'jaune', 'bleu':'bleu', 'vert':'vert', 'violet':'violet',
   'rose':'rose', 'vert clair':'vertClair', 'bleu ciel':'bleuCiel', 'orange':'orange',
-  'or':'or', 'rose pâle':'rosePale', 'lavande':'lavande', 'brun':'brun'
+  'blanc':'blanc', 'doré':'or', 'rose clair':'rosePale', 'lavande':'lavande', 'marron':'brun'
 };
 function labelI18n(label){
   const k = COULEUR_LABEL_KEYS[label];
@@ -281,7 +280,7 @@ function renderTubeSVG(t,opts){
     });
   }
   const hint=(!opts||!opts.forceFill)&&t.doses.length===0&&!t.mixed
-    ?`<text x="${SW/2}" y="${RIMH+FILL_H/2+5}" text-anchor="middle" fill="rgba(255,255,255,0.18)" font-size="10" font-family="Nunito">vide</text>`:'';
+    ?`<text x="${SW/2}" y="${RIMH+FILL_H/2+5}" text-anchor="middle" fill="rgba(255,255,255,0.18)" font-size="10" font-family="Nunito">${MJi18n.t('mj-21','videTube','vide')}</text>`:'';
   return `<svg width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}">
   <defs><clipPath id="${cid}"><path d="${path}"/></clipPath></defs>
   <path d="${path}" fill="rgba(150,210,255,0.08)" stroke="rgba(255,255,255,0.45)" stroke-width="2.5"/>
@@ -295,11 +294,11 @@ function renderTube(){
   document.getElementById('tube-wrap').innerHTML=renderTubeSVG(tube);
   const res=document.getElementById('tube-result');
   if(tube.mixed&&tube.mixed!=='BRUN'){res.textContent=labelI18n(tube.mixed.label);res.style.color='#ffe066';}
-  else if(tube.mixed==='BRUN'){res.innerHTML='💩 marron';res.style.color='#cc8844';}
+  else if(tube.mixed==='BRUN'){res.innerHTML='💩 '+MJi18n.t('mj-21','marron','marron');res.style.color='#cc8844';}
   else if(tube.doses.length>0){
     // Conservation du volume : on affiche le nombre de doses versées (jamais de "3" par défaut).
     const tot=tube.doses.length;
-    res.textContent=`${tot} dose${tot>1?'s':''}`;
+    res.textContent=MJi18n.t('mj-21', tot>1?'nbPots':'nbPot', tot>1?'{n} pots':'{n} pot', {n:tot});
     res.style.color=tot>=TUBE_CAP?'#ff9a5a':'rgba(255,255,255,0.6)';
   }
   else{res.textContent='';}
@@ -313,7 +312,7 @@ function renderBusBas(hex){
   // Pastille de la couleur à trouver, à côté du bus, même hauteur
   document.getElementById('cible-swatch').style.background=defi.hex;
   const nm=document.getElementById('cible-name');
-  nm.textContent=hex?`✓ ${labelI18n(defi.label)} !`:labelI18n(defi.label);
+  nm.textContent=hex?MJi18n.t('mj-21','coucheOk','✓ {c} !',{c:labelI18n(defi.label)}):labelI18n(defi.label);
   nm.style.color=hex?'#00c47a':'#fff';
 }
 
@@ -331,6 +330,7 @@ function addCouleur(type){
   tube[type]++;
   tube.doses.push(type);
   renderTube();
+  direCouleur({r:'rouge',j:'jaune',b:'bleu',w:'blanc'}[type]); // retour sonore < 200 ms + nom de la couleur
   // Couleur primaire seule → victoire immédiate sans Mixer
   checkPrimaire();
 }
@@ -373,7 +373,7 @@ function mixerTube(){
   setTimeout(()=>{
     mixerLocked=false;
     wrap.classList.remove('shaking');
-    if(isBrun(tube)&&defi.label!=='brun'){
+    if(isBrun(tube)&&defi.label!=='marron'){
       tube.mixed='BRUN';
       renderTube();
       if(!brunShown){brunShown=true;document.getElementById('brun-overlay').classList.add('show');playBrun();}
@@ -403,7 +403,8 @@ async function showVictoire(){
   const tubeElFx=document.getElementById('tube-wrap');
   if(G) G.notePip(defiIdx, mixerUsedThisDefi?2:1, tubeElFx);
   solved++;
-  playKlaxon();
+  // La couleur réussie est nommée d'entrée (une couleur primaire vient d'être nommée au tap du pot)
+  if(!PRIMAIRES.has(DEFIS.indexOf(defi))) direCouleur(defi.label);
 
   // Récupère position du tube et du bus cible
   const tubeEl=document.getElementById('tube-wrap');
@@ -461,7 +462,7 @@ async function showVictoire(){
 
   // 🎉 Le bus part en avant avec le bruit
   if (window.MaxFX) MaxFX.randomPoint(busEl, document.getElementById('pips'), { result: 'green' });
-  playVroom();
+  try{SoundPool.quandLibre(playVroom,2500);}catch(e){} // jamais superposé à la voix ni au pop
   busEl.style.transition='transform 0.85s cubic-bezier(.45,.05,.55,1)';
   busEl.style.transform='translateX(125vw)';
   await sleep(1100);
@@ -512,15 +513,32 @@ if(window.DeviceMotionEvent){
 }
 
 // ── SONS ──────────────────────────────────────────────────────────
-function playKlaxon(){try{const ac=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type='triangle';const t=ac.currentTime+i*0.1;g.gain.setValueAtTime(0.28,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.15);o.start(t);o.stop(t+0.15);});}catch(e){}}
-function playBrun(){try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sawtooth';o.frequency.setValueAtTime(180,ac.currentTime);o.frequency.exponentialRampToValueAtTime(35,ac.currentTime+0.55);g.gain.setValueAtTime(0.4,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.6);o.start();o.stop(ac.currentTime+0.6);}catch(e){}}
-function playMix(){try{const ac=new AudioContext();[400,600,350,700,300].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sine';o.frequency.value=f;const t=ac.currentTime+i*0.06;g.gain.setValueAtTime(0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.1);o.start(t);o.stop(t+0.1);});}catch(e){}}
-function playVroom(){try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sawtooth';const t=ac.currentTime;o.frequency.setValueAtTime(80,t);o.frequency.linearRampToValueAtTime(190,t+0.3);o.frequency.linearRampToValueAtTime(70,t+0.95);g.gain.setValueAtTime(0.0,t);g.gain.linearRampToValueAtTime(0.32,t+0.12);g.gain.exponentialRampToValueAtTime(0.001,t+0.95);o.start(t);o.stop(t+0.97);}catch(e){}}
+// Départ du bus : vrai MP3 de la banque (plus d'AudioContext jetable par appel).
+// Marron : prout comique doux (zéro pénalité, figée 🔒) + voix qui dit quoi faire.
+function playBrun(){try{SoundPool.play('rigolo',0.5);}catch(e){}
+  try{SoundPool.quandLibre(()=>SoundPool.phrase('oups-du-marron-on-lave-le-tube',MJi18n.t('mj-21','brunVoix','Oups, du marron ! On lave le tube !')),2500);}catch(e){}}
+function playMix(){try{SoundPool.quandLibre(playMixSon,1500);}catch(e){playMixSon();}}
+function playMixSon(){try{const ac=new AudioContext();setTimeout(()=>{try{ac.close();}catch(e){}},900);[400,600,350,700,300].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sine';o.frequency.value=f;const t=ac.currentTime+i*0.06;g.gain.setValueAtTime(0.18,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.1);o.start(t);o.stop(t+0.1);});}catch(e){}}
+function playVroom(){try{SoundPool.play('bus',0.6);}catch(e){}}
+
+// ── VOIX (une seule à la fois : phrase() coupe la précédente) ─────────
+const SLUG_COULEUR={'rouge':'rouge','jaune':'jaune','bleu':'bleu','blanc':'blanc','vert':'vert','violet':'violet','rose':'rose',
+  'vert clair':'vert-clair','bleu ciel':'bleu-ciel','orange':'orange','doré':'dore','rose clair':'rose-clair','lavande':'lavande','marron':'marron'};
+function direCouleur(labelFr){
+  const slug=SLUG_COULEUR[labelFr]; if(!slug||!window.SoundPool)return;
+  try{SoundPool.phrase('couleur-'+slug,labelI18n(labelFr));}catch(e){}
+}
+function direConsigne(){
+  try{SoundPool.phrase('fabrique-la-bonne-couleur',MJi18n.t('mj-21','consigneVoix','Fabrique cette couleur pour peindre le bus !'));}catch(e){}
+}
 
 // ── INIT ──────────────────────────────────────────────────────────
 if(G) G.buildPips();
 renderTube();
 renderBusBas(null);
+// Consigne dite au 1er défi, rejouable en tapant le rond de couleur
+document.getElementById('cible-swatch').addEventListener('click',direConsigne);
+setTimeout(()=>{try{SoundPool.quandLibre(direConsigne,6000);}catch(e){direConsigne();}},700); // après le titre dit, jamais par-dessus
 
 // Exposées sur window : appelées par les onclick= inline du HTML
 window.addCouleur = addCouleur;

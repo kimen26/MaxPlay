@@ -1131,7 +1131,10 @@
       slots.push(s);
     }
     var label = mk(ov, 'left:' + (cx - 130) + 'px;top:' + (cy + slotSize / 2 + 34) + 'px;width:260px;height:30px;display:flex;align-items:center;justify-content:center;font:900 21px/1 "Fredoka One","Nunito",system-ui;color:' + C.gold + ';opacity:0;text-shadow:0 2px 8px rgba(0,0,0,.6);');
-    label.textContent = earned + ' / ' + total + (earned < total ? '  — encore ' + (total - earned) + ' !' : '  — tout gagné !');
+    var _tc = function (cle, fr, params) { return (window.MJi18n && MJi18n.t) ? MJi18n.t('_commun', cle, fr, params) : fr; };
+    label.textContent = earned + ' / ' + total + (earned < total
+      ? '  — ' + _tc('finEncoreN', 'encore {n} !', { n: total - earned })
+      : '  — ' + _tc('finToutGagne', 'tout gagné !'));
     return wait(720).then(function () {
       /* pas de 2ᵉ étoile qui retombe (on sort déjà d'une animation) :
          la place se remplit directement, pop + gerbe */

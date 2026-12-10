@@ -11,6 +11,7 @@
 //
 // Usage : cd studio/minijeux/tests && node nid-v5.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';

@@ -115,9 +115,9 @@
         texte: 'Tapote un groupe d’œufs de la même couleur : ils éclosent !',
         etapes: [
           { t: 'Je regarde la grille 👀', d: 'Des œufs colorés, ronds ou mouchetés, remplissent la boîte.' },
-          { t: 'Je touche un œuf ✋', d: 'Le groupe entier de la même couleur s’illumine autour de mon doigt.' },
+          { t: 'Je touche un œuf ✋', d: 'Le groupe entier de la même couleur s’illumine autour de mon doigt. Il faut au moins deux œufs pareils côte à côte.' },
           { t: 'Je tapote 🎉', d: 'Le groupe éclot : des bébés dinos s’envolent !' },
-          { t: 'La grille se réorganise 🔄', d: 'Les œufs tombent, les colonnes vides se resserrent. Je continue jusqu’à ce que tout ait éclos !' }
+          { t: 'La grille se réorganise 🔄', d: 'Les œufs tombent, les colonnes vides se resserrent. Je continue jusqu’à ce qu’il n’y ait plus de groupes !' }
         ]
       }
     });
@@ -320,6 +320,8 @@
         el.appendChild(baby);
       });
       try { sndDing(); } catch (e) {}
+      // œuf doré éclos : petit son de collecte en plus (objectif étoile, sinon aucun retour)
+      if (wasGolden && !testMode) try { SoundPool.play('collecte', 0.8); } catch (e) {}
       babiesHatched += grp.length;
       updateScore();
 
@@ -365,10 +367,10 @@
       grid = newGrid;
     }
 
-    // ── Fin de grille : plus aucun groupe ≥2 → « Tous les œufs ont éclos ! » ──
+    // ── Fin de grille : plus aucun groupe ≥2 → « Bravo, cette grille est finie ! » (PY 2026-12-10 : « Tous les œufs ont éclos » était faux, il reste des œufs) ──
     function checkGridEnd() {
       if (!hasAnyGroup(grid, rows, cols)) {
-        lastGridEndMsg = T('tousLesOeufsOntEclos', 'Tous les œufs ont éclos !');
+        lastGridEndMsg = T('grilleFinie', 'Bravo, cette grille est finie !');
         shell.setConsigne(lastGridEndMsg, gridIndex === 0 ? undefined : true);
         // attempts pour notePip : 1 si ≤3 œufs restants (belle éclosion), sinon 2 —
         // jamais formulé comme un échec à l'écran (spec).
@@ -377,7 +379,8 @@
         G.notePip(gridIndex, attempts, gridEl);
         gridIndex++;
         setTimeout(nextGrid, testMode ? 0 : 1600);
-      } else {
+      } else if (!hasGoldenEggs) {
+        // niveau 2 (dorés) : la consigne « surtout les dorés » reste affichée, on ne la remplace pas
         shell.setConsigne(T('continueAFaireEclore', 'Continue à faire éclore les œufs !'), false);
       }
     }

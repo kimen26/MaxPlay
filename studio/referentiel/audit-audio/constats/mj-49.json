@@ -1,0 +1,660 @@
+{
+  "portee": "mj-49",
+  "titre_fr": "Les barquettes de 10",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-49.html",
+    "studio/minijeux/docs/jeux/figees/mj-49.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-49, _commun)",
+    "site/js/mj-shell.js",
+    "site/js/mj-kit.js",
+    "site/js/say-nombres.js",
+    "site/js/tts.js",
+    "site/js/victory-sounds.js",
+    "site/js/titre-jeu.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.piste-golden-pastilles",
+    "commun.etoile.etoile-gagnee",
+    "commun.cadeau.fin-partie",
+    "commun.regle.panneau-regle-info",
+    "commun.titre.titre-dit-a-l-arrivee",
+    "commun.bruitage.qcm-ding-buzz"
+  ],
+  "synthese": "Le coeur du jeu est solide : les 5 consignes FR ont une vraie voix (MP3 conformes à l'écran), les annonces de nombres viennent de la banque C6, et le pack EN couvre toutes les chaînes écran du jeu sauf les deux indices d'erreur. Le défaut majeur est sonore : à chaque bonne réponse, le MP3 « Il en manque 3 ! » (ou le nombre) joue en même temps que la phrase du calcul dite par la voix robot (SayNombres n'est pas coupé par TTS.speak), puis cette phrase est coupée par la consigne suivante. En anglais, tout est en voix robot et la phrase d'indice d'erreur sort en français lue par une voix anglaise. Le vocabulaire flotte entre « barquette » (titre, règle) et « boîte » (consignes, calculs). Enfin une balise script mal fermée empêche de charger dinos-assets.js : les têtes de bébés dinos n'apparaissent jamais sur les barquettes pleines.",
+  "moments": [
+    {
+      "cle": "mj-49.titre.barquettes-de-10",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu (titre dit par titre-jeu.js) et dans l'en-tête",
+      "fr": {
+        "ecran": "🥚 Les barquettes de 10",
+        "parle": "Les barquettes de 10 (MP3 de titre, non transcrit dans le catalogue)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-49.mp3",
+        "source": "site/mj-49.html:94,129 ; site/js/catalog.js:123"
+      },
+      "en": {
+        "ecran": "🥚 Ten-Frames",
+        "parle": "Ten-Frames (MP3 de titre EN, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-49.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:1116 (mj-49.titre)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le titre et la règle disent « barquette » (mot difficile pour un enfant de 4 ans) alors que toutes les consignes et les phrases de calcul disent « la boîte » (« remplir la boîte », « deux boîtes pleines », « la boîte est pleine »). Max entend deux mots pour le même objet. La décision figée parle de « barquette = boîte d'œufs 5×2 », sans trancher le mot dit à l'enfant.",
+          "correction": "Décision à prendre par Papa Yann : soit renommer le titre en « Les boîtes de 10 » (régénérer sounds/voix/fr/titres/mj-49.mp3, la règle regle-mj-49.mp3 et le texte du titre dans catalog.js + mj-strings), soit garder « barquette » partout et réécrire les 6 consignes/calculs (plus de MP3 à refaire). Recommandation : « boîte », 6 MP3 déjà générés avec ce mot.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : le titre « Les barquettes de 10 » est dans la figée 🔒 (« Barquette = boîte d'œufs 5×2 ») et dans catalog.js (partagé) ; règle et phrases du jeu disent « boîte » ; décision de renommage laissée à Papa Yann"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Ten-Frames » est du jargon de professeur (matériel de maths), incompréhensible pour un enfant de 4 ans et sans rapport avec les œufs du jeu. Le titre EN est dit à voix haute à l'arrivée.",
+          "correction": "Titre EN : « Egg Boxes of 10 » (écran et MP3 sounds/voix/en/titres/mj-49.mp3 : « Egg boxes of ten! »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : titre EN « Egg Boxes of 10 » dans en/mj-49.json ; MP3 sounds/voix/en/titres/mj-49.mp3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / menu (titre court, vignette, description du catalogue)",
+      "fr": {
+        "ecran": "🔟 Les barquettes de 10 (desc catalogue : « La boîte pleine fait 10 : lis les grands nombres d'un coup ! »)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:123 ; site/js/mur.js:52"
+      },
+      "en": {
+        "ecran": "Probablement « Les barquettes de 10 » en FR sur la carte (non vérifié dans le navigateur)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:52 (libelleMur || titre du catalogue, aucun appel à MJi18n ni MJ_STRINGS dans mur.js ni index.html)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Lecture du code : le Mur construit le titre de la carte depuis catalog.js (FR) sans passer par le pack EN. À confirmer à l'écran en ?lang=en (hors portée du jeu, relève du hub). La description du catalogue n'a d'ailleurs aucune traduction dans le pack.",
+          "correction": "Vérifier la carte en ?lang=en ; si le FR sort, faire lire MJi18n.titre('mj-49', …) par mur.js.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : carte du mur en EN : traité par l'agent commun (mur.js)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La description « lis les grands nombres d'un coup » ne correspond pas à l'activité (on compte et on complète, on ne lit pas de nombres) et mélange « boîte » et « barquette » du titre. Elle n'est affichée nulle part aujourd'hui (aucun usage de .desc hors dev-dinos.html).",
+          "correction": "« La boîte pleine fait 10 : vois 10 d'un coup, compte vite ! »",
+          "statut": "accepte",
+          "fait": "2026-12-06 : description de catalog.js (fichier partagé) : relevé en BESOIN COMMUN, non affichée dans le jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ (ouverture auto à la 1re visite) et lecture 🔊 du texte",
+      "fr": {
+        "ecran": "Une barquette pleine, c’est 10 ! Avec elle, les grands nombres deviennent faciles. + 4 étapes (Je regarde la barquette / Je réponds direct si je sais / Le calcul s’affiche / Plus j’ai d’étoiles, plus c’est grand)",
+        "parle": "Une barquette pleine, c'est dix. Avec elle, les grands nombres deviennent faciles. Je regarde la barquette. La boîte a deux rangées de cinq. Pleine, ça fait dix œufs. Pas besoin de recompter. Je réponds direct si je sais. Sinon, je tapote les œufs ou les trous pour compter. Une pastille se pose dessus. Le calcul s'affiche. Dix et quatre, ça fait quatorze. (…) Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-49.mp3",
+        "source": "site/mj-49.html:134-147 ; site/js/gen/textes-jeux.js:85"
+      },
+      "en": {
+        "ecran": "A full ten-frame is 10! With it, big numbers get easy. + 4 steps (ten-frame / tray / “10 and 4 makes 14!”)",
+        "parle": "Même texte EN lu par la voix du navigateur (en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1117-1150 (mj-49.regle et mj-49.voix.regle-mj-49)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Texte long (MP3 de 646 Ko, environ 40 s) avec des mots d'adulte : « pastille », « la dizaine », « costaud ». Lu à un enfant de 4 ans, il décroche avant la fin. Il mélange aussi « barquette » et « boîte » (voir le titre).",
+          "correction": "Raccourcir à 3 phrases : « Une boîte pleine, ça fait 10 ! Je regarde. Je réponds. Si j'hésite, je tapote les œufs pour les compter. » (regénérer regle-mj-49.mp3).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-49.html:133-147 règle réécrite courte, sans « pastille / dizaine »"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La règle FR est une vraie voix, la règle EN sort en voix robot du navigateur (aucun dossier sounds/voix/en/phrases/ n'existe).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-49.mp3 avec le texte EN corrigé ci-dessous.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : regle-mj-49 EN listé avec le texte final | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« ten-frame » (jargon), puis « tray », puis « box » : trois mots pour un objet. « 10 and 4 makes 14 » est fautif (« 10 and 4 make 14 »). « all the way past 20 » est lourd.",
+          "correction": "texte : « A full egg box is 10! Now big numbers are easy. » ; étape 1 : « I look at the egg box 👀 / It has 2 rows of 5. Full means 10 eggs. No need to count again! » ; étape 3 : « “10 and 4 make 14!” — the box lights up and I see the ten. » ; étape 4 : « First one box, then 10 and some more, then TWO boxes: more than 20! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN réécrite (en/mj-49.json) : un seul mot « box », « make 14 »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.consigne.il-en-faut-il-en-manque",
+      "moment": "consigne",
+      "quand": "niveau 0, début de chaque manche et tap sur la barre consigne (alternance « il en manque » / « il en faut » selon la parité de la manche)",
+      "fr": {
+        "ecran": "Il en faut combien pour faire 10 ? | Il en manque combien pour remplir la boîte ?",
+        "parle": "Il en faut combien pour faire dix ? | Il en manque combien pour remplir la boîte",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/il-en-faut-combien-pour-faire-10.mp3 | sounds/voix/phrases/il-en-manque-combien-pour-remplir-la-boite.mp3",
+        "source": "site/mj-49.html:258-261"
+      },
+      "en": {
+        "ecran": "How many do you need to make 10? | How many are missing to fill the box?",
+        "parle": "Même texte, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1131-1132 (mj-49.ui.ilEnFautCombien, ilEnManqueCombien)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix, l'EN retombe sur la voix robot (pas de MP3 sous sounds/voix/en/phrases/). Le MP3 EN se range sous le slug FR (règle REC-H2 de mj-shell.js).",
+          "correction": "Générer sounds/voix/en/phrases/il-en-faut-combien-pour-faire-10.mp3 : « How many more to make 10? » et sounds/voix/en/phrases/il-en-manque-combien-pour-remplir-la-boite.mp3 : « How many are missing? Fill up the box! » (aligner ui.ilEnFautCombien et ilEnManqueCombien sur ces textes).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne via consigne() → SoundPool.phrase ; MP3 EN il-en-faut-combien-pour-faire-10 et il-en-manque-combien-pour-remplir-la-boite listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.consigne.combien-d-oeufs-en-tout",
+      "moment": "consigne",
+      "quand": "niveau 1 (une boîte pleine + n œufs en vrac), chaque manche",
+      "fr": {
+        "ecran": "Combien d’œufs en tout ?",
+        "parle": "Combien d'œufs en tout ?",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/combien-d-oeufs-en-tout.mp3",
+        "source": "site/mj-49.html:270"
+      },
+      "en": {
+        "ecran": "How many eggs in total?",
+        "parle": "Même texte, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1133 ; _commun.voix:65"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "MP3 FR de qualité, EN en voix robot.",
+          "correction": "Générer sounds/voix/en/phrases/combien-d-oeufs-en-tout.mp3 : « How many eggs altogether? »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : combien-d-oeufs-en-tout EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.consigne.deux-boites-pleines",
+      "moment": "consigne",
+      "quand": "niveau 2, manches impaires (deux boîtes pleines + 0 à 5 œufs en vrac)",
+      "fr": {
+        "ecran": "Deux boîtes pleines… combien en tout ?",
+        "parle": "Deux boîtes pleines. Combien en tout ?",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/deux-boites-pleines-combien-en-tout.mp3",
+        "source": "site/mj-49.html:280"
+      },
+      "en": {
+        "ecran": "Two full boxes… how many in total?",
+        "parle": "Même texte, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1134 ; _commun.voix:74"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem : voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/deux-boites-pleines-combien-en-tout.mp3 : « Two full boxes! How many altogether? »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : deux-boites-pleines-combien-en-tout EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.consigne.il-me-faut-n-oeufs",
+      "moment": "consigne",
+      "quand": "niveau 2, manches paires : la cible « Il me faut N œufs ! » s'affiche au-dessus de la boîte pleine",
+      "fr": {
+        "ecran": "Il me faut 14 œufs !",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-49.html:285-287"
+      },
+      "en": {
+        "ecran": "I need 14 eggs!",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1136 (mj-49.ui.ilMeFautN)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le nombre à atteindre (12 à 19) n'est qu'écrit. La consigne parlée « La boîte est pleine. Il faut encore combien d'œufs ? » ne le contient pas : sans lire le nombre à l'écran, on ne peut pas répondre. La règle du jeu repose sur l'oral pour un enfant de 4 ans.",
+          "correction": "Dire la cible avant la consigne en un seul fichier par nombre (pas d'assemblage mot à mot) : 8 MP3 sounds/nombres/il-me-faut-12-oeufs.mp3 … il-me-faut-19-oeufs.mp3 (« Il me faut douze œufs ! »), à jouer via SayNombres juste avant la consigne.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : direPuis('il-me-faut-N-oeufs') avant la consigne ; 8 MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même absence de voix en anglais.",
+          "correction": "Idem : TTS « I need 14 eggs! » en repli, puis MP3 sounds/nombres/en/ si on généralise.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN « I need N eggs! » listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.consigne.boite-pleine-encore-combien",
+      "moment": "consigne",
+      "quand": "niveau 2, manches paires, juste après l'affichage de la cible",
+      "fr": {
+        "ecran": "La boîte est pleine. Il faut encore combien d’œufs ?",
+        "parle": "La boîte est pleine. Il faut encore combien d'œufs",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/la-boite-est-pleine-il-faut-encore-combien-d-oeufs.mp3",
+        "source": "site/mj-49.html:289"
+      },
+      "en": {
+        "ecran": "The box is full. How many more eggs do you need?",
+        "parle": "Même texte, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1135, _commun.voix:82"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot en EN alors que le FR a une vraie voix.",
+          "correction": "Générer sounds/voix/en/phrases/la-boite-est-pleine-il-faut-encore-combien-d-oeufs.mp3 : « The box is full! How many more eggs do you need? »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : la-boite-est-pleine-il-faut-encore-combien-d-oeufs EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.nombre.annonce-reponse",
+      "moment": "nombre",
+      "quand": "bonne réponse : « Il en manque N ! » (niveaux 0 et 2b) ou le nombre seul N (niveaux 1 et 2a)",
+      "fr": {
+        "ecran": null,
+        "parle": "Il en manque 3 ! | quatorze | vingt-trois (voix narrateur_h, banque C6)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/nombres/il-en-manque-1.mp3 … il-en-manque-5.mp3 (N0), il-en-manque-2.mp3 … il-en-manque-9.mp3 (N2b), sounds/nombres/n-11.mp3 … n-19.mp3 (N1), n-20.mp3 … n-25.mp3 (N2a)",
+        "source": "site/mj-49.html:302-306 ; site/js/say-nombres.js:61-81"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "You need 3 more! (N0 et N2b) | 14 lu en anglais par le navigateur (N1, N2a)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/say-nombres.js:46-49,64 ; mj-strings.en.js _commun.nombreManque"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "SayNombres joue son MP3 puis, dans la même seconde, celebrateAnswer() appelle MJKit.calcLine qui lance TTS.speak. TTS.speak coupe le TTS et les voix de SoundPool (couperVoix) mais PAS l'audio de SayNombres (objet séparé). Résultat à chaque bonne réponse : « Il en manque 3 ! » (vraie voix) et « Il en manquait 3 ! Et 10, la boîte est pleine ! » (voix robot) en même temps, ou « quatorze » + « 10 et 4, ça fait 14 ! ». Les deux voix disent presque la même chose.",
+          "correction": "Choisir une seule voix : passer { say: false } à MJKit.calcLine (mj-49.html:353) et garder uniquement le MP3 ; ou faire coupler SayNombres avec SoundPool (enregistrer son Audio dans _voixMp3 pour que TTS.speak le coupe) et jouer la phrase du calcul après l'annonce, jamais en même temps.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : finDeQuestion : SayNombres (Audio) puis phrase MP3, calcLine sans voix, question suivante après la fin"
+        },
+        {
+          "code": "VOIX_INCOHERENTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Dans le même moment, l'enfant entend la voix narrateur_h (annonce) puis la voix robot du navigateur (phrase du calcul).",
+          "correction": "Voir la ligne de calcul : générer les phrases en MP3 pour garder une seule voix.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : phrases de calcul en gabarits MP3 listés (même voix narrateur_h) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En mode en, SayNombres lit « You need 3 more! » ou le chiffre au TTS, mais aussitôt après le TTS du calcul (TTS.speak annule le précédent) coupe cette annonce : l'annonce EN est perdue.",
+          "correction": "Même correction (une seule voix). Si l'annonce EN est gardée, « 3 more eggs! » est plus naturel que « You need 3 more! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : SayNombres utilisé aussi en EN (attente du fichier ou du TTS avant la phrase)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.transition.calcul-dizaine",
+      "moment": "transition",
+      "quand": "après la bonne réponse, ligne de calcul affichée et dite (4 variantes selon le niveau)",
+      "fr": {
+        "ecran": "Il en manquait {n} ! Et 10, la boîte est pleine ! | 10 et {reste}, ça fait {n} ! | 10, 20… et {reste}, ça fait {n} ! | 10, 20, ça fait {n} ! | 10 et {n}, ça fait {total} !",
+        "parle": "Même texte lu par la voix robot du navigateur (fr-FR, rate 0,9)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-49.html:342-353 ; site/js/mj-kit.js:118-127"
+      },
+      "en": {
+        "ecran": "{n} were missing! And 10, the box is full! | 10 and {reste} make {n}! | 10, 20… and {reste} make {n}! | 10, 20, that makes {n}! | 10 and {n} make {total}!",
+        "parle": "Même texte, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1137-1141"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La phrase qui porte l'apprentissage du jeu (« 10 et 4, ça fait 14 ») est dite par la voix robot, alors que la consigne et l'annonce des nombres ont de vraies voix. Il y a 23 combinaisons possibles (n de 1 à 9 pour 10+n, 20+n de 0 à 5, etc.).",
+          "correction": "Générer en gabarits complets (jamais mot à mot) : sounds/nombres/dix-et-1.mp3 … dix-et-9.mp3 (« Dix et un, ça fait onze ! » … « Dix et neuf, ça fait dix-neuf ! ») ; sounds/nombres/dix-vingt-et-0.mp3 … dix-vingt-et-5.mp3 ; il-en-manquait-1-et-dix.mp3 … il-en-manquait-5-et-dix.mp3. Total 21 fichiers narrateur_h, padding 250 ms.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : dix-et-k-ca-fait-N (9), dix-vingt-ca-fait-20, dix-vingt-et-k-ca-fait-N (5), maintenant-ca-fait-10-la-boite-est-pleine : FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "La question suivante démarre 2700 ms après la bonne réponse (2900 ms sur révélation, mj-49.html:308,314) et sa consigne MP3 coupe le TTS (_couperVoix appelle TTS.cancel). La phrase « Il en manquait 3 ! Et 10, la boîte est pleine ! » dure environ 12 mots, soit 4 à 5 s au débit de 0,9 : elle est coupée au milieu, juste avant « la boîte est pleine ». Estimation par le débit du code, non mesurée à l'oreille.",
+          "correction": "Remplacer par un MP3 court (« Il en manquait 3 ! Dix, la boîte est pleine ! ») et attendre sa fin (onended) avant de lancer nextQuestion, ou porter le délai à 4500 ms.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : la question suivante attend la fin de la phrase (direPuis) + 600 ms"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Et 10, la boîte est pleine ! » est elliptique à l'oral, et l'enfant ne sait pas d'où vient ce « 10 ». Pour n=1, « Il en manquait 1 ! » se dit « un », jamais « 1 » : le TTS dit bien « un » mais l'écran et la voix auraient intérêt à utiliser la même formulation.",
+          "correction": "« Il en manquait 3 ! Maintenant, ça fait 10 : la boîte est pleine ! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « Il en manque N ! » puis « Maintenant, ça fait 10 : la boîte est pleine ! »"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« {n} were missing! » : pour n=1 (cas fréquent au niveau 0, rand(5,9)) on obtient « 1 were missing! ». « And 10, the box is full! » est du mot à mot du FR, pas naturel.",
+          "correction": "Deux clés : « 1 was missing! Now it makes 10: the box is full! » / « {n} were missing! Now it makes 10: the box is full! » (utiliser MJi18n.plural ou deux clés ilEnManquaitUn / ilEnManquaitNEtDix).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : deux clés EN ilEnManquaitUnEtDix / ilEnManquaitNEtDix (was / were)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« 10, 20, that makes 25! » et « 10, 20… and 3 make 23! » se disent mal à voix haute ; un enfant anglophone dirait « Ten, twenty, twenty-three! » ou « Two boxes of ten and 3 more make 23! ».",
+          "correction": "« Two tens and {reste} more make {n}! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN « Two tens and {reste} more make {n}! » / « Two tens make {n}! »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.indice.tapote-pour-compter",
+      "moment": "indice",
+      "quand": "à chaque mauvaise réponse (1re ou 2e erreur de la manche) avant la révélation",
+      "fr": {
+        "ecran": null,
+        "parle": "Tapote les trous vides pour les compter ! (niveau 0) | Tapote les œufs pour les compter ! (autres niveaux)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-49.html:316-318"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "La phrase FR, lue par la voix en-US : « Tapote les trous vides pour les compter ! »",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-49.html:317 (texte en dur, pas de T(), absent de mj-strings.en.js)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Texte en dur dans shell.say(), jamais traduit : en mode en, une voix anglaise lit une phrase française (mal prononcée), au moment précis où l'enfant a besoin d'un indice.",
+          "correction": "Passer par T('tapoteTrous', …) et T('tapoteOeufs', …) ; clés EN : tapoteTrous « Tap the empty spots to count them! », tapoteOeufs « Tap the eggs to count them! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : indice() passe par T() + parler() : clés EN dans en/mj-49.json"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Indice dit par la voix robot, sans MP3.",
+          "correction": "Générer sounds/voix/phrases/tapote-les-trous-vides-pour-les-compter.mp3 et tapote-les-oeufs-pour-les-compter.mp3 (narrateur_h, [gently]).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 4 phrases d'indice + compte-encore (EN) listées | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'indice demande de taper des œufs qui ne sont pas tapables dans deux cas : au niveau 2b (« Il me faut N »), il n'y a que la boîte pleine, aucun œuf en vrac (tapCount ne compte que .loose) ; au niveau 2a avec n=0 il n'y a aucun œuf en vrac. L'enfant tape, rien ne se passe.",
+          "correction": "Au niveau 2b et si n=0, dire à la place « Compte avec moi : 10 et encore… » ou supprimer l'indice ; ou rendre les œufs de la boîte pleine tapables.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : indice() : « Compte encore ! » quand aucun œuf ni trou n'est tapable"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La même phrase à chaque erreur, sans variante.",
+          "correction": "Deux variantes : « Tapote les œufs pour les compter ! » | « Compte avec ton doigt : tape chaque œuf ! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : deux variantes alternées (nIndice)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.bruitage.pastille-de-comptage",
+      "moment": "bruitage",
+      "quand": "chaque tap d'aide qui pose une pastille numérotée, et quand les œufs manquants se posent un par un dans la boîte (niveau 0)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-49.html:226,333 (sndCount, synthèse Web Audio de sounds.js:317)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-49.bruitage.celebration-bocal",
+      "moment": "bruitage",
+      "quand": "fin de manche au niveau 2 : les barquettes brillent et descendent, puis écran de fin 1,4 s après",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/magie.mp3",
+        "source": "site/mj-49.html:362"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/magie.mp3",
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "sans-objet"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le son est joué par un new Audio() local (fonction sfx) alors que la banque a un pool dédié (SoundPool.play('collecte') contient magie.mp3). La règle de la banque interdit le new Audio() à la main pour un son qui a déjà son API (il échappe aussi à _suivre/couperVoix).",
+          "correction": "Remplacer sfx('sounds/fx/magie.mp3', 0.5) par SoundPool.play('collecte', 0.5) (ou un pool propre si on veut garder magie seule).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : SoundPool.file('sounds/fx/magie.mp3') au lieu de new Audio (registre commun, ne coupe pas la voix)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.ui.tete-bebe-dino",
+      "moment": "ui",
+      "quand": "quand une barquette devient pleine : une tête de bébé dino devrait apparaître au-dessus (« éclosion », décision PY 2026-07-28)",
+      "fr": {
+        "ecran": "Tête de bébé dino au-dessus de la boîte pleine (image, jamais affichée)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-49.html:112-113 (balise <script src=\"js/mj-compte.js\"</script> mal fermée)"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Ligne 112 : <script src=\"js/mj-compte.js\"</script> n'a pas de « > » avant la fermeture. Le navigateur lit la balise suivante comme du contenu du script : js/gen/dinos-assets.js n'est jamais chargé (vérifié avec Chromium : window.DINO_ASSETS est undefined alors que MJCompte et SayNombres sont définis). randomDinoTete() renvoie null et aucune tête de bébé dino n'apparaît jamais sur une barquette pleine, ce que la décision de 2026-07-28 voulait pour « faire éclore » la dizaine. Aucun son concerné, mais le visuel de la dizaine est incomplet.",
+          "correction": "Corriger la ligne 112 en <script src=\"js/mj-compte.js\"></script>.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : balise <script src=\"js/mj-compte.js\"></script> fermée : gen/dinos-assets.js se charge enfin"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-49.erreur.retour-erreur",
+      "moment": "erreur",
+      "quand": "mauvais bouton : bouton grisé, buzz doux",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:107-109 (sndBuzz, synthétisé, triangle 200→150 Hz, 0,3 s)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    }
+  ]
+}

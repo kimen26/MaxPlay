@@ -1,0 +1,358 @@
+{
+  "portee": "mj-56",
+  "titre_fr": "Les Enclos",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-56.html",
+    "studio/minijeux/docs/jeux/figees/mj-56.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "site/js/victory-sounds.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/sounds.js"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.panneau-chrome",
+    "commun.encouragement.reaction-fin-partie"
+  ],
+  "synthese": "Jeu de placement sans ton d'échec : cases interdites en rouge avec croix, conflit en tremblement orange. Texte FR propre, EN complet. Trois points : le vocabulaire « enclos » est abstrait pour 4 ans (et « pens » en EN est faible), la consigne MP3 FR est mal articulée selon la transcription (« Un dit nos par ligne »), et le même arpège joyeux sonne à chaque pose, même quand la pose crée un conflit. La consigne énonce la règle, ce que la figée interdit. L'EN « never side by side » oublie la diagonale.",
+  "moments": [
+    {
+      "cle": "mj-56.titre.nom-du-jeu",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu depuis l'armoire (dit une fois, retient les autres sons ≤ 4 s)",
+      "fr": {
+        "ecran": "Les Enclos",
+        "parle": "Les Enclos (attendu : titre du catalogue ; MP3 non transcrit dans transcriptions.json)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-56.mp3",
+        "source": "site/mj-56.html:98 + site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "The Pens",
+        "parle": "The Pens (attendu ; MP3 non transcrit)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-56.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-56.titre) + site/js/titre-jeu.js:151"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« The Pens » : « pens » se comprend d'abord comme stylos pour un enfant ; l'idée est des enclos pour dinos.",
+          "correction": "EN titre : « Dino Pens » (et regénérer sounds/voix/en/titres/mj-56.mp3). Le MP3 EN actuel n'a pas pu être transcrit : non vérifié.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : titre EN « Dino Pens » dans en/mj-56.json ; MP3 sounds/voix/en/titres/mj-56.mp3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-56.menu.carte-armoire",
+      "moment": "menu",
+      "quand": "carte du jeu dans l'armoire (vignette + titre) ; la description du catalogue n'est pas lue par armoire.js (non vérifié visuellement)",
+      "fr": {
+        "ecran": "Les Enclos",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:135"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/catalog.js:135 (aucune chaîne EN pour desc)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La description du catalogue « Un dino par enclos, et ils ne se touchent jamais ! » n'a aucun équivalent EN dans mj-strings.en.js. Si l'armoire ou une autre vue l'affiche en mode en, c'est du français. Non vérifié : armoire.js ne lit pas desc (grep), seul le titre est utilisé.",
+          "correction": "Si desc est affichée un jour : ajouter une clé EN. Sinon, ne rien faire (accepte).",
+          "statut": "accepte",
+          "fait": "description de catalog.js (partagé, jamais affichée : armoire.js ne lit que le titre) — rien à corriger côté jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-56.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "ouverture automatique à la 1re visite, puis au tap ❓ ; 🔊 lit tout",
+      "fr": {
+        "ecran": "Un dino par ligne, par colonne, par enclos… et jamais collés, même en coin ! | Je pose un dino 🦕 : Je tape une case pour poser un dino dedans. | Attention aux voisins 🔴 : Les cases qui deviennent rouges, c’est là où je ne peux plus en poser. | Ils sont grognons 😤 : Deux dinos jamais collés, même en diagonale — sinon ils tremblent, je les sépare. | Un par enclos 🚧 : Chaque couleur d’enclos n’a droit qu’à un seul dino.",
+        "parle": "Un dino par ligne, par colonne, par enclos et jamais collé, même en coin. Je pose un dino. Je tape une case pour poser un dino dedans. Attention aux voisins. Les cases qui deviennent rouges, c'est là où je ne peux plus en poser. Ils sont grognons. Deux dinos jamais collés, même en diagonale, sinon ils tremblent, je les sépare. Un par enclos. Chaque couleur d'enclos n'a droit qu'à un seul dino. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-56.mp3",
+        "source": "site/mj-56.html:111-124"
+      },
+      "en": {
+        "ecran": "One dino per row, per column, per pen… and never touching, even at a corner! | I place a dino 🦕 | Watch out for neighbors 🔴 | They're grumpy 😤 | One per pen 🚧",
+        "parle": "Pack voix[regle-mj-56] lu en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-56.regle, mj-56.voix.regle-mj-56)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Étape 2 : « les cases qui deviennent rouges » ; l'écran montre un assombrissement avec une croix ✕ (figée amendement l.43, css mj-56.html:36-43). La croix n'est pas mentionnée, et le rouge est secondaire.",
+          "correction": "FR : « Les cases barrées d’une croix ✕, c’est là où je ne peux plus en poser. » EN : « The squares with an ✕ are where I can't place another one. » + regénérer le MP3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : étape 2 FR « Attention aux voisins ✕ / Les cases barrées d’une croix ✕… » mj-56.html:118 ; EN en/mj-56.json ; MP3 règle listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Enclos » est un mot que Max ne connaît sans doute pas ; l'image (clôtures colorées) est comprise mieux avec « zone de couleur ».",
+          "correction": "FR : « …par ligne, par colonne, par zone de couleur… » partout (règle, consigne, titre garde « Les Enclos »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « zone de couleur » dans le texte et l'étape 4 FR (mj-56.html) ; le titre garde « Les Enclos » ; MP3 règle listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot en EN pour le panneau.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-56.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN regle-mj-56 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le 🔊 du panneau lit TOUT (texte + 4 étapes + phrase d'étoile de champion), environ 40 à 50 s pour un enfant de 4 ans qui ne lit pas. Il décroche avant la fin.",
+          "correction": "Garder le MP3 mais en fin de piste dire seulement texte + 4 titres d'étapes (sans les 4 détails « d ») : regénérer sounds/voix/phrases/regle-mj-XX.mp3 en version courte (~15 s). Point commun à tous les panneaux, à trancher une fois pour tous.",
+          "statut": "accepte",
+          "fait": "point commun à tous les panneaux : le haut-parleur lit tout via site/js/regle-info.js (partagé) — BESOIN COMMUN, hors périmètre du correcteur"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-56.consigne.un-dino-par-ligne",
+      "moment": "consigne",
+      "quand": "début de chaque puzzle et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "Un dino par ligne, colonne et enclos… jamais collés !",
+        "parle": "Un dit nos par ligne, colonne et enclos, jamais collé (transcription STT ; le texte attendu est « Un dino par ligne, colonne et enclos… jamais collés ! »)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/un-dino-par-ligne-colonne-et-enclos-jamais-colles.mp3",
+        "source": "site/mj-56.html:363"
+      },
+      "en": {
+        "ecran": "One dino per row, column and pen… never side by side!",
+        "parle": "idem en voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-56.ui.consigne)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La transcription STT donne « Un dit nos » au lieu de « Un dino » : le mot-clé du jeu est peut-être mal articulé (ou lu avec une pause). Le verdict automatique « conforme » ne l'a pas relevé.",
+          "correction": "Réécouter ; si « dino » est avalé, regénérer avec un texte qui aide la voix : « Un dino… par ligne, par colonne, par zone. Jamais collés ! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne remplacée par « Pose un dino dans chaque zone ! » (mj-56.html consigne) : plus de « un dino » mal articulé en milieu de phrase ; MP3 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La figée l.29 interdit le texte de règle en jeu ; la consigne est un énoncé de règle complet de 3 contraintes, et trop long pour « une consigne = une action ».",
+          "correction": "Consigne d'action : « Pose un dino dans chaque zone ! » (MP3 à générer ; la règle reste dans le panneau et se voit avec les ✕).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne d'action courte, une seule action ; MP3 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« never side by side » exclut la diagonale (« côte à côte ») alors que le jeu interdit aussi la diagonale.",
+          "correction": "EN : « One dino per row, column and pen… never touching! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN ui.consigne « Put one dino in each pen! » dans en/mj-56.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voix robot en EN.",
+          "correction": "Générer sounds/voix/en/phrases/un-dino-par-ligne-colonne-et-enclos-jamais-colles.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN pose-un-dino-dans-chaque-zone listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Redite en entier à chaque puzzle (4 à 8 fois par partie).",
+          "correction": "Dire au 1er puzzle seulement.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : setConsigne(..., qCount === 1 ? undefined : false) : dite au 1er puzzle seulement"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-56.bruitage.pose-dino",
+      "moment": "bruitage",
+      "quand": "chaque pose d'un dino sur une case",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-56.html:317 + site/js/sounds.js:184"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sndDing (arpège 3 notes, réservé aux fins de manche selon le commentaire de sounds.js:162-166) sonne à chaque pose, même quand la pose crée un conflit orange : message sonore « bravo » contradictoire avec le tremblement.",
+          "correction": "Utiliser sndOk() (ding court 660 Hz, fait pour une action ponctuelle) à la pose ; garder sndBravo à la résolution (déjà le cas, l.343).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : sndDing remplacé par sndOk à la pose (mj-56.html tapCell) ; sndBravo conservé à la résolution"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-56.bruitage.tap-dino-fixe",
+      "moment": "bruitage",
+      "quand": "niveau 0 : tap sur la ligne du dino pré-posé (fixedRow)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-56.html:312"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Tap sur la ligne 0 au niveau 0 : rien ne se passe, ni son ni mouvement (tapCell sort sans feedback). L'enfant croit que l'appli est cassée.",
+          "correction": "Faire un petit tremblement ou un tic discret sur la case (sndCount) pour montrer que cette case est fixe.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : tap sur la ligne fixe : sndCount() + shakeEl sur le dino pré-posé (mj-56.html tapCell)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-56.victoire.puzzle-resolu",
+      "moment": "victoire",
+      "quand": "tous les dinos bien placés",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-56.html:343 + site/js/sounds.js:51"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-56.transition.nombre-de-puzzles",
+      "moment": "transition",
+      "quand": "enchaînement des puzzles",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-56.html:108-111 ; site/js/mj-golden.js:183-193"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Figée l.18 « UNE partie = 4 puzzles » ; en réalité 4/6/8 selon les étoiles (pas de questions: dans MJ.init).",
+          "correction": "questions:[4,4,4] dans MJ.init ou corriger la figée.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : questions: [4, 4, 4] passé à MJ.init : une partie = 4 puzzles comme la figée"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

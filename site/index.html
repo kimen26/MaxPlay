@@ -68,12 +68,14 @@
       <button type="button" id="parents-params"><span class="pt-ico">⚙️</span><b>Paramètres</b><span>Langue, jeux cachés</span></button>
       <a href="compte.html"><span class="pt-ico">👨‍👩‍👦</span><b>Compte</b><span>Profils, sauvegarde</span></a>
       <a href="suivi.html#sec-comments"><span class="pt-ico">💬</span><b>Retours</b><span>Commentaires, remarques</span></a>
+      <!-- Mode recette (PY 2026-12-06) : enchaîner tous les jeux et noter chacun -->
+      <a href="recette.html" style="grid-column:1/-1"><span class="pt-ico">🧪</span><b>Recette des jeux</b><span>Tous les jeux à la suite, une fiche par jeu</span></a>
     </div>
     <div id="parents-params-panel" hidden>
       <div class="params-bloc">
         <div class="params-titre">🌍 Langue de l'application</div>
         <div class="lang-row" id="lang-row"></div>
-        <div class="params-note">Les 71 fiches dino sont lues par nos voix en français et en anglais. En anglais, les récits du Voyage et une partie du dico sont encore lus par la voix du téléphone.</div>
+        <div class="params-note">Les fiches dino sont lues par nos voix en français et en anglais. En anglais, les récits du Voyage et une partie du dico sont encore lus par la voix du téléphone.</div>
       </div>
       <div class="params-bloc">
         <div class="params-titre">🎮 Tous les jeux, même les cachés</div>
@@ -97,6 +99,12 @@
           <span id="gate-hold-fill" style="position:absolute;left:0;top:0;bottom:0;width:0%;background:rgba(255,255,255,0.25);transition:none;"></span>
           <span style="position:relative;">Appuie et maintiens…</span>
         </button>
+        <!-- Langue accessible AVANT la question d'adulte (audit 2026-12 : un grand-parent
+             anglophone ne pouvait pas changer de langue sans lire le français) -->
+        <div id="gate-lang" style="display:flex;gap:10px;justify-content:center;margin-top:14px;">
+          <button type="button" class="btn-cancel" data-set-lang="fr" style="min-width:120px;min-height:48px;">🇫🇷 Français</button>
+          <button type="button" class="btn-cancel" data-set-lang="en" style="min-width:120px;min-height:48px;">🇬🇧 English</button>
+        </div>
       </div>
       <div id="gate-step2" style="display:none;">
         <p>Combien font <b>sept fois quatre</b> ?</p>
@@ -149,6 +157,57 @@
   <script src="js/titre-jeu.js"></script>
   <script src="js/armoire.js"></script>
   <script>
+  // ── Accueil en anglais (audit 2026-12) : table FR -> EN appliquée aux textes, aria-label,
+  // placeholder et alt de l'accueil. HUB_T(fr) sert aux textes créés par le script ci-dessous.
+  (function () {
+    var EN = {
+      '🎨 Habiller mon dino': '🎨 Dress up my dino', '👨‍👩‍👦 Espace parents': '👨‍👩‍👦 Parents area',
+      'Espace parents': 'Parents area', 'Statistiques · Paramètres · Compte · Retours': 'Stats · Settings · Account · Feedback',
+      'Statistiques': 'Stats', 'Progression, temps de jeu': 'Progress, play time',
+      'Paramètres': 'Settings', 'Langue, jeux cachés': 'Language, hidden games',
+      'Compte': 'Account', 'Profils, sauvegarde': 'Profiles, backup',
+      'Retours': 'Feedback', 'Commentaires, remarques': 'Comments, remarks',
+      '🌍 Langue de l\'application': '🌍 App language',
+      'Les fiches dino sont lues par nos voix en français et en anglais. En anglais, les récits du Voyage et une partie du dico sont encore lus par la voix du téléphone.':
+        'The dino cards are read by our voices in French and English. In English, the Journey stories and part of the dictionary are still read by the phone voice.',
+      '🎮 Tous les jeux, même les cachés': '🎮 All games, even hidden ones',
+      'Maintiens le bouton appuyé 3 secondes :': 'Hold the button down for 3 seconds:',
+      'Appuie et maintiens…': 'Press and hold…', 'Annuler': 'Cancel', 'Entrer': 'Enter',
+      'Un code secret ?': 'A secret code?',
+      'Demande le mot magique à un grand pour ouvrir les dinos !': 'Ask a grown-up for the magic word to open the dinos!',
+      'Plus tard': 'Later', 'Ouvrir !': 'Open!',
+      'Mon armoire': 'My wardrobe', 'Mon dino': 'My dino', 'Retour à l\'armoire': 'Back to the wardrobe', 'Code': 'Code',
+      'Bravo ! Les dinos sont ouverts ! 🦕': 'Hooray! The dinos are open! 🦕',
+      'Code pas bon — redemande à un grand 🙂': 'Not the right code — ask a grown-up again 🙂',
+      'Essaie encore…': 'Try again…'
+    };
+    var en = window.Lang && Lang.current && Lang.current() === 'en';
+    window.HUB_T = function (fr) { return (en && EN[fr]) || fr; };
+    if (!en) return;
+    function tr(root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (t) {
+        var k = t.nodeValue.trim();
+        if (EN[k]) t.nodeValue = t.nodeValue.replace(k, EN[k]);
+        else if (t.parentNode && t.parentNode.tagName === 'P') {
+          // « Combien font <b>sept fois quatre</b> ? » : morceaux séparés par le <b>
+          if (k === 'Combien font') t.nodeValue = t.nodeValue.replace(k, 'What is');
+          else if (k === '?' && t.previousSibling && t.previousSibling.tagName === 'B') t.nodeValue = t.nodeValue.replace('?', '?');
+        }
+      });
+      ['aria-label', 'placeholder', 'alt'].forEach(function (a) {
+        root.querySelectorAll('[' + a + ']').forEach(function (e) { var v = e.getAttribute(a); if (EN[v]) e.setAttribute(a, EN[v]); });
+      });
+      root.querySelectorAll('b').forEach(function (b) { if (b.textContent === 'sept fois quatre') b.textContent = 'seven times four'; });
+    }
+    tr(document.body);
+    // éléments recréés plus tard (avatar, menus) : on retraduit ce qui apparaît
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1) tr(x); }); }); })
+      .observe(document.body, { childList: true, subtree: true });
+  })();
+  </script>
+  <script>
   (function () {
     const modal = document.getElementById('code-modal');
     const input = document.getElementById('code-input');
@@ -198,8 +257,8 @@
     function closeModal() { modal.classList.remove('show'); }
     async function validateCode() {
       const r = await Unlock.redeem(input.value);
-      if (r.ok) { closeModal(); MUR.refresh(); showToast('Bravo ! Les dinos sont ouverts ! 🦕'); }
-      else { msg.textContent = 'Code pas bon — redemande à un grand 🙂';
+      if (r.ok) { closeModal(); MUR.refresh(); showToast(HUB_T('Bravo ! Les dinos sont ouverts ! 🦕')); }
+      else { msg.textContent = HUB_T('Code pas bon — redemande à un grand 🙂');
              const box = modal.querySelector('.modal-box'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
     }
     document.getElementById('code-go').addEventListener('click', validateCode);
@@ -210,7 +269,7 @@
     // ── La vallée ─────────────────────────────────────────────────────
     MUR.init({
       onCodeNeeded: openModal,
-      onLocked: () => showToast('Gagne ' + Unlock.UNLOCK_STARS + ' ⭐ au jeu d\'avant pour l\'ouvrir !')
+      onLocked: () => showToast((window.Lang && Lang.current() === 'en') ? ('Win ' + Unlock.UNLOCK_STARS + ' ⭐ in the game before to open it!') : ('Gagne ' + Unlock.UNLOCK_STARS + ' ⭐ au jeu d\'avant pour l\'ouvrir !'))
     });
     paintProfilMeta();
     paintProfil();
@@ -244,10 +303,16 @@
     })();
 
     // ── Jingle au 1er clic (identité conservée) ───────────────────────
-    const JINGLES = ['sounds/ui/moteur-bus.mp3', 'sounds/ui/klaxon.mp3'];
+    // klaxon retiré (audit 2026-12 : -5,7 LUFS, sursaute). Et le jingle du 1er clic ne part PAS
+    // si ce clic ouvre une case de l'armoire : la page change aussitôt et le jingle serait coupé
+    // juste avant le titre dit du jeu.
+    const JINGLES = ['sounds/ui/moteur-bus.mp3'];
     const jingle = new Audio(JINGLES[Math.floor(Math.random() * JINGLES.length)]);
     jingle.volume = 0.5;
-    document.addEventListener('click', function once() { jingle.play().catch(() => {}); document.removeEventListener('click', once); }, { once: true });
+    document.addEventListener('click', function once(ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('#armoire') && !ev.target.closest('#profil-avatar')) return;
+      jingle.play().catch(() => {}); document.removeEventListener('click', once);
+    });
     jingle.play().catch(() => {});
 
     // ── Porte parents : appui 3 s puis question d'adulte ──────────────
@@ -266,6 +331,9 @@
         modal.classList.add('show');
       });
       modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+      modal.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+        if (window.Lang && Lang.set) Lang.set(b.getAttribute('data-set-lang'));
+      }));
       document.getElementById('gate-cancel').addEventListener('click', () => modal.classList.remove('show'));
 
       function tick() {
@@ -290,7 +358,7 @@
 
       function tryEnter() {
         if (answer.value.trim() === '28') { modal.classList.remove('show'); MUR.showParents(); }
-        else { answer.value = ''; answer.placeholder = 'Essaie encore…'; }
+        else { answer.value = ''; answer.placeholder = HUB_T('Essaie encore…'); }
       }
       document.getElementById('gate-ok').addEventListener('click', tryEnter);
       answer.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });

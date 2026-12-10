@@ -1,0 +1,536 @@
+{
+  "portee": "mj-50",
+  "titre_fr": "Trouve la lettre",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-50.html",
+    "studio/minijeux/docs/jeux/figees/mj-50.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-50, _commun)",
+    "site/js/mj-kit.js (PHONEMES, PHONEME_MP3, sayPhoneme)",
+    "site/js/mj-shell.js",
+    "site/js/tts.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.piste-golden-pastilles",
+    "commun.etoile.etoile-gagnee",
+    "commun.cadeau.fin-partie",
+    "commun.regle.panneau-regle-info",
+    "commun.titre.titre-dit-a-l-arrivee",
+    "commun.bruitage.qcm-ding-buzz"
+  ],
+  "synthese": "Le principe (dire LE SON, jamais le nom, et rejouer le son cible sur erreur) est respecté et 20 des 21 sons FR ont une vraie voix. Les défauts : la lettre h n'a pas de MP3 et le repli dit « h muet » (le nom et un commentaire d'adulte) ; la variante « son au début d'un mot » est entièrement en français voix robot (consigne, sous-titre, phrase de réussite en dur, jamais traduits), avec un chevauchement entre la question et le son cible, et une phrase de réussite qui fait épeler « èm » à la synthèse ; en anglais, l'écran et la voix de la consigne sortent en français et les sons sont des graphies provisoires lues par le navigateur. La règle EN parle de « mom » alors que le jeu pose « maman ». Priorité : h, puis la variante mot, puis les chaînes EN.",
+  "moments": [
+    {
+      "cle": "mj-50.titre.trouve-la-lettre",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu et en-tête",
+      "fr": {
+        "ecran": "🔤 Trouve la lettre",
+        "parle": "Trouve la lettre (MP3 de titre, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-50.mp3",
+        "source": "site/mj-50.html:64,93 ; site/js/catalog.js:128"
+      },
+      "en": {
+        "ecran": "🔤 Find the Letter",
+        "parle": "Find the Letter (MP3 de titre EN, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-50.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:1157"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "L'émoji de l'en-tête (🔤) n'est pas celui du catalogue (👂) : l'enfant qui reconnaît la carte par son icône retrouve une autre icône dans le jeu.",
+          "correction": "Aligner mj-50.html:64,93,117 sur l'émoji du catalogue (👂) ou l'inverse.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : émoji d'en-tête aligné sur le catalogue (👂), mj-50.html htitle + cfg du shell"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / menu",
+      "fr": {
+        "ecran": "👂 Trouve la lettre (desc : « Écoute le son (« mmm »), touche la lettre qui le fait ! »)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:128"
+      },
+      "en": {
+        "ecran": "Probablement « Trouve la lettre » en FR sur la carte (non vérifié dans le navigateur)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:52 (titre du catalogue, aucun passage par MJ_STRINGS)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Lecture du code : le titre de la carte vient du catalogue FR, sans traduction par le pack. À confirmer à l'écran en ?lang=en (relève du hub).",
+          "correction": "Voir mj-49 : faire lire MJi18n.titre par mur.js.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : carte du mur EN : entrée « 'mj-NN' » présente dans en/_mur.json de l'agent commun (libelleMur EN) ; pas de code dans ce jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ (ouverture auto à la 1re visite) et lecture 🔊",
+      "fr": {
+        "ecran": "Écoute le son, et touche la lettre qui le fait ! + 4 étapes (J’écoute le son / Je touche la bonne lettre / Les lettres changent de costume / Et même le son des mots)",
+        "parle": "Écoute le son et touche la lettre qui le fait. J'écoute le son. La voix fait le son de la lettre. Mmm. Sss. Jamais son nom d'école. Je touche la bonne lettre. (…) Au dernier niveau, quel son au début de maman ? Et des lettres qui se ressemblent. Réponds juste du premier coup (…)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-50.mp3",
+        "source": "site/mj-50.html:120-133 ; site/js/gen/textes-jeux.js:86"
+      },
+      "en": {
+        "ecran": "Listen to the sound, and touch the letter that makes it! + 4 steps (cursive / print / CAPITALS, “what sound do you hear at the start of mom?”)",
+        "parle": "Même texte EN, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1157-1185"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Jamais son nom d'école » est une explication pour l'adulte, lue à voix haute à l'enfant qui ne sait pas ce qu'est un « nom d'école ». Texte long (environ 40 s).",
+          "correction": "« La voix fait le SON de la lettre : mmm, sss… pas son nom ! » (regénérer regle-mj-50.mp3).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : texte réécrit (« pas son nom ! ») dans mj-50.html regle ; regle-mj-50.mp3 FR à régénérer (mp3/mj-50.json) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Règle FR en vraie voix, règle EN en voix robot (pas de sounds/voix/en/phrases/).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-50.mp3 avec le texte EN corrigé.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN dans en/mj-50.json ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La règle EN annonce « what sound do you hear at the start of mom? », mais en mode en le jeu pose toujours les mots français (maman, papa, souris…), avec une consigne française. Aussi « never its school name » est peu naturel.",
+          "correction": "Soit EN : « what sound do you hear at the start of maman? » (avec la liste de mots FR, décision PY 2026-09-05), soit une banque de mots EN (mom, dad, sun…) ; et « never its ABC name » à la place de « school name ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN : « not its name », exemple « mom » aligné sur la banque EN branchée (MOTS_EN, mj-50.html)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.consigne.touche-la-lettre-qui-fait-ce-son",
+      "moment": "consigne",
+      "quand": "début de chaque manche des niveaux 0 et 1, et manches impaires du niveau 2 ; barre consigne affichée",
+      "fr": {
+        "ecran": "Touche la lettre qui fait ce son !",
+        "parle": "(rien : seul le son de la lettre est dit, 350 ms après l'affichage) ; le MP3 existant dirait « Touche la lettre qui fait ce son »",
+        "canal": "muet",
+        "mp3": "sounds/voix/phrases/touche-la-lettre-qui-fait-ce-son.mp3 (existe, non appelé)",
+        "source": "site/mj-50.html:228,230 (setConsigne(…, false), puis playTarget)"
+      },
+      "en": {
+        "ecran": "Touche la lettre qui fait ce son !",
+        "parle": "(rien : seul le son de la lettre est dit)",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-50.html:228 (texte en dur, pas de T() ; la clé EN existe dans _commun.voix:101 mais n'est pas utilisée pour l'écran)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La consigne n'est jamais dite : l'enfant entend directement « mmm » sans savoir qu'il doit toucher une lettre (il n'y a que la barre consigne écrite, qu'il ne lit pas, et la règle auto-ouverte la 1re fois). Le choix est cohérent avec la décision figée (« la consigne audio dit LE SON »), mais le MP3 « Touche la lettre qui fait ce son » a été généré pour ça et reste inutilisé.",
+          "correction": "Dire le MP3 existant à la 1re manche seulement (SoundPool.phrase('touche-la-lettre-qui-fait-ce-son')) puis le son 1,2 s après ; ensuite le son seul.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 1re manche : MP3 existant touche-la-lettre-qui-fait-ce-son dit puis le son (mj-50.html nextQuestion)"
+        },
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "touche-la-lettre-qui-fait-ce-son.mp3, ecoute-le-premier-son.mp3 et le-son-quon-entend.mp3 ne sont appelés par aucun jeu (seule la page dev-sounds-ui.html les liste). premier-son-l-ou-r.mp3 est dans le même cas.",
+          "correction": "Brancher le premier (voir ci-dessus) ; ecoute-le-premier-son.mp3 convient à la variante mot (« Écoute bien le premier son du mot. »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : touche-la-lettre-qui-fait-ce-son.mp3 branché ; autres orphelins hors périmètre"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode en, la barre consigne affiche du français : l'écran ne passe pas par T(). La traduction « Touch the letter that makes this sound! » existe pourtant dans _commun.voix.",
+          "correction": "const txt = T('toucheLaLettre', 'Touche la lettre qui fait ce son !') ; clé EN ui.toucheLaLettre : « Touch the letter that makes this sound! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('toucheLaLettre') dans mj-50.html ; clé EN dans en/mj-50.json"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.consigne.quel-son-au-debut-du-mot",
+      "moment": "consigne",
+      "quand": "niveau 2, manches paires : un mot s'affiche, il faut toucher la lettre de son premier son",
+      "fr": {
+        "ecran": "Quel son au début de « maman » ? (barre) + « Quel son au début ? » (sous-titre) ; mots : maman, papa, souris, lune, radis, vélo, tortue, bus, domino, nid, ami, fusée, jardin, zèbre, île",
+        "parle": "Quel son au début de… maman ? (voix robot), puis 1,8 s plus tard le son de la lettre cible (MP3 de phonème)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-50.html:162-166,221-224"
+      },
+      "en": {
+        "ecran": "Quel son au début de « maman » ? / Quel son au début ?",
+        "parle": "La phrase française lue par la voix en-US, puis le son EN de la lettre",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-50.html:164,223,224 (textes en dur, absents de mj-strings.en.js)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le cœur de la variante (la question, le mot) est dit par la synthèse vocale, alors que les sons de lettres ont une vraie voix. Un mot comme « île » ou « zèbre » peut être mal prononcé par le TTS selon l'appareil.",
+          "correction": "Générer 15 gabarits complets sounds/voix/phrases/quel-son-au-debut-de-maman.mp3 … (un par mot : « Quel son au début de maman ? »), jouer via SoundPool.phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code : SoundPool.phrase quel-son-au-debut-de-<mot> (15 FR + 15 EN listés), repli TTS | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le son cible est lancé 1800 ms après le début du TTS (mj-50.html:165). La phrase fait 6 mots (estimée à environ 2,9 s par le débit de tts.js). Le MP3 du phonème, joué par un Audio séparé que TTS.speak ne coupe pas, démarre donc pendant que la voix finit « …maman ? » : la question et la réponse (« èm ») se mélangent.",
+          "correction": "Chaîner : lancer le son à la fin de la phrase (option onEnd de TTS.speak, ou durée du MP3 de la question + 400 ms), pas sur un délai fixe.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : le son part en callback à la fin de la phrase (playTarget, jeton audioTok) ; plus de délai fixe 1800 ms"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode en, la phrase « Quel son au début de… maman ? » est dite par une voix anglaise, et l'écran reste en français (barre et sous-titre). Les mots français (vélo, île, zèbre…) lus avec une prononciation anglaise ne donnent plus le bon premier son ; l'enfant anglophone ne connaît pas ces mots.",
+          "correction": "Écran : T('quelSonAuDebutMot', 'Quel son au début de « {mot} » ?', {mot}) et T('quelSonAuDebut', 'Quel son au début ?'), EN « What sound does « {mot} » start with? » / « What is the first sound? » ; voix : TTS.speak(mot, { lang: 'fr-FR' }) pour le mot, ou banque de mots EN (mom, dad, sun, moon, bus, nest, fish, zip…) avec lettres initiales sûres.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : écran en T() ; banque de mots EN (mom, dad, sun…) choisie par langue ; plus de mot FR lu en anglais"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Pédagogie : l'enfant doit isoler le premier son du mot, mais le jeu lui joue le son cible juste après la question ; il n'a plus qu'à associer le son à une lettre, comme au niveau 0. L'objectif « son au début du mot » de la décision figée n'est pas réellement travaillé.",
+          "correction": "Ne pas jouer le son cible après la question ; ne le jouer qu'en aide (après erreur ou au tap sur la zone).",
+          "statut": "accepte",
+          "fait": "2026-12-06 : conservé : le brief impose de jouer le son à la fin de la phrase ; un enfant de 4 ans ne sait pas isoler seul un phonème. Sur erreur on ne rejoue que le son (aide)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.phoneme.son-de-la-lettre",
+      "moment": "phoneme",
+      "quand": "début de manche (consigne), tap sur la zone haut-parleur ou la barre consigne, réécoute après erreur (300 ms), bonne réponse, révélation",
+      "fr": {
+        "ecran": null,
+        "parle": "a, eu, i, o, u, mmm (èm), sss (ès), fff (èf), lll (èl), rrr (èr), vvv (èv), jeu, zzz (èz), nnn (èn), be, de, pe, te, ke (c k q), gue",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-a.mp3 … son-gue.mp3 (20 fichiers utilisés ; son-ou.mp3 présent mais jamais appelé)",
+        "source": "site/mj-50.html:154-169 ; site/js/mj-kit.js:171-225"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Graphies provisoires lues par le navigateur en rate 0,6 : ah, eh, ih, aw, uh, mmm, sss, fff, lll, rrr, vvv, juh, zzz, nnn, buh, duh, puh, tuh, kuh, guh, huh",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:195-199 (PHONEMES_EN, marquées « à faire relire par un natif »)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le cœur du jeu en anglais est un son de lettre dit par la voix robot à partir d'une graphie (« ah », « eh », « aw », « uh », « kuh »). Une synthèse vocale lit ces graphies comme des mots ou les épelle, et « ah » n'est pas le son /æ/ de « apple » enseigné aux enfants anglophones (phonics). Le code lui-même le marque provisoire.",
+          "correction": "Générer 21 MP3 sounds/phonemes/en/son-<lettre>.mp3 (a /æ/, e /ɛ/, i /ɪ/, o /ɒ/, u /ʌ/, m, s, f, l, r, v, j, z, n, b, d, p, t, k, g, h /h/) avec une voix native, padding 250 ms, et brancher sayPhoneme sur le dossier de langue.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : MJLecture.phoneme (site/js/mj-lecture.js) joue sounds/phonemes/en/son-<lettre>.mp3 s'il existe, repli TTS ; 21 MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sounds/phonemes/son-ou.mp3 existe mais aucune lettre de PHONEME_MP3 ne l'appelle ; la variante 'ou' de le-son-quon-entend.mp3 (« ou » ou bien « a ») n'est branchée nulle part.",
+          "correction": "Garder en réserve pour un jeu de sons composés (G4) ou le déplacer dans la banque à venir.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : son-ou.mp3 gardé en réserve (jeu de sons composés), hors périmètre"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.phoneme.lettre-h",
+      "moment": "phoneme",
+      "quand": "niveau 2 : la série de confusables [h, k, l, t] tombe sur h comme lettre cible",
+      "fr": {
+        "ecran": null,
+        "parle": "« h muet » dit par la voix robot (aucun MP3 pour h)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:174,181-187 ; site/mj-50.html:108"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "huh (voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/mj-kit.js:198"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "La décision figée dit « le SON de la lettre, jamais son nom ». Pour h il n'y a pas de son : le repli TTS lit « h muet », un commentaire d'adulte (la synthèse dit « ache muet »). L'enfant doit toucher une lettre à partir de ce son, c'est infaisable. La lettre h est la cible de 1 manche sur 4 environ des séries [h, k, l, t].",
+          "correction": "Retirer h de la liste des cibles du niveau 2 (jamais « le son de h » au sens propre en français), ou ne l'utiliser que comme distracteur ; remplacer la série par [l, t, k, p].",
+          "statut": "corrige",
+          "fait": "2026-12-06 : h retiré des confusables du N2 : [p,k,l,t] (mj-50.html CONFUSABLES) ; la figée cite h comme exemple avec « … », pas comme obligation"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En anglais h a un vrai son (/h/) mais il est en voix robot.",
+          "correction": "Inclure h dans les 21 MP3 EN.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : son-h.mp3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.ui.touche-pour-reecouter",
+      "moment": "ui",
+      "quand": "sous-titre sous le haut-parleur (manches de son)",
+      "fr": {
+        "ecran": "Touche pour réécouter",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-50.html:70,95,227"
+      },
+      "en": {
+        "ecran": "Tap to listen again",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1178 (mj-50.ui.touchePourReecouter)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-50.ui.aria-reecouter",
+      "moment": "ui",
+      "quand": "étiquette d'accessibilité de la zone haut-parleur (lecteur d'écran)",
+      "fr": {
+        "ecran": "Réécouter le son (aria-label)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-50.html:68"
+      },
+      "en": {
+        "ecran": "Réécouter le son (aria-label, en FR)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-50.html:68"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "aria-label statique en français.",
+          "correction": "Poser l'attribut depuis T('ariaReecouter', 'Réécouter le son') ; EN « Listen to the sound again ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : aria-label via T('ariaReecouter') ; clé EN fournie"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.encouragement.bonne-reponse",
+      "moment": "encouragement",
+      "quand": "lettre juste : ding, la lettre devient verte, puis son rejoué ; manche suivante 1,9 s plus tard",
+      "fr": {
+        "ecran": null,
+        "parle": "Niveaux 0, 1 et manches de son du niveau 2 : le son de la lettre rejoué (MP3). Manches mot du niveau 2 : « maman commence par èm ! » (voix robot)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-*.mp3 (mêmes fichiers)",
+        "source": "site/mj-50.html:238-246"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Son EN de la lettre (voix robot) ; manches mot : « maman commence par èm ! » en français lu par la voix anglaise",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-50.html:243"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "La phrase de réussite de la variante mot injecte la graphie phonétique de la lettre dans une phrase au TTS : « papa commence par pe », « bus commence par be », « maman commence par èm ». La synthèse lit « èm » et « èf » comme des lettres (« E accent grave m »), exactement le défaut déjà relevé par Papa Yann en 2026-07-27 pour les phonèmes (cf. mj-kit.js:177-179). Le nom de la lettre est alors dit, contre la décision figée.",
+          "correction": "Remplacer par la lettre rejouée en MP3 (SoundPool.phrase gabarit « maman commence par mmm ! » à générer en 15 MP3), ou plus simple : dire le mot, puis le MP3 du son : « maman… » [son-me.mp3].",
+          "statut": "corrige",
+          "fait": "2026-12-06 : plus de graphie phonétique au TTS : phrase « Oui ! Ça commence par… » (MP3 ca-commence-par) puis MP3 du son | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Manche mot : la phrase (4 mots, environ 2 s au débit de tts.js) est lancée en même temps que le ding, et la manche suivante démarre 1900 ms après : la phrase est coupée au moment de dire le son (TTS.cancel de la consigne suivante). Estimation, non mesurée à l'oreille.",
+          "correction": "Porter le délai de nextQuestion à 3200 ms sur cette variante ou attendre la fin de la phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : la manche suivante part à la fin du son (callback + 700 ms)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "« maman commence par èm ! » est en dur en français ; en mode en, une voix anglaise la lit.",
+          "correction": "T('motCommencePar', '{mot} commence par {son} !'), EN : « {mot} starts with {son}! », avec le MP3 du son plutôt que la graphie.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : phrase en T() + MP3 EN ca-commence-par listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.erreur.reecoute-du-son-cible",
+      "moment": "erreur",
+      "quand": "mauvaise lettre (1re erreur) : buzz doux, la lettre se grise, le son cible est rejoué 300 ms plus tard",
+      "fr": {
+        "ecran": null,
+        "parle": "Le son cible rejoué (MP3 de phonème) ; manche mot : la phrase « Quel son au début de… maman ? » est rejouée en entier, puis le son 1,8 s plus tard",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-*.mp3",
+        "source": "site/mj-50.html:255-258"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Son EN en TTS (manche son) ; phrase FR en TTS EN (manche mot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-50.html:258"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Voir mj-50.phoneme.son-de-la-lettre : le son rejoué est la voix robot en anglais.",
+          "correction": "Même correction (MP3 EN de phonèmes).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : son rejoué via MJLecture.phoneme ; MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-50.indice.revelation-apres-erreurs",
+      "moment": "indice",
+      "quand": "après les erreurs maximales : la bonne lettre est révélée, le son est dit, manche suivante après 2,3 s",
+      "fr": {
+        "ecran": null,
+        "parle": "Le son cible (MP3 de phonème)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/phonemes/son-*.mp3",
+        "source": "site/mj-50.html:247-254"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Son EN en voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-50.html:253"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même raison.",
+          "correction": "Même correction.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : idem 10.0 | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

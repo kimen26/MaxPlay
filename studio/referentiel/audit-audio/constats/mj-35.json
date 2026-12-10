@@ -1,0 +1,376 @@
+{
+  "portee": "mj-35",
+  "titre_fr": "Le jeu des graines",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-35.html",
+    "studio/minijeux/docs/jeux/figees/mj-35.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-35)",
+    "site/js/gen/textes-jeux.js",
+    "site/js/victory-sounds.js",
+    "site/js/mj-shell.js",
+    "site/js/regle-info.js",
+    "site/js/titre-jeu.js",
+    "site/js/sounds.js",
+    "site/js/catalog.js",
+    "site/js/mur.js"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.pip-golden",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.chrome-panneau",
+    "commun.titre.titre-jeu"
+  ],
+  "synthese": "Le jeu est quasi muet pour un enfant qui ne lit pas : aucune consigne dite (consigne:false, le texte « Trouve le trou… » n'est jamais parlé), les nombres du semis ne sont qu'affichés, et l'erreur n'a qu'un texte de 0,7 s. Le titre, la règle FR (MP3 conforme) et les titres EN existent. Le vocabulaire est incohérent : titre et carte parlent de graines / grenier, le jeu et la règle d'œufs / nid. L'EN a toutes ses clés mais « EXACT ! » est un gallicisme et la voix de règle EN contient une phrase cassée (« equals the round is won »). Priorité : consigne vocale FR+EN, puis nombres dits pendant le semis, puis cohérence graines/œufs.",
+  "moments": [
+    {
+      "cle": "mj-35.titre.le-jeu-des-graines",
+      "moment": "titre",
+      "quand": "à l'ouverture du jeu depuis une carte (titre-jeu.js dit le titre, puis la consigne passe)",
+      "fr": {
+        "ecran": "Le jeu des graines",
+        "parle": "Le jeu des graines (texte du catalogue ; transcription du MP3 titre non faite)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-35.mp3",
+        "source": "site/js/catalog.js (id mj-35)"
+      },
+      "en": {
+        "ecran": "The Seed Game",
+        "parle": "The Seed Game (texte du pack ; MP3 non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-35.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-35.titre)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le titre dit « graines » (et le menu « graines… grenier ») mais tout ce que voit l'enfant ce sont des œufs de dino jetés dans un « nid » (mj-35.html:69-73 substitution visuelle PY 2026-07-28, règle et étiquette « Nid »). Max entend « graines » puis voit des œufs.",
+          "correction": "Aligner sur le jeu : titre « Le jeu des œufs » (ou « Les œufs au nid ») ; EN « The Egg Game » ; regénérer sounds/voix/fr/titres/mj-35.mp3 et en/titres/mj-35.mp3. Décision de titre = Papa Yann (le titre n'est pas figé dans figees/mj-35.md).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : titre « graines » conservé : catalog.js (partagé) + MP3 titres FR/EN à régénérer, décision de titre à Papa Yann ; la figée 🔒 parle de graines/grenier"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu dans le mur / l'armoire (zone spino)",
+      "fr": {
+        "ecran": "Le jeu des graines",
+        "parle": "Le jeu des graines",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-35.mp3",
+        "source": "site/js/catalog.js:120 (desc : « Sème les graines, compte-les au grenier ! », non affichée par mur.js)"
+      },
+      "en": {
+        "ecran": "Le jeu des graines (le FR s'affiche : mur.js:52 lit e.titre du catalogue sans passer par MJi18n)",
+        "parle": "The Seed Game (au toucher seulement : titre-jeu.js)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-35.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La carte du mur affiche e.libelleMur || e.titre du catalogue FR (mur.js:52) sans traduction : en mode anglais la carte reste « Le jeu des graines ». À confirmer par une capture en ?lang=en (non vérifié visuellement) ; le titre dit au toucher, lui, est bien EN.",
+          "correction": "Faire lire le titre du pack (MJi18n.titre('mj-35', …) ou window.MJ_STRINGS['mj-35'].titre) par mur.js/armoire.js en langue non-FR : « The Seed Game » (ou « The Egg Game » si le titre change).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mur.js = agent commun"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "desc du catalogue « Sème les graines, compte-les au grenier ! » : graines / grenier, alors que le jeu dit œufs / nid (desc non affichée aujourd'hui, mais vouée à l'être).",
+          "correction": "« Fais sauter les œufs jusqu'au nid, pile ! »",
+          "statut": "accepte",
+          "fait": "2026-12-10 : desc dans catalog.js (partagé) : BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.regle.panneau-regles",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re partie, silencieux) ; le 🔊 « Écoute toutes les règles » lit toute la règle",
+      "fr": {
+        "ecran": "Trouve le trou qui remplit le nid PILE-POIL ! (+ 4 étapes détaillées dans le panneau)",
+        "parle": "Trouve le trou qui remplit le nid pile-poil. Je regarde les œufs dans les trous. Chaque trou a des œufs de dino dedans. Je compte avec mes doigts si je veux. Je cherche le bon trou. Un seul trou a juste assez d'œufs pour arriver pile dans le nid, pas avant, pas après. Je tape le trou, les œufs sautent. Ils sautent un par un vers le nid. Si le dernier tombe pile dedans, pile. Je me trompe ? Pas grave, je recompte. Rien n'est perdu. Le plateau se réarrange et je réessaie. Trois piles réussies, la partie est gagnée. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-35.mp3",
+        "source": "site/mj-35.html:183"
+      },
+      "en": {
+        "ecran": "Find the hole that fills the nest EXACTLY RIGHT! (+ 4 étapes)",
+        "parle": "Find the hole that fills the nest EXACTLY RIGHT! I look at the eggs in the holes. Each hole has dino eggs in it. I can count on my fingers if I want! I look for THE right hole. Only one hole has JUST enough eggs to land exactly in the nest, not before, not after. I tap the hole, the eggs hop. They hop one by one toward the nest. If the last one lands exactly inside: \"EXACT!\". I get it wrong? No big deal, I recount. Nothing is lost, the board resets and I try again. 3 exact hits equals the round is won! Answer right on the first try for every question to win the champion star!",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-35.regle + voix.regle-mj-35)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« 3 PILE réussis = la partie est gagnée ! » : « PILE » employé comme nom pluriel, le MP3 dit « Trois piles réussies » (transcription) — le mot ne correspond pas au panneau, et « = » se lit mal. « Pile-poil » est une expression d'adulte.",
+          "correction": "Étape 4 d : « Rien n'est perdu : les œufs sont remis, je réessaie. Quand j'ai réussi 3 fois, j'ai gagné ! » ; texte : « Trouve le trou qui remplit le nid juste comme il faut ! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-35.html:183-198 : « juste comme il faut », étape 4 d réécrite (« PILE » nom pluriel retiré), texte plus court ; spec mise à jour"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "voix.regle-mj-35 : « 3 exact hits equals the round is won! » est une phrase cassée (« equals ») lue telle quelle par la voix robot. « EXACT! » / « EXACTLY RIGHT » sont des calques du FR « PILE ».",
+          "correction": "voix.regle-mj-35 : « … If the last one lands right inside the nest: \"JUST RIGHT!\" … I get 3 just-right hops and I win the round! » ; ui.pileExcl « JUST RIGHT! ✨ » ; texte « Find the hole that fills the nest JUST RIGHT! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pack EN en/mj-35.json : JUST RIGHT, phrase « equals » supprimée"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode anglais, le 🔊 des règles joue sounds/voix/en/phrases/regle-mj-35.mp3 qui n'existe pas (le dossier voix/en/phrases n'existe pas) : voix robot en-US du navigateur, avec le texte du pack (voix.regle-mj-35).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-35.mp3 (narrateur_h, eleven_v3, padding 250 ms) avec le texte EN corrigé de voix.regle-mj-35. Priorité basse : lecture parent.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : code prêt ; regle-mj-35 EN listé dans mp3/mj-35.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.consigne.trouve-le-trou",
+      "moment": "consigne",
+      "quand": "au début de chaque tableau (3 tableaux par manche) ; affichée seulement",
+      "fr": {
+        "ecran": "Trouve le trou qui remplit PILE le nid !",
+        "parle": "(rien : jamais dit)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-35.html:281 (#instruction.textContent) ; consigne:false ligne 182"
+      },
+      "en": {
+        "ecran": "Find the hole that fills the nest EXACTLY!",
+        "parle": "(nothing : never spoken)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-35.ui.trouveLeTrouPile)"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le jeu passe consigne:false et écrit la consigne dans #instruction sans jamais la dire (aucun TTS, SoundPool.phrase ni MP3 dans le fichier). Max (4 ans, lecture phonétique) n'a aucun moyen de savoir quoi faire sauf le panneau règle qu'il doit ouvrir lui-même. Aucune consigne ne se réécoute non plus au tap. Libellé en plus incohérent avec la règle (« PILE-POIL » vs « PILE »). [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : vrai silence au lancement, mais regle-mj-35.mp3 lisible via le bouton haut-parleur du panneau auto-ouvert.]",
+          "correction": "Appeler shell.setConsigne (consigne:true) ou SoundPool.phrase('trouve-le-trou-qui-remplit-pile-le-nid', …) à l'affichage du 1er tableau (puis au tap sur le texte). Générer sounds/voix/phrases/trouve-le-trou-qui-remplit-pile-le-nid.mp3 : « Trouve le trou qui remplit le nid ! » (narrateur_h, padding 250 ms). Même texte à l'écran.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-35.html newBoard(true)+dire() : consigne dite au 1er tableau, tap sur le texte = réécoute ; MP3 FR+EN listés (mp3/mj-35.json) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem en anglais : aucun son pour la consigne. [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : vrai silence au lancement, mais regle-mj-35.mp3 lisible via le bouton haut-parleur du panneau auto-ouvert.]",
+          "correction": "Même appel ; en EN le repli TTS sort le texte du pack (ui.trouveLeTrouPile corrigé : « Find the hole that fills the nest! ») ; mieux : sounds/voix/en/phrases/trouve-le-trou-qui-remplit-pile-le-nid.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-35.html newBoard(true)+dire() : consigne dite au 1er tableau, tap sur le texte = réécoute ; MP3 FR+EN listés (mp3/mj-35.json) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.nombre.comptage-du-semis",
+      "moment": "nombre",
+      "quand": "pendant le semis : chaque œuf qui saute fait afficher 1, 2, 3… au centre",
+      "fr": {
+        "ecran": "1, 2, 3… (gros chiffre #count-display)",
+        "parle": "(tic synthétique sndCount à chaque œuf, aucun nombre dit)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-35.html:353-365 (sndCount, countDisplay.textContent = k)"
+      },
+      "en": {
+        "ecran": "1, 2, 3…",
+        "parle": "(idem : tics seulement)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-35.html:353-365"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "C'est un jeu de comptage mais les nombres ne sont jamais dits : seulement un tic de 800 Hz par œuf (toutes les 260 ms). Pour un enfant qui apprend les chiffres, c'est le moment où la voix compterait.",
+          "correction": "Appeler SayNombres.say(k) à chaque œuf (sounds/nombres/n-1..n-12.mp3 existent) et rallonger le pas du semis de 260 ms à ~650 ms (zone ouverte : vitesse d'animation non figée). En EN SayNombres.say sort « 7 » en TTS en-US (ok).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-35.html sow() : SayNombres.say(k) à chaque œuf, pas du semis 850 ms (MP3 nombres FR/EN existants)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.encouragement.pile",
+      "moment": "encouragement",
+      "quand": "quand le dernier œuf tombe pile dans le nid",
+      "fr": {
+        "ecran": "PILE ! ✨ (texte flottant 1,1 s)",
+        "parle": "(arpège synthétique sndBravo, pas de voix ; le mot « PILE » n'est pas dit)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-35.html:408-415"
+      },
+      "en": {
+        "ecran": "EXACT! ✨",
+        "parle": "(idem : arpège seul)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-35.ui.pileExcl)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« EXACT! » est un calque de « Exact ! » français ; un enfant américain de 4 ans dirait « Just right! » ou « Perfect! ». (Pas de voix par bonne réponse : décision produit 2026-07-13 dans _BANQUE-SONS § 4, respectée.)",
+          "correction": "ui.pileExcl : « JUST RIGHT! ✨ »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pileExcl EN « JUST RIGHT! » (en/mj-35.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.erreur.presque-compte-bien",
+      "moment": "erreur",
+      "quand": "après un tap sur un mauvais trou, quand les œufs ont fini de sauter",
+      "fr": {
+        "ecran": "Presque ! Compte bien, essaie encore.",
+        "parle": "(texte seul 0,7 s, puis le plateau se réarrange ; aucun son)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-35.html:397-405"
+      },
+      "en": {
+        "ecran": "Almost! Count carefully, try again.",
+        "parle": "(idem)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-35.ui.presqueCompteBien)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le seul retour d'erreur est un texte affiché 700 ms puis écrasé par newBoard() (ligne 281) : un enfant qui ne lit pas ne reçoit rien, ni voix, ni indice parlé. La règle figée promet un « recompte guidé » ; il se réduit au compteur silencieux.",
+          "correction": "Dire la phrase avec SoundPool.phrase('on-recompte-ensemble', …) : « On recompte ensemble ! » (existant proche : phrases/compte-encore.mp3 « Compte encore »), et laisser 1,5 s avant de réarranger.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-35.html sow() : « Compte encore ! » dit via SoundPool.phrase('compte-encore') (MP3 FR existant, EN dans mp3/_commun.json), newBoard après 1,5 s"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Presque ! » est faux quand le mauvais trou est très loin (échec dit « presque ») ; contraire à l'honnêteté zéro pénalité.",
+          "correction": "« On recompte ! Essaie encore. » / EN « Let's count again! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Presque ! » remplacé par « Compte encore ! »"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Rien n'est dit en EN non plus (affiché seulement).",
+          "correction": "Idem, via le pack voix.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN compte-encore listé dans mp3/_commun.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-35.ui.etiquettes-niveau-et-nid",
+      "moment": "ui",
+      "quand": "étiquette de niveau (Niveau 1/2/3 — gros tas !) et « Nid » sous le grenier",
+      "fr": {
+        "ecran": "Niveau 1 · Niveau 2 · Niveau 3 — gros tas ! · Nid",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-35.html:209-215"
+      },
+      "en": {
+        "ecran": "Level 1 · Level 2 · Level 3 — big pile! · Nest",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-35.ui.niveau1/2/niveau3GrosTas/nid)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-35.bruitage.semis-et-tap",
+      "moment": "bruitage",
+      "quand": "tic à chaque œuf, ding quand un œuf tombe dans le nid, trou vide = silence",
+      "fr": {
+        "ecran": null,
+        "parle": "sndCount (800 Hz), sndDing (do-mi-sol)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-35.html:365,373 ; js/sounds.js:184,317"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-35.html:365,373"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

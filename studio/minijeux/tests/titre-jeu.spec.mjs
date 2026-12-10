@@ -16,6 +16,7 @@
 //
 // Usage : node studio/minijeux/tests/titre-jeu.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

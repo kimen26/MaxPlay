@@ -1,0 +1,757 @@
+{
+  "portee": "mj-32",
+  "titre_fr": "L'atelier coloriage",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-32.html (1904 lignes, lu en entier)",
+    "studio/minijeux/docs/jeux/figees/mj-32.md",
+    "site/js/gen/i18n/mj-strings.en.js (entrée mj-32, lignes 827-891)",
+    "site/js/gen/textes-jeux.js (regle-mj-32)",
+    "studio/referentiel/catalogue/fr/transcriptions.json (regle-mj-32)",
+    "site/js/victory-sounds.js (playEndSound, phrase, repliCanonique)",
+    "site/js/titre-jeu.js",
+    "site/js/regle-info.js",
+    "site/js/sounds.js (sndDing)",
+    "site/js/catalog.js (ligne mj-32)",
+    "site/js/gen/dinos-plantes.js, site/js/gen/dinos-data.js (DINO_FAMILLES), site/js/gen/i18n/dinos-strings.en.js (familles)"
+  ],
+  "commun_utilise": [
+    "commun.titre.dit-au-depart (titre-jeu.js, MP3 fr/en titres/mj-32.mp3)",
+    "commun.regle.panneau-et-avis (regle-info.js : bouton savant fou, onglets, ouverture auto 1re visite, encadre 'Comment gagner les etoiles')",
+    "commun.victoire.fanfare-pool-victory (playEndSound, voix du pool coupee par opts.voice:false)",
+    "commun.etoile.final-star-breathe (MaxFX.finalStar)",
+    "commun.ui.bouton-retour (MaxPlayBackButton)"
+  ],
+  "synthese": "Jeu libre sans etoiles ni echec : zero penalite respecte, l'interface FR/EN est complete (toutes les cles ui du pack EN existent, aucune chaine FR ne sort en mode anglais). Le defaut le plus grave est la regle : le MP3 de 45 s (et son equivalent EN en TTS) dit 'Pas d'etoile, pas d'erreur' puis, juste apres, 'Reponds juste du premier coup a toutes les questions pour gagner l'etoile de champion', phrase generique ajoutee par regle-info.js, fausse pour ce jeu ; le panneau ecrit affiche aussi l'encadre 'Comment gagner les etoiles'. Cote voix, presque tout est muet pour un enfant qui ne lit pas : aucun ecran de choix (familles, dinos) n'est dit, le nom du dino tape n'est pas prononce, la confirmation de suppression (declenchee par un appui long accidentel) est ecrite seulement. La phrase finale 'Magnifique ! Ton {nom} est superbe !' passe en voix robot, avec des fautes d'accord sur les plantes ('Ton Prele geante', 'Ton Mousses'). Priorites : corriger la phrase d'etoile de champion dans la regle (FR et EN), dire les consignes de choix, brancher les MP3 noms/<id>.mp3 sur le tap d'une carte et sur la phrase finale.",
+  "moments": [
+    {
+      "cle": "mj-32.titre.atelier-coloriage",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis le menu (titre dit une fois), et en-tete permanent",
+      "fr": {
+        "ecran": "🖍️ L’atelier coloriage",
+        "parle": "inconnu (le MP3 de titre n'est pas transcrit dans transcriptions.json) ; attendu : le titre du jeu",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-32.mp3",
+        "source": "site/mj-32.html:264,363 ; site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "🖍️ The Coloring Studio",
+        "parle": "inconnu (MP3 EN non transcrit) ; attendu : The Coloring Studio",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-32.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:828"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-32.menu.carte-atelier",
+      "moment": "menu",
+      "quand": "carte du jeu dans le menu / armoire",
+      "fr": {
+        "ecran": "L'atelier coloriage (desc catalogue : « Colorie les 60 dinos, garde tes œuvres ! »)",
+        "parle": "titre seul si le tap dit le titre ; la desc n'est lue par aucun code trouve",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-32.mp3",
+        "source": "site/js/catalog.js:111"
+      },
+      "en": {
+        "ecran": "The Coloring Studio (desc : aucune traduction dans mj-strings.en.js)",
+        "parle": "titre EN via sounds/voix/en/titres/mj-32.mp3",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-32.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:828 ; aucun consommateur de .desc trouve dans site/js ni site/index.html"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La description dit « les 60 dinos » ; le disque porte 79 coloriages de dinos + 6 de plantes (ls site/img/dinos/paleoart/*_coloriage.webp hors fonds = 79, plantes = 6) et le code parle de 71 dinos. Un chiffre en dur qui derive. La desc n'est apparemment pas affichee ni lue (non verifie cote hub).",
+          "correction": "Remplacer par « Colorie tes dinos, garde tes dessins ! » (sans chiffre, « œuvres » remplace par « dessins », mot de 4 ans).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : la desc du menu est dans site/js/catalog.js (fichier partage interdit) : voir BESOIN COMMUN, nouvelle desc « Colorie tes dinos, garde tes dessins ! »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.consigne.choisis-famille",
+      "moment": "consigne",
+      "quand": "premier ecran du jeu (grille des familles) et retour par « Les familles »",
+      "fr": {
+        "ecran": "Choisis une famille de dinos !",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:271,1805 (MJ.init consigne:false : rien n'est dit)"
+      },
+      "en": {
+        "ecran": "Choose a dino family!",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:853"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Max ne lit pas : sur le premier ecran il n'entend que le titre du jeu, aucune consigne dite. Il doit deviner qu'on tape une carte.",
+          "correction": "Generer sounds/voix/phrases/choisis-une-famille-de-dinos.mp3 (narrateur_h, eleven_v3, padding 250 ms) : « Choisis une famille de dinos ! » et l'appeler une fois a l'ouverture (SoundPool.phrase), pas a chaque retour (anti-repetition).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : consigneFamille() : SoundPool.phrase('choisis-une-famille-de-dinos') une fois a l'ouverture (apres le titre), tap sur le titre d'ecran = redire : mj-32.html ; MP3 FR liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Meme silence en anglais ; aucun dossier sounds/voix/en/phrases n'existe.",
+          "correction": "Generer sounds/voix/en/phrases/choisis-une-famille-de-dinos.mp3 : « Pick a dino family! » (plus naturel que « Choose a dino family! » a l'oral pour 4 ans).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : meme code ; texte EN « Pick a dino family! » (cle ui.choisisUneFamille dans en/mj-32.json) ; MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.nom.cartes-familles",
+      "moment": "nom",
+      "quand": "cartes de la grille des familles (11 familles + « Les plantes »)",
+      "fr": {
+        "ecran": "ex. « les chasseurs à deux pattes », « les géants à long cou », « les bêtes à poils d'après les dinos », « les oiseaux géants qui ne volaient pas », « Les plantes »",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:937,951 ; site/js/gen/dinos-data.js:15-45 (label)"
+      },
+      "en": {
+        "ecran": "ex. « the two-legged hunters », « the long-necked giants », « Plants »",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/dinos-strings.en.js:1426+ (familles.<id>.label) ; mj-strings.en.js:855 (Plants)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Les etiquettes de famille sont des syntagmes en minuscules (« les chasseurs à deux pattes ») affiches tels quels sur la carte, sans majuscule initiale, alors que « Les plantes » en a une : incoherence visible.",
+          "correction": "Ajouter text-transform ou capitaliser a l'affichage (premiere lettre en majuscule) dans buildFamilyGrid, FR et EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : majuscule initiale sur les etiquettes de famille (cap1) : mj-32.html buildFamilyGrid"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Etiquettes tres longues sur une carte de 140 px (« les bêtes à poils d'après les dinos », « les oiseaux géants qui ne volaient pas ») ; seul le pictogramme parle a un enfant qui ne lit pas.",
+          "correction": "Garder, mais dire le nom a voix haute au tap (voir correction du moment suivant) ; version courte possible « les oiseaux géants ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : etiquettes gardees, le nom est DIT au tap (famille-<id>) ; version courte non retenue"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le tap sur une famille n'est accompagne d'aucun son ni nom dit : 12 cartes muettes. La banque n'a pas de MP3 de familles (« Familles de dinos (nom parlé) : 0 »).",
+          "correction": "Generer 12 MP3 courts (1,5 s, ton [excited], narrateur_h) dans sounds/voix/phrases/ : famille-trex « Les chasseurs à deux pattes ! », famille-cou-long « Les géants à long cou ! », etc., a jouer au tap de la carte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : tap sur une famille = SoundPool.phrase('famille-<id>') puis la consigne des dinos : mj-32.html ; 12 MP3 FR listes (11 familles + plantes) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Idem en EN (aucune voix). Priorite plus basse que le FR.",
+          "correction": "Meme serie de MP3 sous sounds/voix/en/phrases/ avec les labels du pack (« The two-legged hunters ! »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : meme code, 12 MP3 EN listes (labels du pack EN) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.consigne.choisis-dino",
+      "moment": "consigne",
+      "quand": "ouverture d'une famille (grille des dinos), apres « Les familles »",
+      "fr": {
+        "ecran": "Choisis un dino à colorier !",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:276,1807"
+      },
+      "en": {
+        "ecran": "Choose a dino to color!",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:856"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Consigne ecrite seulement ; l'etape 1 de la regle (« Je choisis un dino à colorier ») n'est entendue que si on ouvre le panneau et son MP3 de 45 s.",
+          "correction": "Generer sounds/voix/phrases/choisis-un-dino-a-colorier.mp3 : « Choisis un dino à colorier ! » (a jouer a l'ouverture de la grille de dinos).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : consigneDino() : SoundPool.phrase('choisis-un-dino-a-colorier') a l'ouverture d'une famille (apres le nom de famille), tap sur le titre = redire ; MP3 FR liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem EN, rien en sounds/voix/en/phrases/.",
+          "correction": "Generer sounds/voix/en/phrases/choisis-un-dino-a-colorier.mp3 : « Pick a dino to color! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : meme code, MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.nom.dino-carte-et-atelier",
+      "moment": "nom",
+      "quand": "tap sur la carte d'un dino (ou d'une plante) pour l'ouvrir en atelier ; nom aussi dessine en lettres creuses sous le dessin",
+      "fr": {
+        "ecran": "nom du dino sous la vignette, puis en MAJUSCULES creuses dans le canvas (ex. SPINOSAURE)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:920,923,1012-1020,626-647"
+      },
+      "en": {
+        "ecran": "nom EN via dinos-i18n (ex. noms de familles et plantes traduits)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/dinos-i18n.js (merge S.plantes) ; site/mj-32.html:920"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le nom du dino choisi n'est jamais prononce a l'ouverture de l'atelier, alors que la banque a 70/70 noms seuls (site/audio/dinos/fr/noms/<id>.mp3, 1,5-2 s, format legitime pour un tap de mini-jeu, cf. rules/sons.md). Le seul moment ou le nom est dit est la phrase finale, en voix robot.",
+          "correction": "Dans openAtelier(), jouer audio/dinos/fr/noms/<id>.mp3 (jamais <id>-nom.mp3 qui est la fiche de 20-35 s). Plantes : pas de MP3 de noms (banque : 0), laisser muet ou generer les 6 noms des plantes coloriables (Prele geante, Cycas, ...).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : openAtelier : direNomChoisi() joue noms/<id>.mp3 (jamais <id>-nom.mp3) pour les dinos (MP3 existants) ; plantes : SoundPool.phrase('plante-<id>'), 6 MP3 FR listes | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Aucun MP3 de noms EN ; en mode EN le nom ne serait dit que par TTS en-US.",
+          "correction": "Option : TTS en-US du nom traduit au tap, ou MP3 EN des noms dans une prochaine serie.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : playDinoNom joue noms/<id>.mp3 EN (72 dinos) ; les 7 dinos sans MP3 EN restent silencieux (nom ecrit), jamais de TTS ; les 7 MP3 EN sont listes dans mp3/mj-31.json ; 6 MP3 EN de plantes listes"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.regle.panneau-ecrit",
+      "moment": "regle",
+      "quand": "ouverture automatique a la 1re visite (450 ms apres l'arrivee) et au tap sur le savant fou ❓",
+      "fr": {
+        "ecran": "Colorie ton dino comme tu veux, il n’y a pas d’erreur ! / 1 Je choisis un dino à colorier / 2 Je choisis une couleur et je tape dans le dessin / 3 Je regarde le modèle si j’ai besoin / 4 Je tape « Fini ! » pour garder mon dessin (« Pas d’étoiles, pas d’erreur ») ; puis encadré commun « Comment gagner les étoiles ? ★★★ … tout vert = l'étoile de champion ⭐ ! »",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:366-379 ; site/js/regle-info.js:88-95,266-272"
+      },
+      "en": {
+        "ecran": "Color your dino however you like, there's no wrong way! / 4 steps (pack EN) ; etoiles = \"\" mais l'encadré commun reste en EN via les clés commun",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:829-850"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le panneau affiche l'encadre « Comment gagner les étoiles ? ★★★ / tout vert = l'étoile de champion » (regle-info.js:88-95, inconditionnel) alors que le jeu n'a ni etoiles (maxStars:0, golden:false) ni bonnes/mauvaises reponses, et que sa propre etape 4 dit « Pas d’étoiles, pas d’erreur ».",
+          "correction": "Dans regle-info.js, masquer l'encadre « gagner » (et la phrase d'étoile du 🔊) quand le jeu est libre (catalog libre:true ou golden:false), ou ajouter une option RegleInfo.init({sansEtoiles:true}) posee par mj-32.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle sansEtoile:true : plus d'encadre « Comment gagner les etoiles » ni de phrase de champion (regle-info.js etoilesOk) : mj-32.html regle"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La regle ne parle pas des 4 fonctions ajoutees depuis : Décors, Autocollants, Annuler, Zoomer (et le choix par familles). Le texte decrit l'atelier de juillet.",
+          "correction": "Ajouter une etape courte : « Je mets un décor ou un autocollant 🏞️ — « Annuler » efface mon dernier geste. » et mettre a jour le MP3 apres validation de Papa Yann (jeu non fige sur ce point : Stickers = NON FIGÉ).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : etape 3 : decor / autocollant / Annuler ajoutes a la regle : mj-32.html regle"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Mon œuvre part dans « Ma galerie » : je peux la regarder, la reprendre pour continuer, ou la supprimer » : mot « œuvre » et formulation adulte pour un lecteur de 4 ans (parents lisent, mais le meme texte est dit).",
+          "correction": "« Mon dessin va dans « Ma galerie ». Je peux le regarder, le continuer ou l’effacer. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « œuvre » remplace par « dessin », phrases courtes : mj-32.html regle"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Meme encadre « how to win stars » affiche en EN pour un jeu sans etoiles.",
+          "correction": "Meme correction dans regle-info.js (valable pour les deux langues).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : meme sansEtoile pour l'EN (regle EN reecrite dans en/mj-32.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.regle.lecture-audio",
+      "moment": "regle",
+      "quand": "tap sur le haut-parleur 🔊 du panneau regle",
+      "fr": {
+        "ecran": null,
+        "parle": "Colorie ton dino comme tu veux, il n'y a pas d'erreur. Je choisis un dino à colorier. Je tape sur le dino que je préfère dans la liste. Je choisis une couleur et je tape dans le dessin. La couleur remplit toute la zone que je touche. Je peux changer de couleur autant de fois que je veux. Je regarde le modèle si j'ai besoin. Le bouton Modèle montre le dino en couleur deux secondes pour m'aider si je veux. Je tape Fini pour garder mon dessin. Mon œuvre part dans ma galerie. Je peux la regarder, la reprendre pour continuer ou la supprimer. Pas d'étoile, pas d'erreur. Je fais comme je veux. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion (transcription STT, verdict catalogue : conforme)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-32.mp3",
+        "source": "site/js/regle-info.js:166-181 ; site/js/gen/textes-jeux.js:78 ; transcriptions.json:423"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Color your dino however you like, there's no wrong way! … No stars, no mistakes: I do it my way! Answer right on the first try for every question to win the champion star! (texte du pack, dit en TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:889 ; site/js/victory-sounds.js:409-420 (sounds/voix/en/phrases/ n'existe pas)"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le MP3 se contredit : « Pas d'étoile, pas d'erreur » puis la phrase generique « Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion », fausse (aucune question, aucune etoile). Ajoutee en dur par regle-info.js:171 a tous les jeux.",
+          "correction": "Regenerer regle-mj-32.mp3 sans la derniere phrase, et rendre cette phrase conditionnelle dans regle-info.js (jeu libre = pas de phrase d'etoile).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte dit raccourci (~15 s) et sans phrase de champion : MP3 FR regle-mj-32 a regenerer, liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Environ 45 s d'audio (fichier 723 Ko) pour un enfant de 4 ans, 4 etapes avec explications. Une consigne = une action.",
+          "correction": "Version dite en 3 phrases (~8 s) : « Colorie ton dino comme tu veux ! Je choisis une couleur, puis je touche le dessin. Quand j'ai fini, je tape Fini ! » ; garder la version longue uniquement pour le texte lu par les parents.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : meme texte court ; MP3 a regenerer (liste) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En mode EN le slug regle-mj-32 n'a pas de MP3 (pas de dossier sounds/voix/en/phrases) : voix robot en-US, 45 s, avec la meme phrase fausse d'etoile de champion.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-32.mp3 : « Color your dino any way you like! Pick a color, then touch the picture. When you're done, tap Done! » et retirer la phrase de champion du pack EN (voix.regle-mj-32).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN regle-mj-32 liste, texte court sans phrase de champion ; pack EN regle dans en/mj-32.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le texte EN dit aussi « Answer right on the first try for every question to win the champion star! » dans un jeu sans question ni etoile.",
+          "correction": "Supprimer la derniere phrase de mj-strings.en.js:889 (generateur du pack) ; ne pas l'ajouter dans regle-info.js pour les jeux libres.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : phrase de champion absente du texte EN (regle reecrite, sansEtoile)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.ui.barre-atelier",
+      "moment": "ui",
+      "quand": "barre de boutons de l'atelier",
+      "fr": {
+        "ecran": "🔙 Autre dino · 🦕 Modèle · 🏞️ Décors · 🌿 Autocollants · ↩️ Annuler · 🔍 Zoomer · ✅ Fini ! · (zoom) ↩️ Vue normale",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-32.html:285-296,1808-1821"
+      },
+      "en": {
+        "ecran": "🔙 Another dino · 🦕 Model · 🏞️ Backgrounds · 🌿 Stickers · ↩️ Undo · 🔍 Zoom · ✅ Done! · ↩️ Normal view",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:857-886"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-32.ui.modales-decor-autocollant",
+      "moment": "ui",
+      "quand": "ouverture de Décors / Autocollants",
+      "fr": {
+        "ecran": "Choisis un décor (Aucun, Désert, Forêt, Montagne, Neige, Volcan, 👍 Fermer) · Choisis un autocollant ! (emojis de plantes, sans nom)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-32.html:319-333,1698-1760,1811-1817"
+      },
+      "en": {
+        "ecran": "Choose a background (None, Desert, Forest, Mountain, Snow, Volcano, 👍 Close) · Choose a sticker!",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:868-885"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-32.ui.confirmation-changer-decor",
+      "moment": "ui",
+      "quand": "choix d'un autre decor quand le dessin n'est pas vierge",
+      "fr": {
+        "ecran": "Changer de décor efface les couleurs déjà posées. Continuer ? (Non / Oui)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:1734"
+      },
+      "en": {
+        "ecran": "Changing the background erases the colors already added. Continue? (No / Yes)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:873"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Phrase abstraite de 9 mots sur une action destructive, ecrite seulement, a un enfant qui ne lit pas : il appuie « Oui » ou « Non » au hasard et peut perdre son dessin.",
+          "correction": "Texte : « Si je change de décor, mes couleurs s’effacent. On change ? » et generer sounds/voix/phrases/changer-decor-efface.mp3 avec le meme texte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte « Si je change de décor, mes couleurs s’effacent. On change ? » dit a l'ouverture (askConfirm slug changer-decor-efface) : mj-32.html ; MP3 FR liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem EN, aucune voix.",
+          "correction": "Texte : « If I change the background, my colors will go away. Change it? » + MP3 en/phrases.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte EN dans en/mj-32.json (ui.decors.confirmerChangement) ; MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.ui.galerie",
+      "moment": "ui",
+      "quand": "ecran Ma galerie, galerie vide, vue grande, bouton Reprendre",
+      "fr": {
+        "ecran": "🖼️ Ma galerie · 🎨 Colorier un autre dino ! · Pas encore d'œuvre... Colorie ton premier dino ! · 🖍️ Reprendre en copie",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:269,304,307,314,1804,1822-1825"
+      },
+      "en": {
+        "ecran": "🖼️ My gallery · 🎨 Color another dino! · No drawing yet... Color your first dino! · 🖍️ Continue as a copy",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:852,861,862"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Typographie : apostrophe droite et trois points (« d'œuvre... ») au lieu de ’ et …, alors que le reste du jeu utilise l'apostrophe typographique.",
+          "correction": "« Pas encore de dessin… Colorie ton premier dino ! » (html:307 et 1824).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Pas encore de dessin… Colorie ton premier dino ! » (html + cle galerieVide) : mj-32.html"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« œuvre » est un mot adulte ; le pack EN dit « drawing » (pas de calque exact FR/EN).",
+          "correction": "Remplacer « œuvre » par « dessin » dans la galerie vide et la regle.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « œuvre » remplace par « dessin » (galerie vide, regle)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Continue as a copy » est un calque de « Reprendre en copie » ; pas naturel pour un enfant americain.",
+          "correction": "« Color it again » ou « Keep coloring a copy ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN : « Color it again » (cle ui.reprendreEnCopie dans en/mj-32.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.erreur.suppression-appui-long",
+      "moment": "erreur",
+      "quand": "appui long de 600 ms sur une vignette de la galerie : confirmation de suppression",
+      "fr": {
+        "ecran": "Supprimer ce dessin ? (Non / Oui)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:1587,1650,1826-1828"
+      },
+      "en": {
+        "ecran": "Delete this drawing? (No / Yes)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:863-865"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Un appui un peu long d'un petit doigt ouvre cette fenetre, ecrite seulement ; un enfant qui ne lit pas peut taper « Oui » et perdre un dessin sans comprendre.",
+          "correction": "Generer sounds/voix/phrases/effacer-ce-dessin.mp3 : « On efface ce dessin ? » (ton doux), lu a l'ouverture de la fenetre ; ecran : « On efface ce dessin ? ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « On efface ce dessin ? » (texte ecran + voix a l'ouverture, slug effacer-ce-dessin) : mj-32.html askDelete ; MP3 FR liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem EN.",
+          "correction": "« Erase this drawing? » dans sounds/voix/en/phrases/effacer-ce-dessin.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN « Erase this drawing? » (ui.supprimerCeDessin), MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.bruitage.ding-pose",
+      "moment": "bruitage",
+      "quand": "chaque couleur posee (floodFill reussi) et chaque autocollant pose",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-32.html:1397,1409 ; site/js/sounds.js:184 (sndDing, WebAudio)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem (son synthetique, independant de la langue)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sounds.js:165 reserve sndDing (arpege 3 notes) aux fins de manche/etape et propose sndOk pour « action ponctuelle reussie » ; mj-32 joue sndDing a chaque remplissage (dizaines par dessin), ce qui sonne comme une victoire repetee. Le meme son sert au sticker. Le tap qui ne colorie rien (sur un trait) est silencieux, ce qui est correct (zero penalite).",
+          "correction": "Utiliser sndOk pour la couleur, un 'pop' du pool apparition (SoundPool.play('apparition')) pour l'autocollant.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : couleur = sndOk (discret), autocollant = pop du pool apparition, jamais par-dessus une voix : mj-32.html sonPose"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.bruitage.modele-zoom-annuler",
+      "moment": "bruitage",
+      "quand": "boutons Modele (2 s), Zoomer / Vue normale, Annuler, changement de couleur",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:1464-1468,730-748,1419-1423,1433-1449"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "statut": "accepte"
+    },
+    {
+      "cle": "mj-32.nom.palette-couleurs",
+      "moment": "nom",
+      "quand": "tap sur une pastille de la palette (12 couleurs + gomme)",
+      "fr": {
+        "ecran": "pastilles de couleur sans texte (noms rouge, orange, jaune, vert, bleu, violet, rose, turquoise, marron, gris, vert foncé, noir en code seulement)",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-32.html:404-417,1425-1451"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Occasion pedagogique manquee : les noms de couleurs existent dans PALETTE mais ne sont jamais dits. Pas de MP3 de couleurs dans la banque (non verifie qu'aucun autre jeu n'en a). Pas bloquant.",
+          "correction": "Optionnel : 13 MP3 courts « rouge », « orange »… (FR) et red, orange… (EN) a jouer au tap d'une pastille.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : optionnel et non bloquant : dire 12 couleurs a chaque tap dans un jeu libre ajouterait une voix tres frequente et un risque de chevauchement avec les sons de pose ; non fait (decision)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-32.victoire.fini-magnifique",
+      "moment": "victoire",
+      "quand": "tap sur « Fini ! » : fanfare, etoile « breathe » avec le mot Magnifique, phrase dite, puis galerie 900 ms plus tard",
+      "fr": {
+        "ecran": "Magnifique ! (MaxFX.finalStar)",
+        "parle": "fanfare du pool victory, puis (apres sa fin reelle) en voix robot : « Magnifique ! Ton {nom} est superbe ! » (ex. « Ton Prêle géante est superbe ! », « Ton Mousses est superbe ! »)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-32.html:1508-1518 ; site/js/victory-sounds.js:496-540"
+      },
+      "en": {
+        "ecran": "Beautiful!",
+        "parle": "fanfare, puis TTS en-US : « Beautiful! Your {nom} looks amazing! »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:866-867"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le moment le plus important du jeu (recompense du dessin fini) est dit par la voix du navigateur, avec un nom latin que le TTS prononce approximativement. La banque a pourtant la voix narrateur_h et 70/70 noms de dinos.",
+          "correction": "Remplacer par un enchainement de vrais MP3 : « Magnifique ! » (voice('positif') ou voiceLine) puis site/audio/dinos/fr/noms/<id>.mp3 du dino. Pas de phrase assemblee mot a mot (regle sons.md) : generer plutot « Magnifique ! Ton dessin est superbe ! » sans nom, et dire le nom seul apres.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : finishPainting : fanfare puis SoundPool.phrase('magnifique-ton-dessin-est-superbe') apres fin reelle (quandLibre), sans nom : mj-32.html ; MP3 FR liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Ton {nom} » est insere pour 19 plantes (Prêle géante, Fougère arborescente, Herbe = feminins ; Mousses = pluriel) : « Ton Prêle géante est superbe », « Ton Mousses est superbe » (accord faux, entendu).",
+          "correction": "Formule sans determinant genre : « Magnifique ! Ton dessin de {nom} est superbe ! » ou, mieux, « Magnifique ! Ton dessin est superbe ! » pour tous.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : plus de « Ton {nom} » : phrase fixe sans determinant genre"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Une etoile est animee (finalStar style breathe) dans un jeu dont la regle dit « Pas d’étoiles » et dont le catalogue a maxStars:0.",
+          "correction": "Garder l'animation mais sans etoile (label Magnifique + confettis), ou accepter et retirer la mention de la regle.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : l'etoile « breathe » vient de MaxFX.finalStar (celebrations.js, partage) : retrait de l'etoile = BESOIN COMMUN ; la regle n'annonce plus rien sur les etoiles"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Beautiful! Your {nom} looks amazing! » est correct mais long et le nom insere par TTS (ex. « Pleuroméia ») est mal prononce ; en EN aucun MP3 de noms.",
+          "correction": "« Beautiful! You made a great drawing! » sans nom, en MP3 en/phrases.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN « Beautiful! You made a great drawing! » (ui.magnifiqueDessin) ; MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR devrait avoir un vrai MP3 (voir ci-dessus) ; en l'etat les deux langues sont en voix robot, donc a traiter ensemble.",
+          "correction": "Voir corrections FR ; ajouter la version EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : FR et EN passent par SoundPool.phrase ; les deux MP3 listes | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

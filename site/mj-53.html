@@ -54,6 +54,7 @@
     }
     /* œuf = mj-kit (.mjk-oeuf), teinté par couleur de consigne */
     .foeuf .mjk-oeuf { transition:transform .15s; }
+    .foeuf.aide .mjk-oeuf { box-shadow:0 0 0 4px #ffe066, 0 0 18px rgba(255,224,102,.9); }
     .foeuf.pick .mjk-oeuf { transform:scale(1.06); box-shadow:0 0 0 4px #7dffc4, 0 4px 10px rgba(0,0,0,.4); }
     .foeuf.ko .mjk-oeuf { animation:fShake .35s ease; }
     @keyframes fShake { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-9deg)} 60%{transform:rotate(8deg)} }
@@ -98,6 +99,7 @@
   <script src="js/data.js"></script>
   <script src="js/bus-svg.js"></script>
   <script src="js/mj-kit.js"></script>
+  <script src="js/mj-lecture.js"></script>
   <!-- LE GABARIT -->
   <script src="js/mj-shell.js"></script>
   <script>
@@ -114,37 +116,40 @@
     // Titre traduit (H1, recette 2026-09-19) — le CONTENU pédagogique (mots,
     // syllabes dino, consignes) reste FR (décision PY 2026-09-05, phonétique).
     document.title = 'MJ-53 – ' + MJi18n.titre(GAME_ID, 'Lis et fais');
+    const enLang = () => MJLecture.lang() !== 'fr';
+    const zoneInit = document.getElementById('lire-zone');
+    if (zoneInit) zoneInit.setAttribute('aria-label', T('ariaMot', 'Le mot à lire'));
     const htitleEl53 = document.getElementById('htitle');
     if (htitleEl53) htitleEl53.textContent = '📖 ' + MJi18n.titre(GAME_ID, 'Lis et fais');
 
     // N0 : mots simples → images réelles du site (jamais d'emoji en visuel principal)
     const IMG = p => '<img src="' + p + '" alt="">';
     const MOTS_N0 = [
-      { mot: 'bus',     html: () => busSVG((LIGNES.find(l => String(l.num) === '162') || LIGNES[0]).color, '#fff', '162', 110) },
-      { mot: 'volcan',  html: () => IMG('img/decor/volcan_fumant.png') },
-      { mot: 'cactus',  html: () => IMG('img/decor/cactus.png') },
-      { mot: 'nuage',   html: () => IMG('img/decor/nuage_blanc.png') },
-      { mot: 'fougère', html: () => IMG('img/decor/fougere.png') },
-      { mot: 'étoile',  html: () => IMG('img/decor/etoile_filante.png') },
+      { mot: 'bus', en: 'bus', html: () => busSVG((LIGNES.find(l => String(l.num) === '162') || LIGNES[0]).color, '#fff', '162', 110) },
+      { mot: 'volcan', en: 'volcano', html: () => IMG('img/decor/volcan_fumant.png') },
+      { mot: 'cactus', en: 'cactus', html: () => IMG('img/decor/cactus.png') },
+      { mot: 'nuage', en: 'cloud', html: () => IMG('img/decor/nuage_blanc.png') },
+      { mot: 'fougère', en: 'fern', html: () => IMG('img/decor/fougere.png') },
+      { mot: 'étoile', en: 'star', html: () => IMG('img/decor/etoile_filante.png') },
     ];
     // N1 : noms de dinos syllabés → VRAIES photos (paleoart headshots), pas d'audio
     const DINOS_N1 = [
-      { mot: ['tri', 'cé', 'ra', 'tops'], id: 'Triceratops' },
-      { mot: ['spi', 'no', 'saure'], id: 'Spinosaurus' },
-      { mot: ['di', 'plo', 'do', 'cus'], id: 'Diplodocus' },
-      { mot: ['sté', 'go', 'saure'], id: 'Stegosaurus' },
-      { mot: ['vé', 'lo', 'ci', 'rap', 'tor'], id: 'Velociraptor' },
-      { mot: ['ty', 'ran', 'no', 'saure'], id: 'Tyrannosaurus' },
-      { mot: ['mo', 'sa', 'saure'], id: 'Mosasaurus' },
-      { mot: ['car', 'no', 'tau', 'rus'], id: 'Carnotaurus' },
+      { mot: ['tri', 'cé', 'ra', 'tops'], id: 'Triceratops', en: ['tri', 'cer', 'a', 'tops'] },
+      { mot: ['spi', 'no', 'saure'], id: 'Spinosaurus', en: ['spi', 'no', 'sau', 'rus'] },
+      { mot: ['di', 'plo', 'do', 'cus'], id: 'Diplodocus', en: ['di', 'plod', 'o', 'cus'] },
+      { mot: ['sté', 'go', 'saure'], id: 'Stegosaurus', en: ['steg', 'o', 'sau', 'rus'] },
+      { mot: ['vé', 'lo', 'ci', 'rap', 'tor'], id: 'Velociraptor', en: ['vel', 'o', 'ci', 'rap', 'tor'] },
+      { mot: ['ty', 'ran', 'no', 'saure'], id: 'Tyrannosaurus', en: ['ty', 'ran', 'no', 'sau', 'rus'] },
+      { mot: ['mo', 'sa', 'saure'], id: 'Mosasaurus', en: ['mo', 'sa', 'sau', 'rus'] },
+      { mot: ['car', 'no', 'tau', 'rus'], id: 'Carnotaurus', en: ['car', 'no', 'tau', 'rus'] },
     ];
     const HEAD = id => 'img/dinos/paleoart/' + id + '_headshot.webp';
     // N2 : consignes « touche N oeufs <couleur> »
     const COULEURS = [
-      { nom: 'rouges', un: 'rouge', css: 'linear-gradient(160deg,#ff8a80,#e0655a)' },
-      { nom: 'bleus',  un: 'bleu',  css: 'linear-gradient(160deg,#82b1ff,#4d7de0)' },
-      { nom: 'jaunes', un: 'jaune', css: 'linear-gradient(160deg,#ffe082,#f0b73f)' },
-      { nom: 'verts',  un: 'vert',  css: 'linear-gradient(160deg,#7fe7c4,#2fbf8f)' },
+      { en: 'red', nom: 'rouges', un: 'rouge', css: 'linear-gradient(160deg,#ff8a80,#e0655a)' },
+      { en: 'blue', nom: 'bleus',  un: 'bleu',  css: 'linear-gradient(160deg,#82b1ff,#4d7de0)' },
+      { en: 'yellow', nom: 'jaunes', un: 'jaune', css: 'linear-gradient(160deg,#ffe082,#f0b73f)' },
+      { en: 'green', nom: 'verts',  un: 'vert',  css: 'linear-gradient(160deg,#7fe7c4,#2fbf8f)' },
     ];
 
     const shell = MJ.init({
@@ -155,13 +160,13 @@
         texte: 'Ici, on ne sait quoi faire QUE si on lit !',
         etapes: [
           { t: 'Je lis le mot 👀',
-            d: 'Le mot est écrit en attaché. Si c’est dur, je touche le mot : la voix m’aide (au début seulement !).' },
+            d: 'Le mot est écrit en attaché. Si c’est dur, je touche le mot : la voix m’aide !' },
           { t: 'Je touche la bonne image 👆',
-            d: 'Puis les noms de dinos arrivent, découpés en morceaux : tri-cé-ra-tops !' },
+            d: 'Ensuite, les noms de dinos arrivent, découpés en morceaux : tri-cé-ra-tops !' },
           { t: 'Je lis… et je FAIS 💪',
-            d: 'Au dernier niveau, la consigne me dit quoi faire : « Touche 3 oeufs rouges » !' },
+            d: 'À la fin, la consigne dit quoi faire : « Touche 3 œufs rouges » !' },
           { t: 'Sans lire, impossible ! 🤫',
-            d: 'C’est ça le secret : lire, ça sert à découvrir ce qu’il faut faire.' }
+            d: 'Lire, ça sert à savoir quoi faire.' }
         ]
       }
     });
@@ -182,6 +187,16 @@
     let testMode = false, forcedLevel = null;
     function level() { return forcedLevel !== null ? forcedLevel : G.level; }
 
+    // Textes et voix dans la langue du jeu : en EN, mots/couleurs anglais (jamais un mot FR lu par une voix anglaise)
+    const nomMot = m => enLang() ? m.en : m.mot;
+    const nomCouleur = c => enLang() ? c.en : c.nom;
+    function consigneTxt() {
+      return T('toucheNOeufs', 'Touche {n} œufs {couleur}', { n: faisNeed, couleur: nomCouleur(faisCouleur) });
+    }
+    function direConsigne() {
+      MJLecture.phrase('touche-' + faisNeed + '-oeufs-' + faisCouleur.nom, consigneTxt());
+    }
+
     function nextQuestion() {
       if (qCount >= G.totalQ) return showEnd();
       qCount++;
@@ -197,7 +212,7 @@
         const cand = MOTS_N0.filter(m => m.mot !== lastKey);
         const pick = rnd(cand);
         lastKey = target = pick.mot;
-        motEl.textContent = pick.mot;
+        motEl.textContent = nomMot(pick);
         subEl.textContent = T('touchePourAide', 'Touche le mot si tu veux de l’aide');
         const others = shuffleA(MOTS_N0.filter(m => m.mot !== pick.mot)).slice(0, 3);
         renderImgs(shuffleA([pick, ...others]), m => m.mot, m => m.html());
@@ -206,8 +221,8 @@
         const cand = DINOS_N1.filter(d => d.id !== lastKey);
         const pick = rnd(cand);
         lastKey = target = pick.id;
-        motEl.innerHTML = pick.mot.map(s => '<span class="syl">' + s + '</span>').join('');
-        subEl.textContent = 'Lis bien, morceau par morceau !';
+        motEl.innerHTML = (enLang() ? pick.en : pick.mot).map(s => '<span class="syl">' + s + '</span>').join('');
+        subEl.textContent = T('lisBienMorceau', 'Lis bien, morceau par morceau !');
         const others = shuffleA(DINOS_N1.filter(d => d.id !== pick.id)).slice(0, 3);
         renderImgs(shuffleA([pick, ...others]), d => d.id, d => IMG(HEAD(d.id)));
       } else {
@@ -216,8 +231,8 @@
         faisNeed = 2 + Math.floor(Math.random() * 3); // 2..4
         faisGot = 0;
         target = faisCouleur.nom;
-        motEl.textContent = 'Touche ' + faisNeed + ' oeufs ' + faisCouleur.nom;
-        subEl.textContent = 'Lis la consigne… et fais-le !';
+        motEl.textContent = consigneTxt();
+        subEl.textContent = T('lisConsigneEtFais', 'Lis la consigne… et fais-le !');
         renderFais();
       }
     }
@@ -243,7 +258,10 @@
         try { sndDing(); } catch (e) {}
         roundLock = true;
         G.notePip(qCount - 1, res.attempts, c);
-        if (!testMode && curType === 'mot') shell.say(target + ' !');
+        if (!testMode && curType === 'mot') {
+          const m = MOTS_N0.find(x => x.mot === target);
+          MJLecture.mot(m ? nomMot(m) : target);
+        }
         setTimeout(nextQuestion, testMode ? 0 : 1800);
       } else if (res.outcome === 'reveal') {
         c.classList.add('ko');
@@ -286,9 +304,9 @@
           roundLock = true;
           const attempts = aidee ? 4 : (wrongTaps === 0 ? 1 : (wrongTaps <= 2 ? 2 : 3));
           G.notePip(qCount - 1, attempts, f);
-          bravoEl.textContent = faisNeed + ' oeufs ' + faisCouleur.nom + ' — tu as bien lu !';
+          bravoEl.textContent = T('bravoLu', 'Bravo, tu as bien lu !');
           bravoEl.classList.add('show');
-          if (!testMode) shell.say('Bravo, tu as bien lu la consigne !');
+          if (!testMode) MJLecture.phrase('bravo-tu-as-bien-lu', T('bravoLu', 'Bravo, tu as bien lu !'));
           setTimeout(nextQuestion, testMode ? 0 : 2200);
         }
       } else {
@@ -297,16 +315,23 @@
         try { sndBuzz(); } catch (e) {}
         if (wrongTaps >= 3 && !aidee) {
           aidee = true;
-          if (!testMode) shell.say('Relis bien : il faut des oeufs ' + faisCouleur.nom + ' !');
+          // l'aide MONTRE : les œufs de la bonne couleur brillent (pas de « relis bien », jamais un reproche)
+          faisEl.querySelectorAll('.foeuf:not(.pick)').forEach(x => {
+            if (x.dataset.couleur === faisCouleur.nom) x.classList.add('aide');
+          });
+          if (!testMode) MJLecture.phrase('cherche-les-oeufs-' + faisCouleur.nom,
+            T('chercheLesOeufs', 'Cherche les œufs {couleur} !', { couleur: nomCouleur(faisCouleur) }));
         }
       }
     }
 
     // Aide audio (N0 et consigne N2) : tap sur la zone de lecture
     document.getElementById('lire-zone').addEventListener('click', () => {
-      if (!audioAllowed) { subEl.textContent = 'À toi de lire, sans la voix !'; return; }
-      if (curType === 'mot') shell.say(target);
-      else if (curType === 'fais') shell.say('Touche ' + faisNeed + ' oeufs ' + faisCouleur.nom);
+      if (!audioAllowed) { subEl.textContent = T('aToiDeLire', 'À toi de lire, sans la voix !'); return; }
+      if (curType === 'mot') {
+        const m = MOTS_N0.find(x => x.mot === target);
+        MJLecture.mot(m ? nomMot(m) : target);
+      } else if (curType === 'fais') direConsigne();
     });
 
     function showEnd() { G.showEnd({ replayUrl: 'mj-53.html' }); }

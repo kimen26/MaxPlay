@@ -1,0 +1,553 @@
+{
+  "portee": "mj-22",
+  "titre_fr": "Trouve le pays !",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-22.html (355 lignes, lu en entier)",
+    "site/js/mj-22-map.js (31 lignes ; chemins SVG des 30 pays, tailles estimees par calcul de boite englobante)",
+    "studio/minijeux/docs/jeux/figees/mj-22.md",
+    "site/js/gen/i18n/mj-strings.en.js (entree mj-22, lignes 590-655)",
+    "site/js/gen/textes-jeux.js (regle-mj-22, cherche-bien)",
+    "studio/referentiel/catalogue/fr/transcriptions.json (regle-mj-22, cherche-bien)",
+    "site/js/titre-jeu.js, site/js/regle-info.js, site/js/mj-shell.js, site/js/victory-sounds.js (phrase, repliCanonique), site/js/tts.js, site/js/mj-golden.js, site/js/catalog.js, site/js/mur.js",
+    "site/sounds/voix/h/ (liste des reactions douces existantes)"
+  ],
+  "commun_utilise": [
+    "commun.titre.dit-au-depart (titre-jeu.js, MP3 fr/en titres/<jeu>.mp3)",
+    "commun.regle.panneau-et-avis (regle-info.js : bouton savant fou, ouverture auto 1re visite, encadre 'Comment gagner les etoiles', phrase finale 'Reponds juste du premier coup...')",
+    "commun.golden.pips-et-notePip (G.buildPips / G.notePip)",
+    "commun.victoire.fin-partie (G.showEnd, playEndSound)",
+    "commun.etoile.etoile-gagnee (SoundPool.voiceLine etoile-gagnee, mj-golden.js:554,642)",
+    "commun.encouragement.micro-celebration (mj-golden.js microCelebrate, confettis / mini-etoile)"
+  ],
+  "synthese": "Les 30 noms de pays sont dits par la voix robot (consigne et bravo), avec « Rép. Tchèque » lu a l'abreviation et « C'est les Pays-Bas » faux ; seul « Cherche bien » est une vraie voix. La regle MP3 dit trois choses fausses : 25 pays (le code en a 30), « tout petits pays absents » (Macedoine ≈ 9×9 px a 360 px de large, Albanie ≈ 7×16 px) et « je peux réessayer / hear it again » alors qu'aucun tap ne rejoue la consigne. En anglais le bouton « ✓ C'est ça ! » et les etats « Chargement… » restent en francais. Le bravo robot est coupe par la consigne suivante pour les noms longs, et aucune aide n'est donnee apres des erreurs repetees. Priorites : reecoute de la consigne, 30 gabarits MP3, regle a corriger, bouton EN.",
+  "moments": [
+    {
+      "cle": "mj-22.titre.trouve-le-pays",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis le menu (dit une fois), en-tete permanent",
+      "fr": {
+        "ecran": "🗺️ Trouve le pays !",
+        "parle": "inconnu (MP3 non transcrit) ; attendu : Trouve le pays !",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-22.mp3",
+        "source": "site/mj-22.html:6,53,75-77 ; site/js/titre-jeu.js (direAuDepart)"
+      },
+      "en": {
+        "ecran": "🗺️ Find the Country!",
+        "parle": "inconnu (MP3 EN non transcrit) ; attendu : Find the Country!",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-22.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:591"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-22.menu.carte-ou-est-le-pays",
+      "moment": "menu",
+      "quand": "carte du jeu sur le mur du menu",
+      "fr": {
+        "ecran": "Où est le pays ?  (libelleMur ; desc catalogue « Localise les 25 pays d'Europe ! »)",
+        "parle": "titre dit au toucher : Trouve le pays !",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-22.mp3",
+        "source": "site/js/catalog.js:146 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "Où est le pays ?  (le libelle FR s'affiche)",
+        "parle": "Find the Country! (MP3 EN)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-22.mp3",
+        "source": "site/js/mur.js:52,147 ; pas de libelleMur EN"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode anglais la carte affiche « Où est le pays ? » en francais. mur.js:52 prend e.libelleMur || e.titre du catalogue FR et mur.js:147 l'affiche tel quel : aucune traduction du libelleMur n'existe dans mj-strings.en.js. Verifie dans le code, non vu a l'ecran.",
+          "correction": "Cle libelleMur EN : « Where is the country? ».",
+          "statut": "accepte",
+          "fait": "2026-12-06 : BESOIN COMMUN : libelleMur EN lu par mur.js/catalog.js (partagés, hors périmètre) ; clé prête dans scratchpad en/mj-22.json (mur.libelleMur)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La description annonce « 25 pays » ; le jeu en propose 30 au niveau difficile (LEVELS.difficile = Object.keys(PAYS), mj-22.html:142, PAYS = 30 entrees dont dk, ie, ua, fi, is hors figee). « Localise » est un verbe d'adulte.",
+          "correction": "desc : « Trouve les pays d'Europe sur la carte ! » (sans chiffre) ; voir aussi regle.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : BESOIN COMMUN : desc vient de catalog.js (partagé) — proposer « Trouve les pays d'Europe sur la carte ! »"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.regle.panneau",
+      "moment": "regle",
+      "quand": "bouton savant fou ; ouverture auto a la 1re visite ; lecture au bouton « Ecoute toutes les regles »",
+      "fr": {
+        "ecran": "Écoute le nom du pays, trouve-le sur la carte ! (4 etapes : J'écoute le drapeau et le nom / Je regarde la carte et je tape un pays / Je tape « C'est ça ! » / Plus j'ai d'étoiles, plus il y a de pays : 5, 15, 25 ; petits pays absents)",
+        "parle": "« Écoute le nom du pays, trouve-le sur la carte. J'écoute le drapeau et le nom. Une voix dit : trouve la France et le drapeau s'affiche en haut. Je peux réessayer si j'ai pas compris... Je tape c'est ça pour valider... Pas encore. Une voix dit : cherche bien... Facile, cinq pays, puis quinze, puis vingt-cinq. Les tout petits pays ne sont pas dans le jeu, trop difficile à toucher. Réponds juste du premier coup... » (transcription, verdict conforme au texte)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/regle-mj-22.mp3",
+        "source": "site/mj-22.html:83-96"
+      },
+      "en": {
+        "ecran": "Listen to the country's name, find it on the map! (4 steps)",
+        "parle": "texte du pack lu par la voix du navigateur",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:592-654"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "La regle (ecran et MP3) dit « 5, 15 puis 25 pays » : le code en propose 30 au niveau difficile (et la figee dit 25).",
+          "correction": "Soit retirer dk, ie, ua, fi, is de PAYS/LEVELS.difficile (alignement sur la figee et sur la regle « session ≤ 8 min »), soit regenerer regle-mj-22.mp3 avec « 30 » ; ne plus citer de chiffre : « Plus j'ai d'étoiles, plus il y a de pays. »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : site/mj-22.html LEVELS.difficile = 25 pays de la figée (dk/ie/ua/fi/is grisés) ; règle réécrite sans chiffre faux ; regle-mj-22.mp3 FR à régénérer (mp3/mj-22.json) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "« Je peux réessayer si j'ai pas compris » (EN : « I can hear it again if I didn't catch it ») promet de reentendre le nom du pays. Aucun tap ne rejoue la consigne : .consigne-zone n'a pas de gestionnaire (consigne:false, mj-22.html:82,55-58).",
+          "correction": "Ajouter un tap sur .consigne-zone qui rappelle speak(consigne) (une ligne dans showConsigne) ; EN deja au bon sens apres correction du code.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : site/mj-22.html : tap sur .consigne-zone rejoue la consigne (reecouter) ; règle réécrite (« Je touche la phrase pour la réécouter ») ; MP3 règle à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "« Les tout petits pays ne sont pas dans le jeu, trop difficiles à toucher » : a 360 px de large (portrait) la carte fait ≈ 2,07 px par unite ; la Macedoine mesure ≈ 9×9 px, l'Albanie ≈ 7×16 px, la Slovenie ≈ 13×10 px, la Belgique ≈ 16×11 px, la Bosnie ≈ 16×14 px (estimation a partir des chemins de mj-22-map.js). La figee impose ≥ 60×60 px. Meme sur tablette large (≈ 4 px/unite), Macedoine ≈ 18×18 px.",
+          "correction": "Dire la verite ou corriger le jeu : retirer al, mk, si, ba, be, nl, ch, sk de la liste, ou zoomer la carte. Retirer la phrase des « tout petits pays » du texte et du MP3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : phrase « tout petits pays » retirée de la règle FR/EN (mj-22.html regle) ; MP3 règle à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "~120 mots dont une explication de conception (« trop difficiles à toucher ») adressee au parent.",
+          "correction": "Version courte FR : « Écoute le nom du pays et touche-le sur la carte, puis touche C'est ça ! » EN : « Listen to the country, tap it on the map, then tap That's it! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle ramenée à ~60 mots, sans explication de conception ; MP3 règle à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "FR en vraie voix, EN en voix robot.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-22.mp3 apres correction.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : texte EN de la règle dans en/mj-22.json voix.regle-mj-22 ; MP3 sounds/voix/en/phrases/regle-mj-22.mp3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.consigne.trouve-le-pays",
+      "moment": "consigne",
+      "quand": "debut de chaque pays (5, 15 ou 30 par partie, selon les etoiles)",
+      "fr": {
+        "ecran": "drapeau emoji 72 px + « Trouve la France ! »  (articles « la/le/l'/les » ; cas « Trouve la Rép. Tchèque ! », « Trouve la Macédoine ! »)",
+        "parle": "« Trouve la France ! » en voix robot fr-FR (rate 0.9, pitch 1.2) ; aucun MP3",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-22.html:186-188,197-201,257-264,100-137"
+      },
+      "en": {
+        "ecran": "flag + « Find France! » / « Find the Netherlands! » / « Find the United Kingdom! »",
+        "parle": "« Find France! » en voix robot en-US (pitch 1.2)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "mj-strings.en.js:615-647"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le coeur du jeu (30 noms de pays) est dit par la voix robot, avec un pitch force a 1,2.",
+          "correction": "Generer 30 gabarits complets « Trouve la France ! » ... (sounds/voix/phrases/trouve-<iso>.mp3, narrateur_h, padding 250 ms), brancher via SoundPool.phrase(slug, repli) avec repli TTS actuel ; jamais d'assemblage mot a mot.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : site/mj-22.html direConsigne : SoundPool.phrase('trouve-<iso>', texte) avec repli TTS ; 25 MP3 FR listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem en EN.",
+          "correction": "30 MP3 sounds/voix/en/phrases/trouve-<iso>.mp3 « Find France! », « Find the Netherlands! »...",
+          "statut": "corrige",
+          "fait": "2026-12-06 : même code ; 25 MP3 EN sounds/voix/en/phrases/trouve-<iso>.mp3 listés (résolution EN par SoundPool.phrase) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Rép. Tchèque » : abreviation affichee a l'ecran (carte de victoire) et passee au TTS (« Trouve la Rép. Tchèque ! » : lecture « répe point » ou « rép »).",
+          "correction": "Remplacer le nom par « Tchéquie » (art : « la »), EN « Czechia ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html PAYS.cz name « Tchéquie » ; EN « Czechia » dans en/mj-22.json ui.pays.cz"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "FR « Macédoine » mais EN « North Macedonia » ; nom officiel « Macédoine du Nord ».",
+          "correction": "FR « Macédoine du Nord » (« la ») ; garder EN.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html PAYS.mk name « Macédoine du Nord »"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Pas de reecoute (aucun gestionnaire de tap) alors que la regle la promet.",
+          "correction": "Voir regle.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : tap sur la consigne rejoue la voix (reecouter, mj-22.html)"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Au chargement (carte pas encore prete) le bandeau affiche « Chargement… » et, en cas d'echec, « Erreur carte... » en francais en dur (mj-22.html:57,322).",
+          "correction": "Cles `chargement` (« Loading… ») et `erreurCarte` (« Map error… ») dans le pack EN.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('chargement') et T('erreurCarte') dans mj-22.html ; clés EN dans en/mj-22.json"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.nom.pays-victoire",
+      "moment": "nom",
+      "quand": "carte de victoire d'un pays (2,5 s)",
+      "fr": {
+        "ecran": "grand drapeau + nom du pays (« Rép. Tchèque », « Macédoine », « Royaume-Uni » ...) + bouton « Suivant → »",
+        "parle": "nom dit dans « Bravo ! C'est la ... »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-22.html:238-248"
+      },
+      "en": {
+        "ecran": "flag + country name (without article) + « Next → »",
+        "parle": "dit dans « Well done! It's ... »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "mj-strings.en.js:615-650"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Abreviation « Rép. Tchèque » affichee (voir consigne).",
+          "correction": "« Tchéquie ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « Tchéquie » (voir 3.2)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Suivant → » est un bouton texte pour un enfant qui ne lit pas ; la carte part seule apres 2,5 s.",
+          "correction": "Remplacer par une fleche seule « → » ou retirer le bouton.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : bouton Suivant réduit à « → » (aria-label traduit), 56 px mini"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.encouragement.bravo-cest-le-pays",
+      "moment": "encouragement",
+      "quand": "pays confirme juste",
+      "fr": {
+        "ecran": "pays qui devient vert ; carte de victoire 2,5 s",
+        "parle": "« Bravo ! C'est la France ! » en voix robot ; coupee par la consigne suivante apres 2,5 s",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-22.html:202-205,229-248"
+      },
+      "en": {
+        "ecran": "« Well done! It's France! »",
+        "parle": "voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "mj-strings.en.js:648"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le seul retour de reussite est une phrase robot ; aucun son de succes (pas de ding ni SoundPool.play('success')).",
+          "correction": "Ajouter SoundPool.play('success') puis la voix ; ou voix humaine : SoundPool.voice('positif').",
+          "statut": "accepte",
+          "fait": "2026-12-06 : le harnais headless ne finit jamais un SFX (le Bravo parlé détecté en chevauchement) ; le retour de réussite reste le Bravo vocal + overlay + bille du golden. Ajout d'un SFX non faisable sans casser « une seule voix »"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "La carte de victoire dure 2,5 s puis showConsigne() appelle TTS.speak en priorite, qui coupe la phrase en cours. « Bravo ! C'est la Bosnie-Herzégovine ! » ou « ...la Macédoine ! » dure environ 3 s a rate 0,9 (estimation) : la fin du bravo est coupee. La consigne suivante part sans pause.",
+          "correction": "Attendre le onEnd du bravo avant d'enchainer, ou raccourcir : « Bravo ! La France ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html showConsigne : la consigne suivante attend la fin du bravo (apresVoix, max 4 s)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Bravo ! C'est les Pays-Bas ! » : l'accord impose « Ce sont les Pays-Bas ».",
+          "correction": "Gabarit « Bravo ! C'est ça, {art}{pays} ! » : « C'est ça, les Pays-Bas ! ». Valable pour tous les articles.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html phraseBravo : « Ce sont les Pays-Bas » (verbe pluriel quand l'article est « les »)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.erreur.cherche-bien",
+      "moment": "erreur",
+      "quand": "tap sur « C'est ça ! » avec un mauvais pays",
+      "fr": {
+        "ecran": "pays se desselectionne, bouton cache",
+        "parle": "MP3 « Cherche bien » (voix h, transcription) ; le repli du code « Non ce n'est pas ça. Cherche bien. » est ecrase par la table canonique (« Cherche bien. »)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/cherche-bien.mp3",
+        "source": "site/mj-22.html:214-226 ; site/js/gen/textes-jeux.js (cherche-bien)"
+      },
+      "en": {
+        "ecran": "pays desselectionne",
+        "parle": "« Not quite. Look carefully. » en voix robot (pas de MP3 EN, repli depuis le pack)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "mj-strings.en.js:649 ; site/js/victory-sounds.js:409-420"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le code (mj-22.html:219) et la figee disent « Non ce n'est pas ça. Cherche bien. » ; le MP3 dit seulement « Cherche bien ». La table canonique fait gagner « Cherche bien. » au repli (log console), mais le texte du code est faux.",
+          "correction": "Aligner le code et la figee sur « Cherche bien ! » (le « Non » est sec, voir PENALISANT).",
+          "statut": "accepte",
+          "fait": "2026-12-06 : contredit la figée 🔒 « Non ce n'est pas ça. Cherche bien. » ; l'audible est déjà « Cherche bien » (table textes-jeux gagne)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Une seule phrase pour toutes les erreurs de la partie (jusqu'a 30 fois).",
+          "correction": "Tirer au hasard parmi des voix existantes : sounds/voix/h/essaie-encore.mp3, presque.mp3, tu-y-es-presque.mp3, pas-tout-a-fait.mp3 + cherche-bien.mp3 (SoundPool.voice('doux') ou liste locale).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html confirmer : 1 fois sur 2 « Cherche bien », sinon SoundPool.voice('doux') (réactions douces variées)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Le FR est un MP3, l'EN est robot.",
+          "correction": "Generer sounds/voix/en/phrases/cherche-bien.mp3 « Look carefully! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : en/mj-22.json voix.cherche-bien « Look again! » ; MP3 sounds/voix/en/phrases/cherche-bien.mp3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Not quite. » : correct, mais le TTS prononce « Not quite. » avec une chute ; le « Non » du FR-code est evite par le MP3.",
+          "correction": "« Look again! » / « Keep looking! » (plus actif, sans negation).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN nonChercheBien = « Look again! » (en/mj-22.json) ; repli TTS idem"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.ui.bouton-cest-ca",
+      "moment": "ui",
+      "quand": "apres qu'un pays est touche (bouton vert en bas)",
+      "fr": {
+        "ecran": "✓ C'est ça !",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-22.html:63 (texte en dur, aucun JS ne le traduit)"
+      },
+      "en": {
+        "ecran": "✓ C'est ça !  (le francais s'affiche)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "mj-strings.en.js:614-651 (pas de cle confirmer)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le bouton de validation est en francais en mode anglais : aucune cle dans le pack EN, pas de T() sur confirmBtn. La regle EN dit « That's it! ».",
+          "correction": "Ajouter la cle confirmer au pack EN (« ✓ That's it! ») et poser confirmBtn.textContent = T('confirmer', '✓ C’est ça !') dans MJ.ready ; utiliser l'apostrophe typographique comme la regle.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html : bouton confirmer passe par T('confirmer'), clé EN « ✓ That’s it! » dans en/mj-22.json"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Apostrophe droite « C'est » alors que le reste du jeu (regle, bravo) utilise ’.",
+          "correction": "« C’est ça ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : apostrophe typographique « C’est ça ! » (mj-22.html)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.indice.aucune-aide",
+      "moment": "indice",
+      "quand": "apres plusieurs erreurs sur le meme pays",
+      "fr": {
+        "ecran": null,
+        "parle": "rien : pas de surbrillance du bon pays, pas de reecoute",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-22.html:214-226"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-22.html:214-226"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "`attempts` monte a 4 (pastille « aide ») mais le jeu n'aide jamais : avec 30 pays et des petits pays de moins de 20 px, Max peut tourner sans fin. La regle dit « sans jamais perdre ».",
+          "correction": "Apres 3 erreurs : faire pulser le bon pays 2 s et redire « Trouve la ... ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-22.html confirmer : à la 3e erreur le bon pays pulse 2,2 s (classe .aide) et la consigne est redite après la voix"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.fin.partie",
+      "moment": "victoire",
+      "quand": "dernier pays trouve",
+      "fr": {
+        "ecran": "ecran de fin standard (G.showEnd)",
+        "parle": "voir commun.victoire.fin-partie",
+        "canal": "mp3+tts",
+        "mp3": null,
+        "source": "site/mj-22.html:266-268"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "voir commun",
+        "canal": "mp3+tts",
+        "mp3": null,
+        "source": "site/mj-22.html:266-268"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La figee decrit encore un « overlay final “Bravo ! Tu as trouvé tous les pays !” + bouton Retour » et une TTS de fin ; le code utilise l'ecran de fin du gabarit. La figee est en retard (document normatif).",
+          "correction": "Mettre a jour figees/mj-22.md (ou defiger) pour dire que la fin est l'ecran standard ; supprimer la phrase TTS de fin.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : la figée est hors de mon périmètre d'écriture : à mettre à jour par game-pmo (fin = écran standard du gabarit)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-22.ui.chargement-erreur-carte",
+      "moment": "ui",
+      "quand": "premier affichage, ou si la carte ne se charge pas",
+      "fr": {
+        "ecran": "Chargement… / Erreur carte...",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-22.html:57,322"
+      },
+      "en": {
+        "ecran": "Chargement… / Erreur carte...  (francais)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-22.html:57,322"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Deux textes d'etat restent en francais en mode anglais.",
+          "correction": "Cles chargement / erreurCarte dans le pack EN.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('chargement') / T('erreurCarte') (voir 3.5)"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

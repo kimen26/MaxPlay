@@ -25,6 +25,8 @@
   if (qs && SUPPORTED.indexOf(qs) >= 0) {
     try { localStorage.setItem('maxplay_lang', qs); } catch (e) {}
   }
+  // <html lang> suit la langue active (lecteurs d'écran, traduction automatique du navigateur).
+  try { document.documentElement.lang = cur; } catch (e) {}
   window.Lang = {
     current: function () { return cur; },
     bcp47: function () { return BCP47[cur] || 'fr-FR'; },

@@ -61,7 +61,10 @@
     const htitleEl = document.getElementById('htitle');
     if (htitleEl) htitleEl.textContent = '🦕 ' + MJi18n.titre('mj-24', 'Trouve le dino');
 
-    const OMBRES = DinoOmbres.pool();
+    // Nom court pour la consigne : « Apatosaure (Brontosaure) » -> « Apatosaure »
+    // (la parenthèse reste dans la fiche encyclopédie, pas dans le jeu).
+    const nomCourt = n => String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    const OMBRES = DinoOmbres.pool().map(o => Object.assign({}, o, { name: nomCourt(o.name) }));
     // Especes iconiques pour le niveau 1 (tres reconnaissables pour un fan de dinos)
     const ICONIC_IDS = ['triceratops','tyrannosaurus','diplodocus','stegosaurus','spinosaurus',
                         'ankylosaurus','pteranodon','brachiosaurus','velociraptor','mosasaurus'];
@@ -95,7 +98,11 @@
       MJi18n.t('mj-24', 'phrase.6', 'À toi de jouer : le {n} !'),
       MJi18n.t('mj-24', 'phrase.7', 'Vite, trouve le {n} !')
     ];
-    const I18N_PHRASES = [
+    // Slugs des amorces MP3 (même ordre que FR_PHRASES) : amorce-<slug> (« Trouve le »)
+    // et amorce-<slug>-l (variante devant voyelle, sans article : « Trouve… »).
+    const AMORCE_SLUGS = ['trouve', 'ou-est', 'et-maintenant', 'tu-me-retrouves',
+                          'cherche', 'montre-moi', 'a-toi-de-jouer', 'vite-trouve'];
+    const I18N_PHRASES_BASE = [
       { bcp47: 'en-US', t: 'Find the {n}!' },
       { bcp47: 'es-ES', t: '¡Encuentra el {n}!' },
       { bcp47: 'pt-BR', t: 'Encontre o {n}!' },
@@ -104,7 +111,29 @@
       { bcp47: 'ja-JP', t: '{n} を探して！' },
       { bcp47: 'zh-CN', t: '找到{n}！' }
     ];
-    let curFr = '', curI18n = null;
+    // En mode EN, « en-US » serait la langue de l'interface : le bonus devient le français.
+    const I18N_PHRASES = (window.Lang && Lang.current() === 'en')
+      ? I18N_PHRASES_BASE.map(p => p.bcp47 === 'en-US' ? { bcp47: 'fr-FR', t: 'Trouve : {n} !' } : p)
+      : I18N_PHRASES_BASE;
+    let curFr = '', curIdx = 0, curI18n = null, annonceTok = 0;
+
+    // Élision : « le Allosaure » -> « l'Allosaure » (nom commençant par une voyelle).
+    // (français seulement : « the Allosaurus » ne s'élide pas)
+    const estFr = !window.Lang || Lang.current() === 'fr';
+    const voyelle = n => estFr && /^[AEIOUYÀÂÄÉÈÊËÎÏÔÖÙÛÜ]/i.test(n || '');
+    function remplir(tpl, nom){
+      const t = voyelle(nom) ? tpl.replace(/le (?=\{n\})/, "l'") : tpl;
+      return t.replace('{n}', nom);
+    }
+    // Amorce parlée = début de la phrase avant le nom. Devant une voyelle, on parle
+    // sans l'article (« Trouve… ») et on utilise la variante MP3 « -l ».
+    function amorce(){
+      const avant = curFr.split('{n}')[0];
+      if (!voyelle(target.name)) return { slug: 'amorce-' + AMORCE_SLUGS[curIdx], texte: avant.trim() };
+      let t = avant.replace(/[\s:]*le\s*$/, '').trim();
+      if (!/…$/.test(t)) t += '…';
+      return { slug: 'amorce-' + AMORCE_SLUGS[curIdx] + '-l', texte: t };
+    }
 
     function genus(){
       const full = ((typeof DINOS !== 'undefined' && DINOS.find(d => d.id === target.id)) || {}).full;
@@ -114,7 +143,8 @@
     // Choisit la consigne de la question : TOUJOURS une formulation FR (repli +
     // bouton réécouter), et parfois une voie étrangère par-dessus au 3★.
     function pickConsigne(){
-      curFr = DinoOmbres.pick(FR_PHRASES);
+      curIdx = Math.floor(Math.random() * FR_PHRASES.length);
+      curFr = FR_PHRASES[curIdx];
       curI18n = null;
       if (level >= 2 && Math.random() < 0.25){
         const hit = shuffle(I18N_PHRASES.slice()).find(p => window.TTS && TTS.hasVoiceFor(p.bcp47));
@@ -124,17 +154,37 @@
 
     function consigneTexte(){
       return curI18n ? curI18n.t.replace('{n}', genus())
-                     : curFr.replace('{n}', target.name);
+                     : remplir(curFr, target.name);
     }
 
     // Voie FR : TTS dit l'amorce (sans le nom), puis le MP3 réel dit le nom —
     // chaîne factorisée DinoOmbres.annoncer (anti-course + filet intégrés).
     // C'est aussi la voie du bouton réécouter — ordre PY : « cet icône ferait
     // toujours la langue originale pour l'utilisateur (FR) ».
+    // Le nom en vraie voix, enregistré dans le registre de voix (SoundPool.occupe/quandLibre l'attendent).
+    function direNom(opts){
+      const a = DinoOmbres.playNom(target.id, target.name, opts);
+      try { if (a && SoundPool.registerVoice) SoundPool.registerVoice(a); } catch (e) {}
+      return a;
+    }
     function sayFr(){
-      DinoOmbres.annoncer(target.id, curFr.replace('{n}', target.name), {
-        amorce: curFr.replace('{n}', '…'),
-      });
+      const tok = ++annonceTok;
+      DinoOmbres.stopAnnonce();
+      const a = amorce();
+      let fait = false;
+      const nom = () => {
+        if (fait || tok !== annonceTok) return;
+        fait = true;
+        direNom();
+      };
+      // Amorce en vraie voix (MP3 amorce-<slug>) avec repli TTS ; le nom suit à la fin.
+      const audio = SoundPool.phrase(a.slug, a.texte);
+      if (audio) {
+        audio.addEventListener('ended', nom, { once: true });
+        // MP3 absent : phrase() retombe sur le TTS -> on laisse l'amorce se dire puis le nom.
+        audio.addEventListener('error', () => setTimeout(nom, 1100), { once: true });
+      }
+      setTimeout(nom, 3000); // filet : le nom part toujours
     }
 
     // Affiche + dit la consigne courante. JAMAIS deux voix en meme temps.
@@ -142,6 +192,7 @@
       shell.setConsigne(consigneTexte(), false); // l'audio custom suit
       if (curI18n){
         DinoOmbres.stopAnnonce(); // invalide un éventuel filet FR en attente
+        annonceTok++;
         TTS.speak(curI18n.t.replace('{n}', genus()), { lang: curI18n.bcp47, pitch: 1.05, priority: true });
       } else {
         sayFr();
@@ -161,7 +212,7 @@
           { t: 'Je regarde les ombres 👀',
             d: 'Chaque carte montre l’ombre d’un dino. Une seule est le bon !' },
           { t: 'Je tape la bonne ombre 👆',
-            d: 'Si je me trompe, j’écoute un indice et je peux réessayer.' },
+            d: 'Si je me trompe, une voix m’encourage et je peux réessayer.' },
           { t: 'Plus j’ai d’étoiles, plus c’est malin 💪',
             d: 'Plus d’ombres à comparer… et parfois deux cousins de la même famille !' }
         ]
@@ -188,7 +239,11 @@
       ]);
 
       pickConsigne();
-      sayPhrase();
+      if (qCount === 1) {
+        // 1re question : le titre dit à l'arrivée finit d'abord (jamais coupé ni par-dessus)
+        shell.setConsigne(consigneTexte(), false);
+        setTimeout(() => SoundPool.quandLibre(sayPhrase, 6000), 700);
+      } else sayPhrase();
 
       const box = document.getElementById('choices');
       box.style.gridTemplateColumns = 'repeat(' + Math.min(opts.length,3) + ', 1fr)';
@@ -217,12 +272,17 @@
       if (btn.disabled) return;
       const res = QcmRetry.handle(qcm, correct);
       if (res.outcome === 'ignored') return;
+      // Un tap coupe la consigne/le nom en cours (et invalide l'enchaînement amorce -> nom) :
+      // le bruit et la voix qui suivent ne passent jamais par-dessus.
+      annonceTok++;
+      try { DinoOmbres.stopAnnonce(); SoundPool.toutCouper(); } catch (e) {}
       if (res.outcome === 'correct'){
         lockChoices();
         btn.classList.add('ok'); score += res.points;
         streak = res.streakInc ? streak+1 : 0;
         sndDing(); G.notePip(qCount-1, res.attempts, btn);
-        setTimeout(nextQuestion, 950);
+        // Le dino dit son nom (figée 🔒), puis la question suivante — jamais coupé.
+        enchainerApresNom(450);
       } else if (res.outcome === 'reveal'){
         lockChoices();
         btn.classList.add('ko'); streak = 0;
@@ -233,12 +293,33 @@
         SoundPool.play('error', 0.85);
         const okEl = document.querySelector('.dino-tile[data-correct="1"]');
         G.notePip(qCount-1, 4, okEl);
-        setTimeout(nextQuestion, 1800);
+        // On montre la bonne carte ET on dit son nom (doux), puis la question suivante.
+        enchainerApresNom(900);
       } else {
         btn.classList.add('ko'); btn.disabled = true; streak = 0;
         SoundPool.play('error', 0.85);
-        SoundPool.voice('doux');   // voix réelle aléatoire (Presque ! / Essaie encore !…)
+        // La voix douce démarre après le bruit d'erreur (jamais par-dessus) : max 3 s d'attente
+        const t0 = Date.now();
+        (function attendre(){
+          if (SoundPool.occupe() && Date.now() - t0 < 3000) return setTimeout(attendre, 100);
+          SoundPool.voice('doux');   // voix réelle aléatoire (Presque ! / Essaie encore !…)
+        })();
       }
+    }
+
+    // Dit le nom du dino trouvé puis passe à la question suivante (une seule fois).
+    function enchainerApresNom(delaiMs){
+      let suivant = false;
+      const go = () => { if (suivant) return; suivant = true; nextQuestion(); };
+      setTimeout(() => {
+        // le nom attend la fin du bruit d'erreur / du ding : jamais par-dessus (max 2,5 s)
+        SoundPool.quandLibre(() => {
+          DinoOmbres.stopAnnonce();
+          annonceTok++;
+          direNom({ then: () => setTimeout(go, 500) });
+        }, 2500);
+      }, delaiMs);
+      setTimeout(go, delaiMs + 6500); // filet : on n'attend jamais plus de ~7 s
     }
 
     function revealCorrect(){

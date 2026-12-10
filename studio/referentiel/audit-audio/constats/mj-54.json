@@ -1,0 +1,375 @@
+{
+  "portee": "mj-54",
+  "titre_fr": "Sudoku Dino",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-54.html",
+    "studio/minijeux/docs/jeux/figees/mj-54.md",
+    "site/js/gen/i18n/mj-strings.en.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "site/js/victory-sounds.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/regle-info.js",
+    "site/js/sounds.js"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.panneau-chrome",
+    "commun.encouragement.reaction-fin-partie"
+  ],
+  "synthese": "Jeu muet à 95 % : une seule consigne (MP3 FR, TTS en EN), un buzz grave à chaque conflit, un ding à chaque puzzle. Le texte FR est correct et sans ton d'échec. Le vrai défaut est une incohérence de contenu : la consigne et la règle disent toujours « les 4 symboles » alors que le niveau 2 est en 6×6 avec 6 symboles et des blocs 2×3 (pas des « carrés »). Côté EN tout est traduit (titre, règle, consigne) mais l'EN sort en voix robot sauf le titre. Priorité : consigne N2, puis adoucir le buzz de conflit.",
+  "moments": [
+    {
+      "cle": "mj-54.titre.nom-du-jeu",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu depuis l'armoire (dit une fois, retient les autres sons ≤ 4 s)",
+      "fr": {
+        "ecran": "Sudoku Dino",
+        "parle": "Sudoku Dino (attendu : titre du catalogue ; MP3 non transcrit dans transcriptions.json)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-54.mp3",
+        "source": "site/mj-54.html:94 + site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "Dino Sudoku",
+        "parle": "Dino Sudoku (attendu ; MP3 non transcrit)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-54.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-54.titre) + site/js/titre-jeu.js:151"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-54.menu.carte-armoire",
+      "moment": "menu",
+      "quand": "carte du jeu dans l'armoire (vignette + titre) ; la description du catalogue n'est pas lue par armoire.js (non vérifié visuellement)",
+      "fr": {
+        "ecran": "Sudoku Dino",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:133"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/catalog.js:133 (aucune chaîne EN pour desc)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "La description du catalogue « Un de chaque partout : remplis la grille de dinos ! » n'a aucun équivalent EN dans mj-strings.en.js. Si l'armoire ou une autre vue l'affiche en mode en, c'est du français. Non vérifié : armoire.js ne lit pas desc (grep), seul le titre est utilisé.",
+          "correction": "Si desc est affichée un jour : ajouter une clé EN. Sinon, ne rien faire (accepte).",
+          "statut": "accepte",
+          "fait": "description de catalog.js (partagé, jamais affichée : armoire.js ne lit que le titre) — rien à corriger côté jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-54.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "ouverture automatique à la 1re visite, puis au tap ❓ ; 🔊 lit tout le panneau",
+      "fr": {
+        "ecran": "Chaque ligne, chaque colonne et chaque petit carré doit avoir les 4 symboles, jamais deux fois le même ! | Je tapote une case vide 👆 : Elle devient jaune… | Je choisis un symbole en bas : Il se pose dans la case jaune. | Si deux pareils se touchent, ça tremble 🫨 : Les deux cases tremblent en orange… | Je peux effacer une case que j’ai posée 🧹 : Retape dessus pour la vider et recommencer.",
+        "parle": "Chaque ligne, chaque colonne et chaque petit carré doit avoir les quatre symboles. Jamais deux fois le même. Je tapote une case vide. Elle devient jaune. C'est elle que je remplis. Je choisis un symbole en bas. Il se pose dans la case jaune. Si deux pareils se touchent, ça tremble. Les deux cases tremblent en orange. Je peux changer. Ce n'est jamais grave. Je peux effacer une case que j'ai posée. Retape dessus pour la vider et recommencer. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-54.mp3",
+        "source": "site/mj-54.html:101-114"
+      },
+      "en": {
+        "ecran": "Every row, every column, and every mini square needs all 4 symbols, never the same one twice! | I tap an empty square… | I pick a symbol at the bottom… | If two match next to each other, it shakes… | I can clear a square I placed…",
+        "parle": "Pack voix[regle-mj-54] lu en voix robot en-US (aucun MP3 sounds/voix/en/phrases/ : le dossier n'existe pas)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-54.regle, mj-54.voix.regle-mj-54)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La règle dit « les 4 symboles » et « chaque petit carré », mais au niveau 2 la grille est 6×6 avec 6 symboles (🌿🌊 en plus) et des blocs rectangulaires 2×3 (mj-54.html:141, figée l.10). Le panneau ne dit rien de vrai pour ce niveau.",
+          "correction": "FR : « Chaque ligne, chaque colonne et chaque bloc doit avoir tous les symboles, jamais deux fois le même ! » (supprime le chiffre 4 et « carré ») puis regénérer regle-mj-54.mp3. EN : « Every row, every column, and every block needs every symbol, never the same one twice! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : texte FR réécrit (« chaque bloc doit avoir tous les symboles ») mj-54.html:103 ; EN dans en/mj-54.json ; MP3 regle-mj-54 FR+EN listés dans mp3/mj-54.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Si deux pareils se touchent, ça tremble » : le conflit se déclenche aussi pour deux symboles identiques éloignés sur la même ligne, colonne ou bloc (findConflicts, mj-54.html:338-375). Ils ne se « touchent » pas forcément.",
+          "correction": "FR : « Si deux pareils sont dans la même ligne, colonne ou bloc, ça tremble 🫨 ». EN : « If two match in the same row, column, or block, they shake. »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : étape 3 FR « …dans la même ligne, colonne ou bloc, ça tremble » mj-54.html:109 ; EN en/mj-54.json ; MP3 règle listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le panneau FR a une vraie voix (regle-mj-54.mp3), l'EN est lu par la voix robot du navigateur.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-54.mp3 avec le texte (corrigé) de mj-strings.en.js mj-54.voix.regle-mj-54, voix narrateur_h EN.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt (RegleInfo prend sounds/voix/en/phrases/regle-mj-54.mp3), MP3 EN listé dans mp3/mj-54.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le 🔊 du panneau lit TOUT (texte + 4 étapes + phrase d'étoile de champion), environ 40 à 50 s pour un enfant de 4 ans qui ne lit pas. Il décroche avant la fin.",
+          "correction": "Garder le MP3 mais en fin de piste dire seulement texte + 4 titres d'étapes (sans les 4 détails « d ») : regénérer sounds/voix/phrases/regle-mj-XX.mp3 en version courte (~15 s). Point commun à tous les panneaux, à trancher une fois pour tous.",
+          "statut": "accepte",
+          "fait": "point commun à tous les panneaux : le haut-parleur lit tout via site/js/regle-info.js (partagé) — BESOIN COMMUN, hors périmètre du correcteur"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-54.consigne.complete-la-grille",
+      "moment": "consigne",
+      "quand": "début de chaque puzzle (4, 6 ou 8 fois par partie) et au tap sur la barre consigne",
+      "fr": {
+        "ecran": "Complète la grille : les 4 symboles partout !",
+        "parle": "Complète la grille, les quatre symboles partout",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/complete-la-grille-les-4-symboles-partout.mp3",
+        "source": "site/mj-54.html:423"
+      },
+      "en": {
+        "ecran": "Fill the grid: all 4 symbols everywhere!",
+        "parle": "Fill the grid: all 4 symbols everywhere! (voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-54.ui.consigne) ; site/mj-54.html:423"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Au niveau 2 (6×6, 6 symboles) la consigne dit encore « les 4 symboles » : fausse et le MP3 la répète. L'enfant cherche 4 symboles au lieu de 6.",
+          "correction": "Rendre la consigne indépendante du nombre : « Complète la grille : un de chaque partout ! » (EN « Fill the grid: one of each, everywhere! ») et générer l'MP3 sounds/voix/phrases/complete-la-grille-un-de-chaque-partout.mp3 (+ clé ui.consigne). À défaut : variante N2 « Complète la grille : les 6 symboles partout ! » avec son MP3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne FR « Complète la grille : un de chaque partout ! » mj-54.html:422, vraie pour 4×4 et 6×6 ; MP3 FR listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même défaut en EN : « all 4 symbols » au niveau 6×6.",
+          "correction": "Voir correction FR : « Fill the grid: one of each, everywhere! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : clé EN ui.consigne « Fill the grid: one of each, everywhere! » dans en/mj-54.json"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Consigne principale du jeu en voix robot en EN alors que le FR a une vraie voix.",
+          "correction": "Générer sounds/voix/en/phrases/complete-la-grille-un-de-chaque-partout.mp3 (« Fill the grid: one of each, everywhere! »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt, MP3 EN listé dans mp3/mj-54.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La même phrase est redite en entier au début de CHAQUE puzzle (qCount>0 → setConsigne(…, true)), soit 4 à 8 fois par partie.",
+          "correction": "Ne la dire que pour le 1er puzzle ; ensuite l'afficher sans la dire (setConsigne(txt, false)), le tap sur la barre la rejoue.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : setConsigne(..., qCount === 0 ? undefined : false) : dite au 1er puzzle seulement, tap sur la barre = réécouter (mj-54.html:422)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-54.bruitage.conflit-buzz",
+      "moment": "bruitage",
+      "quand": "à chaque pose ou effacement tant qu'au moins un conflit existe",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-54.html:389 + site/js/sounds.js:210"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sndBuzz (triangle 200→150 Hz, 0,3 s) sonne à CHAQUE recalcul de conflit, y compris quand l'enfant pose ou efface une case sans rapport tant qu'un conflit existe ailleurs. Le son est grave et « raté », en contradiction avec « conflit = indice, jamais bloquant » (figée l.8).",
+          "correction": "Ne jouer le son qu'à la création d'un nouveau conflit (comparer l'ensemble avant/après), et le remplacer par un son doux court (ex. sndOk à 440 Hz descendant, ou SoundPool.decor('apparition')).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : sndBuzz remplacé par SoundPool.decor(apparition, 0.4) et joué seulement quand un NOUVEAU conflit apparaît (prevConflicts, mj-54.html checkConflictsAround)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-54.bruitage.pose-et-selection",
+      "moment": "bruitage",
+      "quand": "tap case vide, tap symbole, tap effacement",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-54.html:301-330"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Aucun retour sonore à la sélection d'une case, à la pose d'un symbole ni à l'effacement (visuel seulement). Les autres jeux de logique du pack (mj-55) font un tic sur chaque tap.",
+          "correction": "Appeler sndCount() (tic court) dans onSymbolTap et onCellTap, comme mj-55.html:251.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : sndCount() à la sélection de case (onCellTap) et à la pose d'un symbole (onSymbolTap)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-54.victoire.puzzle-resolu",
+      "moment": "victoire",
+      "quand": "dernier symbole posé sans conflit",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-54.html:408 + site/js/sounds.js:184"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-54.transition.nombre-de-puzzles",
+      "moment": "transition",
+      "quand": "enchaînement des puzzles dans une partie",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-54.html:99-100, 414 ; site/js/mj-golden.js:183-193"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La figée dit « UNE PARTIE = 4 puzzles » (l.9) mais MJ.init n'impose pas questions: la partie suit Golden.totalQ (4/6/8 selon le niveau d'étoiles) : jusqu'à 8 sudokus d'affilée pour un enfant de 4 ans. Constat hors son, signalé car ça rejoue 8 fois la consigne.",
+          "correction": "Passer questions:[4,4,4] à MJ.init (comme mj-57/mj-59 qui forcent leur totalQ) ou corriger la figée.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : questions: [4, 4, 4] passé à MJ.init (mj-54.html:100) : une partie = 4 puzzles comme la figée"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-54.ui.zone-indice-vide",
+      "moment": "ui",
+      "quand": "toujours",
+      "fr": {
+        "ecran": "(vide)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-54.html:73, 422"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "sans-objet",
+        "en": "sans-objet"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "#hint (.sud-hint) est vidé à chaque puzzle et jamais rempli : élément mort qui réserve 1,4 em de hauteur.",
+          "correction": "Supprimer l'élément ou le laisser (aucun impact sonore).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : élément #hint et hintEl supprimés (mj-54.html)"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

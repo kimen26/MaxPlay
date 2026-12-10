@@ -85,7 +85,7 @@
     // ─── MJ-31 — Le grand voyage du temps (dino → bonne bande d'époque) ───
     document.title = 'MJ-31 – ' + MJi18n.titre('mj-31', 'Le voyage du temps');
     const htitleEl31 = document.getElementById('htitle');
-    if (htitleEl31) htitleEl31.textContent = '🌋 ' + MJi18n.t('mj-31', 'htitreLong', 'Le grand voyage du temps');
+    if (htitleEl31) htitleEl31.textContent = '🌋 ' + MJi18n.titre('mj-31', 'Le voyage du temps');
 
     const shell = MJ.init({
       id: 'mj-31', emoji: '🌋', titre: MJi18n.titre('mj-31', 'Le voyage du temps'),
@@ -125,8 +125,8 @@
       { id:'permien',     emoji:'🟣', label: MJi18n.t('mj-31', 'bande.permien', 'Avant les dinosaures'), date: MJi18n.t('mj-31', 'date.permien', 'il y a 280 millions d’années'), cls:'band-permien' },
       { id:'trias',       emoji:'🟤', label: periodeLabel('trias', 'Trias'),                date: MJi18n.t('mj-31', 'date.trias', 'il y a 230 millions d’années'), cls:'band-trias' },
       { id:'jurassique',  emoji:'🟢', label: periodeLabel('jurassique', 'Jurassique'),       date: MJi18n.t('mj-31', 'date.jurassique', 'il y a 150 millions d’années'), cls:'band-jurassique' },
-      { id:'cretace',     emoji:'🟠', label: periodeLabel('cretace', 'Crétacé'),             date: MJi18n.t('mj-31', 'date.cretace', 'il y a 66 à 100 millions d’années'), cls:'band-cretace' },
-      { id:'cenozoique',  emoji:'🔵', label: MJi18n.t('mj-31', 'bande.cenozoique', 'Après la météorite'), date: MJi18n.t('mj-31', 'date.cenozoique', 'après 66 millions d’années'), cls:'band-cenozoique' },
+      { id:'cretace',     emoji:'🟠', label: periodeLabel('cretace', 'Crétacé'),             date: MJi18n.t('mj-31', 'date.cretace', 'il y a 100 à 66 millions d’années'), cls:'band-cretace' },
+      { id:'cenozoique',  emoji:'🔵', label: MJi18n.t('mj-31', 'bande.cenozoique', 'Après la météorite'), date: MJi18n.t('mj-31', 'date.cenozoique', 'il y a moins de 66 millions d’années'), cls:'band-cenozoique' },
     ];
     // Toutes les bandes dès le niveau 1, dont « Avant les dinosaures » (permien)
     // — demande PY 2026-08-10 : « il manque le "avant les dinos" ».
@@ -134,7 +134,10 @@
     const BAND_IDS = BANDS.map(b => b.id);
 
     // Catalogue jouable : jamais periode 'present', toujours une periode affichee sur la frise
-    const POOL = DINOS.filter(d => d.periode !== 'present' && BAND_IDS.includes(d.periode));
+    // Seuls les dinos dont le NOM existe en MP3 dans la langue active sont tirés (aucun nom en voix par défaut).
+    const POOL_TOUS = DINOS.filter(d => d.periode !== 'present' && BAND_IDS.includes(d.periode));
+    const POOL_VOIX = window.DINO_NOM_AUDIO ? POOL_TOUS.filter(d => window.DINO_NOM_AUDIO.has(d.id)) : POOL_TOUS;
+    const POOL = POOL_VOIX.length >= 12 ? POOL_VOIX : POOL_TOUS;
 
     // Iconiques faciles pour L0 (cibles évidentes Crétacé / Cénozoïque / Jurassique)
     const ICONIC_IDS = ['tyrannosaurus','triceratops','stegosaurus','brachiosaurus','ankylosaurus',
@@ -166,14 +169,21 @@
     }
     // onended n'est appele qu'une seule fois, a la VRAIE fin du son joue (MP3 ou fallback TTS),
     // jamais sur un delai fixe devine — sinon la piste suivante coupe la phrase en cours (bug audio EP 2026-07-08).
-    function playEl(src, fallbackText, onended){
+    // onFail (optionnel) remplace le repli TTS texte : sert a enchainer un autre chemin audio (cf. speakEpoquePhrase).
+    function playEl(src, fallbackText, onended, onFail){
       stopEl();
       TTS.cancel();
-      // manifest genere : evite un 404 console pour les dinos sans MP3 (fallback TTS direct)
-      const m = src.match(/audio\/dinos\/(.+)-nom\.mp3$/);
-      if (m && window.DINO_NOM_AUDIO && !window.DINO_NOM_AUDIO.has(m[1])) {
-        if (fallbackText) speak(fallbackText, onended);
+      const echec = () => {
+        if (onFail) onFail();
+        else if (fallbackText) speak(fallbackText, onended);
         else if (onended) onended();
+      };
+      // manifestes generes : evitent un 404 console pour les dinos / periodes sans MP3 (repli direct)
+      const mNom = src.match(/audio\/dinos\/.*\/noms\/(.+)\.mp3$/);
+      const mPer = src.match(/audio\/dinos\/.*\/periodes\/(.+)\.mp3$/);
+      if ((mNom && window.DINO_NOM_AUDIO && !window.DINO_NOM_AUDIO.has(mNom[1])) ||
+          (mPer && window.DINO_PERIODE_AUDIO && !window.DINO_PERIODE_AUDIO.has(mPer[1]))) {
+        echec();
         return;
       }
       const a = new Audio(src);
@@ -182,11 +192,15 @@
       let fbDone = false;
       const fb = () => {
         if (fbDone) return; fbDone = true;
-        if (fallbackText) speak(fallbackText, onended);
-        else if (onended) onended();
+        echec();
       };
       a.onerror = fb;
       a.play().catch(fb);
+    }
+    // Chemin MP3 d'une phrase fixe selon la langue (meme convention que SoundPool.phrase).
+    function phraseSrc(slug){
+      const lang = (window.Lang && Lang.current && Lang.current()) || 'fr';
+      return lang === 'fr' ? 'sounds/voix/phrases/' + slug + '.mp3' : 'sounds/voix/' + lang + '/phrases/' + slug + '.mp3';
     }
     function ombreSrc(d){ return 'img/dinos/ombres/' + d.png.replace(/\.(jpg|png|webp)$/i,'') + '_ombre.png'; }
 
@@ -232,17 +246,23 @@
       return d;
     }
 
-    // Annonce en voix reelle (asset <id>-nom.mp3) — fallback TTS pour les dinos en attente quota EL.
-    // Puis enchaine sur la phrase preenregistree "il-vivait-quand.mp3" (fallback TTS si absente).
-    // Réutilisée par le tap consigne (onRepeat) pour réécouter la question courante.
+    // Annonce : NOM SEUL en voix reelle (audio/dinos/<lang>/noms/<id>.mp3 via playDinoNom, jamais le
+    // segment de fiche (nom a plat, 20-35 s) — HO-N01), puis la phrase fixe « Il vivait quand ? »
+    // (SoundPool.phrase : MP3 de la langue, repli TTS traduit). Le jeton coupe la suite si une
+    // autre voix a pris la main entre-temps (tap bande, consigne rejouee).
+    let voixToken = 0;
+    // « Apatosaure (Brontosaure) » -> « Apatosaure » : pas de parentheses dites ni affichees dans le jeu.
+    function nomCourt(d){ return String(d.name).replace(/\s*\([^)]*\)\s*$/, ''); }
     function announceTarget(){
       if (!targetDino) return;
-      playEl(window.AUDIO_DINOS + '' + targetDino.id + '-nom.mp3', targetDino.name + ' !', () => {
-        // sons/voix/phrases/il-vivait-quand.mp3 = voix FR pré-enregistrée, hors périmètre
-        // HO-MJ-03 (consignes parlées MP3) : reste en FR même en EN. Seul le texte de
-        // repli TTS (si le MP3 est absent) est traduit ici.
-        playEl('sounds/voix/phrases/il-vivait-quand.mp3', MJi18n.t('mj-31', 'ilVivaitQuand', 'Il vivait quand ?'));
-      });
+      const t = ++voixToken;
+      stopEl();
+      TTS.cancel();
+      if (SoundPool.couperVoix) SoundPool.couperVoix();
+      elAudio = playDinoNom(targetDino.id, nomCourt(targetDino), { then: () => {
+        if (t !== voixToken) return;
+        elAudio = SoundPool.phrase('il-vivait-quand', MJi18n.t('mj-31', 'ilVivaitQuand', 'Il vivait quand ?'));
+      } });
     }
 
     function nextQuestion(){
@@ -257,7 +277,7 @@
       targetDino = pickTarget();
 
       shell.setConsigne(MJi18n.t('mj-31', 'ilVivaitQuand', 'Il vivait quand ?'), false); // l'audio custom (announceTarget) suit
-      document.getElementById('dinoName').textContent = targetDino.name;
+      document.getElementById('dinoName').textContent = nomCourt(targetDino);
       document.getElementById('dinoCard').innerHTML = '<img src="' + ombreSrc(targetDino) + '" alt="">';
       announceTarget();
 
@@ -272,10 +292,14 @@
     // Petite respiration apres la fin + filet de securite si onComplete ne vient jamais (~12s deja gere
     // dans speak(), on rajoute une marge ici pour couvrir la chaine MP3+TTS entiere).
     function goToNextAfterAnnounce(){
+      voixToken++;
       let fired = false;
       const go = () => { if (fired) return; fired = true; setTimeout(nextQuestion, 600); };
       const safety = setTimeout(go, 12000);
-      speakEpoquePhrase(targetDino, () => { clearTimeout(safety); go(); });
+      // l'époque attend la fin du ding / du whoosh de la mini-étoile (jamais superposée à un bruitage)
+      let dite = false;
+      const dire = () => { if (dite) return; dite = true; speakEpoquePhrase(targetDino, () => { clearTimeout(safety); go(); }); };
+      if (window.SoundPool && SoundPool.quandLibre) { SoundPool.quandLibre(dire, 3000); setTimeout(dire, 3200); } else dire();
     }
 
     function answer(periode, btn){
@@ -283,11 +307,13 @@
       const correct = periode === targetDino.periode;
       const res = QcmRetry.handle(qcm, correct);
       if (res.outcome === 'ignored') return;
+      // Une seule voix : le nom / la consigne en cours est coupe des le tap (avant les sons de reponse).
+      voixToken++; stopEl(); TTS.cancel();
       if (res.outcome === 'correct'){
         btn.classList.add('ok');
         sndDing(); G.notePip(qCount-1, res.attempts);
         landDinoOnBand(targetDino, btn);
-        setTimeout(goToNextAfterAnnounce, 300);
+        setTimeout(goToNextAfterAnnounce, 750);
       } else if (res.outcome === 'reveal'){
         btn.classList.add('ko');
         revealCorrectBand();
@@ -295,14 +321,25 @@
         setTimeout(() => {
           landDinoOnBand(targetDino, document.querySelector('.band[data-correct="1"]'));
           goToNextAfterAnnounce();
-        }, 300);
+        }, 750);
       } else {
         btn.classList.add('ko');
         sndBuzz();
-        SoundPool.voice('doux');   // voix réelle aléatoire (Presque ! / Essaie encore !…)
+        // Une seule voix : on coupe le nom / la consigne en cours, on dit le NOM de la bande touchee
+        // (Max ne lit pas), puis la reaction douce.
+        const t = ++voixToken;
+        // la voix attend la fin du buzz (jamais superposée à un bruitage)
+        setTimeout(() => {
+          if (t !== voixToken) return;
+          elAudio = playPeriode(periode, bandLabel(periode), { then: () => {
+            if (t === voixToken) SoundPool.voice('doux');   // voix réelle aléatoire (Presque ! / Essaie encore !…)
+          } });
+        }, 400);
         setTimeout(() => btn.classList.remove('ko'), 500);
       }
     }
+
+    function bandLabel(id){ const b = BANDS.find(x => x.id === id); return b ? b.label : ''; }
 
     function revealCorrectBand(){
       const el = document.querySelector('.band[data-correct="1"]');
@@ -325,26 +362,32 @@
       ], { duration:450, easing:'ease-out' });
     }
 
-    // Époque en VOIX RÉELLE (audio/dinos/periodes/<periode>.mp3 — assets existants, branchés 2026-07-07).
-    // Figée 🔒 respectée : la période est toujours REDITE ; TTS = fallback si MP3 KO.
-    // Vraie date TOUJOURS dite (TTS court après le MP3).
-    // 2026-08-10 (#6381, défigeage PY) : la phrase bonus T-Rex/Stégosaure « 85 millions
-    // d'années les séparent » est SUPPRIMÉE — PY la vivait comme une phrase parasite.
-    const PERIODE_MP3 = { trias:'trias', jurassique:'jurassique', cretace:'cretace', cenozoique:'cenozoique', permien:'pangee' };
-    // onComplete n'arrive qu'une fois TOUT dit (MP3 periode -> TTS date).
-    // C'est la fin reelle qui pilote la suite du jeu, jamais un timer fixe (figee mj-31 : periode TOUJOURS redite en entier).
+    // Époque en VOIX RÉELLE. Figée 🔒 respectée : la période est toujours REDITE en entier.
+    // 1) Gabarit COMPLET « Le Crétacé ! C'était il y a … » (sounds/voix/[<lang>/]phrases/epoque-<id>.mp3,
+    //    une seule voix, jamais d'assemblage) ; 2) tant qu'il n'existe pas : MP3 de la période
+    //    (audio/dinos/<lang>/periodes/<id>.mp3, guard manifeste) puis la date en TTS ; 3) TTS seul.
+    // 2026-08-10 (#6381, défigeage PY) : la phrase bonus T-Rex/Stégosaure est SUPPRIMÉE.
+    const EPOQUE_FR = {
+      permien:    'Le Permien ! C’était il y a 280 millions d’années.',
+      trias:      'Le Trias ! C’était il y a 230 millions d’années.',
+      jurassique: 'Le Jurassique ! C’était il y a 150 millions d’années.',
+      cretace:    'Le Crétacé ! C’était il y a 100 à 66 millions d’années.',
+      cenozoique: 'Le Cénozoïque ! C’était il y a moins de 66 millions d’années.'
+    };
+    function epoqueTexte(id){ return MJi18n.t('mj-31', 'epoque.' + id, EPOQUE_FR[id] || ''); }
+    // onComplete n'arrive qu'une fois TOUT dit : c'est la fin reelle qui pilote la suite du jeu.
     function speakEpoquePhrase(d, onComplete){
-      const datePart = (d.epoque.split('·')[1] || '').trim();
-      const suiteTxt = datePart ? datePart + '.' : '';
-      const file = PERIODE_MP3[d.periode];
-      if (file) {
-        playEl(window.AUDIO_DINOS + 'periodes/' + file + '.mp3', d.name + '. ' + d.epoque + '.',
-               () => { if (suiteTxt) speak(suiteTxt, onComplete); else if (onComplete) onComplete(); });
-      } else {
-        speak(d.name + '. ' + d.epoque + '.', () => {
-          if (suiteTxt) speak(suiteTxt, onComplete); else if (onComplete) onComplete();
-        });
-      }
+      voixToken++;   // coupe toute suite d'annonce encore en attente
+      const fin = () => { if (onComplete) onComplete(); };
+      // Repli : MP3 de la periode puis date du dino en TTS (« d'ans » -> « d'années »), ou TTS seul.
+      const legacy = () => {
+        const datePart = (d.epoque.split('·')[1] || '').trim().replace(/d['’]ans/g, 'd’années');
+        const suiteTxt = datePart ? datePart + '.' : '';
+        const suite = () => { if (suiteTxt) speak(suiteTxt, fin); else fin(); };
+        playEl(window.AUDIO_DINOS + 'periodes/' + d.periode + '.mp3', epoqueTexte(d.periode), suite,
+               () => speak(epoqueTexte(d.periode), fin));
+      };
+      playEl(phraseSrc('epoque-' + d.periode), null, fin, legacy);
     }
 
     // ─── Finale météorite SUPPRIMÉE (défigeage PY 2026-08-10 #6381 : « enchaînement

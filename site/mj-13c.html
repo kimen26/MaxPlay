@@ -69,7 +69,7 @@ html, body {
   <link rel="manifest" href="manifest.json">
   <script src="js/sw-register.js"></script>
 </head>
-<body data-mp-intro-emoji="🚌" data-mp-intro-title="Combien avant le bus ?" data-mp-intro-hint="Compte les bus avant" id="mjBody">
+<body data-mp-intro-emoji="🚌" data-mp-intro-title="Combien de bus avant ?" data-mp-intro-hint="Compte les bus avant le bon numéro" id="mjBody">
 
 <div id="app">
 <div class="hdr">
@@ -98,14 +98,15 @@ html, body {
     var stored = null; try { stored = localStorage.getItem('maxplay_lang'); } catch (e) {}
     if ((qs || stored) === 'en') {
       var b = document.getElementById('mjBody');
-      b.setAttribute('data-mp-intro-title', 'How many buses before?');
-      b.setAttribute('data-mp-intro-hint', 'Count the buses before');
+      b.setAttribute('data-mp-intro-title', 'How many buses come before?');
+      b.setAttribute('data-mp-intro-hint', 'Count the buses before that number');
     }
   })();
   </script>
 <script src="js/bus-svg.js"></script>
   <script src="js/intro-splash.js"></script>
 <script src="js/mj-kit.js"></script>
+<script src="js/say-nombres.js"></script>
 <script src="js/mj-shell.js"></script>
 <script>
 MJ.ready(function () {
@@ -120,16 +121,14 @@ MJ.ready(function () {
     consigne: false,
     regle: {
       picto: '🔢🚌',
-      texte: 'Compte les bus qui passent avant le bus demandé !',
+      texte: 'Compte les bus qui passent avant !',
       etapes: [
         { t: 'J’écoute quel bus chercher 👂',
-          d: 'La voix demande : « Combien de bus avant le 162 ? » Le numéro est aussi affiché en couleur.' },
+          d: 'La voix dit un numéro. Je touche la question pour réécouter.' },
         { t: 'Je compte les fiches avant lui 🔎',
-          d: 'Les fiches sont rangées par ordre d’arrivée. Je compte celles qui arrivent AVANT le bus demandé, une par une.' },
-        { t: 'Je tape le bon chiffre 👆',
-          d: 'Des boutons 0, 1, 2… apparaissent. Si je me trompe, j’ai un indice pour recompter, puis je réessaie.' },
-        { t: 'Plus j’ai d’étoiles, plus il y a de bus 💪',
-          d: 'Au début il y a 3 bus à compter, puis de plus en plus (jusqu’à 10) !' }
+          d: 'Les fiches qui ont moins de minutes que lui passent avant.' },
+        { t: 'Je touche le bon chiffre 👆',
+          d: 'Si je me trompe, j’ai un indice.' }
       ]
     }
   });
@@ -309,9 +308,10 @@ function initRound(){
   timers={};
   lines.forEach((l,i)=>timers[l.num]=pool[i]);
 
-  // Cible = une ligne aléatoire (pas la première ni la dernière pour avoir 1-3 bus avant)
+  // Cible = une ligne aléatoire, jamais la dernière (au moins 1 bus après) ; la 1re est permise
+  // (réponse 0) pour varier les réponses, y compris sur 3 bus.
   const sorted=[...lines].sort((a,b)=>timers[a.num]-timers[b.num]);
-  const midIdx=1+Math.floor(Math.random()*(sorted.length-2));
+  const midIdx=Math.floor(Math.random()*(sorted.length-1));
   targetNum=sorted[midIdx].num;
   correctBefore=sorted.filter((_,i)=>i<midIdx).length; // nb de bus avant la cible
 
@@ -323,12 +323,29 @@ function initRound(){
 }
 
 /* ══ QUESTION ══ */
+// Chaque numéro a SA phrase complète (MP3 combien-de-bus-avant-le-<num>.mp3, jamais d'assemblage) ;
+// le texte de repli dit le numéro comme on le prononce.
+const DIT_FR={'162':'cent soixante-deux','172':'cent soixante-douze','185':'cent quatre-vingt-cinq','380':'trois cent quatre-vingts','286':'deux cent quatre-vingt-six','323':'trois cent vingt-trois','125':'cent vingt-cinq','131':'cent trente et un','132':'cent trente-deux','2234':'vingt-deux trente-quatre','184':'cent quatre-vingt-quatre','186':'cent quatre-vingt-six','47':'quarante-sept','180':'cent quatre-vingts','N15':'N quinze','N22':'N vingt-deux','V2':'V deux','V3':'V trois','V4':'V quatre','V5':'V cinq','V6':'V six','V7':'V sept','T7':'tram sept','M6':'métro six','M7':'métro sept'};
+const DIT_EN={'162':'one sixty-two','172':'one seventy-two','185':'one eighty-five','380':'three eighty','286':'two eighty-six','323':'three twenty-three','125':'one twenty-five','131':'one thirty-one','132':'one thirty-two','2234':'twenty-two thirty-four','184':'one eighty-four','186':'one eighty-six','47':'forty-seven','180':'one eighty','N15':'N fifteen','N22':'N twenty-two','V2':'V two','V3':'V three','V4':'V four','V5':'V five','V6':'V six','V7':'V seven','T7':'T seven','M6':'subway six','M7':'subway seven'};
+const EN_ACTIVE=!!(window.Lang&&Lang.current&&Lang.current()!=='fr');
+function direQuestion(){
+  const tl=lines.find(l=>l.num===targetNum); if(!tl) return;
+  const dit=(EN_ACTIVE?DIT_EN:DIT_FR)[tl.num]||tl.num;
+  SoundPool.phrase('combien-de-bus-avant-le-'+tl.num.toLowerCase(), MJi18n.t('mj-13c','combienAvantLeNum','Combien de bus avant le {num} ?', { num: dit }));
+}
 function renderQuestion(){
   const tl=lines.find(l=>l.num===targetNum);
   document.getElementById('q-text').innerHTML=
-    `${MJi18n.t('mj-13c','combienAvantLe','Combien de bus avant le')} <span style="background:${tl.color};color:${tl.textColor};border-radius:8px;padding:3px 14px;font-size:1.3rem;font-weight:900;">${tl.num}</span> ?`;
-  tts(MJi18n.t('mj-13c','combienAvantLeNum','Combien de bus avant le {num} ?', { num: tl.num }));
+    `${MJi18n.t('mj-13c','combienAvantLe','Combien de bus avant le')} <span style="background:${tl.color};color:${tl.textColor};border-radius:8px;padding:3px 14px;font-size:1.3rem;font-weight:900;">${tl.num}</span>${MJi18n.t('mj-13c','pointInterro',' ?')}`;
+  direQuestion();
 }
+// Le texte de la question se retouche pour réécouter (le numéro change à chaque manche).
+(function(){
+  const qt=document.getElementById('q-text');
+  qt.style.cursor='pointer'; qt.setAttribute('role','button'); qt.setAttribute('tabindex','0');
+  qt.addEventListener('click',()=>{ if(!answered) direQuestion(); });
+  qt.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&!answered) direQuestion(); });
+})();
 
 function renderButtons(){
   const qb=document.getElementById('q-bar');
@@ -343,8 +360,6 @@ function renderButtons(){
     qb.appendChild(b);
   }
 }
-
-function tts(t){ TTS.speak(t, { rate: 0.85, volume: 0.9 }); }
 
 /* ══ TICK — toutes les 5s ══ */
 function startTick(){
@@ -410,6 +425,10 @@ function onAnswer(isCorrect,btn){
     document.getElementById('panel-zone').style.pointerEvents='none';
     qb.querySelectorAll('.btn-count').forEach(b=>{b.disabled=true;});
     if(btn){btn.style.background='#4CAF50';}
+    // Le chiffre est dit (voix « fête »), puis un ding discret : jamais un bruit par-dessus la voix.
+    SoundPool.toutCouper();  // le tap coupe la voix en cours : une seule voix à la fois
+    SayNombres.say(correctBefore,{fete:true});
+    SoundPool.quandLibre(()=>sndDing(),1500);
     if(res.points===10)score++;
     if(typeof Tracker!=='undefined')Tracker.logAnswer(true);
     G.notePip(round, res.attempts, btn);
@@ -417,8 +436,6 @@ function onAnswer(isCorrect,btn){
     stopAll();
     setTimeout(()=>{
       qb.querySelectorAll('.btn-count').forEach(e=>e.remove());
-      const pika=new Audio('sounds/'+(['fx/tada.mp3','fx/applaudissements.mp3'][Math.floor(Math.random()*2)]));
-      pika.volume=0.7; pika.play().catch(()=>{});
       qb.style.background='#1a4a1a';
       // Piège pluriel EN (bus/buses) : MJi18n.plural(n, singulier, pluriel) — le FR "bus"
       // est invariable donc le repli FR utilise le même mot dans les deux cas.
@@ -442,32 +459,38 @@ function onAnswer(isCorrect,btn){
     G.notePip(round, 4, correctBtn);
     round++;
     stopAll();
-    playErrorSound();
     if(typeof Tracker!=='undefined')Tracker.logAnswer(false);
+    SoundPool.toutCouper();  // le tap coupe la voix en cours : une seule voix à la fois
+    SayNombres.say(correctBefore);   // la réponse est DITE, sans son d'échec
     setTimeout(()=>{
       qb.querySelectorAll('.btn-count').forEach(e=>e.remove());
-      qb.style.background='#4a1a1a';
-      qt.innerHTML=`<span style="color:#e53935;font-size:1rem;">${MJi18n.t('mj-13c','cetait','C’était')}</span>
+      qb.style.background='#3b3414';
+      qt.innerHTML=`<span style="color:#ffe066;font-size:1rem;">${MJi18n.t('mj-13c','ilYenAvait','Il y avait')}</span>
         <span style="color:#ffe066;font-size:1.5rem;font-weight:900;margin:0 6px;">${correctBefore}</span>
-        <span style="color:#e53935;font-size:1rem;">${MJi18n.plural(correctBefore, MJi18n.t('mj-13c','busSing','bus'), MJi18n.t('mj-13c','busPlur','bus'))} ${MJi18n.t('mj-13c','avantLe','avant le')} <span style="background:${tl.color};color:${tl.textColor};border-radius:6px;padding:1px 10px;">${tl.num}</span></span>`;
+        <span style="color:#ffe066;font-size:1rem;">${MJi18n.plural(correctBefore, MJi18n.t('mj-13c','busSing','bus'), MJi18n.t('mj-13c','busPlur','bus'))} ${MJi18n.t('mj-13c','avantLe','avant le')} <span style="background:${tl.color};color:${tl.textColor};border-radius:6px;padding:1px 10px;">${tl.num}</span></span>`;
     },400);
     setTimeout(()=>{
       qb.style.background='';
       document.getElementById('panel-zone').style.pointerEvents='';
       initRound();
-    },2000);
+    },2600);
   } else {
     if(btn){btn.style.background='#e53935';btn.disabled=true;}
-    playErrorSound();
     if(tickId){clearInterval(tickId);tickId=null;}
-    SoundPool.phrase('compte-les-un-par-un', MJi18n.t('mj-13c','compteLesUnParUn', 'Compte les bus AVANT le bus demandé, un par un.'));
+    // Le chiffre touché est dit, PUIS l'indice (jamais la réponse) — pas de bruit d'erreur.
+    SoundPool.toutCouper();  // le tap coupe la voix en cours : une seule voix à la fois
+    if(btn) SayNombres.say(parseInt(btn.textContent,10));
+    SoundPool.quandLibre(()=>{
+      if(answered) return;
+      if(res.attempts<=1) SoundPool.phrase('compte-les-bus-avant-lui', MJi18n.t('mj-13c','compteLesUnParUn','Compte les bus avant lui, un par un.'));
+      else SoundPool.phrase('un-par-un-bus', MJi18n.t('mj-13c','unParUn','Un par un !'));
+    },1500);
   }
 }
 
 /* ══ VICTOIRE ══ */
 function showVictory(){
   stopAll();
-  TTS.cancel();
   G.showEnd({ replayUrl: 'mj-13c.html' });
 }
 

@@ -42,7 +42,12 @@ export async function run({ page, ok }) {
   const c1 = await consigneInfo();
   consignesVues.push(c1.txt);
   ok('consigne = formulation du pool × nom de la cible',
-     TEMPLATES.some(t => t.replace('{n}', c1.name) === c1.txt),
+     // nom court (sans parenthèse) + élision devant voyelle : « l'Ankylosaure » (audit 2026-12)
+     TEMPLATES.some(t => {
+       const nom = c1.name.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+       const tpl = /^[AEIOUYÀÂÄÉÈÊËÎÏÔÖÙÛÜ]/i.test(nom) ? t.replace(/le (?=\{n\})/, "l'") : t;
+       return tpl.replace('{n}', nom) === c1.txt;
+     }),
      `consigne="${c1.txt}" cible="${c1.name}"`);
 
   // ── Anti-régression "double validation" (retour Papa Yann : la 3e réponse
@@ -56,7 +61,8 @@ export async function run({ page, ok }) {
   const allDisabled = await page.evaluate(() =>
     [...document.querySelectorAll('.dino-tile')].every(b => b.disabled));
   ok('Toutes les tuiles verrouillées juste après une bonne réponse', allDisabled);
-  await page.waitForTimeout(1200); // laisse nextQuestion() s'installer (Q2)
+  // Le dino dit son nom (figée 🔒) avant la question suivante : on attend l'ÉTAT (Q2 installée)
+  await page.waitForFunction(() => { const t = [...document.querySelectorAll('.dino-tile')]; return t.length && t.every(b => !b.disabled); }, null, { timeout: 9000 });
 
   // ── Son d'erreur audible (retour Papa Yann : "on entend pas bien quand on
   // a fauté" — sndBuzz() synthé trop discret remplacé par le pool SoundPool
@@ -80,8 +86,12 @@ export async function run({ page, ok }) {
     await page.waitForSelector('.dino-tile[data-correct="1"]', { timeout: 4000 }).catch(() => {});
     consignesVues.push((await consigneInfo()).txt);
     await page.click('.dino-tile[data-correct="1"]').catch(() => {});
-    await page.waitForTimeout(1500);
+    // Attend la question suivante (tuiles reconstruites) ou la fin de partie
+    await page.waitForFunction(() => document.querySelector('.end-wrap')
+      || (() => { const t = [...document.querySelectorAll('.dino-tile')]; return t.length && t.every(b => !b.disabled); })(),
+      null, { timeout: 9000 }).catch(() => {});
   }
+  await page.waitForSelector('.end-wrap', { timeout: 9000 }).catch(() => {});
   const doneAll = await page.evaluate(() => !document.querySelector('.pip.todo, .pip.cur'));
   ok('Toutes les questions restantes complétées (pips remplis)', doneAll);
 

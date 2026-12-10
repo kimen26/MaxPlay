@@ -1,0 +1,368 @@
+{
+  "portee": "mj-18",
+  "titre_fr": "Tubes de couleurs",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-18.html",
+    "studio/minijeux/docs/jeux/figees/mj-18.md",
+    "site/js/gen/i18n/mj-strings.en.js (entrée mj-18 + _commun)",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/sounds.js (sndDing, sndBuzz, absence de sndClick)",
+    "site/js/regle-info.js",
+    "site/js/mj-golden.js (showEnd)",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "sondage navigateur (Playwright, journal des play/pause/speak, FR et EN) : probe-mj-18, aucun son parlé au chargement"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (playEndSound(1,1) puis G.showEnd standard)",
+    "commun.etoile.etoile-niveau-fin (Tracker.endSession(1,1))",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge, bouton J'ai compris)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "Les textes sont corrects et le pack EN est complet, mais le jeu est muet là où l'enfant en a besoin : l'instruction « Tape un tube, puis tape un autre pour verser ! » n'est qu'écrite (consigne:false, rien n'est dit au chargement, mesuré), le tap de sélection d'un tube ne fait aucun bruit parce que sndClick n'existe nulle part, et toute la célébration de fin (Bravo, « Regarde les bus repeints », « Le dino se colorie ») est écrite sans être dite. Un versement refusé joue un buzz d'erreur, ce qui frôle le ton d'échec. La règle (MP3 de 42 s) se termine par « Réponds juste du premier coup à toutes les questions », phrase fausse pour un puzzle sans questions dont l'étoile est « puzzle résolu ». Le menu affiche « Les potions » alors que le jeu s'appelle « Tubes de couleurs ». En anglais : titre en MP3, tout le reste en voix robot. Priorité : faire dire l'instruction au démarrage.",
+  "moments": [
+    {
+      "cle": "mj-18.titre.tubes-de-couleurs",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une seule fois, plafond 4 s)",
+      "fr": {
+        "ecran": "🧪 Tubes de couleurs",
+        "parle": "Tubes de couleurs (attendu ; MP3 titre non transcrit dans transcriptions.json, durée 2,17 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-18.mp3",
+        "source": "site/mj-18.html:161-163, 169 ; site/js/titre-jeu.js:151-155"
+      },
+      "en": {
+        "ecran": "🧪 Color Tubes",
+        "parle": "Color Tubes (attendu ; MP3 non transcrit, durée 1,80 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-18.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-18.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-18.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au mur / à l'armoire du hub",
+      "fr": {
+        "ecran": "Les potions (libelleMur ; titre catalogue « Tubes de couleurs » ; desc « Verse les couleurs pour trier les tubes ! » non affichée par mur.js)",
+        "parle": "À l'ouverture : « Tubes de couleurs » (titre MP3), pas « Les potions »",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-18.mp3",
+        "source": "site/js/catalog.js:116 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "Les potions (FR) : mur.js lit libelleMur du catalogue sans passer par MJ_STRINGS",
+        "parle": "Color Tubes (dit à l'ouverture)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-18.mp3",
+        "source": "site/js/mur.js:52 (déduit du code, non vérifié à l'écran ; relève du hub)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Deux noms pour le même jeu : la carte du mur affiche « Les potions », la voix dit « Tubes de couleurs » et l'en-tête affiche « Tubes de couleurs ». L'enfant lit la carte, puis entend un autre nom.",
+          "correction": "Aligner libelleMur sur le titre dit (« Tubes de couleurs »), ou régénérer titres/mj-18.mp3 avec « Les potions » et le pack EN avec « Potions ».",
+          "statut": "accepte",
+          "fait": "2026-12-10 : libelleMur « Les potions » vient de catalog.js (partagé) : voir BESOIN COMMUN"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode anglais la carte garde « Les potions » (déduit du code de mur.js, à confirmer côté hub).",
+          "correction": "Dans mur.js entry(), en langue non-FR, prendre MJ_STRINGS[id].titre (« Color Tubes »).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mur.js partagé : BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-18.regle.panneau-et-lecture",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re visite) ; le bouton 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Verse les couleurs pour que chaque tube n’ait qu’une seule couleur ! | Je tape un tube pour le choisir 👆 : Le tube se soulève un peu — c’est celui que je vais verser. | Je tape un 2ᵉ tube pour verser dedans 🫗 : La couleur du dessus coule dans l’autre tube, seulement si c’est la même couleur (ou si le tube est vide). | Je range toutes les couleurs 🎯 : Chaque tube doit finir avec une seule couleur, du haut en bas. Les tubes vides aident à trier ! | Plus j’ai d’étoiles, plus j’ai de couleurs à trier 💪 : On commence avec 2 couleurs, puis 4, jusqu’à 6 pour les champions !",
+        "parle": "Verse les couleurs pour que chaque tube n'ait qu'une seule couleur. Je tape un tube pour le choisir. Le tube se soulève un peu, c'est celui que je vais verser. Je tape un deuxième tube pour verser dedans. La couleur du dessus coule dans l'autre tube seulement si c'est la même couleur ou si le tube est vide. Je range toutes les couleurs. Chaque tube doit finir avec une seule couleur du haut en bas. Les tubes vides aident à trier. Plus j'ai d'étoiles, plus j'ai de couleurs à trier. On commence avec deux couleurs, puis quatre, jusqu'à six pour les champions. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion (transcription, verdict conforme ; durée 41,8 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-18.mp3",
+        "source": "site/mj-18.html:172-185 ; site/js/regle-info.js:166-181 ; site/js/gen/textes-jeux.js:69"
+      },
+      "en": {
+        "ecran": "Pour the colors so each tube ends up with just one color! | I tap a tube to pick it 👆 : The tube lifts up a little — that's the one I'm about to pour. | I tap a 2nd tube to pour into it 🧪 : The color on top flows into the other tube, only if it's the same color (or the tube is empty). | I sort out all the colors 🎯 : Every tube must end with just one color, top to bottom. Empty tubes help with sorting! | The more stars I earn, the more colors to sort 💪 : We start with 2 colors, then 4, up to 6 for the champions!",
+        "parle": "Même texte lu par la voix robot en-US (pack voix['regle-mj-18'], environ 40 s)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-18.regle, mj-18.voix.regle-mj-18)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La lecture se termine toujours par « Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion » (regle-info.js:171, aussi dans le MP3). mj-18 n'a aucune question : l'étoile est « puzzle résolu » (figée, endSession(1,1)). Même défaut dans l'onglet règle : la légende « juste du premier coup = vert, avec un petit coup de pouce = rouge » parle de pastilles que ce jeu n'affiche pas (pas de piste golden).",
+          "correction": "Régénérer regle-mj-18.mp3 sans cette dernière phrase et la remplacer par « Quand tous les tubes sont rangés, tu gagnes une étoile ! » ; côté code, laisser cfg.regle.etoiles surcharger la phrase finale et la légende (aujourd'hui le texte final est en dur dans regle-info.js).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-18.html : regle sansEtoile:true + étape « je gagne une étoile » ; MP3 regle-mj-18 à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Lecture de 41,8 s, phrase de 22 mots pour le versement (« La couleur du dessus coule dans l'autre tube, seulement si c'est la même couleur, ou si le tube est vide »).",
+          "correction": "Version courte à ~12 s : « Tape un tube, puis tape un autre pour verser. Les couleurs pareilles vont ensemble. Range chaque couleur dans son tube ! » (slug regle-mj-18).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle ~40 mots ; MP3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Aucun MP3 EN : 40 s de voix robot en-US, avec le même défaut de dernière phrase.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-18.mp3 avec la version courte : « Tap a tube, then tap another to pour. Matching colors go together. Put each color in its own tube! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-18.consigne.tape-un-tube",
+      "moment": "consigne",
+      "quand": "au chargement du jeu et au Remélanger / Nouveau : texte fixe au-dessus des tubes ; rien n'est dit",
+      "fr": {
+        "ecran": "Tape un tube, puis tape un autre pour verser !",
+        "parle": "Rien : la consigne n'est pas parlée (consigne:false). Mesuré : aucun appel de lecture ni de voix au chargement.",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-18.html:145, 164, 171"
+      },
+      "en": {
+        "ecran": "Tap a tube, then tap another to pour!",
+        "parle": "Rien (même silence)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-18.ui.tapeUnTube)"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le jeu s'ouvre sans une parole : la seule instruction est un petit texte jaune. Max ne lit pas ; le commentaire du fichier (« jeu de manipulation continue, pas de consigne parlée ») n'est pas une raison : l'action « tape un tube puis un autre » est justement non évidente. Il ne reste que le panneau ❓ (ouvert à la 1re visite seulement, et lu en 42 s). [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : consigne:false voulue (mj-18.html:171) ; regle audible via bouton haut-parleur du panneau auto-ouvert (regle-info.js:167, regle-mj-18.mp3 existe).]",
+          "correction": "Générer sounds/voix/phrases/tape-un-tube-puis-un-autre.mp3 : « Tape un tube, puis tape un autre pour verser ! » (voix narrateur_h, padding 250 ms) et l'appeler une fois au chargement : SoundPool.phrase('tape-un-tube-puis-un-autre', texte) ; le rejouer au tap sur le texte (#info) ; le faire dire seulement à la 1re partie du jour pour ne pas répéter.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-18.html:169-177 SoundPool.phrase au chargement (1re partie du jour) + tap sur #info ; MP3 listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Même silence en anglais, aucun MP3 EN. [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : consigne:false voulue (mj-18.html:171) ; regle audible via bouton haut-parleur du panneau auto-ouvert (regle-info.js:167, regle-mj-18.mp3 existe).]",
+          "correction": "Générer sounds/voix/en/phrases/tape-un-tube-puis-un-autre.mp3 : « Tap a tube, then tap another to pour! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-18.bruitage.selection-tube",
+      "moment": "bruitage",
+      "quand": "l'enfant tape un tube pour le choisir (le tube se soulève)",
+      "fr": {
+        "ecran": "Le tube monte de 20 px avec un halo doré",
+        "parle": "Rien : sndClick n'existe dans aucun fichier du site (grep sur site/js, site/mj-18.html), l'appel lève une ReferenceError avalée par le try/catch",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-18.html:342"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-18.html:342"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le tap de sélection devait faire un clic mais ne fait rien : appel à une fonction jamais définie (sndClick), bug masqué par try/catch.",
+          "correction": "Remplacer par sndOk() (sounds.js:166, ding sine court, déjà chargé) ou par sounds/ui/tap.mp3 via SoundPool.file('sounds/ui/tap.mp3', 0.6).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-18.html : SoundPool.file(sounds/ui/tap.mp3) à la place de sndClick inexistant"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-18.bruitage.versement",
+      "moment": "bruitage",
+      "quand": "le versement réussi : le tube s'incline, une goutte passe, puis ding à l'arrivée",
+      "fr": {
+        "ecran": "Tube incliné 55°, goutte colorée en vol, les couches se déplacent",
+        "parle": "Arpège sndDing (523, 659, 784 Hz) à la fin du versement ; l'inclinaison et la goutte sont muettes",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-18.html:295-335, 375"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-18.html:375"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-18.erreur.versement-impossible",
+      "moment": "erreur",
+      "quand": "l'enfant tape un tube de destination qui est plein, ou dont la couleur du dessus est différente",
+      "fr": {
+        "ecran": "La sélection se défait, aucun message ; aucun mouvement",
+        "parle": "sndBuzz : bourdonnement grave descendant 200 -> 150 Hz, 0,3 s ; aucune parole",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-18.html:354-360 ; site/js/sounds.js:209-231"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-18.html:356"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Un buzz d'erreur grave pour un geste qui n'est pas une faute mais un essai (la règle du jeu vient justement d'être découverte), suivi d'une désélection silencieuse sans explication. À mettre en regard du principe « zéro pénalité, ton jamais d'échec ». Le commentaire du code dit « doux, pas agressif », mais c'est le seul retour de tout le jeu qui ressemble à un échec.",
+          "correction": "Remplacer sndBuzz par le son doux existant sounds/fx/boing.mp3 ou sounds/fx/oups-doux.mp3 (SoundPool.file) et, après 3 essais refusés d'affilée, dire « Pas dans celui-là. Cherche un tube de la même couleur, ou un tube vide ! » (nouveau MP3, 20 mots à raccourcir : « Pas dans celui-là ! Cherche la même couleur ou un tube vide. »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-18.html : boing.mp3 doux, phrase d'aide au 3e refus (pas-dans-celui-la)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-18.victoire.parade-des-bus-repeints",
+      "moment": "victoire",
+      "quand": "puzzle résolu : confettis, fanfare, puis parade (un bus par couleur, environ 3,3 s chacun) et un dino qui se colorie, avant l'écran de fin standard",
+      "fr": {
+        "ecran": "Bravo ! | Tu as trié toutes les couleurs ! Regarde les bus repeints : | Le dino se colorie avec toi !",
+        "parle": "Fanfare du pool victory, puis une réaction vocale tirée au hasard (« Bravo »-type, voix f/h/wex) environ 1,4 s après ; pendant la parade seulement un sndDing par bus ; les 3 textes écrits ne sont pas dits",
+        "canal": "sans-objet",
+        "mp3": "sounds/music/victoire-v*.mp3 ou sounds/fx/ (pool victory) + sounds/voix/{f,h,wex}/ (pool positif)",
+        "source": "site/mj-18.html:399-401, 409-419, 441, 504, 525"
+      },
+      "en": {
+        "ecran": "Well done! | You sorted all the colors! Look at the repainted buses: | The dino is coloring with you!",
+        "parle": "Fanfare, puis réaction vocale EN du pool (well-done, awesome…) ; les textes écrits ne sont pas dits",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/{f,h,wex}/*.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-18.ui.bravo, tuAsTrie, leDinoSeColorie) ; site/js/victory-sounds.js:287-308"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La célébration dure 3 à 20 s (2, 4 ou 6 couleurs, non sautable) et son explication (« Regarde les bus repeints », « Le dino se colorie avec toi ») n'existe qu'en texte : Max ne sait pas ce qui se passe. La réaction vocale générique couvre le « bravo », pas la parade.",
+          "correction": "Dire une seule phrase au début de la parade : « Regarde, les bus se colorient ! » (nouveau MP3 sounds/voix/phrases/regarde-les-bus-se-colorient.mp3 ; EN : « Look, the buses are getting painted! »). Garder les textes écrits pour l'adulte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-18.html : phrase de parade via quandLibre ; MP3 listé ; ding de bus coupé si voix en cours | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Regarde les bus repeints : » se termine par deux-points suivi de la parade (acceptable), mais « repeints » est un mot d'adulte ; en EN « Look at the repainted buses: » idem.",
+          "correction": "FR : « Regarde les bus qui se colorient ! » ; EN : « Look, the buses are getting new colors! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « les bus qui se colorient » (FR + EN en/mj-18.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-18.ui.controles-et-niveau",
+      "moment": "ui",
+      "quand": "ligne de niveau et deux boutons sous les tubes",
+      "fr": {
+        "ecran": "Niveau 1 · 🧪 2 couleurs | 🔄 Remélanger | 🎲 Nouveau",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-18.html:148-150, 165-166, 216-223"
+      },
+      "en": {
+        "ecran": "Level 1 · 🧪 2 colors | 🔄 Shuffle | 🎲 New",
+        "parle": "Rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-18.ui.niveauLabel, couleursLabel, remelanger, nouveau)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La décision figée demande un bandeau « Niveau X » (#levelbar) en plus du rappel « Niveau N · X couleurs » ; mj-18.html n'a que le rappel (levelLine), pas de #levelbar comme dans mj-14 et mj-15. La figée dit aussi 5 paliers de 2 à 6 couleurs, le code applique 3 niveaux (2, 4, 6) depuis la décision du 2026-07-14 : à jour dans le texte de la règle, pas dans le premier tableau de la figée.",
+          "correction": "Soit ajouter le bandeau, soit noter dans la figée que levelLine le remplace ; mettre à jour le tableau des paliers.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : levelLine « Niveau N · X couleurs » est le bandeau affiché ; pas de doublon #levelbar ajouté (affichage, hors périmètre son/texte) — figée à mettre à jour par game-pmo"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

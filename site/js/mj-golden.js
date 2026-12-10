@@ -184,6 +184,7 @@
     _pipResults: [], resumed: false,
 
     setup(gameId, opts) {
+      this._popId = (this._popId || 0) + 1; // annule un pop d'étoile encore en attente
       this.gameId = gameId;
       this.qsPerLevel = tableManches(opts);
       this.stars = starsOf(gameId);
@@ -210,6 +211,7 @@
     // Piste de questions (Design System v1) : pastilles .mp-q — le résultat RESTE affiché.
     // Classes historiques .pip/.cur/.vN conservées (specs harnais + compat CSS).
     buildPips() {
+      this._popId = (this._popId || 0) + 1; // nouvelle partie : plus de pop d'étoile en attente
       const box = document.getElementById('pips');
       if (!box) return;
       box.classList.add('mp-track');
@@ -336,10 +338,12 @@
     // promise (anti-pattern gravé, Papa Yann 2026-07-21 : "j'afficherais pas
     // d'étoile" quand ce n'en est pas une gagnée). Variantes courtes.
     _PROCESS_COMPLIMENTS: [
-      T('finTuAsTrouve', 'Tu as trouvé les plus durs&nbsp;!'),
+      // Toujours VRAIS quelle que soit la partie (audit 2026-12 : « Tu as trouvé les plus
+      // durs ! » / « Tu progresses à chaque partie ! » pouvaient être faux).
+      T('finBravoFini', 'Bravo d’avoir fini&nbsp;!'),
       T('finBienJoueCherche', 'Bien joué, tu as bien cherché&nbsp;!'),
-      T('finTuProgresses', 'Tu progresses à chaque partie&nbsp;!'),
       T('finBeauTravail', 'Beau travail aujourd’hui&nbsp;!'),
+      T('finOnRejoue', 'On rejoue&nbsp;?'),
     ],
 
     showEnd(opts) {
@@ -360,6 +364,8 @@
         return;
       }
       const perfect = this.isPerfect();
+      this._voixFinDite = false;
+      this._finSansVoix = opts.voixFin === false;
       try { if (typeof Tracker !== 'undefined') Tracker.endSession(this._firstTry * 10, this.totalQ * 10); } catch (e) {}
       clearResume(this.gameId); // A2 : partie terminée → plus rien à reprendre
 
@@ -407,13 +413,15 @@
       if (perfect) {
         title = justMastered
           ? T('finTuMaitrises', 'Tu maîtrises ce jeu&nbsp;!')
-          : T('finEtoileNiveau', 'Tu as gagné l’étoile niveau {n}&nbsp;!', { n: this.stars + 1 });
+          : T('finEtoileGagnee', 'Tu as gagné une étoile&nbsp;!');
+        // Plus de « niveau n » ni de « Recommence… la 2ᵉ étoile » (notion abstraite à 4 ans,
+        // consigne d'adulte, récompense promise) : un simple « Rejouons ! ».
         sub = (newStars >= MAX_STARS)
           ? T('finNiveauMax', 'Niveau MAXIMUM&nbsp;! Champion&nbsp;!')
-          : T('finRecommenceEtoile', 'Recommence et essaie de gagner la {ord} étoile&nbsp;!', { ord: _ordinal(newStars + 1) });
+          : T('finRejouons', 'Rejouons&nbsp;!');
       } else {
         // Surnom échappé : donnée saisie (compte parent, demain sync serveur) → jamais en HTML brut
-        title = (function(){try{var k=(JSON.parse(localStorage.getItem('maxplay_active_child'))||{}).nickname;if(!k)return T('finBienJoue','Bien joué&nbsp;!');var d=document.createElement('div');d.textContent=k;return T('finBienJoueNom','Bien joué {nom}&nbsp;!',{nom:d.innerHTML});}catch(e){return T('finBienJoue','Bien joué&nbsp;!');}})();
+        title = (function(){try{var k=(JSON.parse(localStorage.getItem('maxplay_active_child'))||{}).nickname;if(!k)return T('finBienJoue','Bien joué&nbsp;!');var d=document.createElement('div');d.textContent=k;return T('finBienJoueNom','Bien joué, {nom}&nbsp;!',{nom:d.innerHTML});}catch(e){return T('finBienJoue','Bien joué&nbsp;!');}})();
         sub = Golden._PROCESS_COMPLIMENTS[(Math.random() * Golden._PROCESS_COMPLIMENTS.length) | 0];
       }
       // Séquencement (retour playtest Papa Yann 2026-07-26) : l'œuf doit se voir
@@ -469,6 +477,18 @@
         + '<div class="end-btns" style="animation-delay:' + dly[2] + '">' + btns + '</div>'
         + '</div>';
 
+      // « La suite » = un AUTRE jeu : son titre est dit à l'arrivée, comme depuis l'armoire
+      // (audit 2026-12). « Encore ! » (même jeu) et « maison » n'ont pas de titre à dire.
+      const nextBtn = app.querySelector('[data-act="next"]');
+      if (nextBtn && global.TitreJeu && TitreJeu.ouvrir && global.MJKit && MJKit.chain) {
+        nextBtn.addEventListener('click', (ev) => {
+          try {
+            const c = MJKit.chain(Golden.gameId);
+            if (c && c.next && c.next.url) { ev.preventDefault(); TitreJeu.ouvrir(c.next, c.next.url, nextBtn); }
+          } catch (e) { /* lien direct */ }
+        });
+      }
+
       // ── Séquencement STRICT (avenant P0 §7, réécrit 2026-07-26) : GROS œuf
       // plein écran (~1.5-2s, MaxFX.eggEarned v2) PUIS étoile éventuelle, jamais
       // en parallèle — et surtout AVANT titre/sous-titre/boutons (dly ci-dessus
@@ -479,9 +499,9 @@
       // Cartes cadeau (mj-cadeau.js) : l'image de chaque cadeau + une phrase courte dite.
       // Double = 2 cartes l'une après l'autre puis la fête. Pas de cadeau = rien du tout.
       const phraseCadeau = (g) => {
-        if (g.type === 'oeuf' && g.naissance === 'aquarium') return T('finAquariumPourLeNid', 'Un petit aquarium pour le nid&nbsp;!');
-        if (g.type === 'oeuf' && g.naissance === 'taniere') return T('finTanierePourLeNid', 'Une petite tanière pour le nid&nbsp;!');
-        const cle = { cailloux: ['finCadeauCailloux', 'Des cailloux pour ton nid&nbsp;!'], oeuf: ['finCadeauOeuf', 'Un œuf&nbsp;!'],
+        if (g.type === 'oeuf' && g.naissance === 'aquarium') return T('finAquariumPourLeNid', 'Un petit aquarium pour ton nid&nbsp;!');
+        if (g.type === 'oeuf' && g.naissance === 'taniere') return T('finTanierePourLeNid', 'Une petite tanière pour ton nid&nbsp;!');
+        const cle = { cailloux: ['finCadeauCailloux', 'Des cailloux pour ton nid&nbsp;!'], oeuf: ['finCadeauOeuf', 'Un œuf pour ton nid&nbsp;!'],
           lit: ['finCadeauLit', 'Un lit pour ton œuf&nbsp;!'], peint: ['finCadeauPeint', 'Un caillou peint&nbsp;!'],
           bonnet: ['finCadeauBonnet', 'Un bonnet&nbsp;!'], echarpe: ['finCadeauEcharpe', 'Une écharpe&nbsp;!'],
           cape: ['finCadeauCape', 'Une cape&nbsp;!'] }[g.type === 'habit' ? g.id : g.type];
@@ -490,7 +510,10 @@
       const cartes = gifts.map((g) => {
         let couleur = null;
         try { const f = g.type === 'oeuf' && global.Collection.familleInfo(g.famille); couleur = f && f.color; } catch (e) {}
-        return { type: g.type, id: g.id, variante: g.variante, rare: !!g.rare, golden: !!g.golden, couleur: couleur, naissance: g.naissance, texte: phraseCadeau(g) };
+        // slug de la phrase dite (MP3 sounds/voix/phrases/cadeau-<clé>.mp3, repli TTS)
+        const cleSlug = (g.type === 'oeuf' && (g.naissance === 'aquarium' || g.naissance === 'taniere')) ? g.naissance
+          : (g.type === 'habit' ? g.id : g.type);
+        return { type: g.type, id: g.id, variante: g.variante, rare: !!g.rare, golden: !!g.golden, couleur: couleur, naissance: g.naissance, texte: phraseCadeau(g), slug: 'cadeau-' + cleSlug };
       });
       const chargerCadeau = () => global.GoldenCadeau ? Promise.resolve() : new Promise((res) => {
         const sc = document.createElement('script'); sc.src = 'js/mj-cadeau.js'; sc.onload = sc.onerror = () => res(); document.head.appendChild(sc);
@@ -524,9 +547,14 @@
           ov.innerHTML =
             '<div style="background:var(--card,#16233f);border-radius:22px;padding:22px 24px;text-align:center;max-width:320px;">' +
               '<div style="font-size:38px;letter-spacing:6px;">🌟 <span style="opacity:.85">→</span> ⭐ <span style="opacity:.85">→</span> 🧣</div>' +
-              '<div style="font-family:\'Fredoka One\',sans-serif;font-size:17px;margin-top:12px;">Elle dure plus longtemps !</div>' +
+              '<div style="font-family:\'Fredoka One\',sans-serif;font-size:17px;margin-top:12px;">' + T('etoileDureLongtemps', 'Elle dure plus longtemps&nbsp;!') + '</div>' +
             '</div>';
           document.body.appendChild(ov);
+          // Dit la phrase (Max ne lit pas) : MP3 etoile-dure-plus-longtemps, repli TTS.
+          try {
+            const txt = T('etoileDureLongtemps', 'Elle dure plus longtemps !').replace(/&nbsp;/g, ' ');
+            if (global.SoundPool && SoundPool.phrase) SoundPool.phrase('etoile-dure-plus-longtemps', txt);
+          } catch (e) {}
           let done = false;
           const fin = () => {
             if (done) return;
@@ -544,14 +572,17 @@
         if (perfect && justMastered) {
           // 3e étoile = LA grande fête (cinématique + Mario + « tu maîtrises »).
           if (global.MaxFX && global.MaxFX.finalStar) {
-            try { const a = new Audio('sounds/ui/fanfare-victoire.mp3'); a.volume = 0.85; a.play().catch(() => {}); } catch (e) {}
+            try { SoundPool.file('sounds/ui/fanfare-victoire.mp3', 0.85); } catch (e) {
+              try { const a = new Audio('sounds/ui/fanfare-victoire.mp3'); a.volume = 0.85; a.play().catch(() => {}); } catch (e2) {}
+            }
             global.MaxFX.finalStar(app, {
               style: 'cinematic',
+              label: T('finBravoLabel', 'BRAVO&nbsp;!').replace(/&nbsp;/g, ' '),
               belt: { earned: newStars, total: MAX_STARS, anchorEl: badgeAnchor },
             }).then(() => {
               const slot = document.getElementById('slot' + this.stars);
               if (slot) slot.classList.add('filled', 'pop');
-              try { if (global.SoundPool && SoundPool.voiceLine) SoundPool.voiceLine('etoile-gagnee', 'Tu as gagné une étoile !'); } catch (e) {}
+              Golden._direFin('etoile');
               if (typeof opts.celebrate === 'function') { try { opts.celebrate(); } catch (e) {} }
             }).catch(() => {});
           } else {
@@ -561,13 +592,42 @@
           // 1re/2e étoile (ou sans-faute à 3★ déjà acquises) : DISCRET —
           // petit vol direct vers le badge + ding, pas de plein écran.
           this._discreetStar(Math.min(this.stars, MAX_STARS - 1), this.stars < MAX_STARS);
+          // 3★ déjà acquises + sans-faute : pas de « nouvelle étoile » à annoncer -> encouragement.
+          if (this.stars >= MAX_STARS) Golden._direFin('effort');
           if (typeof opts.celebrate === 'function') { try { opts.celebrate(); } catch (e) {} }
         } else {
           try { sndBravo(); } catch (e) {}
+          Golden._direFin('effort'); // la voix dit l'écran de fin (audit 2026-12 : fin muette)
           // Fin sans étoile : encouragement doux, jamais punitif — confettis discrets seuls.
           try { confetti(); } catch (e) {}
         }
       });
+    },
+
+    // Voix de l'écran de fin (audit 2026-12 : 30 jeux sur 32 finissaient MUETS).
+    //   'etoile' : « Tu as gagné une étoile ! » (voiceLine etoile-gagnee, 3 voix f/h/wex ;
+    //              en EN le MP3 sounds/voix/en/<voix>/etoile-gagnee.mp3 puis TTS EN)
+    //   'effort' : un encouragement positif du pool (SoundPool.voice('effort') : bien-joue,
+    //              bravo…), jamais « Encore ! »/« Champion ! » après une partie à erreurs.
+    // Part APRÈS le son de fin (ding / arpège), jamais par-dessus une autre voix
+    // (quandLibre). Ignorée si le jeu a déjà joué playEndSound() (mj-18, mj-32 : fanfare +
+    // voix du pool) ou si opts.voixFin === false — une seule voix de fin par partie.
+    _direFin(genre) {
+      try {
+        if (!global.SoundPool || this._voixFinDite) return;
+        if (this._finSansVoix || (SoundPool.finRecente && SoundPool.finRecente(30000))) return;
+        this._voixFinDite = true;
+        const attente = (genre === 'etoile') ? 5000 : 7000;
+        setTimeout(() => {
+          SoundPool.quandLibre(() => {
+            if (genre === 'etoile' && SoundPool.voiceLine) {
+              SoundPool.voiceLine('etoile-gagnee', T('finEtoileGagneeVoix', 'Tu as gagné une étoile !'));
+            } else if (SoundPool.voice) {
+              SoundPool.voice('effort');
+            }
+          }, attente);
+        }, genre === 'etoile' ? 150 : 700);
+      } catch (e) {}
     },
 
     // Étoile DISCRÈTE (1re/2e, décision PY 2026-07-30) : petit vol direct du
@@ -590,6 +650,7 @@
         star.remove();
         if (fillSlot && slot) slot.classList.add('filled', 'pop');
         try { sndDing && sndDing(); } catch (e) {}
+        if (fillSlot) Golden._direFin('etoile'); // « Tu as gagné une étoile ! » aux 1re et 2e aussi
       };
     },
 
@@ -624,14 +685,22 @@
       // pop sonore au pic du bizou (l'etoile plein ecran)
       // (HO-T01) au pic du vol, MAIS seulement quand plus aucune voix/son ne joue :
       // attente de la fin réelle (ended des MP3 SoundPool, fin estimée du TTS).
+      // Jamais pendant une voix : on laisse 400 ms à une voix imminente de démarrer
+      // (_apresVoixImminente), on attend la fin (quandLibre), puis on revérifie au moment de
+      // jouer. Annulé si une nouvelle partie commence entre-temps (setup/buildPips : _popId).
+      const popId = this._popId = (this._popId || 0) + 1;
       setTimeout(() => {
+        if (this._popId !== popId) return;
         const jouerPop = () => {
+          if (this._popId !== popId) return;
+          if (window.SoundPool && SoundPool.occupe && SoundPool.occupe()) return;
           try {
             if (window.SoundPool && SoundPool.file) SoundPool.file('sounds/fx/pop-apparition.mp3', 0.8);
             else { const k = new Audio('sounds/fx/pop-apparition.mp3'); k.volume = 0.8; k.play().catch(() => {}); }
           } catch (e) {}
         };
-        if (window.SoundPool && SoundPool.quandLibre) SoundPool.quandLibre(jouerPop, 4000);
+        if (window.SoundPool && SoundPool._apresVoixImminente) SoundPool._apresVoixImminente(jouerPop, 4000);
+        else if (window.SoundPool && SoundPool.quandLibre) SoundPool.quandLibre(jouerPop, 4000);
         else jouerPop();
       }, 2000);
 
@@ -639,7 +708,7 @@
         star.remove();
         if (slot) slot.classList.add('filled', 'pop');
         // Félicitation parlée au moment où l'étoile atterrit (1 des 3 voix)
-        try { if (window.SoundPool && SoundPool.voiceLine) SoundPool.voiceLine('etoile-gagnee', 'Tu as gagné une étoile !'); } catch (e) {}
+        Golden._direFin('etoile');
         if (typeof celebrate === 'function') { try { celebrate(); } catch (e) {} }
         else { try { confettiBurst(70); } catch (e) {} }
       };

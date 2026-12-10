@@ -1,0 +1,361 @@
+{
+  "portee": "mj-34",
+  "titre_fr": "Le dépôt bloqué",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-34.html (633 lignes, lu en entier)",
+    "studio/minijeux/docs/jeux/figees/mj-34.md",
+    "site/js/gen/i18n/mj-strings.en.js (entrée mj-34, lignes 892-923)",
+    "site/js/gen/textes-jeux.js (regle-mj-34)",
+    "studio/referentiel/catalogue/fr/transcriptions.json (regle-mj-34)",
+    "site/js/titre-jeu.js, site/js/regle-info.js, site/js/victory-sounds.js (phrase, repliCanonique)",
+    "site/js/sounds.js (sndTschh, sndKlaxon)",
+    "site/js/mj-golden.js (notePip)",
+    "site/js/catalog.js (ligne mj-34)"
+  ],
+  "commun_utilise": [
+    "commun.titre.dit-au-depart (titre-jeu.js, MP3 fr/en titres/mj-34.mp3)",
+    "commun.regle.panneau-et-avis (regle-info.js : bouton savant fou, ouverture auto 1re visite, encadre 'Comment gagner les etoiles')",
+    "commun.golden.pips-et-notePip (G.notePip toujours avec attempts=1)",
+    "commun.victoire.fin-partie (G.showEnd apres chaque palier de 3 niveaux, etoile)",
+    "commun.ui.bouton-retour (header .hdr)"
+  ],
+  "synthese": "Jeu de puzzle presque entierement non verbal : les textes affiches sont rares (bandeau « Libère le bus jaune ! », panneau SORTIE) et les chaines EN existent toutes, sans fuite de FR. Le defaut principal est le silence de la consigne : le bandeau n'est visible que 1,8 s et n'est jamais dit, alors que Max ne lit pas ; il ne reste que le clignotement du bus. La regle (MP3 de 47 s, TTS EN) est trop longue pour 4 ans, parle de « grille 4×4 puis 5×5 », et se termine par la phrase generique « Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion », sans objet ici (aucune question). Le catalogue marque d'ailleurs ce MP3 comme « regle-ancienne ». Cote son, le bus bloque rebondit sans bruit (zero penalite respecte) ; l'evacuation fait klaxonner chaque bus a 260 ms d'intervalle. Priorites : dire la consigne, simplifier et regenerer la regle FR/EN, retirer la phrase d'etoile de champion.",
+  "moments": [
+    {
+      "cle": "mj-34.titre.depot-bloque",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis le menu (titre dit une fois), en-tete permanent",
+      "fr": {
+        "ecran": "🚧 Le dépôt bloqué",
+        "parle": "inconnu (le MP3 de titre n'est pas transcrit dans transcriptions.json) ; attendu : Le dépôt bloqué",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-34.mp3",
+        "source": "site/mj-34.html:99,117 ; site/js/titre-jeu.js:151"
+      },
+      "en": {
+        "ecran": "🚧 The Blocked Depot",
+        "parle": "inconnu (MP3 EN non transcrit) ; attendu : The Blocked Depot",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-34.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:893"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« dépôt » n'est pas le mot de Max : sa memoire projet note « centre bus / garage / village des bus » (3 lieux distincts). Le titre est un terme de metier pour un enfant de 4 ans. A confirmer avec Papa Yann avant de changer le MP3 de titre.",
+          "correction": "Proposition : « Le garage bloqué » (titre FR, MP3 a regenerer) si Papa Yann valide ; sinon laisser.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : le titre « Le depot bloque » est fige par le MP3 de titre et vient de Papa Yann ; changer le mot demande son accord (le constat le dit lui-meme) : propose « Le garage bloque », non applique"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Depot » (americain : entrepot / gare) est peu parlant pour un enfant americain de 4 ans ; « Blocked » est correct mais abstrait.",
+          "correction": "« The Bus Jam » (ou « The Stuck Buses ») pour le titre EN, MP3 en/titres/mj-34.mp3 a regenerer.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : idem EN : « The Bus Jam » propose dans scratchpad/en/mj-34.json (_note) mais titre non applique tant que PY n'a pas valide"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-34.menu.carte-depot",
+      "moment": "menu",
+      "quand": "carte du jeu dans le menu / armoire",
+      "fr": {
+        "ecran": "Le dépôt bloqué (desc catalogue : « Fais glisser les bus, libère le tien ! »)",
+        "parle": "titre seul (MP3 de titre) ; la desc n'est lue par aucun code trouve",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-34.mp3",
+        "source": "site/js/catalog.js:140"
+      },
+      "en": {
+        "ecran": "The Blocked Depot (desc : aucune traduction dans mj-strings.en.js)",
+        "parle": "titre EN",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-34.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:893 ; aucun consommateur de .desc trouve (non verifie cote hub)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-34.consigne.libere-le-bus-jaune",
+      "moment": "consigne",
+      "quand": "debut de chaque niveau (9 niveaux), bandeau visible 1,8 s",
+      "fr": {
+        "ecran": "🚌 Libère le bus jaune !",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-34.html:105,118,279-283 (MJ.init consigne:false)"
+      },
+      "en": {
+        "ecran": "🚌 Free the yellow bus!",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:917"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La seule consigne du jeu est ecrite, visible 1,8 s puis effacee (la fenetre est en plus masquee par le panneau regle qui s'ouvre tout seul a la 1re visite, 450 ms apres l'arrivee). Max ne lit pas : il lui reste le clignotement du bus jaune (1 s) et la fleche. Le commentaire du code dit « aucun texte à lire » mais le bandeau en est un.",
+          "correction": "Generer sounds/voix/phrases/libere-le-bus-jaune.mp3 (narrateur_h, eleven_v3, padding 250 ms) : « Libère le bus jaune ! » et le jouer par SoundPool.phrase('libere-le-bus-jaune', 'Libère le bus jaune !') dans playLevelIntro() au 1er niveau de chaque palier ; tap sur le bandeau ou sur la barre = rejouer (comme les autres jeux).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mj-34.html direConsigne() : SoundPool.phrase('libere-le-bus-jaune') au 1er niveau de chaque palier, apres le titre (TitreJeu.occupe) et toute voix ; tap sur le bandeau = redire ; MP3 FR liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem en EN ; sounds/voix/en/phrases n'existe pas.",
+          "correction": "Generer sounds/voix/en/phrases/libere-le-bus-jaune.mp3 : « Get the yellow bus out! » (plus naturel a l'oral que « Free the yellow bus! » pour 4 ans) et aligner l'ecran sur ce texte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : meme code ; texte EN « Get the yellow bus out! » (cle ui.libereLeBusJaune corrigee dans en/mj-34.json) ; MP3 EN liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-34.regle.panneau-ecrit",
+      "moment": "regle",
+      "quand": "ouverture automatique a la 1re visite (450 ms apres l'arrivee) et au tap sur le savant fou ❓",
+      "fr": {
+        "ecran": "Fais glisser les bus pour libérer le bus jaune ! / 1 Je repère le bus jaune (clignote, sort par la porte « SORTIE » à droite) / 2 Je fais glisser les autres bus (« à plat ou debout ») / 3 Si un bus ne peut pas bouger, il rebondit doucement / 4 Le bus jaune sort, puis tous les autres suivent (« la grille grandit (4×4 puis 5×5) … 3 niveaux gagnés = une étoile ! ») ; puis encadré commun « Comment gagner les étoiles ? ★★★ juste du 1ᵉʳ coup = vert … »",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-34.html:124-137 ; site/js/regle-info.js:88-95"
+      },
+      "en": {
+        "ecran": "Slide the buses to free the yellow bus! / 4 steps (« Each bus only moves one way (flat or upright) », « the grid grows (4×4 then 5×5) », « 3 levels won = one star! ») + encadré commun",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:894-915"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Quatre etapes de 2 phrases chacune pour un puzzle qu'on comprend en le voyant ; vocabulaire d'adulte (« à plat ou debout », « dégager le chemin », « la grille grandit (4×4 puis 5×5) », « il n’y a jamais d’erreur qui compte contre moi »). Le chiffrage 4×4/5×5 n'a aucun sens pour Max.",
+          "correction": "Etape 4 : « Quand le bus jaune est sorti, c’est gagné ! 3 niveaux gagnés = 1 étoile. » ; etape 2 : « Je fais glisser les autres bus pour faire de la place. » ; supprimer la phrase « Plus de niveaux : la grille grandit… ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle reecrite courte (4 etapes d'une phrase, plus de 4x4/5x5 ni « a plat ou debout ») : mj-34.html regle"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "L'encadre commun « juste du 1er coup = vert / avec de l'aide = rouge » est sans objet : mj-34 n'a pas de reponse juste ou fausse (notePip est toujours appele avec attempts=1, html:556).",
+          "correction": "Dans regle-info.js, ne pas afficher les lignes vert/orange/rouge quand le jeu pose une option sansEssais ; n'afficher que « 3 niveaux = 1 étoile ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle sansEtoile:true : le bloc vert/orange/rouge n'est plus affiche, l'etape 4 dit « 3 niveaux gagnes, une etoile ! » : mj-34.html"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Each bus only moves one way (flat or upright) » : « upright » est mal choisi pour un bus ; « the grid grows (4×4 then 5×5) » idem inutile.",
+          "correction": "« Each bus slides only one way: sideways or up and down. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : EN reecrit sans « upright » ni grille (scratchpad/en/mj-34.json regle)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-34.regle.lecture-audio",
+      "moment": "regle",
+      "quand": "tap sur le haut-parleur 🔊 du panneau regle",
+      "fr": {
+        "ecran": null,
+        "parle": "Fais glisser les bus pour libérer le bus jaune. Je repère le bus jaune. Il clignote au début du niveau. Il doit sortir par la porte sortie à droite. Je fais glisser les autres bus. Chaque bus ne bouge que dans un sens, à plat ou debout. Je les pousse pour dégager le chemin. Si un bus ne peut pas bouger, il rebondit doucement. Pas de souci. Je réessaie dans l'autre sens. Il n'y a jamais d'erreur qui compte contre moi. Le bus jaune sort, puis tous les autres suivent. Plus de niveaux. La grille grandit quatre fois quatre, puis cinq fois cinq et il y a plus de bus à déplacer. Trois niveaux gagnés égal une étoile. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion (transcription STT ; verdict catalogue : regle-ancienne)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-34.mp3",
+        "source": "site/js/regle-info.js:166-181 ; site/js/gen/textes-jeux.js:79 ; transcriptions.json:427-431"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Slide the buses to free the yellow bus! … 3 levels won equals one star! Answer right on the first try for every question to win the champion star! (texte du pack, dit en TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:921 ; site/js/victory-sounds.js:409-420 (sounds/voix/en/phrases/ n'existe pas)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Environ 47 s d'audio (fichier 754 Ko), 15 phrases, avec « quatre fois quatre, puis cinq fois cinq ». Le catalogue lui-meme marque ce MP3 « regle-ancienne : à refaire avec REGLES-SIMPLIFIER ». Ma comparaison mot a mot : la transcription colle au texte ecrit actuel, c'est donc la longueur et le registre qui sont en cause, pas un decalage avec la regle figee.",
+          "correction": "Regenerer regle-mj-34.mp3 en 3 phrases (~8 s) : « Fais glisser les bus pour libérer le bus jaune. Le bus jaune doit sortir par la porte. Quand il est sorti, c’est gagné ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte court (~12 s) ; MP3 FR a regenerer, liste | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Termine par « Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion » (regle-info.js:171) : le jeu n'a aucune question, l'etoile vient de 3 niveaux termines.",
+          "correction": "Rendre cette phrase conditionnelle dans regle-info.js et la retirer du MP3 et de textes-jeux.js (tts).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : sansEtoile supprime la phrase « etoile de champion » du texte dit (regle-info.js etoilesOk) ; MP3 liste sans cette phrase ; la table textes-jeux (generee) devra etre regeneree par l'agent commun/le referentiel"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "En mode EN le slug regle-mj-34 n'a pas de MP3 (dossier sounds/voix/en/phrases absent) : voix robot, ~45 s, avec « Answer right on the first try for every question to win the champion star! » sans objet.",
+          "correction": "Generer sounds/voix/en/phrases/regle-mj-34.mp3 : « Slide the buses to free the yellow bus! The yellow bus has to drive out the door. When it is out, you win! » et retirer la phrase de champion du pack EN (mj-strings.en.js:921).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN liste (texte court, sans phrase de champion) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-34.ui.panneau-sortie",
+      "moment": "ui",
+      "quand": "en permanence, panneau vert devant l'ouverture a droite du plateau",
+      "fr": {
+        "ecran": "SORTIE",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-34.html:372-380 (css:55-60, font-size .78rem)"
+      },
+      "en": {
+        "ecran": "EXIT",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:918 (cle sortie)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Panneau en .78rem (~12 px) : lisible par les grands-parents ? petit sur un telephone a 360 px ; la fleche ➡️ et la porte portent l'info pour Max. Mesure non faite a l'ecran.",
+          "correction": "Verifier a 360 px ; passer a .9rem si le panneau tient dans cellSize*0.95.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : panneau SORTIE a .9rem, hauteur en min-height : mj-34.html (a 360 px le panneau fait cellSize*0.95 >= 66 px, « SORTIE » tient)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-34.bruitage.glisse-bus",
+      "moment": "bruitage",
+      "quand": "un bus de decale d'au moins une case (depose du drag)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-34.html:536-538 ; site/js/sounds.js:257 (sndTschh, WebAudio)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem (son synthetique)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-34.erreur.bus-bloque-rebond",
+      "moment": "erreur",
+      "quand": "un bus lache sans pouvoir bouger (case bloquee)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-34.html:528-534 (animation bounceBack 220 ms, aucun son)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "statut": "accepte"
+    },
+    {
+      "cle": "mj-34.transition.evacuation-des-bus",
+      "moment": "transition",
+      "quand": "bus jaune sorti : klaxon, 620 ms plus tard chaque autre bus klaxonne et sort a 260 ms d'intervalle (3 a 5 klaxons), puis niveau suivant sans pause",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-34.html:555,583-584 ; site/js/sounds.js:18 (sndKlaxon)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le meme klaxon synthetique est joue pour le bus jaune puis pour chacun des 3 a 5 autres bus, tous les 260 ms : ca s'empile et la victoire du niveau sonne comme un embouteillage. Aucun retour parle entre deux niveaux (choix assume : pas de voix a chaque bonne reponse, cf. BANQUE-SONS § 4).",
+          "correction": "Klaxon seulement pour le bus jaune ; pour les autres un 'whoosh' (SoundPool.play('apparition') ou fx/whoosh) une fois sur deux, ou un seul klaxon final.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : klaxon seulement pour le bus jaune ; les autres bus sortent en silence a la queue leu leu (figee respectee) : mj-34.html evacuateOtherBuses"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

@@ -11,6 +11,7 @@
 //
 // Usage : node studio/minijeux/tests/mur-nid.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { mkdirSync } from 'node:fs';

@@ -88,6 +88,9 @@
     'js/tracker.js',
     'js/cloud.js',
     'js/comments.js',
+    // Mode recette parent (PY 2026-12-06) : inerte hors recette, après comments.js
+    // (la fiche est copiée en commentaire) et mj-golden.js (accroche à showEnd).
+    'js/recette.js',
     'js/back-button.js',
     'js/regle-info.js',
     'js/mp-theme.js',
@@ -285,7 +288,7 @@
         box.id = 'consigne';
         box.style.cssText = 'justify-content:center;text-align:center;cursor:pointer';
         box.setAttribute('role', 'button');
-        box.setAttribute('aria-label', 'Réécouter la consigne');
+        box.setAttribute('aria-label', (window.MJi18n && MJi18n.t) ? MJi18n.t('_commun', 'ariaReecouterConsigne', 'Réécouter la consigne') : 'Réécouter la consigne');
         box.innerHTML = '<b id="instruction">…</b>';
         var anchor = document.getElementById('pips') || hdr;
         anchor.parentNode.insertBefore(box, anchor.nextSibling);

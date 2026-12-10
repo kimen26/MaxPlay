@@ -7,16 +7,20 @@ export async function run({ page, ok }) {
   await page.evaluate(() => {
     window.__audioLog = [];
     class FakeAudio {
-      constructor(src) { this.src = src; this.paused = true; this.currentTime = 0; this.onended = null; }
-      play() { this.paused = false; window.__audioLog.push({ src: this.src, action: 'play' }); return Promise.resolve(); }
-      pause() { this.paused = true; window.__audioLog.push({ src: this.src, action: 'pause' }); }
+      constructor(src) { this.src = src; this.paused = true; this.currentTime = 0; this.onended = null; this._ec = {}; }
+      addEventListener(type, fn) { (this._ec[type] = this._ec[type] || []).push(fn); }
+      removeEventListener(type, fn) { this._ec[type] = (this._ec[type] || []).filter((g) => g !== fn); }
+      // fin simulée 40 ms après play() : la chaîne nom → mesure → nom suivant se déroule
+      play() { this.paused = false; window.__audioLog.push({ src: this.src, action: 'play' }); setTimeout(() => { if (this.paused) return; this.paused = true; (this._ec.ended || []).forEach((fn) => fn()); (this._ec.pause || []).forEach((fn) => fn()); if (this.onended) this.onended(); }, 40); return Promise.resolve(); }
+      pause() { this.paused = true; window.__audioLog.push({ src: this.src, action: 'pause' }); (this._ec.pause || []).forEach((fn) => fn()); }
     }
     window.Audio = FakeAudio;
   });
 
   // Panneau règle v3 (savant fou 🧑‍🔬) : s'ouvre TOUT SEUL à la 1ʳᵉ partie (validé
   // package v3) → on vérifie puis on le ferme pour dérouler le jeu.
-  await page.waitForTimeout(800);
+  // le panneau attend la fin du titre / de la consigne dits (regle-info.js, 4,5 s au plus)
+  await page.waitForSelector('#ri-panneau.on', { timeout: 7000 });
   ok('panneau règle ouvert automatiquement à la 1ʳᵉ partie', (await page.locator('#ri-panneau.on').count()) === 1);
   ok('bouton savant fou présent dans l\'en-tête', (await page.locator('#btn-regle').count()) === 1);
   ok('onglet avis (violet parent) présent', (await page.locator('#ri-tab-avis-btn').count()) === 1);
@@ -174,6 +178,14 @@ export async function run({ page, ok }) {
     ok(`manche ${q + 1} : écran de révélation affiché`, revealShown);
 
     await page.waitForTimeout(1600); // laisse l'animation de redimensionnement se jouer
+    if (q === 0) {
+      // Mesures DITES (PY 2026-12-10) : après chaque nom, sa mesure en MP3 (phrases/mesure-*.mp3).
+      await page.waitForFunction(() => window.__audioLog.filter((e) => e.action === 'play' && /phrases\/mesure-/.test(e.src)).length >= 3, null, { timeout: 8000 }).catch(() => {});
+      const mesures = await page.evaluate(() => window.__audioLog.filter((e) => e.action === 'play' && /phrases\/mesure-/.test(e.src)).map((e) => e.src));
+      const fs = await import('node:fs');
+      const absents = mesures.filter((src) => !fs.existsSync(new URL('../../../site/' + src, import.meta.url)));
+      ok('révélation : chaque dino dit sa mesure en MP3 (au moins 3), et le fichier existe', mesures.length >= 3 && absents.length === 0, JSON.stringify({ mesures, absents, log: (await page.evaluate(() => window.__audioLog)).slice(-12) }));
+    }
     const widths = await page.$$eval('.reveal-item img', els => els.map(e => e.getBoundingClientRect().width));
     ok(`manche ${q + 1} : les ombres ont des tailles visuellement distinctes à la révélation`,
       Math.max(...widths) - Math.min(...widths) > 20, `widths=${widths.join(',')}`);

@@ -74,7 +74,7 @@
     .bravo-mot {
       min-height:2.2em; max-width:94vw; display:flex; align-items:center; justify-content:center;
       font-family:'Cursif',cursive; font-size:clamp(1.4rem,6vmin,2.1rem); line-height:1.3;
-      color:#ffe9a0; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      color:#ffe9a0; text-align:center; overflow-wrap:anywhere;
       text-shadow:0 0 14px rgba(255,231,160,.45); opacity:0; transition:opacity .4s;
     }
     .bravo-mot.show { opacity:1; }
@@ -93,7 +93,7 @@
   <div class="stage">
     <div class="mot-zone" id="mot-zone" role="button" aria-label="Réécouter le mot">
       <div class="mot-badge" id="mot-badge"></div>
-      <div class="mot-sub">Touche pour réécouter le mot</div>
+      <div class="mot-sub" id="mot-sub">Touche pour réécouter le mot</div>
     </div>
     <div class="boite" id="boite"></div>
     <div class="bravo-mot" id="bravo-mot"></div>
@@ -102,6 +102,7 @@
 
 </div>
   <script src="js/mj-kit.js"></script>
+  <script src="js/mj-lecture.js"></script>
   <!-- LE GABARIT -->
   <script src="js/mj-shell.js"></script>
   <script>
@@ -113,6 +114,11 @@
     // N0 : papa/maman & co, QUE les lettres du mot · N1 : mots CV/CVC · N2 : + distracteurs.
     // ⚠ Écart spec assumé : « mot libre » (3★ : son prénom) différé — golden n'a que 3 niveaux.
     const GAME_ID = 'mj-52';
+    const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t(GAME_ID, cle, fr, params) : fr);
+    const subInit = document.getElementById('mot-sub');
+    if (subInit) subInit.textContent = T('touchePourReecouterMot', 'Touche pour réécouter le mot');
+    const zoneInit = document.getElementById('mot-zone');
+    if (zoneInit) zoneInit.setAttribute('aria-label', T('ariaReecouterMot', 'Réécouter le mot'));
 
     // Titre traduit (H1, recette 2026-09-19) — le CONTENU pédagogique (mots,
     // syllabes) reste FR (décision PY 2026-09-05, phonétique).
@@ -121,15 +127,28 @@
     if (htitleEl52) htitleEl52.textContent = '📮 ' + MJi18n.titre(GAME_ID, 'La boîte à mots');
 
     // [mot, syllabes] — pas d'accents ni de graphèmes complexes (ils arrivent avec G4)
+    // Mots à lettres SONORES (pas de lettre muette : le son dit pour chaque lettre posée reste vrai).
+    // « maman » reste (🔒 figée N0 papa/maman/dodo).
     const MOTS_N0 = [
       ['papa', ['pa', 'pa']], ['maman', ['ma', 'man']], ['papi', ['pa', 'pi']],
-      ['mamie', ['ma', 'mie']], ['dodo', ['do', 'do']], ['moto', ['mo', 'to']],
+      ['nana', ['na', 'na']], ['dodo', ['do', 'do']], ['moto', ['mo', 'to']],
     ];
     const MOTS_N1 = [
-      ['bus', ['bus']], ['sac', ['sac']], ['lit', ['lit']], ['mur', ['mur']],
-      ['ami', ['a', 'mi']], ['tapis', ['ta', 'pis']], ['domino', ['do', 'mi', 'no']],
-      ['salami', ['sa', 'la', 'mi']],
+      ['bus', ['bus']], ['sac', ['sac']], ['mur', ['mur']],
+      ['ami', ['a', 'mi']], ['sofa', ['so', 'fa']], ['lama', ['la', 'ma']],
+      ['domino', ['do', 'mi', 'no']], ['salami', ['sa', 'la', 'mi']],
     ];
+    // Banque EN (mots courts phoniques, jamais un mot FR lu par une voix anglaise)
+    const MOTS_EN_N0 = [
+      ['mom', ['mom']], ['dad', ['dad']], ['nap', ['nap']],
+      ['sun', ['sun']], ['mat', ['mat']], ['map', ['map']],
+    ];
+    const MOTS_EN_N1 = [
+      ['bus', ['bus']], ['dog', ['dog']], ['pig', ['pig']], ['cat', ['cat']],
+      ['bag', ['bag']], ['net', ['net']], ['run', ['run']], ['sit', ['sit']],
+    ];
+    const enLang = () => MJLecture.lang() !== 'fr';
+    let audioTok = 0, consigneDite = false;
     // Table SOURCE DE VÉRITÉ partagée : MJKit.PHONEMES (site/js/mj-kit.js,
     // harmonisée avec mj-50/mj-51 — migration 2026-07-25).
     const SONS = MJKit.PHONEMES;
@@ -148,9 +167,9 @@
           { t: 'Je regarde la boîte 👀',
             d: 'Le mot est découpé en morceaux : pa | pa. Chaque case attend sa lettre.' },
           { t: 'Je pose les lettres dans l’ordre 👆',
-            d: 'Je touche la lettre qu’il faut : elle saute dans sa case et fait son son !' },
+            d: 'Je touche la lettre qu’il faut : elle saute dans sa case et dit son bruit !' },
           { t: 'Le mot est construit 🎉',
-            d: 'La voix relit MON mot ! Plus j’ai d’étoiles, plus il y a de lettres pièges.' }
+            d: 'La voix relit MON mot ! Plus j’ai d’étoiles, plus il y a de lettres en plus.' }
         ]
       }
     });
@@ -175,11 +194,10 @@
 
     function sayWord() {
       badgeEl.classList.remove('pulse'); void badgeEl.offsetWidth; badgeEl.classList.add('pulse');
-      shell.say(word);
+      audioTok++;
+      MJLecture.mot(word);
     }
-    function sayPhoneme(l) {
-      if (window.MJKit && MJKit.sayPhoneme) MJKit.sayPhoneme(l);
-    }
+    function sayPhoneme(l, onEnd) { MJLecture.phoneme(l, onEnd); }
 
     function nextQuestion() {
       if (qCount >= G.totalQ) return showEnd();
@@ -189,7 +207,8 @@
       bravoEl.classList.remove('show'); bravoEl.textContent = '';
 
       const lv = level();
-      const bank = lv === 0 ? MOTS_N0 : MOTS_N0.concat(MOTS_N1);
+      const n0 = enLang() ? MOTS_EN_N0 : MOTS_N0, n1 = enLang() ? MOTS_EN_N1 : MOTS_N1;
+      const bank = lv === 0 ? n0 : n0.concat(n1);
       const cand = bank.filter(m => m[0] !== lastWord);
       const pick = rnd(cand.length ? cand : bank);
       word = pick[0]; sylls = pick[1];
@@ -230,8 +249,18 @@
         poolEl.appendChild(t);
       });
 
-      shell.setConsigne('Construis le mot !', false);
-      if (!testMode) setTimeout(sayWord, 400);
+      shell.setConsigne(T('construisLeMot', 'Construis le mot !'), false);
+      if (!testMode) {
+        if (!consigneDite) {
+          // 1re manche : la consigne dite une fois (MP3 existant), puis le mot
+          consigneDite = true;
+          const tok = ++audioTok;
+          MJLecture.phrase('construis-le-mot', T('construisLeMot', 'Construis le mot !'),
+            () => { if (tok === audioTok) setTimeout(() => { if (tok === audioTok) MJLecture.mot(word); }, 300); });
+        } else {
+          setTimeout(sayWord, 400);
+        }
+      }
     }
 
     function markNext() {
@@ -280,11 +309,15 @@
       G.notePip(qCount - 1, attempts, lastSlot);
       bravoEl.textContent = word;
       bravoEl.classList.add('show');
-      if (!testMode) {
-        shell.say(word + ' ! Tu as écrit ' + word + ' !');
-        try { confetti(); } catch (e) {}
-      }
-      setTimeout(nextQuestion, testMode ? 0 : 2600);
+      if (testMode) { setTimeout(nextQuestion, 0); return; }
+      try { confetti(); } catch (e) {}
+      // Le son de la dernière lettre finit, PUIS « Tu as écrit papa ! » (gabarit complet), PUIS la manche suivante
+      const tok = ++audioTok;
+      setTimeout(() => {
+        if (tok !== audioTok) return;
+        MJLecture.phrase('tu-as-ecrit-' + MJLecture.slug(word), T('tuAsEcrit', 'Tu as écrit {mot} !', { mot: word }),
+          () => { if (tok === audioTok) setTimeout(nextQuestion, 800); });
+      }, 1100);
     }
 
     function showEnd() { G.showEnd({ replayUrl: 'mj-52.html' }); }

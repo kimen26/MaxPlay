@@ -3,6 +3,7 @@
 //         npm run mj:test mj-21 <fichier>  (teste un fichier précis, ex: preuve rétro)
 // But : sortir Papa Yann du rôle de débogueur. Vert = OK, Rouge = bug avant push.
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { mkdirSync, existsSync } from 'node:fs';
@@ -65,17 +66,8 @@ const LEGACY_VOIX_CHEVAUCHEMENT = [
   // voix / TTS.isSpeaking) a réglé les chevauchements des sons décoratifs et des
   // voix. Restent UNIQUEMENT des chevauchements propres au jeu (son/Audio lancé
   // par le jeu lui-même, hors registre SoundPool) :
-  'mj-09',  // tada.mp3 puis pop lancés par le jeu pendant le TTS « Métro … »
-  'mj-13a', // applaudissements.mp3 du jeu par-dessus la phrase de consigne MP3
-  'mj-13c', // tada/applaudissements du jeu par-dessus le TTS « Combien de bus… »
-  'mj-15',  // trombone-oups + oups-doux : deux sons d'erreur empilés par le jeu
-  'mj-19',  // nom dino via playDinoNom (js/gen/dinos-audio-manifest.js, généré par
-            // studio/dino/.../_gen-audio-manifest.cjs, hors registre SoundPool)
-  'mj-24',  // idem playDinoNom + klaxon/trombone du jeu sur le TTS de consigne
-  'mj-28',  // idem playDinoNom + TTS « Bravo ! » du jeu
-  'mj-20',  // mj-20.html:744 : confirmation « N ! » en priority:false à +350 ms du mot du quiz, intermittent (course 350 ms vs durée du mot)
-  'mj-32',  // deux fanfares victoire-v2/v3 : double fin de partie dans le jeu
-  'mj-46',  // nombres/N-oeufs.mp3 du jeu pendant la consigne MP3
+  // (mj-19 retiré : voix dino chaînée par le jeu, 2026-12-10)
+  // mj-32 retiré (voir campagne audio 2026-12)
   'mj-51',  // phonème du jeu pendant le klaxon/oups d'erreur
   // specs orphelines pilotées par run.mjs (run-autonomes.mjs) :
   'mj-49-nid',          // nombres/il-en-manque-N.mp3 du jeu pendant la consigne
@@ -100,7 +92,7 @@ const LEGACY_CIBLES_48 = [];
 // ni 'pause' ni 'error', ce qui faisait ressortir un chevauchement fantôme sur
 // quasi tous les MJ (contrôle (c) ci-dessous) : le clip précédent ne se marquait
 // jamais "fini" avant le suivant.
-const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--disable-web-security', '--autoplay-policy=no-user-gesture-required'] });
+const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--disable-web-security', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 
 // D-014 : viewport par défaut 360×740 (P30 Pro), au lieu de 480×900 (hérité Phaser).
 const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
@@ -154,7 +146,9 @@ await page.addInitScript(() => {
       const nbMotsTts = String(utterance && utterance.text || '').trim().split(/\s+/).filter(Boolean).length || 1;
       const rateTts = (utterance && utterance.rate) || 1;
       setTimeout(finir, (nbMotsTts / 140 / rateTts) * 60000 * 0.9);
-      return origSpeak(utterance);
+      // Jamais de vraie parole pendant les tests : sous Windows, Chromium headless
+      // passe par les voix SAPI du système et le PC parle tout haut (2026-12-06).
+      void origSpeak;
     };
     // cancel() coupe la lecture en cours (contrat TTS.speak priority:true, tts.js:66) :
     // en headless, aucun moteur vocal réel ne tourne, donc 'end'/'error' ne se déclenchent

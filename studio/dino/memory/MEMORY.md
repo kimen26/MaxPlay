@@ -4,6 +4,10 @@ description: Où on en est — état complétude encyclopédie, chantiers en cou
 type: project
 ---
 
+- **2026-12-10 — Noms de dinos dits dans la langue active (pôle JEU, audit son)** : `playDinoNom` et `playDinoFunfact` (helpers à la main de `site/js/gen/dinos-audio-manifest.js`, préservés par `_gen-audio-manifest.cjs`, relancé : 0 ligne de Set changée) lisent maintenant la langue à l'appel (`audio/dinos/<lang>/noms/<id>.mp3` via `DINO_NOM_AUDIO_BY_LANG`) et déclarent l'audio à `SoundPool.registerVoice` (une voix à la fois). 7 noms EN manquants (afrovenator, arcovenator, caletodraco, deinocheirus, invictibellatrix, jobaria, tsintaosaurus) listés pour génération ; aucun MP3 produit, aucune figée touchée.
+
+- **2026-12-10 — Tests dino rendus muets (pôle JEU, audit son)** : `studio/minijeux/tests/dev-dinos.spec.mjs` et `i18n-dinos.spec.mjs` importent maintenant `_muet.mjs`. Le module coupe le son du navigateur de test et remplace la synthèse vocale par une version silencieuse, pour que le PC ne lise plus les textes à voix haute (L-180 du pôle JEU). Aucun contenu dino touché.
+
 > Quintette mémoire pôle DINO (depuis 2026-09-04, HO-008) : `INVARIANTS` (chiffres) · `DECISIONS` (pourquoi) ·
 > `TODO` (quoi ensuite) · `LESSONS` (erreur à ne pas refaire) · `MEMORY` (ce fichier, où on en est) · `CHANGELOG` (livré).
 

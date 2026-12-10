@@ -32,7 +32,7 @@ export async function run({ page, ok }) {
       break;
     }
     ok(`question ${i + 1} : un choix cliqué`, clicked);
-    await page.waitForTimeout(2400);
+    if (i < 4) await page.waitForTimeout(8800); else await page.waitForSelector(".end-wrap", { timeout: 12000 });
   }
 
   // Après 5 questions, l'écran de fin golden remplace #app

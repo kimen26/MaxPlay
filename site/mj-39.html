@@ -117,19 +117,19 @@
     const shell = MJ.init({
       id: 'mj-39', emoji: '🧩', titre: MJi18n.titre('mj-39', 'Blocs magiques'),
       golden: true,
-      consigne: false, // jauge + compteur de lignes gèrent le retour visuel
+      consigne: true,  // « Glisse un bloc sur la grille ! » dite au départ, tap = réécouter
       regle: {
         texte: 'Pose les blocs pour remplir des lignes entières !',
         picto: '🟪➡️✨',
         etapes: [
           { t: 'Je regarde les 3 blocs en bas 🟥🟨🟦',
-            d: 'Chaque bloc a sa forme : petit carré, longue barre, forme en L…' },
-          { t: 'Je glisse un bloc avec mon doigt sur la grille 👆',
-            d: 'Une case verte montre que je peux le poser là, une case rouge veut dire que ça ne rentre pas.' },
+            d: 'Chaque bloc a sa forme.' },
+          { t: 'Je glisse un bloc sur la grille 👆',
+            d: 'Vert : je peux le poser. Rouge : ça ne rentre pas.' },
           { t: 'Je lâche le bloc pour le poser 🧩',
-            d: 'Si je remplis une ligne ou une colonne ENTIÈRE, elle explose en étincelles ✨ et j’ai plus de place !' },
+            d: 'Une ligne pleine explose en étincelles ✨ et ça fait de la place !' },
           { t: 'Plus j’efface de lignes, plus j’ai d’étoiles ⭐',
-            d: 'De nouveaux blocs arrivent à chaque fois. 5 lignes = ★, 12 = ★★, 25 = ★★★ !' }
+            d: 'Avec 5 lignes, une étoile. Avec 12, deux. Avec 25, trois !' }
         ]
       }
     });
@@ -349,6 +349,8 @@
       pieces[idx] = null;
       renderRack();
       const clearing = checkLines();
+      // petit « pop » de pose quand aucune ligne ne saute (jamais par-dessus une voix)
+      if (!clearing) { try { if (!SoundPool.occupe()) SoundPool.play('apparition', 0.5); } catch (e) {} }
 
       if (pieces.every(p => p === null)) {
         pieces = [newPiece(), newPiece(), newPiece()];
@@ -426,14 +428,19 @@
     }
 
     // ── Grille pleine (fin de session, jamais punitif) ────────────────────
+    let finDeclenchee = false;
     function checkGameOver() {
       const anyFits = pieces.some(p => p && pieceFitsSomewhere(p.shape));
-      if (anyFits) return;
-      G.showEnd({ replayUrl: 'mj-39.html' });
+      if (anyFits || finDeclenchee) return;
+      finDeclenchee = true;
+      // 0,8 s de grille pleine visible : l'enfant voit POURQUOI la partie s'arrête
+      setTimeout(() => G.showEnd({ replayUrl: 'mj-39.html' }), 800);
     }
 
     // ── Init ─────────────────────────────────────────────────────────
     G.buildPips();
+    // Consigne dite (MP3 si présent, TTS sinon) + réécoutable au tap sur le texte
+    shell.setConsigne(T('consigne', 'Glisse un bloc sur la grille !'));
     pieces = [newPiece(), newPiece(), newPiece()];
     renderRack();
     updateProgressUI();

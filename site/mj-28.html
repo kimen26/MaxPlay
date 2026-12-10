@@ -96,7 +96,7 @@
       <img class="dig-shadow" id="digShadow" alt="">
       <div class="dig-halo-ambient" id="digHaloAmbient"></div>
       <div class="dig-halo" id="digHalo"></div>
-      <div class="dig-hint">👆 Bouge ton doigt dans le noir…</div>
+      <div class="dig-hint" id="digHint">👆 Bouge ton doigt dans le noir…</div>
     </div>
     <div class="reveal-fait" id="fait"></div>
 
@@ -122,7 +122,9 @@
     function ombrePath(d) { return DinoOmbres.ombreSrc(d.png); }
 
     // Pool jouable = dino avec png top-level + fait (funfact affiche a la revelation)
-    const POOL = DinoOmbres.pool({ requireFait: true });
+    // Nom court : « Apatosaure (Brontosaure) » -> « Apatosaure » (parenthèse réservée à la fiche).
+    const nomCourt = n => String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    const POOL = DinoOmbres.pool({ requireFait: true }).map(o => Object.assign({}, o, { name: nomCourt(o.name) }));
 
     // Silhouettes tres iconiques pour le niveau 1 (familles bien distinctes, faciles a reconnaitre)
     const ICONIC_IDS = ['triceratops','tyrannosaurus','diplodocus','stegosaurus','spinosaurus','ankylosaurus','pteranodon','brachiosaurus','velociraptor'];
@@ -148,7 +150,23 @@
     let dragging = false;
 
     const shuffle = DinoOmbres.shuffle;
-    function speak(t){TTS.speak(t,{pitch:1.05,priority:true});}
+    // Le nom en vraie voix, exclusif (coupe consigne/voix en cours) et enregistré dans le
+    // registre de voix : SoundPool.occupe/quandLibre l'attendent (jamais un bruit par-dessus).
+    function direNom(dino, opts){
+      try { SoundPool.couperVoix(); } catch (e) {}
+      const a = DinoOmbres.playNom(dino.id, dino.name, opts);
+      try { if (a && SoundPool.registerVoice) SoundPool.registerVoice(a); } catch (e) {}
+      return a;
+    }
+    // Fait amusant (MP3 15-20 s). Jamais de TTS pour un texte long : MP3 ou rien (le texte reste affiché).
+    function direFait(dino, then){
+      let fini = false;
+      const fin = () => { if (!fini) { fini = true; then(); } };
+      const a = window.playDinoFunfact(dino.id, null, { then: fin });
+      currentFaitAudio = a;
+      try { if (a && SoundPool.registerVoice) SoundPool.registerVoice(a); } catch (e) {}
+      setTimeout(fin, 22000); // filet : on n'attend jamais plus de 22 s
+    }
 
     // Réf unique pour le fait audio (~15-20s) : évite le chevauchement si la question
     // suivante démarre avant la fin (setTimeout 2.4-2.6s, plus court que le clip).
@@ -190,6 +208,8 @@
     wrap.addEventListener('mousemove', (e) => { if (dragging) onPointerMove(e); });
     window.addEventListener('mouseup', () => { dragging = false; });
 
+    const hintEl = document.getElementById('digHint');
+    if (hintEl) hintEl.textContent = '👆 ' + MJi18n.t('mj-28', 'indiceDoigt', 'Bouge ton doigt dans le noir…');
     document.title = 'MJ-28 – ' + MJi18n.titre('mj-28', 'La lampe du dino');
 
     const shell = MJ.init({
@@ -208,7 +228,7 @@
           { t: 'Je regarde bien la forme de l’ombre 👀',
             d: 'Chaque dino a une silhouette différente : cornes, dos épineux, long cou…' },
           { t: 'Je tape le bon nom savant 👆',
-            d: 'Si je me trompe, le bon nom s’allume en vert, et le dino apparaît en couleur avec un fait rigolo !' },
+            d: 'Si je me trompe, je peux réessayer. Après trois essais, le bon nom s’allume et le dino apparaît en couleur.' },
           { t: 'Plus j’ai d’étoiles, plus les noms se ressemblent 💪',
             d: 'Au début les dinos sont très différents. Avec les étoiles : des cousins de la même famille !' }
         ]
@@ -246,6 +266,11 @@
       document.getElementById('fait').textContent = '';
 
       shell.setConsigne(MJi18n.t('mj-28', 'consigne', 'Quel dino se cache dans le noir ?'));
+      if (qCount === 1) {
+        // 1re manche : la consigne dit « quel dino », puis une seule fois « bouge ton doigt » (rien n'est lu sinon)
+        setTimeout(() => SoundPool.quandLibre(
+          () => SoundPool.phrase('bouge-ton-doigt-dans-le-noir', MJi18n.t('mj-28', 'indiceVoix', 'Bouge ton doigt dans le noir !')), 6000), 1800);
+      }
 
       const box = document.getElementById('choices');
       box.style.gridTemplateColumns = 'repeat(' + Math.min(opts.length, 2) + ', 1fr)';
@@ -258,7 +283,7 @@
         const say = document.createElement('span');
         say.className = 'say';
         say.textContent = '🔊';
-        say.onclick = (ev) => { ev.stopPropagation(); playDinoNom(o.d.id, o.d.name); };
+        say.onclick = (ev) => { ev.stopPropagation(); direNom(o.d); };
         const label = document.createElement('span');
         label.className = 'label';
         label.textContent = o.d.name;
@@ -273,41 +298,50 @@
       if (btn.disabled) return;
       const res = QcmRetry.handle(qcm, correct);
       if (res.outcome === 'ignored') return;
+      try { SoundPool.toutCouper(); } catch (e) {} // un tap coupe la consigne : bruit et voix ne passent jamais par-dessus
       if (res.outcome === 'correct'){
         btn.classList.add('ok'); score += res.points;
         streak = res.streakInc ? streak + 1 : 0;
-        revealWin(target);
         G.notePip(qCount - 1, res.attempts, btn);
-        setTimeout(nextQuestion, 2400);
+        revealWin(target, true);
       } else if (res.outcome === 'reveal'){
         btn.classList.add('ko'); btn.disabled = true; streak = 0;
         QcmRetry.revealCorrect(document.getElementById('choices'));
-        revealWin(target);
         const okEl = document.querySelector('.name-btn[data-correct="1"]');
-        sndBuzz(); G.notePip(qCount - 1, 4, okEl);
-        setTimeout(nextQuestion, 2600);
+        G.notePip(qCount - 1, 4, okEl);
+        revealWin(target, false); // pas de ding ni de « bravo » : on dit le nom, doucement
       } else {
         btn.classList.add('ko'); btn.disabled = true; streak = 0;
-        sndBuzz();
-        speak(MJi18n.t('mj-28', 'essaieEncore', 'Essaie encore !'));
+        SoundPool.play('error', 0.85); // le même bruit doux que mj-24
+        // puis la voix douce, jamais par-dessus le bruit (max 1,2 s d'attente)
+        const t0 = Date.now();
+        (function attendre(){
+          if (SoundPool.occupe() && Date.now() - t0 < 1200) return setTimeout(attendre, 100);
+          SoundPool.voice('doux');
+        })();
       }
     }
 
-    function revealWin(dino){
+    // Révélation : (ding si bonne réponse) -> le nom en vraie voix -> le fait amusant en MP3
+    // -> question suivante APRÈS la fin du fait (il n'est plus jamais coupé en pleine phrase).
+    function revealWin(dino, bravo){
       wrap.classList.add('revealed');
-      sndDing();
       document.getElementById('fait').textContent = dino.fait || '';
       stopCurrentFait();
-      // Une seule voix a la fois (regle projet) : le TTS ne dit QUE la partie generique
-      // ("Bravo !"), puis le nom savant est enchaine par la banque MP3 ElevenLabs
-      // (playDinoNom) via son callback opts.then -> meme voix que le funfact qui suit
-      // (fix EP-127 : avant, le TTS systeme disait le nom avec une voix differente du MP3).
-      speak(MJi18n.t('mj-28', 'bravo', 'Bravo !'));
-      playDinoNom(dino.id, dino.name, { then: function () {
-        if (dino.fait) {
-          currentFaitAudio = playDinoFunfact(dino.id, dino.fait);
-        }
-      } });
+      let suivant = false;
+      const go = () => { if (suivant) return; suivant = true; setTimeout(nextQuestion, 600); };
+      const nom = () => {
+        SoundPool.quandLibre(() => {
+          direNom(dino, { then: () => {
+            if (dino.fait) direFait(dino, go); else setTimeout(go, 400);
+          } });
+        }, 2500);
+      };
+      if (bravo) { sndDing(); setTimeout(nom, 450); } else {
+        SoundPool.play('error', 0.7);
+        setTimeout(nom, 450);
+      }
+      setTimeout(go, 32000); // filet général
     }
 
     function showEnd(){

@@ -15,7 +15,7 @@
        (sinon 3px rognés au ras du viewport — règle zéro ascenseur 2026-08-10) */
     #pips { flex-shrink:0; padding-bottom:9px; }
 
-    .consigne-zone { display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 12px; flex-shrink:0; background:rgba(0,0,0,0.2); min-height:56px; }
+    .consigne-zone { cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 12px; flex-shrink:0; background:rgba(0,0,0,0.2); min-height:56px; }
     #drapeau-cible { font-size:4.5rem; line-height:1; }
     #consigne { font-size:1.1rem; font-weight:700; }
 
@@ -27,10 +27,11 @@
     .country.highlight { fill:#ff9500 !important; stroke:#ffb700; stroke-width:1; filter:drop-shadow(0 0 8px rgba(255,149,0,0.9)); animation:pulse 0.7s ease-in-out infinite; }
     @keyframes pulse { 0%,100%{filter:drop-shadow(0 0 8px rgba(255,149,0,0.9))} 50%{filter:drop-shadow(0 0 14px rgba(255,183,0,1))} }
     .country.found { fill:#22c55e !important; stroke:#15803d; stroke-width:0.5; pointer-events:none; }
+    .country.aide { fill:#ffd54a !important; stroke:#fff; stroke-width:1.2; filter:drop-shadow(0 0 10px rgba(255,213,74,1)); animation:pulse 0.7s ease-in-out infinite; }
     .country.inactive { fill:#243040; stroke:#18222c; stroke-width:0.4; pointer-events:none; opacity:0.55; }
 
     .ctrl-zone { padding:6px 12px; flex-shrink:0; display:flex; justify-content:center; min-height:52px; align-items:center; }
-    #confirmBtn { display:none; padding:10px 36px; font-size:1rem; font-weight:900; background:#22c55e; color:#fff; border:none; border-radius:14px; cursor:pointer; font-family:inherit; box-shadow:0 4px 0 #15803d; }
+    #confirmBtn { display:none; min-width:120px; min-height:56px; padding:10px 36px; font-size:1rem; font-weight:900; background:#22c55e; color:#fff; border:none; border-radius:14px; cursor:pointer; font-family:inherit; box-shadow:0 4px 0 #15803d; }
     #confirmBtn.show { display:block; }
     #confirmBtn:active { transform:translateY(3px); box-shadow:0 1px 0 #15803d; }
 
@@ -40,7 +41,7 @@
     @keyframes popIn { from{transform:scale(0.2);opacity:0} to{transform:scale(1);opacity:1} }
     .drapeau-victoire { font-size:8.75rem; line-height:1.1; }
     .victoire-nom { font-size:1.6rem; font-weight:900; color:#333; margin-top:6px; }
-    .victoire-btn { margin-top:14px; padding:10px 24px; background:#22c55e; color:#fff; border:none; border-radius:10px; font-size:1rem; font-weight:900; cursor:pointer; font-family:inherit; }
+    .victoire-btn { margin-top:14px; min-width:80px; min-height:56px; padding:10px 24px; font-size:1.6rem; background:#22c55e; color:#fff; border:none; border-radius:10px; font-size:1rem; font-weight:900; cursor:pointer; font-family:inherit; }
     .fin-btn { margin-top:8px; padding:10px 20px; background:#3b82f6; color:#fff; border:none; border-radius:10px; font-size:1rem; font-weight:900; cursor:pointer; font-family:inherit; display:block; width:100%; }
   </style>
   <link rel="manifest" href="manifest.json">
@@ -60,7 +61,7 @@
     <svg id="mapSvg" viewBox="0 0 680 520" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
   <div class="ctrl-zone">
-    <button id="confirmBtn" onclick="confirmer()">✓ C'est ça !</button>
+    <button id="confirmBtn" onclick="confirmer()">✓ C’est ça !</button>
   </div>
   <div class="pips" id="pips"></div>
 </div>
@@ -73,6 +74,8 @@ MJ.ready(function () {
   const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t(GAME_ID, cle, fr, params) : fr);
 
   document.title = 'MJ-22 — ' + MJi18n.titre(GAME_ID, 'Trouve le pays !');
+  document.getElementById('consigne').textContent = T('chargement', 'Chargement…');
+  document.getElementById('confirmBtn').textContent = T('confirmer', '✓ C’est ça !');
   const htitleEl22 = document.getElementById('htitle');
   if (htitleEl22) htitleEl22.textContent = '🗺️ ' + MJi18n.titre(GAME_ID, 'Trouve le pays !');
 
@@ -82,16 +85,16 @@ MJ.ready(function () {
     consigne: false,
     regle: {
       picto: '🗺️🔎',
-      texte: 'Écoute le nom du pays, trouve-le sur la carte !',
+      texte: 'Écoute le pays et touche-le sur la carte !',
       etapes: [
-        { t: 'J’écoute le drapeau et le nom 👂',
-          d: 'Une voix dit « Trouve la France ! » et le drapeau s’affiche en haut. Je peux réessayer si j’ai pas compris.' },
-        { t: 'Je regarde la carte et je tape un pays 👆',
-          d: 'Le pays que je touche s’allume en orange. Si c’est pas le bon, je peux en toucher un autre.' },
-        { t: 'Je tape « C’est ça ! » pour valider ✓',
-          d: 'Bonne réponse : le drapeau fait la fête ! Pas encore : une voix dit « Cherche bien » et je réessaie, sans jamais perdre.' },
+        { t: 'J’écoute 👂',
+          d: 'Une voix dit « Trouve la France ! ». Je touche la phrase pour la réécouter.' },
+        { t: 'Je touche un pays 👆',
+          d: 'Il s’allume en orange. Je peux en changer.' },
+        { t: 'Je touche « C’est ça ! » ✓',
+          d: 'Bonne réponse : le drapeau fait la fête ! Sinon, je cherche encore, sans jamais perdre.' },
         { t: 'Plus j’ai d’étoiles, plus il y a de pays 💪',
-          d: 'Facile : 5 pays. Puis 15, puis 25 ! Les tout petits pays ne sont pas dans le jeu, trop difficiles à toucher.' }
+          d: 'D’abord 5 pays, puis 15, puis 25 !' }
       ]
     }
   });
@@ -123,7 +126,7 @@ const PAYS = {
   'hr':  { name:'Croatie',         flag:'🇭🇷', art:'la ' },
   'rs':  { name:'Serbie',          flag:'🇷🇸', art:'la ' },
   'sk':  { name:'Slovaquie',       flag:'🇸🇰', art:'la ' },
-  'cz':  { name:'Rép. Tchèque',    flag:'🇨🇿', art:'la ' },
+  'cz':  { name:'Tchéquie',    flag:'🇨🇿', art:'la ' },
   'hu':  { name:'Hongrie',         flag:'🇭🇺', art:'la ' },
   'bg':  { name:'Bulgarie',        flag:'🇧🇬', art:'la ' },
   'ua':  { name:'Ukraine',         flag:'🇺🇦', art:"l'" },
@@ -133,19 +136,22 @@ const PAYS = {
   'si':  { name:'Slovénie',        flag:'🇸🇮', art:'la ' },
   'ba':  { name:'Bosnie-Herzégovine', flag:'🇧🇦', art:'la ' },
   'al':  { name:'Albanie',         flag:'🇦🇱', art:"l'" },
-  'mk':  { name:'Macédoine',       flag:'🇲🇰', art:'la ' },
+  'mk':  { name:'Macédoine du Nord', flag:'🇲🇰', art:'la ' },
 };
 
 const LEVELS = {
   facile:    ['fr', 'es', 'it', 'de', 'gb'],
   moyen:     ['fr', 'es', 'it', 'de', 'gb', 'pt', 'be', 'nl', 'ch', 'at', 'pl', 'se', 'no', 'gr', 'ro'],
-  difficile: Object.keys(PAYS)
+  // 25 pays (figée) : dk, ie, ua, fi, is restent sur la carte mais grisés (hors jeu)
+  difficile: ['fr', 'es', 'it', 'de', 'gb', 'pt', 'be', 'nl', 'ch', 'at', 'pl', 'se', 'no', 'gr', 'ro',
+              'hu', 'bg', 'cz', 'sk', 'hr', 'si', 'ba', 'rs', 'al', 'mk']
 };
 
 const G = shell.G;
 let currentLevel = 'facile';
 let queue = [], qIdx = 0, selected = null;
 let attempts = 1;
+let aideIso = null, aideTimer = null;
 const foundSet = new Set();
 let svgLoaded = false;
 
@@ -162,11 +168,13 @@ function renderMap() {
     const isFound = foundSet.has(iso);
     const isSel = selected === iso;
 
-    elem.classList.remove('highlight', 'found', 'inactive');
+    elem.classList.remove('highlight', 'found', 'inactive', 'aide');
     elem.classList.add('country');
 
     if (isFound) {
       elem.classList.add('found');
+    } else if (iso === aideIso) {
+      elem.classList.add('aide');
     } else if (isSel) {
       elem.classList.add('highlight');
     } else if (!isActive) {
@@ -187,6 +195,31 @@ function speak(txt) {
   try { if (window.TTS && TTS.speak) TTS.speak(txt, { rate: 0.9, pitch: 1.2, priority: true }); } catch (e) {}
 }
 
+// Une seule voix à la fois : attend la fin de la voix en cours (MP3 ou TTS), puis
+// lance cb ; jamais bloqué plus de maxMs (la consigne doit toujours repartir).
+function apresVoix(cb, maxMs) {
+  const t0 = Date.now();
+  const tick = () => {
+    const occupe = (typeof SoundPool !== 'undefined' && SoundPool.occupe) ? SoundPool.occupe() : false;
+    if (occupe && Date.now() - t0 < maxMs) { setTimeout(tick, 100); return; }
+    if (!occupe && !confirme) {
+      // Libre : laisse 250 ms aux petits sons décoratifs (pop d'étoile) qui attendent
+      // la même fin de voix, puis revérifie avant de parler.
+      confirme = true; setTimeout(tick, 250); return;
+    }
+    cb();
+  };
+  let confirme = false;
+  tick();
+}
+
+// Consigne parlée « Trouve la France ! » : un MP3 complet par pays (slug trouve-<iso>),
+// repli TTS = le texte affiché (pas d'assemblage mot à mot).
+function direConsigne(iso, texte) {
+  if (typeof SoundPool !== 'undefined' && SoundPool.phrase) SoundPool.phrase('trouve-' + iso, texte);
+  else speak(texte);
+}
+
 // Nom du pays affiché/parlé : le FR garde son article genré en dur (la/le/l'/les +
 // nom), inchangé à l'écran. Les autres langues n'ont pas d'article genré : le nom
 // vient du pack (ui.pays.<iso>, sans article) et s'insère dans un template par
@@ -201,7 +234,9 @@ function phraseTrouve(iso, data) {
 }
 function phraseBravo(iso, data) {
   const nom = nomPaysAffiche(iso, data);
-  return T('bravoCestLePays', `Bravo ! C’est ${data.art}${data.name} !`, { pays: nom });
+  // « Ce sont les Pays-Bas » : l'accord impose le pluriel (seul pays en « les »)
+  const verbe = data.art === 'les ' ? 'Ce sont' : 'C’est';
+  return T('bravoCestLePays', `Bravo ! ${verbe} ${data.art}${data.name} !`, { pays: nom });
 }
 
 function selectCountry(iso) {
@@ -217,11 +252,21 @@ function confirmer() {
     victoire(target);
   } else {
     const txtChercheBien = T('nonChercheBien', 'Non ce n’est pas ça. Cherche bien.');
-    if (typeof SoundPool !== 'undefined') SoundPool.phrase('cherche-bien', txtChercheBien);
-    else speak(txtChercheBien);
+    // Erreur douce variée : « Cherche bien » ou une réaction douce (essaie encore, presque…)
+    if (typeof SoundPool !== 'undefined') {
+      if (Math.random() < 0.5) SoundPool.phrase('cherche-bien', txtChercheBien);
+      else SoundPool.voice('doux');
+    } else speak(txtChercheBien);
     selected = null;
     attempts = Math.min(4, attempts + 1);
     document.getElementById('confirmBtn').classList.remove('show');
+    // Après 3 erreurs : le bon pays pulse 2 s et on redit la consigne (jamais de blocage)
+    if (attempts >= 4) {
+      aideIso = target;
+      clearTimeout(aideTimer);
+      aideTimer = setTimeout(() => { aideIso = null; renderMap(); }, 2200);
+      apresVoix(() => direConsigne(target, phraseTrouve(target, PAYS[target])), 4000);
+    }
     renderMap();
   }
 }
@@ -232,6 +277,7 @@ function victoire(iso) {
   selected = null;
   document.getElementById('confirmBtn').classList.remove('show');
   renderMap();
+  aideIso = null;
   speak(phraseBravo(iso, data));
   G.notePip(qIdx, attempts);
 
@@ -241,7 +287,7 @@ function victoire(iso) {
     <div class="victoire-card">
       <div class="drapeau-victoire">${data.flag}</div>
       <div class="victoire-nom">${nomPaysAffiche(iso, data)}</div>
-      <button class="victoire-btn" onclick="this.closest('.victoire-overlay').remove();nextCountry()">${T('suivant', 'Suivant →')}</button>
+      <button class="victoire-btn" aria-label="${T('suivant', 'Suivant →')}" onclick="this.closest('.victoire-overlay').remove();nextCountry()">→</button>
     </div>`;
   document.body.appendChild(ov);
   setTimeout(() => { if (document.body.contains(ov)) { ov.remove(); nextCountry(); } }, 2500);
@@ -260,8 +306,17 @@ function showConsigne() {
   const consigne = phraseTrouve(iso, data);
   document.getElementById('drapeau-cible').textContent = data.flag;
   document.getElementById('consigne').textContent = consigne;
-  speak(consigne);
+  // Attend la fin du bravo (jusqu'à 4 s) avant de dire la consigne suivante
+  apresVoix(() => { if (queue[qIdx] === iso) direConsigne(iso, consigne); }, 4000);
 }
+
+// Tap sur la consigne = réécoute (promis dans la règle)
+function reecouter() {
+  const iso = queue[qIdx];
+  if (!iso || !svgLoaded) return;
+  direConsigne(iso, phraseTrouve(iso, PAYS[iso]));
+}
+document.querySelector('.consigne-zone').addEventListener('click', reecouter);
 
 function finGame() {
   G.showEnd({ replayUrl: 'mj-22.html' });
@@ -319,7 +374,7 @@ async function loadSvgMap() {
     svgLoaded = true;
   } catch (e) {
     console.error('SVG load error:', e);
-    document.getElementById('consigne').textContent = 'Erreur carte...';
+    document.getElementById('consigne').textContent = T('erreurCarte', 'Erreur carte...');
   }
 }
 

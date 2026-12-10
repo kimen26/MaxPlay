@@ -171,7 +171,7 @@
   const PHONEMES = {
     a: 'a', e: 'eu', i: 'i', o: 'o', u: 'u',
     m: 'èm', s: 'ès', f: 'èf', l: 'èl', r: 'èr', v: 'èv', j: 'jeu', z: 'èz', n: 'èn',
-    b: 'be', d: 'de', p: 'pe', t: 'te', c: 'ke', g: 'gue', h: 'h muet', k: 'ke', q: 'ke',
+    b: 'be', d: 'de', p: 'pe', t: 'te', c: 'ke', g: 'gue', h: '', k: 'ke', q: 'ke',
   };
 
   // Banque MP3 des phonèmes (sounds/phonemes/, narrateur_h eleven_v3, 2026-07-28).
@@ -184,6 +184,8 @@
     v: 'son-ve', j: 'son-je', z: 'son-ze', n: 'son-ne',
     b: 'son-be', d: 'son-de', p: 'son-pe', t: 'son-te',
     c: 'son-ke', k: 'son-ke', q: 'son-ke', g: 'son-gue',
+    h: 'son-h', // hors FR seulement : en FR le « h » est muet (estMuette, retour avant)
+    ou: 'son-ou', // digramme « ou » (phrase « ou bien a ») : MP3 existant, jusqu'ici orphelin
   };
   let phonemeAudio = null;
 
@@ -199,7 +201,15 @@
   };
   function langue() { return (global.Lang && global.Lang.current) ? global.Lang.current() : 'fr'; }
 
+  // Lettres SANS son en français (le « h » est muet) : on ne dit RIEN — ni le nom de la
+  // lettre (« ache », contraire à la règle « jamais le nom »), ni un commentaire d'adulte
+  // (« h muet »). Audit 2026-12 : les jeux ne doivent pas proposer ces lettres en cible
+  // (mj-50/51 : retirer h des cibles ; PHONEMES.h vaut '' = « pas de son »).
+  const MUETTES_FR = { h: true };
+  function estMuette(letter) { return langue() === 'fr' && !!MUETTES_FR[letter]; }
+
   function ttsPhoneme(letter, opts) {
+    if (estMuette(letter)) return;
     try {
       if (global.TTS && TTS.speak) {
         const table = langue() === 'fr' ? PHONEMES : PHONEMES_EN;
@@ -209,16 +219,21 @@
   }
 
   function sayPhoneme(letter, opts) {
-    const slug = langue() === 'fr' ? PHONEME_MP3[letter] : null;
+    if (estMuette(letter)) return; // silence : voir MUETTES_FR
+    // FR : banque sounds/phonemes/. EN : sounds/phonemes/en/ (mêmes slugs, à générer — audit
+    // 2026-12) puis TTS « mmm/buh » si le MP3 manque. Jamais la banque FR hors FR.
+    const slug = PHONEME_MP3[letter] && (langue() === 'fr' || langue() === 'en') ? PHONEME_MP3[letter] : null;
+    const dossier = langue() === 'fr' ? 'sounds/phonemes/' : 'sounds/phonemes/' + langue() + '/';
     if (slug) {
       try {
         if (phonemeAudio) { phonemeAudio.pause(); phonemeAudio.currentTime = 0; }
-        const a = new Audio('sounds/phonemes/' + slug + '.mp3');
+        const a = new Audio(dossier + slug + '.mp3');
         a.volume = 0.9;
         a.onerror = () => ttsPhoneme(letter, opts);
         a.play().catch(() => ttsPhoneme(letter, opts));
         phonemeAudio = a;
-        return;
+        try { if (global.SoundPool && SoundPool.registerVoice) SoundPool.registerVoice(a); } catch (e) { /* voix non suivie */ }
+        return a;
       } catch (e) { /* fallthrough TTS */ }
     }
     ttsPhoneme(letter, opts);
@@ -247,5 +262,5 @@
     };
   }
 
-  global.MJKit = { shuffle, pickDistinct, oeuf, pastille, qcm, calcLine, calcReset, avatarPool, decor, PHONEMES, sayPhoneme, chain };
+  global.MJKit = { estMuette, shuffle, pickDistinct, oeuf, pastille, qcm, calcLine, calcReset, avatarPool, decor, PHONEMES, sayPhoneme, chain };
 })(window);

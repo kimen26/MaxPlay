@@ -1,0 +1,422 @@
+{
+  "portee": "mj-19",
+  "titre_fr": "Trouve le bus !",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-19.html (356 lignes, lu en entier)",
+    "studio/minijeux/docs/jeux/figees/mj-19.md",
+    "site/js/gen/i18n/mj-strings.en.js (entree mj-19, lignes 440-474)",
+    "site/js/gen/textes-jeux.js (regle-mj-19)",
+    "studio/referentiel/catalogue/fr/transcriptions.json (regle-mj-19, cherche-bien, etoile-gagnee)",
+    "site/js/titre-jeu.js, site/js/regle-info.js, site/js/mj-shell.js, site/js/victory-sounds.js (phrase, repliCanonique)",
+    "site/js/dinos-ombres.js (annoncer, playNom), site/js/gen/dinos-audio-manifest.js (playDinoNom)",
+    "site/js/sounds.js (sndDing, sndBuzz), site/js/tts.js, site/js/mj-golden.js (notePip), site/js/data.js (LIGNES), site/js/catalog.js, site/js/mur.js"
+  ],
+  "commun_utilise": [
+    "commun.titre.dit-au-depart (titre-jeu.js, MP3 fr/en titres/<jeu>.mp3)",
+    "commun.regle.panneau-et-avis (regle-info.js : bouton savant fou, ouverture auto 1re visite, encadre 'Comment gagner les etoiles', phrase finale 'Reponds juste du premier coup...')",
+    "commun.golden.pips-et-notePip (G.buildPips / G.notePip)",
+    "commun.victoire.fin-partie (G.showEnd, playEndSound)",
+    "commun.etoile.etoile-gagnee (SoundPool.voiceLine etoile-gagnee, mj-golden.js:554,642)",
+    "commun.encouragement.micro-celebration (mj-golden.js microCelebrate, confettis / mini-etoile)"
+  ],
+  "synthese": "Jeu de reperage sans parole d'encouragement par choix produit ; le texte affiche et les chaines EN existent pour tous les textes du jeu. Le gros defaut est la consigne : « Trouve le bus 162 » est dite par la voix robot, sans MP3 et sans reecoute, et les cibles incluent des metros, trams et RER (« Trouve le bus RER A »). Les manches dino enchainent une amorce robot et un nom en voix humaine, avec une elision fausse (« le Allosaure »). Le MP3 de regle dit l'ancienne regle (bus seuls) et l'EN est lu en TTS. Aucune aide n'est donnee apres des erreurs repetees, et en mode anglais la carte du mur reste en francais. Priorites : reecoute de la consigne, noms de ligne corrects, regle MP3 a regenerer.",
+  "moments": [
+    {
+      "cle": "mj-19.titre.trouve-le-bus",
+      "moment": "titre",
+      "quand": "arrivee dans le jeu depuis le menu (dit une fois), puis en-tete permanent",
+      "fr": {
+        "ecran": "🎯 Trouve le bus !",
+        "parle": "inconnu (MP3 de titre non transcrit dans transcriptions.json) ; attendu : Trouve le bus !",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-19.mp3",
+        "source": "site/mj-19.html:81,99-103 ; site/js/titre-jeu.js (direAuDepart)"
+      },
+      "en": {
+        "ecran": "🎯 Find the Bus!",
+        "parle": "inconnu (MP3 EN non transcrit) ; attendu : Find the Bus!",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-19.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:441 (mj-19.titre)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "Le titre annonce des bus, mais 2 a 3 manches sur 7 (DINO_ROUNDS_N = [2,3,3], mj-19.html:163) demandent un dino. Max entend « Trouve le bus ! » puis, a la manche 2+, « Trouve le Tyrannosaure ! » sans lien avec le titre.",
+          "correction": "Rebaptiser en « Trouve-le ! » (c'est deja le libelleMur du menu, catalog.js:143) FR et « Find it! » EN, puis regenerer sounds/voix/fr/titres/mj-19.mp3 et sounds/voix/en/titres/mj-19.mp3 (narrateur_h, eleven_v3, padding 250 ms). Sinon accepter le titre tel quel (le jeu reste centre sur les bus).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : « Trouve le bus ! » est le nom que Max connaît (4-5 manches sur 7 sont des bus) ; renommer = décision produit + 2 MP3 de titre (non fait)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.menu.carte-trouve-le",
+      "moment": "menu",
+      "quand": "carte du jeu sur le mur du menu",
+      "fr": {
+        "ecran": "Trouve-le !  (libelleMur ; desc catalogue « Repère le bon bus qui bouge ! », affichage de desc non retrouve dans mur.js)",
+        "parle": "titre dit au toucher de la carte : Trouve le bus ! (MP3 titres)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-19.mp3",
+        "source": "site/js/catalog.js:143 ; site/js/mur.js:52,147"
+      },
+      "en": {
+        "ecran": "Trouve-le !  (le libelle FR s'affiche)",
+        "parle": "Find the Bus! (MP3 EN titres)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-19.mp3",
+        "source": "site/js/mur.js:52,147 ; site/js/gen/i18n/mj-strings.en.js:440-474 (pas de libelleMur)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode anglais la carte du mur affiche « Trouve-le ! » en francais. mur.js:52 prend e.libelleMur || e.titre du catalogue FR et mur.js:147 l'affiche tel quel : aucune traduction du libelleMur n'existe dans mj-strings.en.js. Verifie dans le code, non vu a l'ecran.",
+          "correction": "Ajouter au pack EN une cle libelleMur pour mj-19 : « Find it! » et faire lire mur.js via MJi18n (comme titre()). Meme correction pour les 4 jeux de la portee.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mur.js/catalog.js partagés : BESOIN COMMUN"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le mur dit « Trouve-le ! » mais la voix qui suit au toucher dit « Trouve le bus ! » : deux noms pour le meme jeu. Le verbe « Repère » de la description est un registre adulte.",
+          "correction": "Aligner libelleMur et titre dit (voir moment titre) ; desc : « Trouve le bon bus qui bouge ! ».",
+          "statut": "accepte",
+          "fait": "2026-12-10 : libelleMur dans catalog.js partagé : BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.regle.panneau",
+      "moment": "regle",
+      "quand": "bouton savant fou 🧑‍🔬 ; ouverture automatique 450 ms apres l'arrivee la 1re fois ; lecture au bouton « Ecoute toutes les regles »",
+      "fr": {
+        "ecran": "Écoute la consigne et tape la bonne cible parmi toutes celles qui bougent ! (4 etapes : J'écoute la cible / Je regarde tout ce qui bouge / Je tape la bonne cible / Plus j'ai d'étoiles, plus ça bouge)",
+        "parle": "ANCIENNE REGLE (transcription, verdict regle-ancienne) : « Écoute le numéro et tape le bon bus parmi tous ceux qui bougent. J'écoute le numéro demandé. Une voix dit : Trouve le bus cent soixante-deux et le numéro est écrit en haut, en jaune. Je regarde tous les bus qui bougent. Plein de bus se baladent... Plus j'ai d'étoiles, plus il y a de bus et ils vont plus vite... Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion »",
+        "canal": "mp3",
+        "mp3": "sounds/voix/phrases/regle-mj-19.mp3",
+        "source": "site/mj-19.html:106-119 ; site/js/regle-info.js (bouton ri-btn-son)"
+      },
+      "en": {
+        "ecran": "Listen to the instruction and tap the right target among all the moving ones! (4 steps)",
+        "parle": "Texte du pack lu par la voix du navigateur (MJi18n.voix regle-mj-19) : meme contenu que l'ecran EN, plus « Answer right on the first try for every question to win the champion star! »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:471-473 ; site/js/victory-sounds.js:409-420 (pas de MP3 sounds/voix/en/phrases/)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le MP3 dit l'ancienne regle (bus uniquement, « le numéro est écrit en haut », « plus de bus et ils vont plus vite »), alors que l'ecran parle de « cibles » et de dinos. Le catalogue le marque deja regle-ancienne. Max entend une regle sans dinos pour un jeu qui en contient.",
+          "correction": "Regenerer sounds/voix/phrases/regle-mj-19.mp3 (narrateur_h, eleven_v3, padding 250 ms) avec le texte de TEXTES_JEUX['regle-mj-19'].tts (textes-jeux.js:70), apres simplification (voir TROP_LONG).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : règle réécrite (cibles, bus ou dino) ; MP3 regle-mj-19 à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "~100 mots, 4 etapes + phrase generique d'etoile de champion : trop long pour 4 ans, ecrit pour le parent.",
+          "correction": "Version courte proposee, FR : « Écoute ce qu'on te demande et touche la bonne cible qui bouge ! Si tu te trompes, ce n'est pas grave, tu réessaies. » EN : « Listen to what I ask, then tap the right moving target! If you miss, no problem, try again. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle ~50 mots ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le FR a une vraie voix (MP3), l'EN lit les ~100 mots avec la voix robot du navigateur.",
+          "correction": "Apres simplification, generer sounds/voix/en/phrases/regle-mj-19.mp3 (voix h anglaise, eleven_v3, padding 250 ms).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.consigne.bus",
+      "moment": "consigne",
+      "quand": "debut de chaque manche bus (manche 1 toujours un bus, puis tirage au hasard)",
+      "fr": {
+        "ecran": "Trouve le bus 162 !  (numero en jaune ; cibles possibles : 162, 172, 185, 380, 286, 323, 125, 131, 132, 2234, 184, 186, 47, 180, N15, N22, V2-V7, T7, M1, M4, M6, M7, M14, RER A a E)",
+        "parle": "« Trouve le bus 162 » (TTS fr-FR, rate 0.95, voix robot, jamais de MP3)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-19.html:218-222 ; site/js/data.js:7-48"
+      },
+      "en": {
+        "ecran": "Find bus 162!",
+        "parle": "« Find bus 162 » (TTS en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:468-469 (questBus, trouveLeBusN)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "La cible est tiree dans toute LIGNES, y compris des metros, trams, RER, Noctilien et Valouettes : « Trouve le bus RER A ! », « Trouve le bus M7 ! », « Trouve le bus T7 ! », « Trouve le bus N15 ! ». Ce ne sont pas des bus, et la voix robot lit mal « M7 », « V2 », « N15 » (lettre+chiffre). « 2234 » est dit « deux mille deux cent trente-quatre ».",
+          "correction": "Utiliser le nom de la ligne (LIGNES[].name) : « Trouve le métro 7 ! », « Trouve le tram 7 ! », « Trouve le RER A ! », « Trouve la Valouette 2 ! », « Trouve le Noctilien 15 ! » ; EN : « Find metro 7! », « Find tram 7! », « Find RER A! ». Ou restreindre les cibles aux lignes de bus numeriques. Lire le numero en chiffres separes pour 2234 (« deux, deux, trois, quatre »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : ligneDite() : « métro 7 », « tram 7 », « RER A », « Valouette 2 », « Noctilien 15 »"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La consigne est dite par la voix robot (aucun MP3), alors que la banque dispose de nombres n-<n>.mp3 (0-30, 40, 50, 100, 1000) et de gabarits complets. Le numero de ligne est dynamique (30 valeurs).",
+          "correction": "Generer un gabarit complet par numero de ligne (≈ 33 MP3 « Trouve le bus <n> ! », sounds/voix/phrases/trouve-le-bus-<n>.mp3, narrateur_h, padding 250 ms), jamais d'assemblage mot a mot (regle sons.md), et brancher via SoundPool.phrase avec repli TTS.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : SoundPool.phrase(trouve-ligne-<num>) ; 33 gabarits FR listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem en anglais : voix robot. Aucun MP3 EN pour les consignes.",
+          "correction": "Memes gabarits en EN : sounds/voix/en/phrases/trouve-le-bus-<n>.mp3 « Find bus <n>! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 33 gabarits EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Aucune reecoute : #quest n'a pas de gestionnaire de tap et consigne:false (mj-19.html:105) desactive la consigne standard « tap = reecouter ». Si Max n'a pas entendu, il ne peut plus savoir quel bus chercher parmi 10 a 80 mobiles.",
+          "correction": "Ajouter un tap sur #quest qui rejoue la consigne courante (appeler a nouveau la meme voix) et un mp3 de repli.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : tap sur #quest = direCible()"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "1re partie : la consigne est dite a l'arrivee (apres le titre) alors que le panneau de regles s'ouvre tout seul 450 ms plus tard (regle-info.js, bloc ouverture auto) et masque l'ecran ; Max entend « Trouve le bus 162 » puis voit un panneau.",
+          "correction": "Soit dire la consigne seulement apres fermeture du panneau, soit ouvrir le panneau sans que le jeu parle avant.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : direCiblePret() attend la fermeture du panneau de règle en manche 1"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.consigne.dino",
+      "moment": "consigne",
+      "quand": "manches dino (2 a 3 manches sur 7, jamais la 1re)",
+      "fr": {
+        "ecran": "Trouve le Tyrannosaure !  (nom du dino en jaune)",
+        "parle": "« Trouve le… » (TTS fr-FR, pitch 1.05) PUIS le nom dit par la voix du MP3 noms/<id>.mp3 (1,5-2 s) ; repli TTS « Trouve le <nom> ! » si le MP3 manque",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/fr/noms/<id>.mp3",
+        "source": "site/mj-19.html:178-182,198-199 ; site/js/dinos-ombres.js:136-153"
+      },
+      "en": {
+        "ecran": "Find the Tyrannosaurus!",
+        "parle": "« Find the… » (TTS en-US) puis nom en MP3 EN",
+        "canal": "mp3+tts",
+        "mp3": "audio/dinos/en/noms/<id>.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:465-467 ; site/js/gen/dinos-audio-manifest.js (DINO_NOM_AUDIO_BY_LANG.en)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "VOIX_INCOHERENTE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Une meme phrase passe de la voix robot (« Trouve le… ») a la voix humaine du MP3 (le nom) : deux timbres dans une consigne de 3 mots, avec un trou entre les deux (filet 2200 ms).",
+          "correction": "Generer le gabarit complet « Trouve le <nom> ! » par dino est lourd (71) ; a minima generer l'amorce « Trouve le… » en MP3 narrateur_h (sounds/voix/phrases/trouve-le.mp3) pour que les deux morceaux aient la meme voix.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : amorce MP3 trouve-le-dino puis nom MP3 (chaîne propre au jeu, plus de TTS) ; MP3 amorce listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Elision manquante pour les noms qui commencent par une voyelle : « Trouve le Allosaure ! », « le Édaphosaure », « le Élasmosaure », « le Euoplocéphale », « le Ichtyosaure », « le Oviraptor »... (≈ 20 noms). « Apatosaure (Brontosaure) » s'affiche avec la parenthese.",
+          "correction": "Changer l'amorce en « Trouve le dino… » / ecran « Trouve le dino <nom> ! » (clés trouveLeAmorce et questDino), EN « Find the dino… ». Retirer la parenthese de l'affichage de la quete.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : amorce/écran « Trouve le dino … » (plus d'élision), parenthèse retirée de l'affichage"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "Pas de reecoute (voir consigne bus) ; le nom MP3 n'est dit qu'une fois.",
+          "correction": "Tap sur #quest = rejouer DinoOmbres.annoncer(target.id, ...).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : tap sur #quest rejoue amorce + nom"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.transition.manche-suivante",
+      "moment": "transition",
+      "quand": "800 ms apres la capture, passage a la manche suivante",
+      "fr": {
+        "ecran": null,
+        "parle": "rien entre les manches ; la nouvelle consigne est dite aussitot apres le re-spawn",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:331-334"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:331-334"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-19.erreur.mauvaise-cible",
+      "moment": "erreur",
+      "quand": "tap sur une cible qui n'est pas la bonne (bus ou dino)",
+      "fr": {
+        "ecran": "secousse de la cible + flash rouge plein ecran 300 ms",
+        "parle": "bip doux synthetique (triangle 200 → 150 Hz, 0,3 s) ; aucune voix",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:335-342 ; site/js/sounds.js:210-228"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:335-342"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr+en",
+          "gravite": "P3",
+          "detail": "Un flash rouge radial (rgba 226,0,26,.4) sur tout l'ecran (mj-19.html:71) a chaque mauvais tap : ton d'echec visuel sur un jeu zero penalite.",
+          "correction": "Remplacer par un halo doux orange ou jaune, ou retirer le flash et ne garder que la secousse de la cible.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : halo orange doux (.flash-ko) au lieu du rouge"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.indice.aucune-aide",
+      "moment": "indice",
+      "quand": "apres plusieurs mauvais taps sur la meme manche",
+      "fr": {
+        "ecran": null,
+        "parle": "rien : ni voix « Cherche bien », ni reecoute de la consigne, ni surbrillance de la cible",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-19.html:335-342"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-19.html:335-342"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr+en",
+          "gravite": "P2",
+          "detail": "`attempts` monte jusqu'a 4 (etat « aide » de la pastille) mais aucune aide n'est jamais donnee : avec 50 a 80 bus (niveau 3) Max peut taper au hasard indefiniment. La regle promet « je réessaie » sans offrir de coup de pouce.",
+          "correction": "Apres 3 mauvais taps : rejouer la consigne en voix + faire pulser la cible 2 s. Voix pour la relance : sounds/voix/h/essaie-encore.mp3 existe deja (SoundPool.voice 'doux').",
+          "statut": "corrige",
+          "fait": "2026-12-10 : site/mj-19.html : au 3e mauvais tap : cible rejouée (quandLibre) + pulsation 2 s"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-19.encouragement.bonne-cible",
+      "moment": "encouragement",
+      "quand": "tap sur la bonne cible",
+      "fr": {
+        "ecran": "cible qui grossit et disparait + etincelles + confettis + flash vert",
+        "parle": "ding synthetique 3 notes (523/659/784 Hz) ; aucune voix (choix produit : pas de « Bravo » a chaque bonne reponse)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:315-334 ; site/js/sounds.js:184-207"
+      },
+      "en": {
+        "ecran": "idem",
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:325"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    },
+    {
+      "cle": "mj-19.ui.entete",
+      "moment": "ui",
+      "quand": "en-tete permanent et titre d'onglet",
+      "fr": {
+        "ecran": "🎯 Trouve le bus !  ←",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:6,80-82,99-101"
+      },
+      "en": {
+        "ecran": "🎯 Find the Bus!",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-19.html:99-101 (MJi18n.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      }
+    }
+  ]
+}

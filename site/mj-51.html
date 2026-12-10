@@ -16,8 +16,8 @@
     .game-area { flex:1; display:flex; gap:0; overflow:hidden; min-height:0; }
     #chaosZone { flex:1; position:relative; overflow:hidden; border-right:2px solid rgba(255,255,255,0.1); }
     .zone-label {
-      position:absolute; top:8px; left:0; right:0; text-align:center; font-size:0.75rem;
-      color:rgba(255,255,255,0.5); font-weight:700; text-transform:uppercase; letter-spacing:2px; pointer-events:none;
+      position:absolute; top:8px; left:0; right:0; text-align:center; font-size:0.9rem;
+      color:rgba(255,255,255,0.85); font-weight:700; pointer-events:none;
     }
     #boxZone { width:clamp(96px,16vw,150px); flex-shrink:0; display:flex; flex-direction:column; overflow:hidden; background:rgba(0,0,0,0.3); }
 
@@ -76,7 +76,7 @@
     <span class="htitle" id="htitle">🔠 Le tri des lettres</span>
   </div>
   <div class="game-area">
-    <div id="chaosZone"><div class="zone-label">← Glisse chaque lettre dans sa boîte</div></div>
+    <div id="chaosZone"><div class="zone-label" id="zone-label">← Glisse chaque lettre dans sa boîte</div></div>
     <div id="boxZone"></div>
   </div>
 </div>
@@ -84,6 +84,7 @@
 <!-- LE GABARIT : charge tout le cadre standard (thème, tracking, cloud, célébrations) -->
 <script src="js/mj-shell.js"></script>
 <script src="js/mj-kit.js"></script>
+<script src="js/mj-lecture.js"></script>
 <script>
   MJ.ready(function () {
   'use strict';
@@ -94,6 +95,9 @@
   // ⚠ Écart spec assumé : le palier « boîtes-sons » (tri par son initial) viendra en vague 3.
 
   const GAME_ID = 'mj-51';
+  const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t(GAME_ID, cle, fr, params) : fr);
+  const zoneLabelEl = document.getElementById('zone-label');
+  if (zoneLabelEl) zoneLabelEl.textContent = T('glisseChaqueLettre', '← Glisse chaque lettre dans sa boîte');
 
   // Titre traduit (H1, recette 2026-09-19) — le CONTENU pédagogique (lettres,
   // sons) reste FR (décision PY 2026-09-05, phonétique).
@@ -124,11 +128,11 @@
         { t: 'Je regarde bien la lettre 👀',
           d: 'Un a attaché, un a détaché, un A MAJUSCULE… c’est toujours la lettre a !' },
         { t: 'Je la glisse dans sa boîte 👆',
-          d: 'La boîte s’allume en vert quand je suis au bon endroit. J’entends son son !' },
+          d: 'La boîte s’allume en vert quand je suis au bon endroit. J’entends le son de la lettre !' },
         { t: 'Si je me trompe, elle revient 🔄',
           d: 'Pas grave ! Je réessaie autant de fois que je veux.' },
         { t: 'Plus j’ai d’étoiles, plus c’est costaud 💪',
-          d: 'À la fin : les lettres qui se ressemblent très fort, comme b, d, h et k !' }
+          d: 'À la fin : les lettres jumelles, celles qui se ressemblent très fort !' }
       ]
     }
   });
@@ -164,11 +168,15 @@
   G.totalQ = DECK.length;
 
   // ── Audio ──
+  // 🔒 « h » reste dans les boîtes du N2 (figée b/d/h/k) mais en français il n'a pas de son :
+  // on ne dit rien plutôt que « h muet » (mot d'adulte). En anglais /h/ a un vrai son.
   function sayPhoneme(lettre) {
-    if (window.MJKit && MJKit.sayPhoneme) MJKit.sayPhoneme(lettre);
+    if (lettre === 'h' && MJLecture.lang() === 'fr') return;
+    MJLecture.phoneme(lettre);
   }
   function sndOk() { try { sndDing(); } catch (e) {} }
-  function sndKo() { try { sndBuzz(); } catch (e) {} try { playErrorSound(); } catch (e) {} }
+  // retour doux : le seul buzz court, jamais le pool « error » (klaxon, trombone)
+  function sndKo() { try { sndBuzz(); } catch (e) {} }
 
   // ── Boîtes ──
   function buildBoxes() {
@@ -300,7 +308,11 @@
     if (rangedCount >= DECK.length) finish();
   }
   function back(t, wrong) {
-    if (wrong) { sndKo(); t.el.classList.add('wrong'); }
+    if (wrong) {
+      sndKo(); t.el.classList.add('wrong');
+      // rappel doux : on redit le SON de la lettre qu'on tenait
+      setTimeout(() => sayPhoneme(t.lettre), 350);
+    }
     setTimeout(() => {
       t.el.style.transition = 'left 0.3s ease, top 0.3s ease';
       t.el.style.left = t.initX + 'px';
@@ -315,7 +327,8 @@
   // boîte pendant la partie, cf. box-parked. La célébration sans-faute/étoile
   // est déjà portée par G.showEnd en interne — pas de doublon MaxFX ici.)
   function finish() {
-    setTimeout(() => G.showEnd({ replayUrl: 'mj-51.html' }), 500);
+    // 1300 ms de plus : le son de la dernière lettre finit avant la fanfare
+    setTimeout(() => G.showEnd({ replayUrl: 'mj-51.html' }), 1500);
   }
 
   // ── Harnais Playwright ──
@@ -346,6 +359,9 @@
   // ── Init ──
   buildBoxes();
   buildTiles();
+  // La consigne dite une fois au départ (MP3 « range chaque lettre dans sa boîte »), puis le jeu parle par ses sons
+  setTimeout(() => MJLecture.phrase('range-chaque-lettre-dans-sa-boite',
+    T('rangeChaqueLettre', 'Range chaque lettre dans sa boîte !')), 700);
   document.addEventListener('pointermove', onDragMove);
   document.addEventListener('pointerup', onDragEnd);
   document.addEventListener('pointercancel', onDragEnd);

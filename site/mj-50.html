@@ -61,7 +61,7 @@
 
   <div class="hdr">
     <a href="index.html" class="back">&#8592;</a>
-    <span class="htitle" id="htitle">🔤 Trouve la lettre</span>
+    <span class="htitle" id="htitle">👂 Trouve la lettre</span>
   </div>
 
   <div class="stage">
@@ -74,6 +74,7 @@
 
 </div>
   <script src="js/mj-kit.js"></script>
+  <script src="js/mj-lecture.js"></script>
   <!-- LE GABARIT : charge tout le cadre standard (thème, golden, panneau ?, tracking, cloud) -->
   <script src="js/mj-shell.js"></script>
   <script>
@@ -90,9 +91,11 @@
     // (sons/lettres/mots) reste FR (décision PY 2026-09-05, phonétique).
     document.title = 'MJ-50 – ' + MJi18n.titre(GAME_ID, 'Trouve la lettre');
     const htitleEl50 = document.getElementById('htitle');
-    if (htitleEl50) htitleEl50.textContent = '🔤 ' + MJi18n.titre(GAME_ID, 'Trouve la lettre');
+    if (htitleEl50) htitleEl50.textContent = '👂 ' + MJi18n.titre(GAME_ID, 'Trouve la lettre');
     const sonSubInit = document.getElementById('son-sub');
     if (sonSubInit) sonSubInit.textContent = T('touchePourReecouter', 'Touche pour réécouter');
+    const sonZoneInit = document.getElementById('son-zone');
+    if (sonZoneInit) sonZoneInit.setAttribute('aria-label', T('ariaReecouter', 'Réécouter le son'));
 
     // Graphie phonétique du SON de chaque lettre (jamais le nom de la lettre).
     // Table SOURCE DE VÉRITÉ partagée : MJKit.PHONEMES (site/js/mj-kit.js),
@@ -105,16 +108,24 @@
     // Pools par niveau
     const POOL_N0 = ['a','i','o','u','m','s','l','r','f','v'];          // sons simples continus
     const POOL_N1 = POOL_N0.concat(['e','t','p','n','j','z']);
-    const CONFUSABLES = [['b','d','p','q'], ['m','n','u','v'], ['h','k','l','t'], ['a','o','c','e'], ['f','t','l','j']];
+    const CONFUSABLES = [['b','d','p','q'], ['m','n','u','v'], ['p','k','l','t'], ['a','o','c','e'], ['f','t','l','j']];
     // Mots simples pour « le son du début » (mot → lettre initiale)
-    const MOTS = [
+    const MOTS_FR = [
       ['maman','m'], ['papa','p'], ['souris','s'], ['lune','l'], ['radis','r'],
       ['vélo','v'], ['tortue','t'], ['bus','b'], ['domino','d'], ['nid','n'],
       ['ami','a'], ['fusée','f'], ['jardin','j'], ['zèbre','z'], ['île','i'],
     ];
+    // Banque EN : mots courts dont la 1re lettre se prononce comme son phonique (jamais un mot FR lu en anglais)
+    const MOTS_EN = [
+      ['mom','m'], ['dad','d'], ['sun','s'], ['leg','l'], ['rat','r'],
+      ['van','v'], ['top','t'], ['bus','b'], ['nest','n'], ['ant','a'],
+      ['fish','f'], ['jam','j'], ['zip','z'], ['ink','i'], ['pig','p'],
+    ];
+    function motsBank() { return MJLecture.lang() === 'fr' ? MOTS_FR : MOTS_EN; }
+    let audioTok = 0;   // jeton : une chaîne de voix périmée (manche suivie, réponse donnée) ne joue plus
 
     const shell = MJ.init({
-      id: GAME_ID, emoji: '🔤', titre: MJi18n.titre(GAME_ID, 'Trouve la lettre'),
+      id: GAME_ID, emoji: '👂', titre: MJi18n.titre(GAME_ID, 'Trouve la lettre'),
       golden: true, consigne: true,
       onRepeat: () => playTarget(),
       regle: {
@@ -122,7 +133,7 @@
         texte: 'Écoute le son, et touche la lettre qui le fait !',
         etapes: [
           { t: 'J’écoute le son 👂',
-            d: 'La voix fait le SON de la lettre : « mmm », « sss »… jamais son nom d’école.' },
+            d: 'La voix fait le SON de la lettre : « mmm », « sss »… pas son nom !' },
           { t: 'Je touche la bonne lettre 👆',
             d: 'Les lettres sont écrites en attaché. Le haut-parleur répète le son si je le touche.' },
           { t: 'Les lettres changent de costume 🎭',
@@ -147,22 +158,23 @@
     const shuffleA = MJKit.shuffle;
 
     let qCount = 0, qcm = null, target = '', curMot = null, roundLock = false;
-    let testMode = false, forcedLevel = null, lastTarget = '';
+    let testMode = false, forcedLevel = null, lastTarget = '', consigneDite = false;
     function level() { return forcedLevel !== null ? forcedLevel : G.level; }
 
     // ── Audio : le SON de la lettre — brique unique MJKit.sayPhoneme (MP3 → TTS) ──
-    function playSound(letter) {
+    function playSound(letter, onEnd) {
       badgeEl.classList.remove('pulse'); void badgeEl.offsetWidth; badgeEl.classList.add('pulse');
-      sayPhoneme(letter);
+      sayPhoneme(letter, onEnd);
     }
-    function sayPhoneme(letter) {
-      if (window.MJKit && MJKit.sayPhoneme) { MJKit.sayPhoneme(letter); return; }
-      shell.say(SONS[letter] || letter);
-    }
+    // MJLecture.phoneme : MP3 FR, MP3 EN s'il existe, repli TTS ; onEnd à la fin du son
+    function sayPhoneme(letter, onEnd) { MJLecture.phoneme(letter, onEnd); }
+    // Variante mot : la question en entier (gabarit MP3 par mot), PUIS le son — jamais en même temps
     function playTarget() {
+      const tok = ++audioTok;
       if (curMot) {
-        shell.say('Quel son au début de… ' + curMot + ' ?');
-        setTimeout(() => playSound(target), testMode ? 0 : 1800);
+        MJLecture.phrase('quel-son-au-debut-de-' + MJLecture.slug(curMot),
+          T('quelSonVoix', 'Quel son au début de {mot} ?', { mot: curMot }),
+          () => { if (tok === audioTok) setTimeout(() => { if (tok === audioTok) playSound(target); }, 250); });
       } else {
         playSound(target);
       }
@@ -184,7 +196,7 @@
         allures = ['cur', 'cur', 'scripte', 'maj']; count = 4;
         if (qCount % 2 === 0) {
           // variante mot : « quel son au début de "maman" ? »
-          const m = rnd(MOTS.filter(x => x[1] !== lastTarget));
+          const m = rnd(motsBank().filter(x => x[1] !== lastTarget));
           curMot = m[0]; target = m[1];
           pool = null;
         } else {
@@ -220,14 +232,24 @@
 
       if (curMot) {
         badgeEl.innerHTML = '<span class="son-mot">' + curMot + '</span>';
-        motSub.textContent = 'Quel son au début ?';
-        shell.setConsigne('Quel son au début de « ' + curMot + ' » ?', false);
+        motSub.textContent = T('quelSonAuDebut', 'Quel son au début ?');
+        shell.setConsigne(T('quelSonAuDebutMot', 'Quel son au début de « {mot} » ?', { mot: curMot }), false);
       } else {
         badgeEl.innerHTML = HP_SVG;
         motSub.textContent = T('touchePourReecouter', 'Touche pour réécouter');
-        shell.setConsigne('Touche la lettre qui fait ce son !', false);
+        shell.setConsigne(T('toucheLaLettre', 'Touche la lettre qui fait ce son !'), false);
       }
-      if (!testMode) setTimeout(playTarget, 350);
+      if (!testMode) {
+        if (!curMot && !consigneDite) {
+          // 1re manche : la consigne dite une fois (MP3 existant), puis le son
+          consigneDite = true;
+          const tok = ++audioTok;
+          MJLecture.phrase('touche-la-lettre-qui-fait-ce-son', T('toucheLaLettre', 'Touche la lettre qui fait ce son !'),
+            () => { if (tok === audioTok) setTimeout(() => { if (tok === audioTok) playSound(target); }, 300); });
+        } else {
+          setTimeout(playTarget, 350);
+        }
+      }
     }
 
     function answer(isCorrect, btn) {
@@ -239,23 +261,32 @@
         try { sndDing(); } catch (e) {}
         roundLock = true;
         G.notePip(qCount - 1, res.attempts, btn);
-        if (!testMode) {
-          if (curMot) shell.say(curMot + ' commence par ' + (SONS[target] || target) + ' !');
-          else sayPhoneme(target);
+        const tok = ++audioTok;
+        if (testMode) {
+          setTimeout(nextQuestion, 0);
+        } else if (curMot) {
+          // « Oui ! Ça commence par… » (aucune graphie phonétique au TTS) puis le MP3 du SON, puis la manche suivante
+          MJLecture.phrase('ca-commence-par', T('caCommencePar', 'Oui ! Ça commence par…'),
+            () => { if (tok === audioTok) setTimeout(() => { if (tok === audioTok) sayPhoneme(target, () => setTimeout(nextQuestion, 700)); }, 200); });
+        } else {
+          sayPhoneme(target);
+          setTimeout(nextQuestion, 1900);
         }
-        setTimeout(nextQuestion, testMode ? 0 : 1900);
       } else if (res.outcome === 'reveal') {
         btn.classList.add('ko'); btn.disabled = true;
         try { sndBuzz(); } catch (e) {}
         const okEl = QcmRetry.revealCorrect(lettresEl);
         roundLock = true;
+        audioTok++;
         G.notePip(qCount - 1, 4, okEl);
         if (!testMode) sayPhoneme(target);
         setTimeout(nextQuestion, testMode ? 0 : 2300);
       } else {
         btn.classList.add('ko'); btn.disabled = true;
         try { sndBuzz(); } catch (e) {}
-        if (!testMode) setTimeout(playTarget, 300); // on réécoute le son cible (POC-01)
+        audioTok++;
+        // on réécoute le SON cible (POC-01), sans redire toute la question
+        if (!testMode) setTimeout(() => playSound(target), 300);
       }
     }
 

@@ -27,7 +27,7 @@ const SOUND_POOLS = {
   ],
   // Fin de partie < 50% — DOUX, jamais punitif (zéro son "perdu")
   'end-doux': [
-    'sounds/fx/trombone-oups.mp3',
+    // trombone-oups retiré (audit 2026-12 : « trombone triste » = son d'échec).
     'sounds/fx/oups-doux.mp3',
     'sounds/fx/sifflet-glissant.mp3',
   ],
@@ -41,11 +41,11 @@ const SOUND_POOLS = {
     'sounds/fx/magie.mp3',
   ],
   // Mauvaise réponse — rigolo ou doux, on dédramatise
+  // Audit 2026-12 : trombone-oups (son d'échec), prout-long (moquerie possible) et
+  // klaxon (-5,7 LUFS, sursaute l'enfant) retirés du pool « erreur » ; prout-long reste
+  // dans « rigolo » pour un usage explicitement comique.
   error: [
     'sounds/fx/oups-doux.mp3',
-    'sounds/fx/trombone-oups.mp3',
-    'sounds/fx/prout-long.mp3',
-    'sounds/ui/klaxon.mp3',
     'sounds/fx/boing.mp3',
   ],
   // Apparition d'un élément à l'écran
@@ -152,11 +152,19 @@ const SOUND_POOLS = {
 // Réactions vocales — 3 voix du casting × phrases (voir sounds/voix/)
 const VOICE_DIRS = ['sounds/voix/f', 'sounds/voix/h', 'sounds/voix/wex'];
 const VOICE_LINES = {
+  // 'encore' retiré du pool positif (audit 2026-12 : « Encore ! » est ambigu pour un
+  // enfant, félicitation ou ordre de rejouer ? Le MP3 reste sur disque).
   positif: ['super', 'bravo', 'ouiii', 'genial', 'trop-fort', 'champion',
-            'parfait', 'waouh', 'bien-joue', 'incroyable', 'encore', 'yes',
+            'parfait', 'waouh', 'bien-joue', 'incroyable', 'yes',
             'hourra', 'joli', 'quel-talent', 'oh-la-la'],
+  // 'hmm-non' retiré (audit 2026-12 : négation sèche, doctrine zéro pénalité). Le remplaçant
+  // « On regarde encore ? » (slug on-regarde-encore, 3 voix) ajouté 2026-12-10 ; MP3 listés dans
+  // le lot de génération (tant qu'ils manquent, ce tirage reste muet, sans erreur).
   doux:    ['oups', 'presque', 'essaie-encore', 'pas-tout-a-fait',
-            'hmm-non', 'tu-y-es-presque'],
+            'tu-y-es-presque', 'on-regarde-encore'],
+  // Fin de partie SANS étoile (écran de fin) : encouragement de l'effort, jamais un
+  // superlatif (« Champion ! » serait faux après une partie avec erreurs).
+  effort:  ['bien-joue', 'bravo', 'super', 'joli', 'genial'],
 };
 
 // ── Doublon multilingue (idée Papa Yann 2026-08-10) ─────────────────────────
@@ -284,12 +292,21 @@ function _texteDuSlug(slug) {
 function _ttsReaction(texte) {
   if (texte && window.TTS && TTS.speak) TTS.speak(texte, { pitch: 1.05, priority: true });
 }
+// Réactions DOUCES hors FR : slug -> texte (MP3 attendus sous sounds/voix/<lang>/{f,h,wex}/<slug>.mp3,
+// repli TTS = ce texte). Absent pour une langue = TTS du pack (_commun.oupsReessaie).
+const DOUX_HORS_FR = {
+  en: { 'oops': 'Oops!', 'almost': 'Almost!', 'try-again': 'Try again!', 'not-quite': 'Not quite!',
+        'youre-close': 'You\u2019re so close!', 'lets-look-again': 'Let\u2019s look again!' },
+};
 function _voixHorsFr(ton, volume) {
   const lang = _langActive();
   let slug = null, texte = null;
-  if (ton === 'positif') {
+  if (ton === 'positif' || ton === 'effort') {
     const l = LANGUES_INVITEES.find(x => x.code === lang);
     if (l) { slug = _pickRandom(l.mots, 'mot-' + lang); texte = _texteDuSlug(slug); }
+  } else if (DOUX_HORS_FR[lang]) {
+    slug = _pickRandom(Object.keys(DOUX_HORS_FR[lang]), 'doux-' + lang);
+    texte = DOUX_HORS_FR[lang][slug];
   } else {
     const pack = (window.MJi18n && window.MJi18n.t)
       ? window.MJi18n.t('_commun', 'oupsReessaie', '') : '';
@@ -336,6 +353,19 @@ function _commencerVoix(a) {
   a.addEventListener('ended', () => _voixMp3.delete(a), { once: true });
 }
 
+// Enregistre une voix MP3 créée HORS de SoundPool (SayNombres, `new Audio` d'un jeu) :
+// elle sera coupée par TTS.speak(priority) / TTS.cancel / SoundPool.couperVoix, et
+// SoundPool.occupe()/quandLibre() l'attendront. NE coupe PAS la voix en cours
+// (contrairement à _commencerVoix) : à utiliser quand la voix précédente a déjà fini
+// ou est volontairement enchaînée.
+function _enregistrerVoixSansCouper(a) {
+  _voixMp3.add(a);
+  a.addEventListener('ended', () => _voixMp3.delete(a), { once: true });
+  a.addEventListener('pause', () => _voixMp3.delete(a), { once: true });
+  _suivre(a);
+  return a;
+}
+
 function _playFile(src, volume, estVoix) {
   const a = new Audio(src);
   a.volume = volume;
@@ -369,9 +399,24 @@ const SoundPool = {
     const dir = _pickRandom(VOICE_DIRS, 'voice-dir');
     const line = _pickRandom(lines, 'voice-' + ton);
     const audio = _playFile(`${dir}/${line}.mp3`, volume, true);
-    if (ton === 'positif') _doublonInvite(dir, volume);
+    if (ton === 'positif' || ton === 'effort') _doublonInvite(dir, volume);
     return audio;
   },
+  /** Enregistre un Audio de voix créé hors SoundPool (cf. _enregistrerVoixSansCouper).
+   *  Retourne l'Audio. À appeler AVANT audio.play(). */
+  registerVoice: _enregistrerVoixSansCouper,
+  /** Variante « une nouvelle voix coupe l'ancienne » : coupe TTS + voix MP3 en cours
+   *  puis enregistre l'Audio. Pour les `new Audio` de voix d'un jeu. */
+  startVoice(a) { _commencerVoix(a); _suivre(a); return a; },
+  /** Coupe TOUT ce qui parle : voix MP3 SoundPool/enregistrées, TTS, SayNombres. */
+  toutCouper() {
+    SoundPool.couperVoix();
+    try { if (window.TTS && TTS.cancel) TTS.cancel(); } catch (e) {}
+    try { if (window.SayNombres && SayNombres.stop) SayNombres.stop(); } catch (e) {}
+  },
+  /** true si playEndSound() (fanfare + voix) a été appelé il y a moins de `ms` ms :
+   *  Golden.showEnd l'utilise pour ne pas redire une 2e voix de fin de partie. */
+  finRecente(ms = 30000) { return (Date.now() - _dernierEndSound) < ms; },
   /** Phrase d'instruction préenregistrée (sounds/voix/phrases/<slug>.mp3),
    *  fallback TTS navigateur si absent. Slugs : trouve-le-meme-dino,
    *  combien-de-dinos, compte-encore, regardons-ensemble, il-vivait-quand,
@@ -426,6 +471,23 @@ const SoundPool = {
       return null;
     }
   },
+  /** Dit UNE phrase (comme phrase()) puis appelle suite() quand elle est finie, une seule
+   *  fois : fin du MP3, ou durée estimée du TTS si le MP3 manque (le TTS n'a pas toujours
+   *  de 'onend'), plafond de sécurité 7 s. Né dans mj-47, partagé au 2e usage (mj-30). */
+  phrasePuis(slug, fallbackText, suite) {
+    let fini = false;
+    let t = null;
+    const fin = () => { if (fini) return; fini = true; clearTimeout(t); if (suite) suite(); };
+    const estime = 900 + String(fallbackText || '').length * 70;
+    t = setTimeout(fin, 7000);
+    let a = null;
+    try { a = this.phrase(slug, fallbackText); } catch (e) { a = null; }
+    if (a) {
+      a.addEventListener('ended', fin);
+      a.addEventListener('error', () => { clearTimeout(t); t = setTimeout(fin, estime); });
+    } else { clearTimeout(t); t = setTimeout(fin, estime); }
+    return a;
+  },
   /** Repli canonique d'un slug selon la table textes-jeux (la table gagne,
    *  log console si divergence). Exposé pour les chemins TTS directs
    *  (mj-shell say, regle-info speak) qui ne passent pas par phrase(). */
@@ -438,13 +500,23 @@ const SoundPool = {
   /** Son DÉCORATIF d'un thème : attend que plus rien ne joue (voix, fanfare,
    *  TTS), et saute si ça dure plus de maxMs — jamais superposé à une voix. */
   decorFile(src, volume = 0.8, maxMs = 2500) {
-    SoundPool.quandLibre(() => _playFile(src, volume), maxMs);
+    SoundPool._apresVoixImminente(() => _playFile(src, volume), maxMs);
   },
   decor(theme, volume = 0.8, maxMs = 1500) {
-    SoundPool.quandLibre(() => SoundPool.play(theme, volume), maxMs);
+    SoundPool._apresVoixImminente(() => SoundPool.play(theme, volume), maxMs);
+  },
+  /** Un son décoratif est presque toujours déclenché au même instant que la voix du jeu
+   *  (bonne réponse -> pop + consigne suivante, 100-300 ms plus tard) : tester « libre ? »
+   *  tout de suite le laisse démarrer AVANT cette voix, puis les deux se recouvrent
+   *  (audit 2026-12, mj-54/55/56/57/59). On laisse donc 400 ms à une voix imminente de
+   *  démarrer, PUIS on attend qu'elle ait fini (quandLibre). */
+  _apresVoixImminente(cb, maxMs) {
+    setTimeout(() => SoundPool.quandLibre(cb, maxMs), 400);
   },
   occupe() {
     if (_enCours.size > 0) return true;
+    // bruitage synthétisé (sndDing/sndBravo, sounds.js) en cours : il se déclare ici
+    if (Date.now() < (SoundPool._sfxJusqua || 0)) return true;
     return !!(window.TTS && TTS.isSpeaking && TTS.isSpeaking());
   },
   /** Appelle cb() dès que plus rien ne joue ; abandonne (sans appeler cb)
@@ -493,8 +565,10 @@ const FANFARE_FALLBACK_MARGE_MS = 400;
  *   (événement `ended` de l'Audio, ou repli setTimeout si `ended` ne vient pas). Permet
  *   d'enchaîner une voix (TTS ou MP3) sans jamais la superposer à la fanfare.
  */
+let _dernierEndSound = -1e9;
 function playEndSound(score, maxScore, opts) {
   opts = opts || {};
+  _dernierEndSound = Date.now();
   const withVoice = opts.voice !== false; // défaut true = comportement historique
   const win = (score / maxScore) >= 0.5;
   _currentVictoryAudio = SoundPool.play(win ? 'victory' : 'end-doux', 0.85);
@@ -507,7 +581,7 @@ function playEndSound(score, maxScore, opts) {
     // (HO-T01) la voix attend la fin RÉELLE de la fanfare (registre SoundPool) :
     // le délai sert de plancher, plus de recouvrement des fanfares de 2 à 5 s.
     _voiceTimer = setTimeout(
-      () => SoundPool.quandLibre(() => SoundPool.voice(win ? 'positif' : 'doux'), 8000),
+      () => SoundPool.quandLibre(() => SoundPool.voice(win ? 'positif' : 'effort'), 8000),
       win ? 1400 : 900);
   }
 

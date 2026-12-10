@@ -304,7 +304,7 @@
       <button id="galleryColorBtn">🎨 Colorier un autre dino !</button>
       <div class="choice-title" id="galleryTitle">🖼️ Ma galerie</div>
       <div class="grid" id="galleryView"></div>
-      <div class="gallery-empty hidden" id="galleryEmpty">Pas encore d'œuvre... Colorie ton premier dino !</div>
+      <div class="gallery-empty hidden" id="galleryEmpty">Pas encore de dessin… Colorie ton premier dino !</div>
     </div>
   </div>
 
@@ -335,7 +335,7 @@
 
   <div id="confirmModal" class="hidden">
     <div class="box">
-      <div class="msg" id="confirmMsg">Supprimer ce dessin ?</div>
+      <div class="msg" id="confirmMsg">On efface ce dessin ?</div>
       <div class="row">
         <button class="no" id="confirmNo">Non</button>
         <button class="yes" id="confirmYes">Oui</button>
@@ -365,16 +365,18 @@
       consigne: false,
       regle: {
         picto: '🖍️🦕',
+        // 2026-12 : règle courte (dite ~15 s), mots de 4 ans ; jeu libre = pas de phrase « étoile de champion ».
+        sansEtoile: true,
         texte: 'Colorie ton dino comme tu veux, il n’y a pas d’erreur !',
         etapes: [
-          { t: 'Je choisis un dino à colorier 🦕',
-            d: 'Je tape sur le dino que je préfère dans la liste.' },
-          { t: 'Je choisis une couleur et je tape dans le dessin 🎨',
-            d: 'La couleur remplit toute la zone que je touche. Je peux changer de couleur autant de fois que je veux !' },
-          { t: 'Je regarde le modèle si j’ai besoin 🔍',
-            d: 'Le bouton « Modèle » montre le dino en couleur 2 secondes, pour m’aider si je veux.' },
-          { t: 'Je tape « Fini ! » pour garder mon dessin 🖼️',
-            d: 'Mon œuvre part dans « Ma galerie » : je peux la regarder, la reprendre pour continuer, ou la supprimer. Pas d’étoiles, pas d’erreur : je fais comme je veux !' }
+          { t: 'Je choisis un dino 🦕',
+            d: 'Je touche celui que j’aime.' },
+          { t: 'Je choisis une couleur 🎨',
+            d: 'Je touche le dessin pour colorier.' },
+          { t: 'Je mets un décor ou un autocollant 🏞️',
+            d: '« Annuler » efface mon dernier geste.' },
+          { t: 'Je touche « Fini ! » 🖼️',
+            d: 'Mon dessin va dans « Ma galerie ». Je peux le regarder, le continuer ou l’effacer.' }
         ]
       }
     });
@@ -389,6 +391,50 @@
     // détecté par onerror comme pour les dinos, jamais une liste en dur).
     const PLANTES_DIR = 'img/dinos/plantes/';
     const PLANTES_FAMILY_ID = 'plantes';
+
+    // ─── Voix (Max ne lit pas) : MP3 de phrase fixe (SoundPool.phrase, MP3 de la langue, repli TTS
+    // traduit), jamais deux voix à la fois, jamais par-dessus le titre dit au départ. ───
+    const slugDe = (id) => String(id).replace(/_/g, '-');
+    const cap1 = (t) => { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const exclam = () => ((window.Lang && Lang.current && Lang.current()) || 'fr') === 'fr' ? ' !' : '!';
+    let voixToken = 0;
+    function voixOccupee() {
+      return !!((window.TitreJeu && TitreJeu.occupe && TitreJeu.occupe())
+        || (window.SoundPool && SoundPool.occupe && SoundPool.occupe()));
+    }
+    // Dit une phrase dès que plus rien ne parle (titre compris), au plus tard après 7 s.
+    function parlerQuandLibre(slug, texte, delaiMs) {
+      const tok = ++voixToken, t0 = Date.now();
+      const tick = () => {
+        if (tok !== voixToken) return;
+        if (!voixOccupee()) { SoundPool.phrase(slug, texte); return; }
+        if (Date.now() - t0 < 7000) setTimeout(tick, 150);
+      };
+      setTimeout(tick, delaiMs || 0);
+    }
+    // Un tap de l'enfant coupe la fanfare de fin encore en cours : jamais voix + fanfare ensemble.
+    function couperFanfare() { try { if (typeof stopEndSound === 'function') stopEndSound(); } catch (e) { /* noop */ } }
+    // Un tap de l'enfant : la phrase part tout de suite (elle coupe la voix en cours), sauf pendant le titre.
+    function parlerAuTap(slug, texte) {
+      couperFanfare();
+      if (window.TitreJeu && TitreJeu.occupe && TitreJeu.occupe()) { parlerQuandLibre(slug, texte, 0); return; }
+      voixToken++;
+      SoundPool.phrase(slug, texte);
+    }
+    function consigneFamille() { parlerQuandLibre('choisis-une-famille-de-dinos', MJi18n.t('mj-32', 'choisisUneFamille', 'Choisis une famille de dinos !'), 500); }
+    function consigneDino(delaiMs) { parlerQuandLibre('choisis-un-dino-a-colorier', MJi18n.t('mj-32', 'choisisUnDino', 'Choisis un dino à colorier !'), delaiMs || 0); }
+    // Nom du dino choisi : MP3 noms/<id>.mp3 de la langue (jamais le segment de fiche). Plante : phrase
+    // plante-<id>. Aucun MP3 dans la langue -> silence (le nom est écrit), jamais la voix par défaut.
+    function direNomChoisi(entry) {
+      if (!entry) return;
+      if (entry.isPlante) { parlerAuTap('plante-' + slugDe(entry.id), entry.name); return; }
+      if (window.DINO_NOM_AUDIO && DINO_NOM_AUDIO.has(entry.id) && typeof playDinoNom === 'function') {
+        voixToken++;
+        couperFanfare();
+        const a = playDinoNom(entry.id, entry.name);
+        if (a && SoundPool.startVoice) SoundPool.startVoice(a);
+      }
+    }
 
     // Une entrée choix (dino OU plante) porte son propre dossier d'assets — évite
     // de faire dépendre tout le reste du code d'un "id latin" qui n'existe pas pour
@@ -920,7 +966,7 @@
         card.innerHTML = '<img loading="lazy" src="' + src + '" alt=""><div class="tname">' + d.name + '</div>';
         const img = card.querySelector('img');
         img.onerror = () => card.remove();
-        card.onclick = () => openAtelier(d);
+        card.onclick = () => { openAtelier(d); direNomChoisi(d); };
         grid.appendChild(card);
       });
     }
@@ -934,8 +980,8 @@
         card.className = 'family-card';
         card.style.background = f.bg || f.color || '#555';
         card.dataset.familyId = f.id;
-        card.innerHTML = '<span class="femoji">' + f.emoji + '</span><span class="flabel">' + f.label + '</span>';
-        card.onclick = () => openFamily(f.id);
+        card.innerHTML = '<span class="femoji">' + f.emoji + '</span><span class="flabel">' + cap1(f.label) + '</span>';
+        card.onclick = () => { parlerAuTap('famille-' + slugDe(f.id), cap1(f.label) + exclam()); openFamily(f.id); consigneDino(1200); };
         fgrid.appendChild(card);
       });
       // Carte "Les plantes" (HO-MJ-12) : ajoutée ICI, jamais dans DINO_FAMILLES
@@ -949,7 +995,7 @@
       plantCard.style.background = 'linear-gradient(135deg,#1b5e20,#66bb6a)';
       plantCard.dataset.familyId = PLANTES_FAMILY_ID;
       plantCard.innerHTML = '<span class="femoji">🌿</span><span class="flabel">' + MJi18n.t('mj-32', 'lesPlantes', 'Les plantes') + '</span>';
-      plantCard.onclick = () => openFamily(PLANTES_FAMILY_ID);
+      plantCard.onclick = () => { parlerAuTap('famille-plantes', MJi18n.t('mj-32', 'lesPlantes', 'Les plantes') + exclam()); openFamily(PLANTES_FAMILY_ID); consigneDino(1200); };
       fgrid.appendChild(plantCard);
       // Comptage réel des coloriages disponibles par famille (asynchrone, silencieux) :
       // une famille dont AUCUN dino n'a de coloriage est retirée de la grille. Optimiste
@@ -1394,7 +1440,7 @@
         // Zone-JSON : on note SEULEMENT le point de départ normalisé + la couleur.
         // Rejouable à l'identique sur le lineart original (cf. loadLineart).
         fillHistory.push({ nx: x / canvas.width, ny: y / canvas.height, hex: selectedColor });
-        if (typeof sndDing === 'function') sndDing();
+        sonPose(false);
       }
       filling = false;
     }
@@ -1403,10 +1449,17 @@
     // remplissages couleur (fillHistory) — un seul historique, un seul "Annuler",
     // jamais deux mécaniques d'annulation à maintenir. Coordonnées normalisées comme
     // pour un fill (indépendantes de la résolution du canvas, cf. modèle de données 🔒).
+    // Petit retour sonore d'une pose : « ok » discret pour une couleur (pas l'arpège de victoire
+    // sndDing, réservé aux fins), « pop » pour un autocollant — jamais par-dessus une voix.
+    function sonPose(sticker) {
+      if (window.SoundPool && SoundPool.occupe && SoundPool.occupe()) return;
+      if (sticker && window.SoundPool) SoundPool.play('apparition', 0.7);
+      else if (typeof sndOk === 'function') sndOk();
+    }
     function placeStickerAt(x, y, emoji) {
       drawStickerGlyph(ctx, x, y, emoji, canvas.width);
       fillHistory.push({ type: 'sticker', nx: x / canvas.width, ny: y / canvas.height, emoji });
-      if (typeof sndDing === 'function') sndDing();
+      sonPose(true);
     }
 
     // ─── Annuler (idée PY 2026-09-08, exigé pour que le mode autocollant reste sans
@@ -1505,11 +1558,14 @@
       // du pool + TTS partaient ensemble, "pas clair"). Fanfare seule d'abord, PUIS
       // la phrase nominative (langue du site) une fois la fanfare terminée —
       // opts.voice:false coupe la voix MP3 du pool, opts.onFanfareEnd enchaîne le TTS.
+      // Phrase fixe SANS nom (pas de « Ton Prêle géante » : accord faux) : un seul MP3 complet.
+      const tokFin = ++voixToken;
+      if (window.SoundPool && SoundPool.toutCouper) SoundPool.toutCouper();   // une voix en cours ne passe pas sous la fanfare
       const direNom = () => {
-        if (window.TTS && TTS.supported()) {
-          TTS.speak(MJi18n.t('mj-32', 'magnifiqueNom', 'Magnifique ! Ton {nom} est superbe !', { nom: currentDino.name }), { pitch: 1.05, priority: true });
-        }
+        const dire = () => tokFin === voixToken && SoundPool.phrase('magnifique-ton-dessin-est-superbe', MJi18n.t('mj-32', 'magnifiqueDessin', 'Magnifique ! Ton dessin est superbe !'));
+        SoundPool.quandLibre(dire, 8000);   // jamais par-dessus une fanfare encore en cours
       };
+      if (typeof stopEndSound === 'function') stopEndSound();   // un 2e « Fini ! » rapproché coupe la fanfare précédente
       if (typeof playEndSound === 'function') {
         playEndSound(1, 1, { voice: false, onFanfareEnd: direNom });
       } else {
@@ -1647,13 +1703,13 @@
 
     function askDelete(id) {
       pendingDeleteId = id;
-      askConfirm(MJi18n.t('mj-32', 'supprimerCeDessin', 'Supprimer ce dessin ?'), (yes) => {
+      askConfirm(MJi18n.t('mj-32', 'supprimerCeDessin', 'On efface ce dessin ?'), (yes) => {
         if (yes && pendingDeleteId) {
           deleteFromGallery(pendingDeleteId);
           renderGallery();
         }
         pendingDeleteId = null;
-      });
+      }, 'effacer-ce-dessin');
     }
 
     function confirmDelete(doDelete) {
@@ -1668,13 +1724,16 @@
     // une fois puis oublié. Message posé dynamiquement (askDelete et le changement de
     // décor n'ont pas le même texte).
     let pendingConfirmCb = null;
-    function askConfirm(message, cb) {
+    function askConfirm(message, cb, voixSlug) {
       pendingConfirmCb = cb;
+      // Max ne lit pas : la question est DITE à l'ouverture (action destructive).
+      if (voixSlug && window.SoundPool) { voixToken++; couperFanfare(); SoundPool.phrase(voixSlug, message); }
       document.getElementById('confirmMsg').textContent = message;
       document.getElementById('confirmModal').classList.remove('hidden');
     }
     function confirmAnswer(yes) {
       document.getElementById('confirmModal').classList.add('hidden');
+      if (window.SoundPool && SoundPool.couperVoix) SoundPool.couperVoix();
       const cb = pendingConfirmCb;
       pendingConfirmCb = null;
       // Message repose sur son texte par défaut (suppression) pour le prochain appel
@@ -1731,9 +1790,9 @@
       };
       if (fillHistory.length) {
         closeDecorMenu();
-        askConfirm(MJi18n.t('mj-32', 'decors.confirmerChangement', 'Changer de décor efface les couleurs déjà posées. Continuer ?'), (yes) => {
+        askConfirm(MJi18n.t('mj-32', 'decors.confirmerChangement', 'Si je change de décor, mes couleurs s’effacent. On change ?'), (yes) => {
           if (yes) apply();
-        });
+        }, 'changer-decor-efface');
       } else {
         apply();
       }
@@ -1821,9 +1880,9 @@
       document.getElementById('finBtn').textContent = '✅ ' + MJi18n.t('mj-32', 'fini', 'Fini !');
       document.getElementById('galleryColorBtn').textContent = '🎨 ' + MJi18n.t('mj-32', 'colorierAutre', 'Colorier un autre dino !');
       document.getElementById('galleryTitle').textContent = '🖼️ ' + MJi18n.t('mj-32', 'maGalerie', 'Ma galerie');
-      document.getElementById('galleryEmpty').textContent = MJi18n.t('mj-32', 'galerieVide', 'Pas encore d\'œuvre... Colorie ton premier dino !');
+      document.getElementById('galleryEmpty').textContent = MJi18n.t('mj-32', 'galerieVide', 'Pas encore de dessin… Colorie ton premier dino !');
       document.getElementById('resumeBtn').textContent = '🖍️ ' + MJi18n.t('mj-32', 'reprendreEnCopie', 'Reprendre en copie');
-      document.getElementById('confirmMsg').textContent = MJi18n.t('mj-32', 'supprimerCeDessin', 'Supprimer ce dessin ?');
+      document.getElementById('confirmMsg').textContent = MJi18n.t('mj-32', 'supprimerCeDessin', 'On efface ce dessin ?');
       document.getElementById('confirmNo').textContent = MJi18n.t('mj-32', 'non', 'Non');
       document.getElementById('confirmYes').textContent = MJi18n.t('mj-32', 'oui', 'Oui');
     }
@@ -1833,6 +1892,11 @@
       buildFamilyGrid();
       buildPalette();
       document.getElementById('galleryBtn').onclick = openGallery;
+      // consignes DITES : au départ (après le titre), et un tap sur le titre d'écran les redit
+      ['familyTitle', 'choiceTitle'].forEach((id) => { document.getElementById(id).style.cursor = 'pointer'; });
+      document.getElementById('familyTitle').onclick = () => parlerAuTap('choisis-une-famille-de-dinos', MJi18n.t('mj-32', 'choisisUneFamille', 'Choisis une famille de dinos !'));
+      document.getElementById('choiceTitle').onclick = () => parlerAuTap('choisis-un-dino-a-colorier', MJi18n.t('mj-32', 'choisisUnDino', 'Choisis un dino à colorier !'));
+      consigneFamille();
       document.getElementById('modelBtn').onclick = showModel;
       document.getElementById('finBtn').onclick = finishPainting;
       document.getElementById('backChoiceBtn').onclick = backToChoice;

@@ -18,6 +18,7 @@
 //
 // Un log de succès ne prouve pas que Papa Yann voit la bonne chose — ouvrir les captures.
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';

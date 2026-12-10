@@ -146,14 +146,14 @@
     <span class="htitle" id="htitle">🗂️ Trie les bus !</span>
   </div>
   <div class="game-area">
-    <div id="busZone"><div class="zone-label" id="zoneLabel">← Glisse dans la bonne boîte</div></div>
+    <div id="busZone"><div class="zone-label" id="zoneLabel" role="button" tabindex="0">Glisse chaque bus dans sa boîte ! →</div></div>
     <div id="boxZone"></div>
   </div>
 </div>
 
 <div class="parade-overlay" id="paradeOverlay">
   <div class="parade-title" id="paradeTitle">🎉 BRAVO ! Tout rangé !</div>
-  <div class="parade-sub" id="paradeSub">Voilà toutes les familles de bus !</div>
+  <div class="parade-sub" id="paradeSub">Voilà tous les bus, rangés par couleur !</div>
   <div class="parade-families" id="paradeFamilies"></div>
   <div class="parade-btns">
     <button class="parade-btn primary" id="paradeContinueBtn">Continuer →</button>
@@ -183,7 +183,7 @@
     { id: 'orange_jaune', label: '🟡 ' + MJi18n.t('mj-09', 'famille.orangeJaune', 'Orange/Jaune'), colors: ['#F58443','#DCAC27','#C2A000','#CEC92A','#9B9839','#FFCD00','#FFCE00','#F4C932','#E3B32A','#FF7E2E','#F28E42','#C9910D','#9F9825','#FFBE00','#FFBE02','#FFCD02','#FFC107'] },
     { id: 'violet_rose',  label: '🟣 ' + MJi18n.t('mj-09', 'famille.violetRose', 'Violet/Rose'), colors: ['#652C90','#B43C95','#C9A2CD','#FF82B4','#FA9ABA','#9C27B0','#62259D','#662483','#C5A3CD','#C04191','#E91E63'] },
     { id: 'rouge',        label: '🔴 ' + MJi18n.t('mj-09', 'famille.rouge', 'Rouge'),        colors: ['#E3051C','#A50034','#B90845'] },
-    { id: 'brun',         label: '🟤 ' + MJi18n.t('mj-09', 'famille.brun', 'Brun'),          colors: ['#8D653A','#704B1C','#8D5E2A'] },
+    { id: 'brun',         label: '🟤 ' + MJi18n.t('mj-09', 'famille.brun', 'Marron'),          colors: ['#8D653A','#704B1C','#8D5E2A'] },
   ];
 
   // Représentant de chaque famille (1ère couleur) pour le fond des boîtes
@@ -278,9 +278,10 @@
   document.title = 'MJ-09 – ' + MJi18n.titre('mj-09', 'Trie les bus !');
   const htitleEl09 = document.getElementById('htitle');
   if (htitleEl09) htitleEl09.textContent = '🗂️ ' + MJi18n.titre('mj-09', 'Trie les bus !');
-  document.getElementById('zoneLabel').textContent = '← ' + MJi18n.t('mj-09', 'glisseDansBoite', 'Glisse dans la bonne boîte');
+  const CONSIGNE_TXT = MJi18n.t('mj-09', 'glisseDansBoite', 'Glisse chaque bus dans sa boîte !');
+  document.getElementById('zoneLabel').textContent = CONSIGNE_TXT + ' →';
   document.getElementById('paradeTitle').textContent = '🎉 ' + MJi18n.t('mj-09', 'bravoTangeRange', 'BRAVO ! Tout rangé !');
-  document.getElementById('paradeSub').textContent = MJi18n.t('mj-09', 'voilaFamilles', 'Voilà toutes les familles de bus !');
+  document.getElementById('paradeSub').textContent = MJi18n.t('mj-09', 'voilaFamilles', 'Voilà tous les bus, rangés par couleur !');
   document.getElementById('paradeContinueBtn').textContent = MJi18n.t('mj-09', 'continuer', 'Continuer →');
 
   const shell = MJ.init({
@@ -289,16 +290,14 @@
     consigne: false,
     regle: {
       picto: '🗂️🚌',
-      texte: 'Range chaque bus dans la bonne boîte de couleur !',
+      texte: 'Range chaque bus dans sa boîte de couleur !',
       etapes: [
         { t: 'Je regarde la couleur du bus 👀',
-          d: 'Chaque bus a une couleur : bleu, vert, orange, violet, rouge ou brun.' },
-        { t: 'Je glisse le bus vers sa boîte 👆',
-          d: 'La boîte s’allume en vert quand je suis au bon endroit. J’entends le nom de la ligne !' },
+          d: 'Chaque bus a une couleur : bleu, vert, orange ou jaune, violet ou rose, rouge, marron.' },
+        { t: 'Je glisse le bus dans sa boîte 👆',
+          d: 'La boîte s’allume quand le bus est tout près. J’entends le nom de la ligne !' },
         { t: 'Si je me trompe, le bus revient tout seul 🔄',
-          d: 'Pas de souci, je peux réessayer autant de fois que je veux.' },
-        { t: 'Plus j’ai d’étoiles, plus il y a de bus et de couleurs 💪',
-          d: 'Niveau 1 : 2 couleurs, 6 bus. Niveau 3 : les 6 couleurs, 26 bus, avec le défilé final !' }
+          d: 'Pas de souci, je peux réessayer.' }
       ]
     }
   });
@@ -314,7 +313,13 @@
   function _shuffle(a) { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
   // Ne garder que les véhicules des familles actives, ≥1 par famille puis compléter
   function pickBuses() {
-    const _POOL = [...LIGNES, ...METRO_RER_TRAM];
+    // Un seul véhicule par nom parlé (M6 et métro 6, RER A… existent dans les deux listes).
+    const _vus = new Set();
+    const _POOL = [...LIGNES, ...METRO_RER_TRAM].filter(l => {
+      const k = nomLigne(l).slug;
+      if (_vus.has(k)) return false;
+      _vus.add(k); return true;
+    });
     const eligible = _POOL.filter(l => { const f = getFamilyForLine(l); return f && ACTIVE_FAMILIES.some(af => af.id === f.id); });
     const byFam = {}; ACTIVE_FAMILIES.forEach(f => byFam[f.id] = []);
     _shuffle(eligible).forEach(l => { const f = getFamilyForLine(l); if (f && byFam[f.id]) byFam[f.id].push(l); });
@@ -344,28 +349,47 @@
   const boxCounts = {};
   ACTIVE_FAMILIES.forEach(f => boxCounts[f.id] = 0);
 
-  // ── TTS (via js/tts.js) ──
-  function speakLine(line) {
-    let text;
-    if (line.type === 'rer')     text = MJi18n.t('mj-09', 'rer', 'RER {num}', { num: line.num });
-    else if (line.type === 'metro')   text = MJi18n.t('mj-09', 'metro', 'Métro {num}', { num: line.num });
-    else if (line.type === 'tramway') text = MJi18n.t('mj-09', 'tram', 'Tram {num}', { num: line.num.substring(1) });
-    else text = getLineDisplayName(line.num); // bus/noctilien/valouette/TVM
-    TTS.speak(text, { volume: 0.9 });
+  // ── Nom de ligne : un gabarit COMPLET par véhicule (jamais d'assemblage mot à mot).
+  // MP3 sounds/voix/phrases/ligne-<genre>-<id>.mp3 (EN : sounds/voix/en/phrases/), repli TTS.
+  function nomLigne(line) {
+    const n = String(line.num);
+    const en = !!(window.Lang && Lang.current && Lang.current() !== 'fr');
+    let kind, id = n;
+    if (line.type === 'rer' || /^RER /.test(n)) { kind = 'rer'; id = n.replace(/^RER /, ''); }
+    else if (line.type === 'metro') kind = 'metro';
+    else if (line.type === 'tramway') { kind = 'tram'; id = n.substring(1); }
+    else if (n === 'TVM') kind = 'tvm';
+    else if (/^M\d/.test(n)) { kind = 'metro'; id = n.substring(1); }
+    else if (/^T\d/.test(n)) { kind = 'tram'; id = n.substring(1); }
+    else if (/^N\d/.test(n)) { kind = 'noctilien'; id = n.substring(1); }
+    else if (/^V\d/.test(n)) { kind = 'valouette'; id = n.substring(1); }
+    else kind = 'bus';
+    const slug = 'ligne-' + kind + (kind === 'tvm' ? '' : '-' + id.toLowerCase());
+    const mot = { bus: 'Bus', metro: en ? 'Subway' : 'Métro', rer: 'RER', tram: 'Tram',
+                  noctilien: 'Noctilien N', valouette: 'Valouette V', tvm: 'TVM' }[kind];
+    const num = (!en && id === '2234') ? 'vingt-deux trente-quatre' : id;
+    return { slug, texte: kind === 'tvm' ? mot : mot + ' ' + num };
   }
+  function speakLine(line) {
+    const nom = nomLigne(line);
+    SoundPool.phrase(nom.slug, nom.texte, 0.95);
+  }
+  // Appelle cb quand la voix a fini (plafond maxMs), sans jamais rester bloqué.
+  function apresVoix(cb, minMs, maxMs) {
+    let fait = false;
+    const go = () => { if (fait) return; fait = true; cb(); };
+    setTimeout(() => { SoundPool.quandLibre(go, maxMs); setTimeout(go, maxMs + 200); }, minMs);
+  }
+  // Consigne parlée : au démarrage (après la voix du titre) et au tap sur le texte.
+  function direConsigne() { SoundPool.phrase('glisse-chaque-bus-dans-sa-boite', CONSIGNE_TXT); }
+  const zl = document.getElementById('zoneLabel');
+  zl.style.cursor = 'pointer';
+  zl.addEventListener('click', direConsigne);
+  zl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') direConsigne(); });
+  setTimeout(() => SoundPool.quandLibre(direConsigne, 4000), 1500);
 
   // ── Audio ── getAC()/sndOk() viennent de js/sounds.js (singleton partagé,
   // chargé par mj-shell.js) — ne pas redéclarer localement (2026-07-25).
-  function sndWrong() {
-    try {
-      const ac = getAC(), t = ac.currentTime;
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.connect(g); g.connect(ac.destination);
-      o.type = 'square'; o.frequency.value = 180;
-      g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.01, t+0.3);
-      o.start(t); o.stop(t+0.3);
-    } catch(e){}
-  }
   function sndVictory() {
     try {
       const ac = getAC(), t = ac.currentTime;
@@ -520,7 +544,8 @@ function highlightBox(bus) {
 
   function checkDrop(bus) {
     const nearest = findNearestBox(bus);
-    if (!nearest) { if (typeof Tracker !== 'undefined') Tracker.logAnswer(false); wrongPark(bus); return; }
+    // Lâché dans le vide (aucune boîte proche) : le bus revient en silence, ce n'est pas une faute.
+    if (!nearest) { wrongPark(bus, true); return; }
     if (nearest.id === bus.family) {
       if (typeof Tracker !== 'undefined') Tracker.logAnswer(true);
       parkBus(bus, nearest);
@@ -534,7 +559,7 @@ function highlightBox(bus) {
     bus.parked = true;
     bus.el.classList.add('parked');
     sndOk();
-    setTimeout(() => speakLine(bus.line), 150);
+    setTimeout(() => speakLine(bus.line), 330);
 
     // Ajouter mini-bus dans la boîte
     const parkedZone = document.getElementById('parked-' + box.id);
@@ -551,19 +576,20 @@ function highlightBox(bus) {
     rangedCount++;
 
     if (rangedCount >= totalBuses) {
-      setTimeout(() => {
-        const a = new Audio('sounds/fx/tada.mp3');
-        a.volume = 0.85;
-        a.play().catch(() => {});
+      // On attend la FIN du nom du dernier bus, puis tada (suivi par le registre), puis voix de bravo.
+      apresVoix(() => {
+        SoundPool.file('sounds/fx/tada.mp3', 0.85);
         confettiBurst(60); showParade();
-      }, 600);
+        SoundPool.quandLibre(() => SoundPool.voice('positif'), 5000);
+      }, 600, 4000);
     }
   }
 
-  function wrongPark(bus) {
-    hadAnyWrong = true;
-    sndWrong();
-    playErrorSound();
+  function wrongPark(bus, enSilence) {
+    if (!enSilence) {
+      hadAnyWrong = true;
+      SoundPool.voice('doux');   // une seule voix douce, pas de buzzer
+    }
     bus.el.classList.add('wrong');
     setTimeout(() => {
       bus.el.style.transition = 'left 0.3s ease, top 0.3s ease';

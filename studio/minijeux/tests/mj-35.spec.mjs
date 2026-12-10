@@ -31,7 +31,7 @@ export async function run({ page, ok }) {
   await page.click('#btn-regle');
   ok('Modal règle ouverte au tap', await page.locator('#ri-overlay.show').count() === 1);
   const regleTexteEarly = (await page.locator('.ri-text').textContent() || '').trim();
-  ok('Texte de règle correspond', regleTexteEarly === 'Trouve le trou qui remplit le nid PILE-POIL !', regleTexteEarly);
+  ok('Texte de règle correspond', regleTexteEarly === 'Trouve le trou qui remplit le nid juste comme il faut !', regleTexteEarly);
   await page.click('#ri-close'); // v3 : fermeture explicite ✕ (panneau bottom-sheet)
   ok('Modal règle fermée au tap', await page.locator('#ri-overlay.show').count() === 0);
 
@@ -42,7 +42,7 @@ export async function run({ page, ok }) {
     await page.evaluate((i) => window.__mjTest.sow(i), wrongIdx);
     await page.waitForFunction(() => window.__mjTest.state.sowing === false, null, { timeout: 10000 });
     // laisse le temps au réarrangement doux (newBoard différé ~900ms)
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(2200);
     const afterWrong = await page.evaluate(() => window.__mjTest.state);
     ok('mauvais trou : pileCount ne progresse pas', afterWrong.pileCount === 0, `pileCount=${afterWrong.pileCount}`);
     ok('mauvais trou : pas de victoire affichée',

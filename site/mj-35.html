@@ -164,6 +164,7 @@
   </div>
 
 </div>
+  <script src="js/say-nombres.js"></script>
   <script src="js/mj-shell.js"></script>
   <script>
   MJ.ready(function () {
@@ -181,17 +182,17 @@
       golden: true,
       consigne: false, // consigne locale gérée par #instruction (pas la barre standard)
       regle: {
-        texte: 'Trouve le trou qui remplit le nid PILE-POIL !',
+        texte: 'Trouve le trou qui remplit le nid juste comme il faut !',
         picto: '🥚👉🪺',
         etapes: [
           { t: 'Je regarde les œufs dans les trous 👀',
-            d: 'Chaque trou a des œufs de dino dedans. Je compte avec mes doigts si je veux !' },
+            d: 'Chaque trou a des œufs de dino. Je compte avec mes doigts si je veux !' },
           { t: 'Je cherche LE bon trou 🤔',
-            d: 'Un seul trou a JUSTE assez d’œufs pour arriver PILE dans le nid, pas avant, pas après.' },
+            d: 'Un seul trou a juste assez d’œufs pour arriver PILE dans le nid.' },
           { t: 'Je tape le trou, les œufs sautent 👉🥚',
             d: 'Ils sautent un par un vers le nid. Si le dernier tombe pile dedans : « PILE ! » ✨' },
           { t: 'Je me trompe ? Pas grave, je recompte 💡',
-            d: 'Rien n’est perdu, le plateau se réarrange et je réessaie. 3 PILE réussis = la partie est gagnée !' }
+            d: 'Rien n’est perdu : les œufs sont remis, je réessaie. Quand j’ai réussi 3 fois, j’ai gagné !' }
         ]
       }
     });
@@ -207,6 +208,15 @@
     // loin = passion Max) même si le trou PILE reste borné à 6 par la géométrie.
     const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t('mj-35', cle, fr, params) : fr);
     document.getElementById('lbl-nid').textContent = T('nid', 'Nid');
+
+    // Voix : une phrase fixe = SoundPool.phrase (MP3 si présent, TTS de la langue sinon).
+    // Le slug est TOUJOURS le slug FR ; en EN le MP3 est cherché sous voix/en/phrases/.
+    const dire = (slug, txt) => { try { SoundPool.phrase(slug, txt); } catch (e) { shell.say(txt); } };
+    const CONSIGNE_SLUG = 'trouve-le-trou-qui-remplit-le-nid';
+    const consigneTxt = () => T('trouveLeTrouPile', 'Trouve le trou qui remplit le nid !');
+    // Un son décoratif (SFX) n'est jamais superposé à une voix : on attend qu'elle ait fini.
+    const apresVoix = (fn, maxMs) => { try { SoundPool.quandLibre(fn, maxMs || 2500); } catch (e) { fn(); } };
+    const PAS_SEMIS = 850; // ms entre deux œufs : le temps de DIRE le nombre (un, deux, trois…)
 
     const LEVELS = [
       { pileMin: 1, pileMax: 3,  decoyMax: 4,  label: T('niveau1', 'Niveau 1') },               // ★
@@ -266,19 +276,21 @@
     function initLevel() {
       pileCount = 0;
       hadWrongThisPile = false;
-      newBoard();
+      newBoard(true);
       document.getElementById('level-label').textContent = LEVELS[level].label;
       G.buildPips();
     }
 
-    function newBoard() {
+    function newBoard(direConsigne) {
       const cfg = LEVELS[level];
       pits = buildBoard(cfg);
       granary = 0;
       sowing = false;
       renderBoard();
       updateGranary();
-      document.getElementById('instruction').textContent = T('trouveLeTrouPile', 'Trouve le trou qui remplit PILE le nid !');
+      document.getElementById('instruction').textContent = consigneTxt();
+      // consigne dite au 1er tableau seulement (pas à chaque manche) ; tap sur le texte = réécouter
+      if (direConsigne) dire(CONSIGNE_SLUG, consigneTxt());
     }
 
     // ── Rendu ─────────────────────────────────────────────────────────────────
@@ -339,6 +351,7 @@
 
     async function sow(i) {
       sowing = true;
+      try { SoundPool.toutCouper(); } catch (e) {}   // la consigne ne doit pas couvrir le comptage
       document.getElementById('instruction').textContent = '';
       let nbSeeds = pits[i];
       pits[i] = 0;
@@ -362,15 +375,16 @@
         }
 
         countDisplay.textContent = k;
-        sndCount();
+        // le nombre est DIT (vraie voix) : c'est un jeu de comptage ; le tic synthétique ne
+        // sert que de repli si la banque de nombres est absente
+        if (window.SayNombres) SayNombres.say(k); else sndCount();
 
-        await sleep(260);
+        await sleep(PAS_SEMIS);
 
         if (isGranary) {
           granary++;
           landedInGranary = true;
-          updateGranary();
-          sndDing();
+          updateGranary();   // pas de ding ici : une voix compte, jamais deux sons à la fois
         } else {
           pits[currentPos]++;
           renderPitSeeds(currentPos);
@@ -399,8 +413,9 @@
         // le compte (pédagogie) puis on réarrange doucement pour réessayer.
         hadWrongThisPile = true;
         setTimeout(() => {
-          document.getElementById('instruction').textContent = T('presqueCompteBien', 'Presque ! Compte bien, essaie encore.');
-          setTimeout(newBoard, 700);
+          document.getElementById('instruction').textContent = T('compteEncore', 'Compte encore !');
+          dire('compte-encore', T('compteEncore', 'Compte encore !'));   // l'enfant ne lit pas : c'est dit
+          setTimeout(newBoard, 1500);   // 1,5 s : le temps d'entendre la phrase et de revoir le compte
         }, 200);
       }
     }
@@ -410,7 +425,7 @@
       const span = document.createElement('span');
       span.textContent = T('pileExcl', 'PILE ! ✨');
       fx.appendChild(span);
-      sndBravo();
+      apresVoix(sndBravo);   // après le dernier nombre dit, jamais par-dessus
       setTimeout(() => span.remove(), 1100);
     }
 
@@ -421,6 +436,11 @@
       sessionScore++;
       G.showEnd({ replayUrl: 'mj-35.html' });
     }
+
+    // tap sur la consigne = réécouter (comme la barre standard des autres jeux)
+    const instrEl = document.getElementById('instruction');
+    instrEl.style.cursor = 'pointer';
+    instrEl.addEventListener('click', () => { if (!sowing) dire(CONSIGNE_SLUG, consigneTxt()); });
 
     // ── Démarrage ─────────────────────────────────────────────────────────────
     if (typeof Tracker !== 'undefined') Tracker.startSession('mj-35');

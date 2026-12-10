@@ -1,0 +1,489 @@
+{
+  "portee": "mj-53",
+  "titre_fr": "Lis et fais",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-53.html",
+    "studio/minijeux/docs/jeux/figees/mj-53.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-53, _commun)",
+    "site/js/mj-shell.js",
+    "site/js/tts.js",
+    "site/js/gen/textes-jeux.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.piste-golden-pastilles",
+    "commun.etoile.etoile-gagnee",
+    "commun.cadeau.fin-partie",
+    "commun.regle.panneau-regle-info",
+    "commun.titre.titre-dit-a-l-arrivee",
+    "commun.bruitage.qcm-ding-buzz"
+  ],
+  "synthese": "Le jeu respecte sa décision figée (aide vocale qui s'estompe, pas d'audio au niveau 1, consigne écrite au niveau 2) et reste sobre. Tout ce qui est dit l'est par la voix robot (aucun MP3 hors titre et règle), ce qui est acceptable pour des mots lus à la demande mais pas pour les phrases de réussite. En anglais, le jeu est largement en français : seul « Touche le mot si tu veux de l'aide » est traduit ; le mot à lire, la consigne « Touche 3 oeufs rouges », les sous-titres et toutes les phrases dites restent en français, lus par une voix anglaise. Le pack EN décrit pourtant une consigne « Touch 3 red eggs » qui n'existe pas à l'écran. Plus un défaut typographique : « oeufs » sans ligature partout.",
+  "moments": [
+    {
+      "cle": "mj-53.titre.lis-et-fais",
+      "moment": "titre",
+      "quand": "à l'arrivée dans le jeu et en-tête",
+      "fr": {
+        "ecran": "📖 Lis et fais",
+        "parle": "Lis et fais (MP3 de titre, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-53.mp3",
+        "source": "site/mj-53.html:83,118 ; site/js/catalog.js:125"
+      },
+      "en": {
+        "ecran": "📖 Read and Do",
+        "parle": "Read and Do (MP3 de titre EN, non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-53.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js:1245"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-53.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au Mur / menu",
+      "fr": {
+        "ecran": "📖 Lis et fais (desc : « Lis le mot, la syllabe, la consigne… et agis ! »)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/catalog.js:125"
+      },
+      "en": {
+        "ecran": "Probablement « Lis et fais » en FR sur la carte (non vérifié dans le navigateur)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Le titre de la carte vient du catalogue FR sans passer par le pack (lecture du code, à confirmer en ?lang=en).",
+          "correction": "Voir mj-49 : faire lire MJi18n.titre par mur.js.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : carte du mur EN : entrée « 'mj-NN' » présente dans en/_mur.json de l'agent commun (libelleMur EN) ; pas de code dans ce jeu"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.regle.panneau",
+      "moment": "regle",
+      "quand": "panneau ❓ (ouverture auto à la 1re visite) et lecture 🔊",
+      "fr": {
+        "ecran": "Ici, on ne sait quoi faire QUE si on lit ! + 4 étapes (… « Touche 3 oeufs rouges » …)",
+        "parle": "Ici, on ne sait quoi faire que si on lit. Je lis le mot. (…) Touche trois œufs rouges. Sans lire, impossible. C'est ça le secret. Lire, ça sert à découvrir ce qu'il faut faire. Réponds juste du premier coup (…)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-53.mp3",
+        "source": "site/mj-53.html:153-166 ; site/js/gen/textes-jeux.js:89"
+      },
+      "en": {
+        "ecran": "Here, the only way to know what to do is to read! + 4 steps (“Touch 3 red eggs”, “tri-cer-a-tops”)",
+        "parle": "Même texte EN, voix robot en-US",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1246-1278"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Touche 3 oeufs rouges » : œ sans ligature (« oeufs ») dans l'écran de la règle et dans tout le jeu (mj-53.html:162,219,289,300,309). Pas audible, mais visible par les parents.",
+          "correction": "« Touche 3 œufs rouges » partout (texte écran ; le slug de fichier garde « oe »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « œufs » partout à l'écran (slugs gardent oe)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Sans lire, impossible ! C'est ça le secret » : formule d'adulte, MP3 d'environ 40 s pour un enfant de 4 ans.",
+          "correction": "Raccourcir (« Je lis le mot, je touche la bonne image. Si c'est dur, je touche le mot : la voix m'aide ! »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle raccourcie ; regle-mj-53.mp3 FR à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Règle FR en vraie voix, EN en voix robot.",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-53.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : règle EN dans en/mj-53.json ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La règle EN annonce « Touch 3 red eggs » et « tri-cer-a-tops », or en mode en la consigne affichée est « Touche 3 oeufs rouges » (français) et les syllabes sont « tri-cé-ra-tops » avec des accents français.",
+          "correction": "Traduire la consigne du jeu (voir mj-53.consigne.touche-n-oeufs) ou aligner la règle EN sur ce que l'enfant voit.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne N2 et syllabes dino traduites (EN : tri-cer-a-tops) comme dans la règle EN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.consigne.lis-le-mot",
+      "moment": "consigne",
+      "quand": "niveau 0 : un mot cursif (bus, volcan, cactus, nuage, fougère, étoile) à lire, quatre images à toucher ; sous-titre d'aide",
+      "fr": {
+        "ecran": "bus / volcan / cactus / nuage / fougère / étoile + « Touche le mot si tu veux de l’aide »",
+        "parle": "(rien au début : la lecture est le but) ; au tap sur le mot : le mot lu par la voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-53.html:122-129,195-203,306-308"
+      },
+      "en": {
+        "ecran": "Mot FR + « Tap the word if you want help »",
+        "parle": "Au tap : le mot FR lu par la voix anglaise (« volcan », « fougère », « étoile »…)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js:1280 (mj-53.ui.touchePourAide)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "L'aide vocale, qui est le filet de sécurité du niveau, est la voix robot : la prononciation de « fougère », « étoile », « nuage » varie selon l'appareil.",
+          "correction": "6 MP3 narrateur_h padding 250 ms : sounds/voix/mots/bus.mp3, volcan.mp3, cactus.mp3, nuage.mp3, fougere.mp3, etoile.mp3 (mêmes fichiers que mj-52 pour bus), appelés par SoundPool.phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : MJLecture.mot → mot-<mot> (6 FR listés), repli TTS | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "En mode en, le mot reste français et il est lu par une voix anglaise (« fougère », « étoile », « nuage » deviennent illisibles) ; l'enfant anglophone ne lit donc pas un mot qu'il connaît. Seul le sous-titre est traduit.",
+          "correction": "Court terme : TTS.speak(mot, { lang: 'fr-FR' }). Cible : banque de mots EN (bus, volcano, cactus, cloud, fern, star) avec leurs images et MP3, branchée sur Lang.current() === 'en'.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : banque EN d'affichage et de voix (bus, volcano, cactus, cloud, fern, star) ; 6 MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.consigne.lis-bien-morceau-par-morceau",
+      "moment": "consigne",
+      "quand": "niveau 1 : nom de dino en syllabes (tri-cé-ra-tops, spi-no-saure, di-plo-do-cus, sté-go-saure, vé-lo-ci-rap-tor, ty-ran-no-saure, mo-sa-saure, car-no-tau-rus), quatre photos ; au tap sur le mot",
+      "fr": {
+        "ecran": "Lis bien, morceau par morceau ! / (au tap) À toi de lire, sans la voix !",
+        "parle": null,
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-53.html:131-140,205-212,306-307"
+      },
+      "en": {
+        "ecran": "Lis bien, morceau par morceau ! / À toi de lire, sans la voix !",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-53.html:210,307 (en dur, pas de T(), absents du pack)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Les deux sous-titres du niveau 1 restent en français en mode en. Le silence vocal est voulu (décision PY mj-27), mais le texte de substitution est le seul retour au tap.",
+          "correction": "T('lisBienMorceau', 'Lis bien, morceau par morceau !') EN « Read it piece by piece! » ; T('aToiDeLire', 'À toi de lire, sans la voix !') EN « Your turn to read, no voice! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('lisBienMorceau') / T('aToiDeLire') ; clés EN fournies"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Les noms syllabés suivent la graphie du nom scientifique latin (tri-cé-ra-tops, car-no-tau-rus) alors que d'autres sont francisés (spi-no-saure, sté-go-saure) ; la décision figée demande « sans graphèmes complexes » : « saure » (au) et « tops » (ps) en contiennent, mais l'exemple figé tri-cé-ra-tops les contient aussi.",
+          "correction": "Pas d'action requise ; à documenter dans la décision figée.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : pas d'action requise selon le constat"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.consigne.touche-n-oeufs",
+      "moment": "consigne",
+      "quand": "niveau 2 : la consigne écrite « Touche N œufs <couleur> » (N de 2 à 4 ; rouges, bleus, jaunes, verts) est le seul moyen de savoir quoi faire ; au tap sur la consigne, elle est lue",
+      "fr": {
+        "ecran": "Touche 3 oeufs rouges + « Lis la consigne… et fais-le ! »",
+        "parle": "(rien au début) ; au tap : « Touche 3 oeufs rouges » par la voix robot",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-53.html:213-221,309"
+      },
+      "en": {
+        "ecran": "Touche 3 oeufs rouges + Lis la consigne… et fais-le !",
+        "parle": "La consigne FR lue par la voix anglaise au tap",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-53.html:219-220 (en dur, pas de T())"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "FAUTE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« oeufs » sans ligature : « Touche 3 oeufs rouges ».",
+          "correction": "« Touche 3 œufs rouges ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « œufs »"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La relecture de la consigne (aide) est en voix robot. 12 combinaisons seulement (3 nombres × 4 couleurs).",
+          "correction": "12 gabarits complets MP3 : sounds/voix/phrases/touche-2-oeufs-rouges.mp3 … touche-4-oeufs-verts.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : consigne N2 en SoundPool.phrase touche-N-oeufs-<couleur> (12 FR + 12 EN listés) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Au niveau final, la consigne à lire et son sous-titre sont en français en mode en : le jeu « on ne sait quoi faire que si on lit » devient impossible pour un enfant qui lit l'anglais. Aucune clé ui n'existe pour ces textes dans le pack.",
+          "correction": "T('toucheNOeufs', 'Touche {n} œufs {couleur}', {n, couleur}) ; EN « Touch {n} {couleur} eggs » avec couleurs EN (red, blue, yellow, green) ; sous-titre EN « Read the instruction… and do it! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('toucheNOeufs') avec couleurs EN ; clés EN dans en/mj-53.json"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.ui.aria-mot-a-lire",
+      "moment": "ui",
+      "quand": "étiquette d'accessibilité de la zone du mot (lecteur d'écran)",
+      "fr": {
+        "ecran": "Le mot à lire (aria-label)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-53.html:87"
+      },
+      "en": {
+        "ecran": "Le mot à lire (aria-label, en FR)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-53.html:87"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "aria-label en dur en français.",
+          "correction": "T('ariaMot', 'Le mot à lire') ; EN « The word to read ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : aria-label en T('ariaMot')"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.encouragement.bonne-image",
+      "moment": "encouragement",
+      "quand": "bonne image touchée : ding, carte verte ; au niveau 0 seulement, le mot est dit ; manche suivante 1,8 s plus tard",
+      "fr": {
+        "ecran": null,
+        "parle": "bus ! | volcan ! | … (niveau 0, voix robot) ; rien au niveau 1",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-53.html:241-247"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Le mot FR + « ! » par la voix anglaise (niveau 0)",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-53.html:246"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Le mot français est dit par la voix anglaise (voir consigne niveau 0).",
+          "correction": "Même correction que mj-53.consigne.lis-le-mot.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mot dit en langue courante, banque EN ; MP3 listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.victoire.tu-as-bien-lu",
+      "moment": "victoire",
+      "quand": "niveau 2 : le bon nombre d'œufs est touché ; ligne affichée et phrase dite ; manche suivante 2,2 s plus tard",
+      "fr": {
+        "ecran": "3 oeufs rouges — tu as bien lu !",
+        "parle": "Bravo, tu as bien lu la consigne ! (voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-53.html:289-291"
+      },
+      "en": {
+        "ecran": "3 oeufs rouges — tu as bien lu !",
+        "parle": "« Bravo, tu as bien lu la consigne ! » en français par la voix anglaise",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-53.html:289,291 (en dur)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "L'écran dit « tu as bien lu ! » et la voix « Bravo, tu as bien lu la consigne ! » : deux textes pour le même moment, et « la consigne » est un mot d'adulte.",
+          "correction": "Écran et voix : « Bravo, tu as bien lu ! » (MP3 unique sounds/voix/phrases/bravo-tu-as-bien-lu.mp3).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : écran et voix « Bravo, tu as bien lu ! », MP3 bravo-tu-as-bien-lu listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Phrase de réussite en voix robot alors que les réactions positives du commun ont une vraie voix.",
+          "correction": "MP3 ci-dessus (une seule phrase).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : idem 8.0 | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Ligne écran et phrase dite en français en mode en.",
+          "correction": "T('bravoLu', 'Bravo, tu as bien lu !') EN « Great reading! » + MP3 EN sounds/voix/en/phrases/bravo-tu-as-bien-lu.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('bravoLu') EN « Great reading! » + MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.indice.relis-bien",
+      "moment": "indice",
+      "quand": "niveau 2 : 3 mauvais œufs touchés dans la manche, une seule fois",
+      "fr": {
+        "ecran": null,
+        "parle": "Relis bien : il faut des oeufs rouges ! (voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-53.html:298-301"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "Phrase FR lue par la voix anglaise",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-53.html:300"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "faux"
+      },
+      "problemes": [
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Relis bien » après 3 erreurs sonne comme un reproche (sous-entend « tu as mal lu »), au ton contraire du zéro pénalité. L'aide ne montre rien d'autre (les œufs corrects ne s'illuminent pas, contrairement à mj-52).",
+          "correction": "« Regarde la couleur : cherche les œufs rouges ! » + faire briller les œufs de la bonne couleur.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : plus de « Relis bien » : les œufs de la bonne couleur brillent + « Cherche les œufs rouges ! »"
+        },
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Indice en voix robot, sans MP3 (4 couleurs).",
+          "correction": "4 MP3 : cherche-les-oeufs-rouges.mp3, -bleus, -jaunes, -verts.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 4 FR listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P1",
+          "detail": "Indice français dit par la voix anglaise.",
+          "correction": "T('relisBien', …) EN « Look at the color: find the {couleur} eggs! ».",
+          "statut": "corrige",
+          "fait": "2026-12-06 : T('chercheLesOeufs') + 4 MP3 EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-53.bruitage.erreur-buzz",
+      "moment": "bruitage",
+      "quand": "mauvaise image ou mauvais œuf : buzz doux synthétisé, carte grisée ou secousse (sans voix pour la 1re et 2e erreur)",
+      "fr": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-53.html:250,257,297 (sndBuzz)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    }
+  ]
+}

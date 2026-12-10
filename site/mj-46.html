@@ -182,22 +182,48 @@
       golden: true, consigne: true,
       regle: {
         picto: '🥚🔢',
-        texte: 'Compte les œufs du nid, puis touche le bon chiffre !',
+        texte: 'Compte les œufs, puis touche le bon chiffre !',
         etapes: [
-          { t: 'Je réponds direct si je sais ! 🔢',
-            d: 'Je compte les œufs dans ma tête et je touche le bon chiffre.' },
-          { t: 'Ou je tapote les œufs pour compter 👆',
-            d: 'Une pastille jaune se pose dessus : 1, 2, 3… et l’œuf se fissure !' },
-          { t: 'Le dernier chiffre dit le total 🗣️',
-            d: 'Le chiffre du dernier œuf, c’est combien il y a d’œufs en tout !' },
-          { t: 'Quand c’est juste… les œufs dansent 🥚',
-            d: 'Ils frétillent et se fissurent ! Et à la fin je gagne un œuf pour mon nid — il éclora sur l’accueil.' }
+          { t: 'Je réponds si je sais 🔢',
+            d: 'Je touche le bon chiffre.' },
+          { t: 'Ou je tapote les œufs 👆',
+            d: 'Une pastille se pose : 1, 2, 3… et l’œuf se fissure !' },
+          { t: 'Le dernier chiffre est le total 🗣️',
+            d: 'C’est combien d’œufs il y a en tout !' },
+          { t: 'Quand c’est juste, les œufs dansent 🥚',
+            d: 'À la fin, je gagne un œuf pour mon nid.' }
         ]
       }
     });
 
+    let crackAudio = null;   // craquement en cours : coupé dès qu'une voix ou une nouvelle réponse arrive
+    function couperCraquement() { try { if (crackAudio) crackAudio.pause(); } catch (e) {} crackAudio = null; }
     function sfx(src, vol) {
-      try { const a = new Audio(src); a.volume = vol || 0.55; a.play().catch(() => {}); } catch (e) {}
+      // SoundPool.file = registre commun : occupe()/quandLibre() voient ce son (pas de new Audio nu)
+      try { return SoundPool.file(src, vol || 0.55); } catch (e) { return null; }
+    }
+    // « ! » collé en anglais, précédé d'une espace en français.
+    const bang = () => ((window.Lang && Lang.current && Lang.current() !== 'fr') ? '!' : ' !');
+    // Erreur : son doux (jamais de buzz grave) puis la voix, jamais ensemble.
+    function erreurDouce() {
+      try { SoundPool.play('error', 0.5); } catch (e) {}
+    }
+    function dire(slug, fr, delai) {
+      setTimeout(() => { try { SoundPool.phrase(slug, fr); } catch (e) { shell.say(fr); } }, delai || 0);
+    }
+    // Un son décoratif ne part jamais pendant une voix : on attend qu'elle ait fini.
+    function apresVoix(fn, maxMs) {
+      try { SoundPool.quandLibre(fn, maxMs || 3000); } catch (e) { fn(); }
+    }
+    // Total dit en phrase COMPLÈTE : « Cinq œufs ! ». 1-10 = banque SayNombres (gabarits
+    // <n>-oeufs / <n>-eggs) ; 11-22 (niveaux 2-3) = gabarit par valeur sous voix/phrases/
+    // (slug <n>-oeufs, jumeau EN sous voix/en/phrases/). Jamais d'assemblage mot à mot.
+    function direTotal(n) {
+      if (n <= 10) { if (window.SayNombres) SayNombres.oeufs(n); return; }
+      const mot = window.SayNombres ? SayNombres.mot(n) : String(n);
+      const fr = mot + ' œufs !';
+      const txt = (window.MJi18n && MJi18n.t) ? MJi18n.t('_commun', 'nombreOeufs', fr, { n: n }) : fr;
+      try { SoundPool.phrase(n + '-oeufs', txt); } catch (e) { shell.say(txt); }
     }
 
     function eggSize(n) { return n <= 6 ? 58 : (n <= 10 ? 50 : (n <= 14 ? 44 : 38)); }
@@ -345,7 +371,7 @@
         slot.innerHTML = `<div class="egg" style="transform:rotate(${rot.toFixed(1)}deg)"></div>`;
         slot.onclick = () => tapEgg(slot);
         box.appendChild(slot);
-        setTimeout(() => { if (box.contains(slot)) sndCount(); }, order[i] * 80 + 60);
+        setTimeout(() => { if (box.contains(slot) && !SoundPool.occupe()) sndCount(); }, order[i] * 80 + 60);
       }
     }
 
@@ -366,7 +392,8 @@
       p.className = 'pastille';
       p.textContent = tagged;
       slot.appendChild(p);
-      sndCount();                       // feedback immédiat (< 200 ms)
+      // feedback immédiat (< 200 ms) : le nombre est DIT (un… deux… trois…), correspondance un-à-un
+      if (window.SayNombres) SayNombres.say(tagged); else sndCount();
       if (tagged === correctAnswer) {   // tous comptés → petit rappel lumineux des choix
         const ch = document.getElementById('choices');
         ch.classList.remove('pulse'); void ch.offsetWidth;
@@ -396,29 +423,38 @@
       if (btn.disabled) return;
       const res = MJCompte.answer(qcm, isCorrect);
       if (res.outcome === 'ignored') return;
+      couperCraquement();   // jamais un craquement sous la voix de la réponse suivante
 
       if (res.outcome === 'correct') {
         btn.classList.add('ok');
-        sndDing();
-        // Cardinalité : le total est dit (vraie voix, banque nombres) ET affiché en gros
-        shell.setConsigne(correctAnswer + ' ' + plural(correctAnswer, T('oeufSing', 'œuf'), T('oeufPlur', 'œufs')) + ' !', false);
-        if (window.SayNombres) SayNombres.oeufs(correctAnswer);
+        // Cardinalité : le total est dit (vraie voix) ET affiché en gros, tout de suite ;
+        // les sons décoratifs (craquement) attendent la fin de la voix.
+        shell.setConsigne(correctAnswer + ' ' + plural(correctAnswer, T('oeufSing', 'œuf'), T('oeufPlur', 'œufs')) + bang(), false);
+        direTotal(correctAnswer);
         G.notePip(qCount - 1, res.attempts, btn);
         crackParty(() => setTimeout(nextQuestion, 500));
       } else if (res.outcome === 'reveal') {
         btn.classList.add('ko'); btn.disabled = true;
         QcmRetry.revealCorrect(document.getElementById('choices'));
-        sndBuzz();
+        erreurDouce();
         recountEggs();
         const okEl = document.querySelector('#choices .ch[data-correct="1"]');
         G.notePip(qCount - 1, 4, okEl);
-        setTimeout(nextQuestion, 2200);
+        // Après le recompte, le total est DIT (comme sur une bonne réponse), puis la suite.
+        const finRecompte = correctAnswer * 220 + 300;
+        setTimeout(() => {
+          shell.setConsigne(correctAnswer + ' ' + plural(correctAnswer, T('oeufSing', 'œuf'), T('oeufPlur', 'œufs')) + bang(), false);
+          apresVoix(() => direTotal(correctAnswer));
+        }, finRecompte);
+        setTimeout(nextQuestion, finRecompte + 2200);
       } else {
         // mauvaise réponse, il reste des essais → on recompte ensemble + INDICE, jamais la réponse
         btn.classList.add('ko'); btn.disabled = true;
-        sndBuzz();
+        erreurDouce();
         showHint('💡 ' + T('recomptonsEnsemble', 'Recomptons ensemble, un par un !'));
         recountEggs();
+        // l'enfant ne lit pas : l'indice est DIT, après le recompte (jamais pendant les tics)
+        setTimeout(() => apresVoix(() => dire('compte-encore', T('compteEncore', 'Compte encore !'))), correctAnswer * 220 + 300);
       }
     }
 
@@ -428,7 +464,8 @@
     function crackParty(done) {
       const slots = [...document.querySelectorAll('#eggs .slot')];
       if (!slots.length) { done(); return; }
-      sfx('sounds/fx/dino-oeuf-eclot.mp3', 0.35);      // un seul craquement doux, collectif
+      // un seul craquement doux, collectif — APRÈS la voix du total (jamais par-dessus)
+      setTimeout(() => apresVoix(() => { couperCraquement(); crackAudio = sfx('sounds/fx/dino-oeuf-eclot.mp3', 0.25); }), 400);
       slots.forEach((slot, i) => {
         setTimeout(() => {
           const egg = slot.querySelector('.egg');
@@ -445,7 +482,7 @@
       slots.forEach((slot, i) => {
         setTimeout(() => {
           slot.classList.add('hl');
-          sndCount();
+          if (!SoundPool.occupe()) sndCount();   // tic seulement si rien ne parle
           setTimeout(() => slot.classList.remove('hl'), 350);
         }, i * 220);
       });

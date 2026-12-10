@@ -1,0 +1,509 @@
+{
+  "portee": "mj-13c",
+  "titre_fr": "Combien avant ?",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-13c.html",
+    "studio/minijeux/docs/jeux/figees/mj-13c.md",
+    "site/js/qcm-retry.js",
+    "site/js/say-nombres.js",
+    "site/js/mj-shell.js",
+    "site/js/titre-jeu.js",
+    "site/js/mj-i18n.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "site/js/regle-info.js",
+    "site/js/intro-splash.js",
+    "site/js/sounds.js",
+    "site/js/gen/textes-jeux.js",
+    "site/js/gen/i18n/mj-strings.en.js (entrée du jeu + _commun)",
+    "studio/referentiel/catalogue/fr/transcriptions.json",
+    "studio/referentiel/audit-audio/_SCHEMA.md",
+    "site/sounds/_BANQUE-SONS.md",
+    ".claude/rules/sons.md"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie (G.showEnd + playEndSound)",
+    "commun.etoile.pastille-manche (G.notePip, 8 manches)",
+    "commun.etoile.etoile-gagnee (voiceLine)",
+    "commun.regle.chrome-panneau (onglets, légende vert/orange/rouge)",
+    "commun.titre.dit-a-l-arrivee (titre-jeu.js)",
+    "commun.erreur.pool-error (playErrorSound, indice et révélation)",
+    "commun.cadeau.fin-de-partie (nid, mj-cadeau)"
+  ],
+  "synthese": "La question, le cœur du jeu, est dite par la voix robot (numéro de ligne variable : 25 cas possibles, dont 2234, N15, V2) et ne peut pas être réécoutée ; l'indice d'erreur a une vraie voix mais démarre en même temps que le son d'erreur, qui le masque. La révélation après 3 essais ne dit rien (ni la réponse, ni un nombre) et affiche un bandeau rouge d'échec. La règle (43 s) ne dit pas comment savoir quels bus passent avant (moins de minutes) et son MP3 est marqué « ancienne règle » au registre. En anglais, tout est correct à l'écran mais en voix robot ; l'écran de départ garde « Touche pour commencer » en français. Au niveau 0 la réponse est toujours 1. Priorité : MP3 de la question par ligne, indice sans chevauchement, nombre dit à la révélation.",
+  "moments": [
+    {
+      "cle": "mj-13c.titre.combien-avant",
+      "moment": "titre",
+      "quand": "arrivée dans le jeu depuis l'accueil (dit une fois par titre-jeu.js)",
+      "fr": {
+        "ecran": "🔢 Combien avant ?",
+        "parle": "Combien avant ? (attendu ; MP3 non transcrit, durée 1,53 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-13c.mp3",
+        "source": "site/mj-13c.html:112-118"
+      },
+      "en": {
+        "ecran": "🔢 How Many Before?",
+        "parle": "How Many Before? (attendu ; MP3 non transcrit, durée 1,41 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-13c.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).titre"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« How Many Before? » est elliptique (before quoi ?) alors que l'écran de départ dit « How many buses before? » (intuition, non sourcé).",
+          "correction": "« How Many Buses Before? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : titre EN « How Many Buses Before? » dans en/mj-13c.json ; MP3 titre EN à régénérer (listé) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13c.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu à l'armoire (objet « chiffres »)",
+      "fr": {
+        "ecran": "Combien avant ? (desc catalogue : « Compte les bus avant celui demandé ! », non affichée)",
+        "parle": "Titre dit à l’ouverture",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/fr/titres/mj-13c.mp3",
+        "source": "site/js/catalog.js:119"
+      },
+      "en": {
+        "ecran": "Pas de desc EN (non affichée)",
+        "parle": "Titre EN dit à l’ouverture",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/en/titres/mj-13c.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c)"
+      },
+      "verdict": {
+        "fr": "sans-objet",
+        "en": "sans-objet"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-13c.intro.ecran-de-depart",
+      "moment": "intro",
+      "quand": "écran de départ de 1,5 s, passable au tap, silencieux (EP-033)",
+      "fr": {
+        "ecran": "🚌 Combien avant le bus ? / Compte les bus avant / Touche pour commencer",
+        "parle": "(rien : splash muet)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13c.html:72 ; site/js/intro-splash.js"
+      },
+      "en": {
+        "ecran": "🚌 How many buses before? / Count the buses before / Touche pour commencer",
+        "parle": "(rien)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13c.html:96-104 (chaînes EN en dur dans le HTML)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Touche pour commencer » reste en français en mode anglais (texte en dur dans intro-splash.js).",
+          "correction": "Afficher « Tap to start » selon Lang.current() (clé _commun).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : « Touche pour commencer » est dans intro-splash.js (partagé), traité par l’agent commun"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Combien avant le bus ? » : avant quel bus ? La phrase n'a pas de sens sans le numéro ; « Compte les bus avant » est coupé.",
+          "correction": "FR « Combien de bus avant ? » / « Compte les bus avant le bon numéro » ; EN « How many buses come before? »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : splash FR « Combien de bus avant ? / Compte les bus avant le bon numéro », EN « How many buses come before? »"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13c.regle.panneau-savant-fou",
+      "moment": "regle",
+      "quand": "au tap sur 🧑‍🔬 ; s'ouvre seul à la 1re visite (écrit) ; le 🔊 lit toute la règle",
+      "fr": {
+        "ecran": "Compte les bus qui passent avant le bus demandé ! + 4 étapes (j’écoute / je compte les fiches avant lui / je tape le bon chiffre / plus d’étoiles, plus de bus)",
+        "parle": "Compte les bus qui passent avant le bus demandé. J'écoute quel bus chercher. La voix demande : « Combien de bus avant le cent soixante-deux ? » … Je compte les fiches avant lui. Les fiches sont rangées par ordre d'arrivée. … Au début, il y a trois bus à compter, puis de plus en plus, jusqu'à dix. Réponds juste du premier coup … (43,1 s ; registre : verdict « regle-ancienne »)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-13c.mp3",
+        "source": "site/mj-13c.html:121-134"
+      },
+      "en": {
+        "ecran": "Count the buses that arrive before the one asked! + 4 steps",
+        "parle": "Même texte en anglais, voix robot en-US (aucun MP3 EN)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).regle"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "43,1 s de règle lue. Connu : TODO REGLES-SIMPLIFIER.",
+          "correction": "« Compte les bus qui passent avant celui-là. Tape le bon chiffre. »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle réécrite en 3 étapes (plus de 4e étape) ; MP3 regle-mj-13c FR à régénérer | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Règle EN en voix robot en-US.",
+          "correction": "Après simplification, générer sounds/voix/en/phrases/regle-mj-13c.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : règle EN (en/mj-13c.json) ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La règle ne dit jamais comment savoir quels bus passent « avant » : « Les fiches sont rangées par ordre d'arrivée » est faux visuellement (deux colonnes de part et d'autre du poteau, l'ordre va de haut en bas de la colonne gauche puis de la droite). La vraie méthode : les fiches qui ont MOINS de minutes que le bus demandé.",
+          "correction": "FR « Compte les fiches qui ont moins de minutes que le bus demandé. » ; EN « Count the boards with fewer minutes than the bus asked. » puis régénérer FR et EN.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Les fiches qui ont moins de minutes que lui passent avant » (méthode réelle) ; MP3 FR/EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le registre (transcriptions.json) marque ce MP3 « regle-ancienne » alors que sa transcription correspond mot pour mot au texte actuel (3 bus … jusqu'à dix) ; le drapeau semble lié à REGLES-SIMPLIFIER plus qu'à une divergence réelle. Non tranché.",
+          "correction": "À confirmer à la prochaine régénération.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : drapeau « regle-ancienne » du registre : sans objet, le MP3 de règle est de toute façon régénéré avec le nouveau texte"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13c.consigne.combien-de-bus-avant-le-ligne",
+      "moment": "consigne",
+      "quand": "début de chacune des 8 manches ; aucun moyen de la réécouter",
+      "fr": {
+        "ecran": "Combien de bus avant le [162] ? (numéro en pastille colorée)",
+        "parle": "Voix robot : « Combien de bus avant le 162 ? » (25 numéros possibles : 162, 172, 2234, N15, V2, T7, M6…)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-13c.html:326-331,347"
+      },
+      "en": {
+        "ecran": "How many buses before the [162] ? (espace avant le ?)",
+        "parle": "Voix robot en-US : « How many buses before the 162? »",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).ui.combienAvantLe/combienAvantLeNum ; site/mj-13c.html:329"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La question, le cœur du jeu, est toujours en voix robot, alors que la consigne du jeu voisin mj-13a est un MP3.",
+          "correction": "Générer 25 gabarits complets sous sounds/voix/phrases/ : combien-de-bus-avant-le-162.mp3 (« Combien de bus avant le cent soixante-deux ? »), -172, -185, -380, -286, -323, -125, -131, -132, -2234 (« …le vingt-deux trente-quatre »), -184, -186, -47, -180, -n15 (« …le N quinze »), -n22, -v2, -v3, -v4, -v5, -v6, -v7, -t7, -m6, -m7 ; les brancher par SoundPool.phrase('combien-de-bus-avant-le-' + slug, repli). Pas d'assemblage mot à mot.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : direQuestion() → SoundPool.phrase(combien-de-bus-avant-le-<n°>) ; 25 FR + 25 EN listés (gabarits complets, 25 ≤ 40) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La barre de question n'est pas cliquable et la phrase n'est dite qu'une fois : impossible de la réécouter, alors que le numéro change à chaque manche.",
+          "correction": "Ajouter un clic sur #q-bar qui rappelle la question (même appel que renderQuestion).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte de la question cliquable pour la réécouter (mj-13c.html direQuestion)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En EN, l'écran affiche « How many buses before the 162 ? » : l'espace avant « ? » est du français (le gabarit ajoute « ?» en dur, mj-13c.html:329).",
+          "correction": "Sortir le « ? » de la chaîne FR/EN et laisser le pack le porter (« …before the »+badge+« ? » sans espace en EN).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « ? » porté par la clé pointInterro (FR « ␣? », EN « ? ») : plus d’espace français en EN"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Au niveau 0 (3 bus), la cible est choisie ni première ni dernière (mj-13c.html:314) : sur 3 bus c'est toujours le bus du milieu, donc la réponse est « 1 » aux 8 manches (même chose aux 4 manches faciles des niveaux suivants).",
+          "correction": "Autoriser la 1re position au niveau 0 (réponse 0) pour varier les réponses.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : la cible peut être la 1re (réponse 0), jamais la dernière (mj-13c.html initRound)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Lectures TTS non vérifiées au navigateur : « 2234 » (probablement « deux mille deux cent trente-quatre »), « V2 », « N15 », « M6 » (peut sonner comme la chaîne de télé).",
+          "correction": "Les MP3 ci-dessus règlent le problème.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : DIT_FR/DIT_EN : numéros dits comme on les prononce, gabarit complet par ligne ; MP3 listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13c.nombre.boutons-reponse",
+      "moment": "nombre",
+      "quand": "2 à 9 gros boutons 0..N-1 sous la question",
+      "fr": {
+        "ecran": "0 1 2 … (jusqu’à 9)",
+        "parle": "(rien : le nombre tapé n’est jamais dit)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13c.html:333-345"
+      },
+      "en": {
+        "ecran": "0 1 2 …",
+        "parle": "(rien)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13c.html:333-345"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Pour un jeu de comptage, le nombre n'est dit ni au tap, ni à la réussite (« 2 bus avant le 162 » seulement écrit).",
+          "correction": "Au tap : SayNombres.say(n) (n-0 à n-30 existent, FR ; EN : TTS « two ») ; inclure js/say-nombres.js, absent de mj-shell.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : SayNombres.say(n) au tap (voix fête à la réussite) ; banque EN nombres : BESOIN COMMUN"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13c.encouragement.bon-chiffre",
+      "moment": "encouragement",
+      "quand": "tap sur le bon chiffre : bouton vert, bandeau « Bravo ! n bus avant le 162 »",
+      "fr": {
+        "ecran": "✓ Bravo ! 2 bus avant le [162]",
+        "parle": "Pas de voix : tada (1,73 s) ou applaudissements (2,25 s) après 300 ms, volume 0,7",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/tada.mp3 | sounds/fx/applaudissements.mp3",
+        "source": "site/mj-13c.html:408-432"
+      },
+      "en": {
+        "ecran": "✓ Well done! 2 buses before the [162]",
+        "parle": "Idem",
+        "canal": "sans-objet",
+        "mp3": "sounds/fx/tada.mp3 | sounds/fx/applaudissements.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).ui.bravo/busSing/busPlur/avantLe"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "BANQUE-SONS § 4 : « ding en cours de partie, voix à la fin ». Ici tada/applaudissements à chaque manche, avec seulement 2 sons : lassant.",
+          "correction": "Remplacer par sndDing()/SoundPool.play('success').",
+          "statut": "corrige",
+          "fait": "2026-12-10 : tada/applaudissements retirés ; sndDing() via quandLibre après le nombre dit"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13c.indice.compte-les-un-par-un",
+      "moment": "indice",
+      "quand": "1re et 2e mauvaise réponse : le bouton tapé devient rouge et se désactive, les compteurs se figent, l'indice est dit",
+      "fr": {
+        "ecran": "(aucun texte à l’écran)",
+        "parle": "Compte les bus avant le bus demandé un par un (transcription conforme, 3,45 s)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/compte-les-un-par-un.mp3",
+        "source": "site/mj-13c.html:459-464"
+      },
+      "en": {
+        "ecran": "(aucun texte à l’écran)",
+        "parle": "Count the buses BEFORE the requested one, one by one. en voix robot en-US (aucun MP3 EN)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).ui.compteLesUnParUn ; _commun.voix[\"compte-les-un-par-un\"]"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "playErrorSound() (1,05 à 2,45 s) puis SoundPool.phrase() juste après : le son du pool est un new Audio hors registre de voix, donc l'indice démarre en même temps que le trombone, le klaxon ou le prout et en est masqué sur ses premières secondes.",
+          "correction": "Jouer d'abord le son d'erreur puis l'indice à sa fin (ended), ou supprimer le son d'erreur ici et laisser l'indice seul.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : plus de playErrorSound : le chiffre est dit, puis l’indice (quandLibre), jamais en même temps"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "L'indice EN est en voix robot ; le FR a une vraie voix.",
+          "correction": "Générer sounds/voix/en/phrases/compte-les-un-par-un.mp3 avec le texte corrigé ci-dessous.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : indice EN via SoundPool.phrase(compte-les-bus-avant-lui) ; MP3 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "« le bus demandé » (FR) et « the requested one » (EN) sont des termes de formulaire ; « AVANT » en capitales dans le texte du repli.",
+          "correction": "FR « Compte les bus avant lui, un par un. » ; EN « Count the buses before that one, one by one. » (régénérer les 2 MP3).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « Compte les bus avant lui, un par un. » / EN « Count the buses before that one, one by one. » ; MP3 régénérés sous nouveau slug | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Le même indice de 3,45 s est rejoué tel quel à la 1re puis à la 2e erreur.",
+          "correction": "Variante courte à la 2e erreur : « Un par un ! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : 2e erreur : « Un par un ! » (slug un-par-un-bus) ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "mj-13c.erreur.revelation-apres-3-essais",
+      "moment": "erreur",
+      "quand": "3e mauvaise réponse : la bonne réponse passe en vert, la manche passe",
+      "fr": {
+        "ecran": "C’était 2 bus avant le [162] (rouge sur fond rouge sombre)",
+        "parle": "Un son du pool « error » seulement ; la réponse n’est pas dite",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-13c.html:433-458"
+      },
+      "en": {
+        "ecran": "It was 2 buses before the [162]",
+        "parle": "Idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).ui.cetait"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La solution n'est que montrée : le nombre n'est pas dit, et le son d'erreur remplace une aide parlée.",
+          "correction": "Supprimer playErrorSound() ici et appeler SayNombres.say(correctBefore) (« deux ») ; ou un MP3 « Regarde, il y en a deux ! » par nombre 1 à 9 (9 gabarits complets).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : à la révélation, SayNombres.say(correctBefore) remplace le son d’erreur"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "les deux",
+          "gravite": "P3",
+          "detail": "Texte rouge sur bandeau rouge sombre et « C’était » : ton d'échec.",
+          "correction": "Bandeau neutre ou doré, « Il y en avait 2 ! » / « There were 2! ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : bandeau doré « Il y avait N bus avant le [n°] » (clé ilYenAvait)"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13c.transition.manche-suivante",
+      "moment": "transition",
+      "quand": "1800 ms après une bonne réponse, 2000 ms après une révélation",
+      "fr": {
+        "ecran": "Nouvelle manche : nouveau panneau et question dite",
+        "parle": "Applaudissements démarrés à +300 ms (2,25 s) encore en cours quand la question TTS part à +1,8 s : ≈ 0,75 s de recouvrement",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-13c.html:418-432"
+      },
+      "en": {
+        "ecran": "Idem",
+        "parle": "Idem",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-13c.html:418-432"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "les deux",
+          "gravite": "P2",
+          "detail": "La question suivante est dite par-dessus la fin des applaudissements (TTS.speak coupe les voix MP3 du registre mais pas un new Audio comme l'applaudissement) ; la partie la plus importante, le numéro de ligne, passe en fin de phrase.",
+          "correction": "Retarder la manche suivante de 600 ms ou jouer le bruit via SoundPool.play (attente automatique).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : plus de new Audio : question et nombres via registre, ding après la voix ; test « une seule voix » vert"
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "mj-13c.ui.chargement",
+      "moment": "ui",
+      "quand": "« Chargement… » avant le 1er rendu ; « 0 1 2… » et pastille de ligne",
+      "fr": {
+        "ecran": "Chargement…",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-13c.html:115"
+      },
+      "en": {
+        "ecran": "Loading…",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-13c).ui.chargement"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

@@ -11,7 +11,8 @@
 
   function createBackButton(href, ariaLabel) {
     href = href || 'index.html';
-    ariaLabel = ariaLabel || 'Retour au menu';
+    ariaLabel = ariaLabel || ((window.MJi18n && MJi18n.t) ? MJi18n.t('_commun', 'ariaRetourMenu', 'Retour au menu')
+      : ((window.Lang && Lang.current() === 'en') ? 'Back to the menu' : 'Retour au menu'));
 
     const btn = document.createElement('a');
     btn.href = href;

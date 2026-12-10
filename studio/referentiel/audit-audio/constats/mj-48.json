@@ -1,0 +1,687 @@
+{
+  "portee": "mj-48",
+  "titre_fr": "Tout le monde monte",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-48.html",
+    "studio/minijeux/docs/jeux/figees/mj-48.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-48 + _commun.voix)",
+    "site/js/gen/textes-jeux.js",
+    "site/js/mj-kit.js",
+    "site/js/mj-compte.js",
+    "site/js/qcm-retry.js",
+    "site/js/mj-shell.js",
+    "site/js/victory-sounds.js",
+    "site/js/tts.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.pip-golden",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.chrome-panneau",
+    "commun.titre.titre-jeu"
+  ],
+  "synthese": "Le jeu a le plus de texte parlé de la portée (6 types de question) et presque tout est en voix robot : seules les 4 consignes ordinales (« Touche le deuxième de la file ! ») ont un MP3. Les consignes de comptage, de montée/descente, et toutes les phrases du calcul (« 5 et 3, ça fait 8 ! », « Il en reste 4 ! ») sont du TTS. L'erreur : buzz + « Recomptons ensemble ! » en TTS répété à chaque faux tap ; le conseil ordinal est une phrase longue de deux phrases, répétée. Sur la montée, le drapeau sayIt est inversé (1re question muette, suivantes parlées). En anglais toutes les chaînes existent mais « 1 passenger gets on !» a une espace française et rien n'a de vraie voix. Priorité : 10 MP3 de consignes fixes, puis les gabarits de calcul.",
+  "moments": [
+    {
+      "cle": "mj-48.titre.tout-le-monde-monte",
+      "moment": "titre",
+      "quand": "à l'ouverture du jeu depuis une carte (titre-jeu.js dit le titre, puis la consigne passe)",
+      "fr": {
+        "ecran": "Tout le monde monte",
+        "parle": "Tout le monde monte (texte du catalogue ; transcription du MP3 titre non faite)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-48.mp3",
+        "source": "site/js/catalog.js (id mj-48)"
+      },
+      "en": {
+        "ecran": "Everybody On Board",
+        "parle": "Everybody On Board (texte du pack ; MP3 non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-48.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Trois graphies : catalogue titre « Tout le monde monte », libelleMur et en-tête du HTML « Tout le monde monte ! » (mj-48.html:128). Le MP3 du titre dit celle du catalogue (sans « ! ») ; pas de transcription pour vérifier.",
+          "correction": "Aligner les trois (avec ou sans « ! ») et re-transcrire sounds/voix/fr/titres/mj-48.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-48.html:129,132,141 titre sans « ! » partout dans le HTML ; reste libelleMur de catalog.js (BESOIN COMMUN)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au menu (zone spino)",
+      "fr": {
+        "ecran": "Tout le monde monte ! (libelleMur)",
+        "parle": "Tout le monde monte",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-48.mp3",
+        "source": "site/js/catalog.js:124 (desc : « Montées, descentes, file d'attente : compte les passagers ! », non affichée)"
+      },
+      "en": {
+        "ecran": "Tout le monde monte ! (FR affiché : mur.js:52)",
+        "parle": "Everybody On Board (au toucher)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-48.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La carte lit libelleMur FR : « Tout le monde monte ! » reste affiché en anglais. À confirmer par capture ?lang=en (non vérifié visuellement).",
+          "correction": "Lire MJ_STRINGS['mj-48'].titre (« Everybody On Board ») dans mur.js en langue non-FR.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : carte du mur lue en EN : traité par l'agent commun (mur.js / catalog libelleMur), pas dans mj-48"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.regle.panneau-regles",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re partie, silencieux) ; le 🔊 « Écoute toutes les règles » lit toute la règle",
+      "fr": {
+        "ecran": "Des passagers montent et descendent du bus. À toi de bien compter ! (+ 4 étapes détaillées dans le panneau)",
+        "parle": "Des passagers montent et descendent du bus. À toi de bien compter. Je regarde les sièges du bus. Le bus a deux rangées de cinq places comme un domino. Une rangée pleine, c'est cinq d'un coup. Des passagers montent ou descendent. À l'arrêt, des dinos attendent dans la file. Certains montent, d'autres descendent. Je tape le bon nombre. Combien dans le bus ? Combien de places libres ? Si je me trompe, on recompte ensemble. La file a un ordre. Le premier de la file est juste à côté de l'arrêt. On me demande parfois de toucher le deuxième ou le troisième. Réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion.",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-48.mp3",
+        "source": "site/mj-48.html:138"
+      },
+      "en": {
+        "ecran": "Passengers get on and off the bus. Count carefully! (+ 4 étapes)",
+        "parle": "Passengers get on and off the bus. Count carefully! I look at the bus seats. The bus has 2 rows of 5 seats, like a domino. A full row is 5 at once! Passengers get on or off. At the stop, dinos wait in line. Some get on, others get off. I tap the right number. How many on the bus? How many empty seats? If I get it wrong, we recount together. The line has an order. The first in line is right next to the stop! Sometimes I'm asked to touch the 2nd or 3rd. Answer right on the first try for every question to win the champion star!",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.regle + voix.regle-mj-48)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« On me demande parfois de toucher le 2ᵉ ou le 3ᵉ » : formule passive pour l'enfant, et ᵉ en exposant à l'écran (le MP3 dit « deuxième », conforme). Texte trop long (≈ 105 mots).",
+          "correction": "étape 4 d : « Je touche parfois le deuxième ou le troisième de la file. »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : mj-48.html:139-152 règle réécrite courte, « Je touche parfois le deuxième ou le troisième de la file. »"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode anglais, le 🔊 des règles joue sounds/voix/en/phrases/regle-mj-48.mp3 qui n'existe pas (le dossier voix/en/phrases n'existe pas) : voix robot en-US du navigateur, avec le texte du pack (voix.regle-mj-48).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-48.mp3 (narrateur_h, eleven_v3, padding 250 ms) avec le texte EN corrigé de voix.regle-mj-48. Priorité basse : lecture parent.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : code prêt (slug regle-mj-48, texte EN dans en/mj-48.json) ; MP3 listé dans mp3/mj-48.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.consigne.combien-dans-le-bus",
+      "moment": "consigne",
+      "quand": "niveau 1 (type « count ») : après l'apparition des passagers (n × 100 + 500 ms), et à chaque question de ce type",
+      "fr": {
+        "ecran": "Combien de passagers dans le bus ?",
+        "parle": "(voix robot : aucun MP3 combien-de-passagers-dans-le-bus)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:290"
+      },
+      "en": {
+        "ecran": "How many passengers are on the bus?",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.combienPassagersBus)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Consigne principale du jeu en voix robot. Le MP3 attendu par slugConsigne (« combien-de-passagers-dans-le-bus ») n'existe pas dans sounds/voix/phrases/ (vérifié).",
+          "correction": "Générer sounds/voix/phrases/combien-de-passagers-dans-le-bus.mp3 : « Combien de passagers dans le bus ? » (narrateur_h, eleven_v3, padding 250 ms).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : ask() → parler(slug) mj-48.html ; combien-de-passagers-dans-le-bus listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Pas d'EN vocal (aucun fichier sounds/voix/en/phrases/).",
+          "correction": "sounds/voix/en/phrases/combien-de-passagers-dans-le-bus.mp3 : « How many passengers are on the bus? »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : version EN listée dans mp3/mj-48.json (sounds/voix/en/phrases/) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.consigne.passagers-montent",
+      "moment": "consigne",
+      "quand": "niveau 2 (type « monte ») : au début de la question (sayIt inversé) puis « Combien de passagers maintenant ? » après la montée",
+      "fr": {
+        "ecran": "1 passager monte ! / 2 passagers montent !",
+        "parle": "(1re question : muette ; suivantes : voix robot) puis « Combien de passagers maintenant ? » (voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:298 (qCount === 1 ? false : undefined), 313"
+      },
+      "en": {
+        "ecran": "1 passenger gets on ! / 2 passengers get on !",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.passagerMonte/passagersMontent, combienPassagersMaintenant)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "« 1 passager monte ! » / « 2 passagers montent ! » et « Combien de passagers maintenant ? » : voix robot, aucun MP3.",
+          "correction": "Générer 3 MP3 dans sounds/voix/phrases/ : 1-passager-monte.mp3 (« Un passager monte ! »), 2-passagers-montent.mp3 (« Deux passagers montent ! »), combien-de-passagers-maintenant.mp3 (« Combien de passagers maintenant ? »). Les slugs sont ceux de slugConsigne (chiffre inclus).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 1-passager-monte, 2-passagers-montent, combien-de-passagers-maintenant listés (FR+EN) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le test « qCount === 1 ? false : undefined » est l'inverse des autres jeux (mj-46/47 : parlé seulement à la 1re question) : ici la 1re question 'monte' est muette et les suivantes parlées ; 'descend' et 'ordinal' parlent dès la 1re.",
+          "correction": "Décider : parler dès la 1re (retirer le test) ou suivre la convention des autres jeux. Test headless à relancer.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : la voix part dès la 1re question (plus de test qCount===1)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Chaîne fabriquée « 1 passenger gets on ! » : espace française avant « ! » (mj-48.html:298 ' !' en dur).",
+          "correction": "Mettre le « ! » dans les chaînes EN du pack (« passenger gets on! ») ou n'ajouter l'espace qu'en FR.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : bang() : « ! » collé en EN, espace seulement en FR"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le bruit de porte (sfx porte-bus.mp3, vol .4) démarre au même instant que la consigne (299 vs 298).",
+          "correction": "Décaler la consigne de ~500 ms après la porte.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : voix décalée de 500 ms après porte-bus ; ask() attend SoundPool.quandLibre"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.consigne.passagers-descendent",
+      "moment": "consigne",
+      "quand": "niveau 3 (type « descend ») : au début, puis « Combien il en reste dans le bus ? »",
+      "fr": {
+        "ecran": "1 passager descend ! / 2 passagers descendent ! / 3 passagers descendent !",
+        "parle": "(voix robot) puis « Combien il en reste dans le bus ? » (voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:321, 333"
+      },
+      "en": {
+        "ecran": "1 passenger gets off ! …",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.passagerDescend/passagersDescendent, combienIlEnReste)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Voix robot pour les deux phrases. (« terminus-fais-les-descendre.mp3 » existe mais appartient à un autre jeu, ce n'est pas le même texte.)",
+          "correction": "MP3 à générer : 1-passager-descend.mp3 (« Un passager descend ! »), 2-passagers-descendent.mp3, 3-passagers-descendent.mp3, combien-il-en-reste-dans-le-bus.mp3 (« Combien il en reste dans le bus ? »).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 1-passager-descend, 2/3-passagers-descendent, combien-il-en-reste-dans-le-bus listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« 1 passenger gets off ! » : espace avant « ! » (mj-48.html:321).",
+          "correction": "« ! » dans les chaînes du pack.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : bang() EN"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sfx porte-bus (vol .4) et consigne TTS au même instant (321-323).",
+          "correction": "Décaler la consigne de ~500 ms.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : voix à +500 ms après la porte"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.consigne.places-libres-et-manque",
+      "moment": "consigne",
+      "quand": "niveau 3 (types « places » et « manque ») : après l'apparition des passagers",
+      "fr": {
+        "ecran": "Combien de places libres ? / Il manque combien de passagers pour remplir le bus ?",
+        "parle": "(voix robot)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:341, 348"
+      },
+      "en": {
+        "ecran": "How many empty seats? / How many more passengers to fill the bus?",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.combienDePlacesLibres, ilManqueCombien)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Deux consignes en voix robot. (Le MP3 il-en-manque-combien-pour-remplir-la-boite.mp3 appartient à un autre jeu : texte différent.)",
+          "correction": "Générer combien-de-places-libres.mp3 (« Combien de places libres ? ») et il-manque-combien-de-passagers-pour-remplir-le-bus.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : combien-de-places-libres et combien-de-passagers-pour-remplir-le-bus listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« Il manque combien de passagers pour remplir le bus ? » (10 mots) : long pour un enfant de 4 ans.",
+          "correction": "« Combien de passagers pour remplir le bus ? » / EN « How many more to fill the bus? »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : « Combien de passagers pour remplir le bus ? » / EN « How many more to fill the bus? »"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Les types « places » et « manque » posent la même question mathématique (10 − s0) avec la même scène : l'enfant se fait demander deux fois la même chose en deux formulations.",
+          "correction": "Garder « places libres » au niveau 3 et remplacer « manque » par un vrai complément (ex. « Il faut combien d'œufs… » n'existe pas ici) — décision de design, hors périmètre de ce constat.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : décision de design hors périmètre son/texte : les deux types restent (2 formulations du même complément à 10)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.consigne.touche-le-ordinal",
+      "moment": "consigne",
+      "quand": "niveau 3 (type « ordinal ») : « Touche le deuxième de la file ! » (2e à 5e)",
+      "fr": {
+        "ecran": "Touche le deuxième de la file !",
+        "parle": "Touche le deuxième de la file (idem troisième, quatrième, cinquième)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/touche-le-deuxieme-de-la-file.mp3",
+        "source": "site/mj-48.html:356 ; mp3 -troisieme/-quatrieme/-cinquieme- présents"
+      },
+      "en": {
+        "ecran": "Tap the second in line!",
+        "parle": "Tap the second in line! (voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.toucheLeOrdinal + ordinaux) ; _commun.voix.touche-le-*-de-la-file"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "FR : 4 MP3 conformes. EN : voix robot (aucun fichier sounds/voix/en/phrases/touche-le-*-de-la-file.mp3).",
+          "correction": "Générer 4 MP3 : « Tap the second one in line! », « …third… », « …fourth… », « …fifth… » (noms de fichiers = slugs FR, dans sounds/voix/en/phrases/).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 4 MP3 EN touche-le-<ordinal>-de-la-file listés ; code : parler() avec slug FR explicite (le slug ne dépendait plus du texte EN) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.nombre.phrase-du-calcul",
+      "moment": "nombre",
+      "quand": "après la bonne réponse (ou la révélation) : « 5 et 3, ça fait 8 ! » / « 4 passagers ! » / « Il en reste 4 ! » / « 3 et 7, ça fait 10 ! Le bus est plein ! », rangées qui s'allument",
+      "fr": {
+        "ecran": "5 et 3, ça fait 8 ! · 4 passagers ! · Il en reste 4 ! · 3 et 7, ça fait 10 ! Le bus est plein !",
+        "parle": "(voix robot du navigateur via MJKit.calcLine → TTS.speak)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:415-436 ; js/mj-kit.js:118-127"
+      },
+      "en": {
+        "ecran": "5 and 3 make 8! · 4 passengers! · 4 are left! · 3 and 7 make 10! The bus is full!",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.cinqEtNCaFait, passagerPlur, ilEnResteN, sEtNCaFaitDixPlein)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Toutes les phrases de calcul sont du TTS. Gabarits entiers à créer (pas d'assemblage mot à mot, rules/sons.md) : « N passagers ! » (N 1..5), « 5 et r, ça fait N ! » (r 1..5), « Il en reste N ! » (N 2..9), « s et n, ça fait 10 ! Le bus est plein ! » (s 3..9).",
+          "correction": "Générer ~26 MP3 dans sounds/phrases ou sounds/nombres : un-passager.mp3…cinq-passagers.mp3, cinq-et-un-ca-fait-six.mp3…cinq-et-cinq-ca-fait-dix.mp3, il-en-reste-2.mp3…il-en-reste-9.mp3, 3-et-7-ca-fait-10-le-bus-est-plein.mp3… (narrateur_h, padding 250 ms) puis un petit module comme say-nombres.js (« Ne pas créer de 5e API », _BANQUE-SONS § 2).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : gabarits complets listés : N-passager(s) (5), 5-et-r-ca-fait-N (5), il-en-reste-N (8), s-et-n-ca-fait-10-le-bus-est-plein (7), FR+EN | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Au type « monte » avec un total > 5 la phrase décompose le total (« 5 et 1, ça fait 6 ! ») alors que l'action montrée était 4 + 2 : l'enfant a vu 4 déjà assis et 2 qui montent, on lui dit « 5 et 1 ». Valable comme décomposition par rangée (figée), mais ne répond pas à ce qui vient de se passer.",
+          "correction": "Pour « monte » dire la montée : « 4 et 2, ça fait 6 ! » (s0 et k) en gardant l'allumage des rangées.",
+          "statut": "accepte",
+          "fait": "2026-12-06 : contredit la figée 🔒 « 5 et n, ça fait N » validé par RANGÉE (POC-8) : la décomposition par fenêtre de 5 est voulue"
+        },
+        {
+          "code": "FAUTE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« 4 are left! » : phrase orpheline (sujet absent).",
+          "correction": "ui.ilEnResteN : « {n} left on the bus! »",
+          "statut": "corrige",
+          "fait": "2026-12-06 : EN « {n} left on the bus! » (en/mj-48.json ui.ilEnResteN)"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Voix robot EN.",
+          "correction": "Si les gabarits FR sont créés, créer leurs équivalents EN.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : versions EN des gabarits listées | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.erreur.recomptons-ensemble",
+      "moment": "erreur",
+      "quand": "chaque mauvais tap sur un nombre : buzz, bouton grisé, sièges recomptés un par un",
+      "fr": {
+        "ecran": "Recomptons ensemble !",
+        "parle": "(buzz synthétique + voix robot « Recomptons ensemble ! » à CHAQUE erreur)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:384, 439-451 ; js/mj-kit.js:107-109"
+      },
+      "en": {
+        "ecran": "Let's count together!",
+        "parle": "(buzz + voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.recomptonsEnsembleExcl)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "La relance douce est en voix robot, alors que « Compte encore » (compte-encore.mp3, conforme) existe.",
+          "correction": "SoundPool.phrase('compte-encore', 'Compte encore !') à la place de shell.say, ou générer phrases/recomptons-ensemble.mp3.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : recompte : SoundPool.phrase('compte-encore') (MP3 FR existant) ; EN listé"
+        },
+        {
+          "code": "PENALISANT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "sndBuzz (200→150 Hz) à chaque erreur dans mj-kit.js:103,108 : ton d'échec.",
+          "correction": "SoundPool.play('error', 0.5) (pool doux).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : SoundPool.play('error') au lieu de sndBuzz dans tapPerso/recount ; le buzz du QCM (mj-kit) reste côté commun"
+        },
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le buzz, la voix TTS et les tics du recompte (i × 250 ms) démarrent ensemble : trois sons en même temps.",
+          "correction": "Buzz doux seul → voix → tics, décalés de 400 ms.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : recompte : voix à +400 ms, tics à +1400 ms"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.indice.conseil-ordinal",
+      "moment": "indice",
+      "quand": "type ordinal : tap sur un mauvais dino de la file",
+      "fr": {
+        "ecran": "Le premier, c'est celui qui est juste à côté de l'arrêt. Compte : un, deux, trois…",
+        "parle": "(voix robot ; répétée à chaque faux tap)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:407-411"
+      },
+      "en": {
+        "ecran": "The first one is right next to the stop. Count: one, two, three…",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.lePremierCEstCelui)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TROP_LONG",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Deux phrases, 17 mots, dites en TTS ; le « Compte : un, deux, trois… » ne s'accompagne d'aucun comptage visuel.",
+          "correction": "« Le premier est près de l'arrêt. On compte : un, deux… » en un MP3 (le-premier-est-pres-de-l-arret.mp3) + faire clignoter le 1er puis le 2e dino pendant la phrase.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : le-premier-est-pres-du-bus listé (FR+EN), 2 premiers dinos clignotent pendant la phrase | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Même phrase à chaque faux tap (jusqu'à 3 fois d'affilée).",
+          "correction": "Dire la phrase au 1er faux tap ; au suivant, « Compte encore ! » (MP3 existant).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : phrase au 1er faux tap, ensuite « Compte encore ! » (nFauxOrd)"
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La flèche « ← le 1er est près de l'arrêt » est masquée (mj-48.html:233, display:none « guide vocal suffisant ») alors que le guide vocal ne vient qu'après une erreur : la consigne ordinale elle-même ne dit pas où commencer à compter. Et la figée dit « le 1er = le plus près du BUS », la phrase dit « à côté de l'ARRÊT ».",
+          "correction": "Aligner la phrase et la figée (« tout près du bus ») ; dire le repère dès la consigne ou afficher la flèche.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : phrase alignée sur la figée (« tout près du bus ») ; la flèche reste masquée, le repère est dit + clignotement"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.encouragement.ordinal-monte",
+      "moment": "encouragement",
+      "quand": "type ordinal : bon dino touché : il vole jusqu'au bus, phrase affichée et dite",
+      "fr": {
+        "ecran": "Le deuxième monte dans le bus !",
+        "parle": "(voix robot via MJKit.calcLine)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-48.html:405"
+      },
+      "en": {
+        "ecran": "The second gets on the bus!",
+        "parle": "(voix robot en-US)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-48.ui.leOrdinalMonte)"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "FR_TTS_SEUL",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Voix robot ; 4 variantes (deuxième…cinquième).",
+          "correction": "Générer le-deuxieme-monte-dans-le-bus.mp3 … le-cinquieme-… (4 fichiers).",
+          "statut": "corrige",
+          "fait": "2026-12-06 : 4 MP3 le-<ordinal>-monte-dans-le-bus listés (FR+EN) | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.nombre.distracteurs-au-dela-de-10",
+      "moment": "nombre",
+      "quand": "les 3 boutons-chiffres de chaque question",
+      "fr": {
+        "ecran": "3 boutons (ex. 8 · 9 · 10)",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-48.html:369 (MJCompte.distractors …max:12)"
+      },
+      "en": {
+        "ecran": "3 buttons",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-48.html:369"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "max:12 alors que le bus a 10 places : quand la bonne réponse est 9 ou 10, un bouton peut afficher 11 ou 12 passagers, impossible dans le bus (la réponse est devinable par élimination).",
+          "correction": "max: SEATS (10) à la ligne 369.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : MJCompte.distractors max: SEATS"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.ui.textes-alternatifs-en-francais",
+      "moment": "ui",
+      "quand": "alt des images (lecteurs d'écran)",
+      "fr": {
+        "ecran": "alt « Arrêt de bus » · « passager dino » · « dino dans la file »",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-48.html:99, 214, 229, 308"
+      },
+      "en": {
+        "ecran": "(les mêmes en français)",
+        "parle": null,
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-48.html:99, 214, 229, 308"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "alt en dur en français (mj-48.html:99,214,229,308) : un lecteur d'écran en mode anglais lit du français. Peu probable pour Max, mais incohérent.",
+          "correction": "Passer par T('altArret', 'Arrêt de bus') etc. avec « Bus stop », « dino passenger », « dino in line » dans le pack.",
+          "statut": "corrige",
+          "fait": "2026-12-06 : alt via T('altArret'|'altPassager'|'altFile') ; clés EN dans en/mj-48.json"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-48.bruitage.porte-bus-et-montees",
+      "moment": "bruitage",
+      "quand": "porte du bus à chaque montée/descente ; tic à chaque passager qui s'assoit",
+      "fr": {
+        "ecran": null,
+        "parle": "sounds/ui/porte-bus.mp3 (vol .4) + sndCount",
+        "canal": "sans-objet",
+        "mp3": "sounds/ui/porte-bus.mp3",
+        "source": "site/mj-48.html:299, 309, 323"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": "sounds/ui/porte-bus.mp3",
+        "source": "site/mj-48.html:299, 309, 323"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    }
+  ]
+}

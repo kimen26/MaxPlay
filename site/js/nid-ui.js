@@ -165,21 +165,30 @@
     aquarium: ['nidIntroAquarium', 'Un petit aquarium ! Il a son nid.'],
     taniere: ['nidIntroTaniere', 'Une petite tanière ! Elle a son nid.']
   };
+  // Texte fixe de l'interface du nid : pack _commun de la langue active, repli FR (audit 2026-12).
+  function tc(cle, fr, params) {
+    try { if (global.MJi18n && global.MJi18n.t) return global.MJi18n.t('_commun', cle, fr, params); } catch (e) {}
+    return fr;
+  }
   function introTxt(mode) {
     var c = INTRO_CLES[mode] || INTRO_CLES.oeuf;
     try { if (global.MJi18n && global.MJi18n.t) return global.MJi18n.t('_commun', c[0], c[1]); } catch (e) {}
     return c[1];
   }
   // Phrase vraie dite à la naissance d'un bébé qui ne sort pas d'un œuf.
+  // Courte (audit 2026-12 : 15 mots, 2 idées) ; MP3 sounds/voix/phrases/naissance-sans-oeuf.mp3
+  // (en : sounds/voix/en/phrases/), TTS en repli via SoundPool.phrase.
   var PHRASE_NAISSANCE = {
-    fr: "Lui, il ne sort pas d'un œuf : il a grandi dans le ventre de sa maman !",
-    en: "This one doesn't come from an egg: it grew inside its mummy's tummy!"
+    fr: "Lui, il ne sort pas d'un œuf !",
+    en: "This baby didn't hatch from an egg!"
   };
   function direNaissance(mode) {
     if (mode !== 'aquarium' && mode !== 'taniere') return;
     try {
       var lang = global.Lang ? global.Lang.current() : 'fr';
-      var u = new SpeechSynthesisUtterance(PHRASE_NAISSANCE[lang] || PHRASE_NAISSANCE.fr);
+      var txt = PHRASE_NAISSANCE[lang] || PHRASE_NAISSANCE.fr;
+      if (global.SoundPool && global.SoundPool.phrase) { global.SoundPool.phrase('naissance-sans-oeuf', txt); return; }
+      var u = new SpeechSynthesisUtterance(txt);
       u.lang = global.Lang ? global.Lang.bcp47() : 'fr-FR';
       u.rate = 0.9;
       global.speechSynthesis.cancel();
@@ -214,7 +223,7 @@
       return showTapToContinue(
         '<div class="hatch-doublon">' +
           '<div class="hatch-doublon-emoji">🥚</div>' +
-          '<div class="hatch-doublon-txt">Tu as déjà ' + (d ? d.name : 'ce dino') + ' ! Un jour tu pourras l\'offrir à un copain.</div>' +
+          '<div class="hatch-doublon-txt">' + tc('nidDoublon', 'Encore un {nom} !', { nom: d ? d.name : tc('nidCeDino', 'ce dino') }) + '</div>' +
         '</div>'
       );
     }
@@ -234,16 +243,16 @@
     return new Promise(function (resolve) {
       var ov = document.createElement('div');
       ov.style.cssText = 'position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(6,10,22,.75);padding:16px;';
-      var name = dino ? dino.name : 'Un nouveau dino';
+      var name = dino ? dino.name : tc('nidNouveauDino', 'Un nouveau dino');
       ov.innerHTML =
         '<div class="hatch-gain">' +
           (imgSrc ? '<img class="hatch-gain-img" src="' + imgSrc + '" alt="">' : '') +
-          '<div class="hatch-gain-txt">Tu as gagné</div>' +
+          '<div class="hatch-gain-txt">' + tc('nidTuAsGagne', 'Tu as gagné') + '</div>' +
           '<div class="hatch-gain-nom">' + name + '</div>' +
-          '<div class="hatch-gain-sub">Il rejoint ta collection&nbsp;!</div>' +
+          '<div class="hatch-gain-sub">' + tc('nidRejointCollection', 'Il rejoint ta collection&nbsp;!') + '</div>' +
           '<div class="hatch-gain-btns">' +
-            (dino ? '<button type="button" class="hatch-btn hatch-btn-fiche" data-act="fiche">Voir sa fiche</button>' : '') +
-            '<button type="button" class="hatch-btn hatch-btn-continuer" data-act="continuer">Continuer</button>' +
+            (dino ? '<button type="button" class="hatch-btn hatch-btn-fiche" data-act="fiche">' + tc('nidVoirFiche', 'Voir sa fiche') + '</button>' : '') +
+            '<button type="button" class="hatch-btn hatch-btn-continuer" data-act="continuer">' + tc('nidContinuer', 'Continuer') + '</button>' +
           '</div>' +
         '</div>';
       document.body.appendChild(ov);
@@ -403,7 +412,7 @@
     ov.innerHTML =
       '<div class="chambre">' +
         '<div class="ch-hdr">' +
-          '<button type="button" class="ch-back" aria-label="Retour">←</button>' +
+          '<button type="button" class="ch-back" aria-label="' + tc('nidRetour', 'Retour') + '">←</button>' +
           '<span class="ch-titre">🥚 La chambre des œufs</span>' +
         '</div>' +
         '<div class="ch-oeufs"></div>' +
@@ -742,8 +751,15 @@
     ov.appendChild(img);
     ov.appendChild(nom);
     document.body.appendChild(ov);
-    // après le cri de bébé (une seule voix à la fois)
-    setTimeout(function () { direNaissance(mode); }, 700);
+    // Après le cri de bébé (1,5-2 s, audit 2026-12 : 700 ms recouvrait le cri) : le NOM du
+    // dino, puis la phrase de naissance — une seule voix à la fois, jamais superposées.
+    setTimeout(function () {
+      var suite = function () { direNaissance(mode); };
+      try {
+        if (dino && global.playDinoNom) { global.playDinoNom(dino.id, dino.name, { then: suite }); return; }
+      } catch (e) {}
+      suite();
+    }, 2200);
     var calme = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!calme) {
       img.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }],
@@ -780,7 +796,7 @@
   // ─────────────────────────────────────────────────────────────────────
   function padidiVigHtml(d, has) {
     var src = has ? teteSrc(d) : ombreSrc(d);
-    return '<div class="nid-vig ' + (has ? 'possede' : 'ombre-only') + '" data-dino="' + d.id + '" data-owned="' + (has ? '1' : '0') + '" role="button" aria-label="' + (has ? d.name : 'Dino à découvrir') + '">' +
+    return '<div class="nid-vig ' + (has ? 'possede' : 'ombre-only') + '" data-dino="' + d.id + '" data-owned="' + (has ? '1' : '0') + '" role="button" aria-label="' + (has ? d.name : tc('nidDinoADecouvrir', 'Dino à découvrir')) + '">' +
       '<img src="' + src + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
     '</div>';
   }
@@ -821,7 +837,7 @@
 
     var got = state.owned ? state.owned.length : 0;
     return '<div class="ch-hdr">' +
-        '<button type="button" class="ch-back" aria-label="Retour">←</button>' +
+        '<button type="button" class="ch-back" aria-label="' + tc('nidRetour', 'Retour') + '">←</button>' +
         '<span class="ch-titre">🏞 Padidi</span>' +
         '<span class="nid-compteur">' + got + ' / ' + dinos.length + '</span>' +
       '</div>' +
@@ -885,6 +901,13 @@
         '<div class="ni-txt">' + introTxt(egg.naissance) + '</div>' +
       '</div>';
     document.body.appendChild(ov);
+    // Dit la phrase d'accueil (Max ne lit pas) : MP3 nid-intro-<contenant>, repli TTS (audit 2026-12).
+    try {
+      var modeIntro = (egg.naissance === 'aquarium' || egg.naissance === 'taniere') ? egg.naissance : 'oeuf';
+      if (global.SoundPool && global.SoundPool.phrase) {
+        global.SoundPool.phrase('nid-intro-' + modeIntro, String(introTxt(egg.naissance)).replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, ''));
+      }
+    } catch (e) {}
     var done = false;
     function finish() {
       if (done) return;

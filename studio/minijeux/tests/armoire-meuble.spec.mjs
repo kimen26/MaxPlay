@@ -16,6 +16,7 @@
 //   · proportions identiques entre 320 px et 1280 px ;
 //   · poids images ≤ 250 Ko ; aucune erreur JS.
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 

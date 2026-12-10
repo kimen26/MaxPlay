@@ -42,6 +42,40 @@
       .map(function (e) { return e.id; });
   }
 
+  // ── Titres EN (audit 2026-12 : le Mur et la liste parents affichaient le FR en mode EN) ──
+  // [titre du jeu, libellé de la bulle du Mur — absent = même texte]. Même texte que la table
+  // _mur.json livrée pour le pack i18n ; le pack (MJ_STRINGS[id].libelleMur / .titre), s'il est
+  // chargé, GAGNE (index.html ne charge pas mj-strings : cette table est le repli autonome).
+  var EN_TITRES = {
+    'dinos': ['Dino Encyclopedia'],
+    'mj-24': ['Find the Dino', 'Dino hide-and-seek'], 'mj-57': ['Surprise Eggs'],
+    'mj-28': ['The Dino’s Flashlight'], 'mj-30': ['Sort Them by Size', 'Smallest to biggest'],
+    'mj-31': ['The Time Journey', 'The time machine'], 'mj-32': ['The Coloring Studio'],
+    'mj-09': ['Sort the Buses!'], 'mj-21': ['Paint the Buses!', 'The paint studio'], 'mj-18': ['Color Tubes'],
+    'mj-13c': ['How Many Before?'], 'mj-35': ['The Seed Game'], 'mj-46': ['Count the Eggs'],
+    'mj-47': ['The Constellations'], 'mj-49': ['Egg Boxes of 10'], 'mj-48': ['Everybody On Board'],
+    'mj-53': ['Read and Do'], 'mj-52': ['The Word Box'], 'mj-51': ['Sort the Letters'], 'mj-50': ['Find the Letter'],
+    'mj-06': ['Read the Sentence'], 'mj-54': ['Dino Sudoku'], 'mj-55': ['Balance'], 'mj-56': ['The Dino Pens'],
+    'mj-59': ['Territories'], 'mj-13a': ['The First Bus'], 'mj-14': ['Mystery Squares'],
+    'mj-15': ['The Odd One Out'], 'mj-34': ['The Blocked Depot'], 'mj-39': ['Magic Blocks'], 'mj-19': ['Find the Bus!', 'Find it!'],
+    'mj-22': ['Find the Country!', 'Where is the country?'], 'mj-20': ['Count around the world', 'Count with the world']
+  };
+  var EN_CATEGORIES = { dinos: 'Dinos', couleurs: 'Colors', compter: 'Counting & reading', casse: 'Puzzles', monde: 'The world & free play' };
+  function catLabel(c) { return (langue() === 'en' && EN_CATEGORIES[c.id]) || c.label; }
+  function langue() { return (global.Lang && Lang.current) ? Lang.current() : 'fr'; }
+  // kind : 'mur' (bulle de la Vallée) ou 'titre' (liste du catalogue). FR/langue sans table -> fr.
+  function titreLoc(id, fr, kind) {
+    if (langue() === 'fr') return fr;
+    var pk = global.MJ_STRINGS && global.MJ_STRINGS[id];
+    if (pk) {
+      if (kind === 'mur' && typeof pk.libelleMur === 'string' && pk.libelleMur) return pk.libelleMur;
+      if (typeof pk.titre === 'string' && pk.titre && kind !== 'mur') return pk.titre;
+    }
+    var t = langue() === 'en' ? EN_TITRES[id] : null;
+    if (!t) return (pk && typeof pk.titre === 'string' && pk.titre) ? pk.titre : fr;
+    return kind === 'mur' ? (t[1] || t[0]) : t[0];
+  }
+
   // ── Entrées catalogue + locale ─────────────────────────────────────
   // Titre/vignette : catalog.js fait foi (libelleMur/vignette), avec repli
   // sur titre/vignette générique quand un jeu n'a pas encore les siens.
@@ -49,7 +83,7 @@
     if (LOCAL_META[id]) return LOCAL_META[id];
     var e = (global.MAXPLAY_CATALOG || []).find(function (x) { return x.id === id; });
     if (!e) return null;
-    return { id: e.id, titre: e.libelleMur || e.titre, url: e.url, maxStars: e.maxStars || 0, retire: !!e.retire };
+    return { id: e.id, titre: titreLoc(e.id, e.libelleMur || e.titre, 'mur'), titreCat: titreLoc(e.id, e.titre, 'titre'), url: e.url, maxStars: e.maxStars || 0, retire: !!e.retire };
   }
 
   function maxStarsOf(id) { var e = entry(id); return e ? e.maxStars : 0; }
@@ -140,11 +174,11 @@
       for (var i = 0; i < e.maxStars; i++) stars += i < got ? '★' : '<span class="off">★</span>';
     }
     var foot = unlocked
-      ? (e.maxStars ? '<span class="mp-g-stars">' + stars + '</span>' : '<span class="g-lock">🎮 Libre</span>')
+      ? (e.maxStars ? '<span class="mp-g-stars">' + stars + '</span>' : '<span class="g-lock">🎮 ' + (langue() === 'en' ? 'Free' : 'Libre') + '</span>')
       : '<span class="g-lock">' + lockTxt + '</span>';
     return '<div class="game ' + (unlocked ? '' : 'locked') + '" data-parent-id="' + e.id + '" data-url="' + e.url + '" data-reason="' + (reason || '') + '" role="button">' +
       '<span class="g-emoji">' + e.emoji + '</span>' +
-      '<span class="g-title grow">' + e.titre + '</span>' + foot + '</div>';
+      '<span class="g-title grow">' + titreLoc(e.id, e.titre, 'titre') + '</span>' + foot + '</div>';
   }
 
   // Langues proposées aux parents = celles dont TOUT le contenu dino est traduit et narré.
@@ -179,7 +213,7 @@
       return '<div class="mp-drawer" data-cat="' + c.id + '">' +
         '<div class="mp-drawer-head" data-toggle="' + c.id + '">' +
           '<span style="font-size:26px">' + c.emoji + '</span>' +
-          '<b class="grow" style="font-size:16.5px">' + c.label + '</b>' +
+          '<b class="grow" style="font-size:16.5px">' + catLabel(c) + '</b>' +
           (max ? '<span class="cat-stars">⭐ ' + got + ' / ' + max + '</span>' : '') +
           '<span class="mp-chevron">›</span>' +
         '</div>' +

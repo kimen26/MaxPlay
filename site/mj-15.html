@@ -148,6 +148,8 @@ html,body { width:100%; height:100dvh; overflow:hidden; font-family:'Nunito',san
 <script src="js/data.js"></script>
   <script src="js/gen/dinos-data.js"></script>
   <script src="js/dinos-i18n.js"></script>
+  <script src="js/gen/dinos-audio-manifest.js"></script>
+  <script src="js/dinos-ombres.js"></script>
 <script src="js/mj-kit.js"></script>
 <script src="js/mj-shell.js"></script>
 <script>
@@ -161,16 +163,12 @@ MJ.ready(function () {
     consigne: false,
     regle: {
       picto: '🔍🚌',
-      texte: 'Regarde les 5 bus, trouve celui qui ne va pas avec les autres !',
+      texte: 'Regarde les images !',
       etapes: [
-        { t: 'J’écoute la question 👂',
-          d: '« Lequel ne va pas avec les autres ? » Un indice s’affiche pour m’aider à savoir quoi regarder.' },
-        { t: 'Je compare les 5 bus 👀',
-          d: '4 bus se ressemblent (même couleur, même famille…), 1 seul est différent : c’est l’intrus !' },
+        { t: 'Je regarde 👀',
+          d: 'Quatre se ressemblent, un seul est différent.' },
         { t: 'Je tape l’intrus 👆',
-          d: 'Si je me trompe, le bus tremble et je peux réessayer avec un indice — l’intrus n’est jamais révélé tout seul.' },
-        { t: 'Plus j’ai d’étoiles, plus c’est subtil 💪',
-          d: 'Au début c’est la couleur, puis les roues, puis la famille de ligne… et même deux indices en même temps !' }
+          d: 'Si ce n’est pas lui, je peux réessayer.' }
       ]
     }
   });
@@ -240,7 +238,7 @@ function pick(arr, n) {
 // Chaque groupe = un thème neutre, sans hiérarchie ni jugement (rien de stigmatisant).
 // L'intrus est toujours un élément qui ne va PAS avec le thème du groupe.
 const EMOJI_GROUPS = [
-  { theme: T('themeCiel', 'le ciel et la terre'), items: ['🌍','🌙','☀️'], odd: '🐢', oddLabel: T('oddTortue', 'Tortue') },
+  { theme: T('themeCiel', 'le ciel'), items: ['🌍','🌙','☀️'], odd: '🐢', oddLabel: T('oddTortue', 'Tortue') },
   { theme: T('themeFruits', 'les fruits'),          items: ['🍎','🍌','🍓'], odd: '⚽', oddLabel: T('oddBallon', 'Ballon') },
   { theme: T('themeFerme', 'les animaux de la ferme'), items: ['🐄','🐷','🐔'], odd: '🦁', oddLabel: T('oddLion', 'Lion') },
   { theme: T('themeVehicules', 'les véhicules qui roulent'), items: ['🚗','🚚','🏍️'], odd: '✈️', oddLabel: T('oddAvion', 'Avion') },
@@ -266,7 +264,7 @@ function generatePuzzleF() {
     kind: 'emoji',
     buses: placed,
     intrusIdx: intrusPos,
-    hint: T('hintF', '4 vont avec {theme}…', { theme: group.theme }),
+    hint: T('hintF', 'Il y en a 4 qui vont ensemble : {theme} !', { theme: group.theme }),
     level: 'F',
   };
 }
@@ -346,7 +344,7 @@ const DINO_ATTR_AXES = [
                   'Herbivore': T('hintRegimeHerbivore', '4 mangent des plantes…'),
                   'Piscivore': T('hintRegimePiscivore', '4 mangent du poisson…') }[v] || T('hintRegimeAutre', '4 mangent la même chose…')) },
   { norm: d => (d.epoque || '').split(' ')[0],
-    hint: v => T('hintEpoque', '4 sont du {v}…', { v }) },
+    hint: v => T('hintEpoque', '4 dinos vivaient au {v}…', { v }) },
   { norm: d => d.famille || '',
     hint: () => T('hintFamille', '4 sont de la même famille de dinos…') },
 ];
@@ -368,7 +366,7 @@ function generatePuzzleH() {
       const four = shuffle(byVal[maj]).slice(0, 4);
       const odd = shuffle(oddPool)[0];
       const tint = shuffle(SHADOW_TINTS)[0]; // même teinte partout : seul l'attribut compte
-      const cards = [...four, odd].map(d => ({ src: d.src, filter: tint, name: d.name }));
+      const cards = [...four, odd].map(d => ({ id: d.id, src: d.src, filter: tint, name: d.name }));
       const positions = shuffle([0,1,2,3,4]);
       const placed = new Array(5);
       positions.forEach((pos, i) => { placed[pos] = cards[i]; });
@@ -442,6 +440,7 @@ function generatePuzzleA() {
     buses: placed,
     intrusIdx: intrusPos,
     hint: T('hintCouleurs', 'Regarde les couleurs !'),
+    hintVoix: { slug: 'regarde-bien-les-couleurs', fr: 'Regarde bien les couleurs !' },
     level: 'A',
   };
 }
@@ -513,7 +512,9 @@ function generatePuzzleC() {
   return {
     buses: placed,
     intrusIdx: intrusPos,
-    hint: T('hintFamilleBus', '4 bus sont de la famille {fam}…', { fam: hintMaj }),
+    hint: majFam === 'standard'
+      ? T('hintFamilleBusStandard', '4 sont des bus tout simples…')
+      : T('hintFamilleBus', '4 bus sont de la famille {fam}…', { fam: hintMaj }),
     level: 'C',
   };
 }
@@ -535,6 +536,7 @@ function generatePuzzleD() {
     buses: placed,
     intrusIdx: intrusPos,
     hint: T('hintRoues', 'Regarde bien les roues !'),
+    hintVoix: { slug: 'regarde-bien-les-roues', fr: 'Regarde bien les roues !' },
     level: 'D',
     wheelColor,
   };
@@ -663,8 +665,25 @@ function renderPuzzle(puzzle) {
     else         rowBot.appendChild(btn);
   });
 
+  // Manche 1 : la question en entier ; ensuite « Cherche bien » (ou l'indice court des niveaux simples)
+  if (round <= 1) direQuestion(); else direAide();
+}
+
+// ── Voix : une seule à la fois (phrase() coupe la précédente) ──────────────
+function direQuestion() {
   SoundPool.phrase('lequel-ne-va-pas', T('quiNeVaPas', 'Lequel ne va pas avec les autres ?'));
 }
+function direAide() {
+  const hv = currentPuzzle && currentPuzzle.hintVoix;
+  if (hv) SoundPool.phrase(hv.slug, T('voix.' + hv.slug, hv.fr));
+  else SoundPool.phrase('cherche-bien', T('chercheBien', 'Cherche bien.'));
+}
+// La question se réécoute en tapant dessus
+(function () {
+  const q = document.getElementById('q-label');
+  q.style.cursor = 'pointer';
+  q.addEventListener('click', direQuestion);
+})();
 
 // ── Interaction ───────────────────────────────────────────────────────────
 
@@ -678,7 +697,9 @@ function onBusTap(idx, btn) {
     btn.classList.add('flash-ok');
     if (typeof Tracker !== 'undefined') Tracker.logAnswer(!wrongThisRound);
     G.notePip(round - 1, attemptsThisRound, btn);
-    playSuccessBeep();
+    const itemOk = currentPuzzle && currentPuzzle.buses[idx];
+    if (currentPuzzle && currentPuzzle.kind === 'dino-attr' && itemOk && itemOk.id && window.DinoOmbres) DinoOmbres.playNom(itemOk.id, itemOk.name); // le nom dit sert de retour : pas d'arpège par-dessus
+    else playSuccessBeep();
     setTimeout(() => {
       btn.classList.add('gone');
       setTimeout(nextRound, 500);
@@ -689,7 +710,15 @@ function onBusTap(idx, btn) {
     wrongThisRound = true;
     attemptsThisRound = Math.min(4, attemptsThisRound + 1);
     btn.classList.add('flash-err');
-    playErrorSound();
+    const premiereErreur = attemptsThisRound === 2;
+    const item = currentPuzzle && currentPuzzle.buses[idx];
+    if (currentPuzzle && currentPuzzle.kind === 'dino-attr' && item && item.id && window.DinoOmbres) {
+      // Niveau H : l'enfant ne lit pas les noms → on dit le nom de l'ombre touchée (zéro pénalité : pas de bruit d'erreur)
+      DinoOmbres.playNom(item.id, item.name);
+    } else {
+      if (!SoundPool.occupe()) playErrorSound(); // taps rapprochés : un seul bruit d'erreur à la fois
+      if (premiereErreur) SoundPool.quandLibre(direAide, 2500); // l'indice est DIT, pas seulement écrit
+    }
     document.getElementById('hint-label').textContent = '💡 ' + (currentPuzzle ? currentPuzzle.hint : '');
     setTimeout(() => btn.classList.remove('flash-err'), 450);
   }

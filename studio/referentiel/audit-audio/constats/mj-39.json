@@ -1,0 +1,357 @@
+{
+  "portee": "mj-39",
+  "titre_fr": "Blocs magiques",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/mj-39.html",
+    "studio/minijeux/docs/jeux/figees/mj-39.md",
+    "site/js/gen/i18n/mj-strings.en.js (mj-39)",
+    "site/js/gen/textes-jeux.js",
+    "site/js/mj-i18n.js",
+    "site/js/regle-info.js",
+    "site/js/titre-jeu.js",
+    "site/js/sounds.js",
+    "site/js/catalog.js",
+    "studio/referentiel/catalogue/fr/transcriptions.json"
+  ],
+  "commun_utilise": [
+    "commun.victoire.fin-partie",
+    "commun.etoile.pip-golden",
+    "commun.etoile.etoile-gagnee",
+    "commun.regle.chrome-panneau",
+    "commun.titre.titre-jeu"
+  ],
+  "synthese": "Le MP3 de règle FR dit l'ancienne règle et surtout une phrase absurde sur les paliers (« Cinq lignes égale douze. Douze égale vingt-cinq égale… ») : c'est le défaut le plus grave, à régénérer. Le jeu n'a ni consigne ni aucune voix pendant la partie (consigne:false, tout est visuel) : un enfant de 4 ans qui ne lit pas dépend des sons synthétiques et du panneau règle. L'anglais est complet côté clés (titre, règle, compteur) mais la règle sort en voix robot. La figée parle d'une grille 9×9, le code est 8×8. Le menu garde l'emoji 🟪 alors que le jeu affiche 🧩.",
+  "moments": [
+    {
+      "cle": "mj-39.titre.blocs-magiques",
+      "moment": "titre",
+      "quand": "à l'ouverture du jeu depuis une carte (titre-jeu.js dit le titre, puis la consigne passe)",
+      "fr": {
+        "ecran": "Blocs magiques",
+        "parle": "Blocs magiques (texte du catalogue ; transcription du MP3 titre non faite)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-39.mp3",
+        "source": "site/js/catalog.js (id mj-39)"
+      },
+      "en": {
+        "ecran": "Magic Blocks",
+        "parle": "Magic Blocks (texte du pack ; MP3 non transcrit)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/mj-39.mp3",
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-39.titre)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Emoji incohérent : catalog.js:142 donne 🟪 à la carte, l'en-tête du jeu affiche 🧩 (mj-39.html:92,116).",
+          "correction": "Choisir un seul emoji (🧩 colle au jeu) et l'aligner dans catalog.js.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : emoji du catalogue : catalog.js partagé, BESOIN COMMUN"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-39.menu.carte",
+      "moment": "menu",
+      "quand": "carte du jeu au menu (armoire puzzle)",
+      "fr": {
+        "ecran": "Blocs magiques",
+        "parle": "Blocs magiques",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/mj-39.mp3",
+        "source": "site/js/catalog.js:142 (desc : « Pose les blocs, fais des lignes ! », non affichée)"
+      },
+      "en": {
+        "ecran": "Blocs magiques (FR affiché : mur.js:52 sans traduction)",
+        "parle": "Magic Blocks (au toucher)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/mj-39.mp3",
+        "source": "site/js/mur.js:52"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "mur.js:52 affiche le titre FR du catalogue sans passer par le pack : la carte reste « Blocs magiques » en mode anglais. À confirmer par capture ?lang=en (non vérifié visuellement).",
+          "correction": "Lire window.MJ_STRINGS['mj-39'].titre (« Magic Blocks ») pour la carte en langue non-FR.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : mur.js = agent commun"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-39.regle.panneau-regles",
+      "moment": "regle",
+      "quand": "panneau ❓ (s'ouvre tout seul à la 1re partie, silencieux) ; le 🔊 « Écoute toutes les règles » lit toute la règle",
+      "fr": {
+        "ecran": "Pose les blocs pour remplir des lignes entières ! (+ 4 étapes détaillées dans le panneau)",
+        "parle": "Pose les blocs pour remplir des lignes entières. Je regarde les trois blocs en bas. Chaque bloc a sa forme. Petit carré, longue barre, forme en L. Je glisse un bloc avec mon doigt sur la grille. Une case verte montre que je peux le poser là. Une case rouge veut dire que ça ne rentre pas. Je lâche le bloc pour le poser. Si je remplis une ligne ou une colonne entière, elle explose en étincelle et j'ai plus de place. Plus j'efface de lignes, plus j'ai d'étoiles. De nouveaux blocs arrivent à chaque fois. Cinq lignes égale douze. Douze égale vingt-cinq égale réponds juste du premier coup à toutes les questions pour gagner l'étoile de champion",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/phrases/regle-mj-39.mp3",
+        "source": "site/mj-39.html:121"
+      },
+      "en": {
+        "ecran": "Place the blocks to fill whole lines! (+ 4 étapes)",
+        "parle": "Place the blocks to fill whole lines! I look at the 3 blocks at the bottom. Each block has its own shape: small square, long bar, L-shape… I drag a block onto the grid with my finger. A green square shows I can place it there, a red square means it won't fit. I let go to place the block. If I fill a WHOLE row or column, it bursts into sparkles and I get more room! The more lines I clear, the more stars I earn. New blocks show up every time. 5 lines equals one star, 12 equals two stars, 25 equals three stars! Answer right on the first try for every question to win the champion star!",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-39.regle + voix.regle-mj-39)"
+      },
+      "verdict": {
+        "fr": "faux",
+        "en": "a-revoir"
+      },
+      "problemes": [
+        {
+          "code": "TEXTE_MP3_DIVERGENT",
+          "langue": "fr",
+          "gravite": "P1",
+          "detail": "Le MP3 sounds/voix/phrases/regle-mj-39.mp3 dit (transcription, verdict « regle-ancienne ») : « Cinq lignes égale douze. Douze égale vingt-cinq égale réponds juste du premier coup… » — les ★ et « = » sont lus n'importe comment ; l'enfant entend un charabia sur les étoiles. Le texte affiché (« 5 lignes = ★, 12 = ★★, 25 = ★★★ ! ») est lui correct.",
+          "correction": "Réécrire l'étape 4 d sans symboles : « De nouveaux blocs arrivent à chaque fois. Avec 5 lignes j'ai une étoile, avec 12 lignes deux étoiles, avec 25 lignes trois étoiles ! » (le mettre aussi dans voix de textes-jeux) puis régénérer regle-mj-39.mp3 (narrateur_h, padding 250 ms) et le re-transcrire.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : texte réécrit sans symboles (mj-39.html:121-135) ; MP3 FR regle-mj-39 à régénérer, listé dans mp3/mj-39.json | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Étape 3 : « elle explose en étincelles et j'ai plus de place ! » : « j'ai plus de place » (sans « ne ») se comprend « je n'ai plus de place », le contraire du sens voulu ; le MP3 dit « j'ai plus de place ».",
+          "correction": "« …elle explose en étincelles ✨ et ça fait de la place ! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : « ça fait de la place ! » (mj-39.html)"
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "voix.regle-mj-39 : « 5 lines equals one star, 12 equals two stars » (equals au singulier lu par la voix) ; le texte écran « 5 lines = ★ » est lu « star » par certains TTS.",
+          "correction": "voix : « With 5 lines I get one star, with 12 lines two stars, with 25 lines three stars! »",
+          "statut": "corrige",
+          "fait": "2026-12-10 : en/mj-39.json : « With 5 lines, one star… »"
+        },
+        {
+          "code": "EN_TTS_SEUL",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "En mode anglais, le 🔊 des règles joue sounds/voix/en/phrases/regle-mj-39.mp3 qui n'existe pas (le dossier voix/en/phrases n'existe pas) : voix robot en-US du navigateur, avec le texte du pack (voix.regle-mj-39).",
+          "correction": "Générer sounds/voix/en/phrases/regle-mj-39.mp3 (narrateur_h, eleven_v3, padding 250 ms) avec le texte EN corrigé de voix.regle-mj-39. Priorité basse : lecture parent.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : regle-mj-39 EN listé | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-39.consigne.aucune",
+      "moment": "consigne",
+      "quand": "au début de la partie (aucune consigne n'existe)",
+      "fr": {
+        "ecran": null,
+        "parle": "(rien)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-39.html:120 (consigne:false : « jauge + compteur gèrent le retour visuel »)"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "(rien)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-39.html:120"
+      },
+      "verdict": {
+        "fr": "manquant",
+        "en": "manquant"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Ni texte ni voix : rien n'explique qu'il faut glisser un bloc du bas vers la grille. Seul le panneau règle (ouvert une seule fois, silencieux, que l'enfant doit lire ou faire lire) le dit. La « jauge » est un retour de progression, pas une consigne. [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : panneau dit silencieux a tort, il a un bouton haut-parleur (regle-info.js:167) ; le vrai defaut est le MP3 charabia (constat regle separe).]",
+          "correction": "consigne:true + setConsigne au démarrage : « Glisse un bloc sur la grille ! » (MP3 sounds/voix/phrases/glisse-un-bloc-sur-la-grille.mp3, narrateur_h, padding 250 ms ; slug auto = texte slugifié). Réécoute au tap sur le texte.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : consigne:true + setConsigne au départ (mj-39.html) ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        },
+        {
+          "code": "SILENCE",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Idem en anglais. [Rétrogradé P1→P2 par la revue Opus du 2026-12-06 : P2 : panneau dit silencieux a tort, il a un bouton haut-parleur (regle-info.js:167) ; le vrai defaut est le MP3 charabia (constat regle separe).]",
+          "correction": "Pack ui : « Slide a block onto the grid! » (+ sounds/voix/en/phrases/glisse-un-bloc-sur-la-grille.mp3).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : consigne:true + setConsigne au départ (mj-39.html) ; MP3 FR+EN listés | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-39.ui.compteur-de-lignes",
+      "moment": "ui",
+      "quand": "compteur sous la jauge : 0 ligne, 1 ligne, 5 lignes…",
+      "fr": {
+        "ecran": "0 ligne / 1 ligne / N lignes",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-39.html:414"
+      },
+      "en": {
+        "ecran": "0 lines / 1 line / N lines",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js (mj-39.ui.ligne/lignes)"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-39.bruitage.pose-et-ligne",
+      "moment": "bruitage",
+      "quand": "sndDing à chaque ligne effacée, sndVictory si 2 lignes ou plus d'un coup ; pose invalide = silence",
+      "fr": {
+        "ecran": null,
+        "parle": "sndDing (+ sndVictory) synthétiques",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-39.html:387-388"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "idem",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-39.html:387-388"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Poser un bloc (qui ne remplit pas de ligne) ne fait aucun son ; seul le rouge/vert visuel guide. Un retour sonore très court (SoundPool.play('apparition')) rassurerait un enfant sans lecture.",
+          "correction": "SoundPool.play('apparition', 0.5) dans placePiece() (site/mj-39.html:340) quand aucune ligne n'est effacée. Optionnel.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : pop 'apparition' à la pose sans ligne, jamais pendant une voix (placePiece)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-39.etoile.paliers-5-12-25",
+      "moment": "etoile",
+      "quand": "à 5, 12 et 25 lignes effacées : étoile + arpège",
+      "fr": {
+        "ecran": "Étoile (pip golden) à 5 / 12 / 25 lignes",
+        "parle": "(arpège sndBravo + voix « Tu as gagné une étoile » du commun)",
+        "canal": "mp3+tts",
+        "mp3": "sounds/voix/f/etoile-gagnee.mp3",
+        "source": "site/mj-39.html:419-425"
+      },
+      "en": {
+        "ecran": "Star at 5 / 12 / 25 lines",
+        "parle": "(arpège + voix commun)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-39.html:419-425"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": []
+    },
+    {
+      "cle": "mj-39.victoire.plus-de-place",
+      "moment": "victoire",
+      "quand": "quand aucun des 3 blocs ne rentre : fin de partie immédiate",
+      "fr": {
+        "ecran": "(écran de fin du gabarit)",
+        "parle": "(fanfare + voix du commun, aucun message « plus de place »)",
+        "canal": "mp3",
+        "mp3": null,
+        "source": "site/mj-39.html:429-433"
+      },
+      "en": {
+        "ecran": "(end screen)",
+        "parle": "(idem)",
+        "canal": "tts",
+        "mp3": null,
+        "source": "site/mj-39.html:429-433"
+      },
+      "verdict": {
+        "fr": "ok",
+        "en": "ok"
+      },
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "G.showEnd() part dans la même frame que la dernière pose ; l'enfant ne voit pas pourquoi la partie s'arrête (mais conforme à la figée : fin = « plus de place », jamais punitive).",
+          "correction": "Laisser 800 ms de grille visible avant G.showEnd (setTimeout) ; optionnel.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : showEnd retardé de 800 ms (checkGameOver)"
+        }
+      ],
+      "statut": "ouvert"
+    },
+    {
+      "cle": "mj-39.ui.figee-9x9-vs-8x8",
+      "moment": "ui",
+      "quand": "documentation : la grille",
+      "fr": {
+        "ecran": "grille 8×8 dans le code",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-39.html:138 (const N = 8)"
+      },
+      "en": {
+        "ecran": "8×8 grid",
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "site/mj-39.html:138"
+      },
+      "verdict": {
+        "fr": "a-revoir",
+        "en": "sans-objet"
+      },
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La décision figée figees/mj-39.md dit « grille 9×9 » ; le code est 8×8. Le panneau règle ne cite pas la taille donc l'enfant n'est pas touché, mais la figée est fausse.",
+          "correction": "Corriger la figée (Papa Yann ou game-pmo) : « grille 8×8 ».",
+          "statut": "accepte",
+          "fait": "2026-12-10 : figée à corriger par PMO/Papa Yann (hors périmètre d'écriture) : la grille est 8×8"
+        }
+      ],
+      "statut": "ouvert"
+    }
+  ]
+}

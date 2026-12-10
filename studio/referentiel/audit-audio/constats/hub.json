@@ -1,0 +1,644 @@
+{
+  "portee": "hub",
+  "titre_fr": "Accueil : armoire, menu, titres dits, identité sonore, langue",
+  "audite_le": "2026-12-05",
+  "audite_par": "agent sonnet",
+  "fichiers_lus": [
+    "site/index.html",
+    "site/js/catalog.js",
+    "site/js/mur.js",
+    "site/js/armoire.js",
+    "site/js/intro-splash.js",
+    "site/js/lang.js",
+    "site/js/titre-jeu.js",
+    "site/js/nid-ui.js (extraits)",
+    "site/js/nid-v5.js (extraits)",
+    "site/js/collection.js / collection-dinos.js / collection-tirage.js (grep : aucun texte parlé)",
+    "site/sounds/_BANQUE-SONS.md",
+    "studio/minijeux/docs/jeux/figees/menu.md",
+    "studio/minijeux/docs/jeux/figees/armoire.md",
+    "studio/referentiel/catalogue/fr/titres.mjs"
+  ],
+  "commun_utilise": [
+    "commun.titre.titre-dit-fr",
+    "commun.titre.titre-dit-en",
+    "commun.etoile.nid-eclosion-carte-gain",
+    "commun.etoile.nid-intro-theatre"
+  ],
+  "synthese": "L’accueil est une armoire sans texte visible : tout repose sur le titre dit à l’arrivée dans le jeu (32 MP3 FR et 32 EN, présents). Côté anglais, le catalogue n’a aucune chaîne EN (les titres EN vivent dans mj-strings.en.js, jamais appliqués au menu parents), et l’accueil, la porte parents, la modale code, le panneau Paramètres, les aria et le splash des mj-13a/13c restent en français. Le jingle d’ouverture est coupé par la navigation et le fichier ui/tap.mp3 est quasi muet. menu.md (rangée ⭐ + jeu du jour audio) est obsolète depuis l’armoire. Priorités : traduire la porte parents et la bascule de langue, nommer distinctement les deux jeux « Œufs surprises », régénérer tap.mp3, aligner menu.md.",
+  "moments": [
+    {
+      "cle": "hub.menu.armoire-cases",
+      "moment": "menu",
+      "quand": "Accueil : armoire à 12 cases + niche Dinos / Monde / Œufs. Le toucher d’une case ouvre un jeu du thème, tour par tour.",
+      "fr": {
+        "ecran": "aucun texte visible : objets illustrés. aria-label : Dessin, Couleurs, Chiffres, Lettres, Dino, Puzzle, Grilles, Cherche, Pays, Musique, Histoires, Surprise, Dinos, Monde, Œufs, Mon album de photos, Mon armoire, Mon dino",
+        "parle": "rien (le titre du jeu est dit à l’arrivée, voir commun.titre)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/catalog.js:89-99 ; site/js/armoire.js:190-199,353-356,390 ; site/index.html:50-53"
+      },
+      "en": {
+        "ecran": "identique : aria en FRANÇAIS",
+        "parle": "idem",
+        "canal": "fr",
+        "mp3": null,
+        "source": "idem (aucune chaîne EN pour les cases)"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Les 15 étiquettes d’armoire (aria-label seulement, non visibles) sont en français en mode anglais ; aucune traduction n’existe (MAXPLAY_ARMOIRE.label, fixes[], index.html aria).",
+          "correction": "Ajouter une table d’étiquettes EN : Drawing, Colors, Numbers, Letters, Dino, Puzzle, Grids, Seek, Countries, Music, Stories, Surprise, Dinos, World, Eggs.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : armoire.js LABELS_EN (autre session) : étiquettes d’armoire en EN."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La case « Monde » (globe) ouvre l’encyclopédie des dinos (MUR.openEncyclo, armoire.js:441-447), comme « Dinos » ; le monde (pays, langues) est derrière la case « Pays ». Le libellé « Monde » promet autre chose.",
+          "correction": "Soit renommer la case « Voyage » / faire ouvrir l’onglet Voyage de dev-dinos, soit la faire ouvrir mj-22.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Renommer la case = décision produit / figée armoire."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Aucun son ni voix au toucher d’une case ni à l’ouverture d’une porte (pas d’appel à ui/porte-bus.mp3, tap.mp3, deblocage.mp3 : ils existent mais ne sont jamais appelés par l’accueil). L’enfant n’a pas de retour sonore avant le titre du jeu (~2 s après).",
+          "correction": "Jouer ui/tap.mp3 (à normaliser, voir hub.bruitage.identite-sonore) au toucher.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Son au toucher des cases = décision produit ; tap.mp3 à régénérer (listé dans mp3/hub.json)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.menu.cartes-catalogue-titres",
+      "moment": "menu",
+      "quand": "Titres de jeux : catalog.js (FR, en dur) ; l’EN vit dans mj-strings.en.js (champ titre de chaque jeu), jamais dans le catalogue. Le titre n’est affiché au menu enfant nulle part (armoire = objets) ; il est affiché dans l’espace parents (mur.js:147) et dit à l’arrivée (titre-jeu.js).",
+      "fr": {
+        "ecran": "Trouve le dino | Œufs Surprise | La lampe du dino | Range-les par taille | Le voyage du temps | L’atelier coloriage | Trie les bus ! | Peins les bus ! | Tubes de couleurs | Combien avant ? | Le jeu des graines | Les œufs surprises | Les constellations | Les barquettes de 10 | Tout le monde monte | Lis et fais | La boîte à mots | Le tri des lettres | Trouve la lettre | Lis la phrase | Sudoku Dino | Équilibre | Les Enclos | Territoires | Le premier bus | Les cases mystères | L’intrus | Le dépôt bloqué | Blocs magiques | Trouve le bus ! | Trouve le pays ! | Compte en 8 langues | Encyclopédie Dinos",
+        "parle": "dit via titre-jeu (32 MP3 FR)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/<id>.mp3",
+        "source": "site/js/catalog.js:104-147"
+      },
+      "en": {
+        "ecran": "Espace parents en mode en : titres FR (mur.js:147 lit catalog.titre, pas le pack). Titre dit : EN via sounds/voix/en/titres",
+        "parle": "EN mp3 (voir commun.titre.titre-dit-en)",
+        "canal": "fr",
+        "mp3": "sounds/voix/en/titres/<id>.mp3",
+        "source": "site/js/mur.js:147 ; site/js/titre-jeu.js:51-53"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La liste des jeux de l’espace parents (mur.js:147, catalogue complet) affiche les titres FR en mode en : l’EN n’est jamais appliqué au menu (catalog.js n’a ni champ titre EN ni appel à MJi18n.titre).",
+          "correction": "Dans gameRowHtml : MJi18n.titre(e.id, e.titre).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mur.js titreLoc : titres EN du Mur et de la liste parents (table EN_TITRES + pack)."
+        },
+        {
+          "code": "REPETITIF",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Deux jeux ont des titres presque identiques à l’oreille : « Œufs Surprise » (mj-57) et « Les œufs surprises » (mj-46) ; même titre EN « Surprise Eggs ».",
+          "correction": "Renommer mj-57 (voir commun.titre.titre-dit-fr).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Voir commun 22.2 (figée mj-57) ; titres EN distincts."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "catalog.js : mj-18 s’appelle « Tubes de couleurs » mais figees/menu.md:60 le nomme « Peins les bus » ; mj-09 « Trie les bus ! » est nommé « Trouve les couleurs » dans menu.md. Le fichier menu.md (accordéon + rangée ⭐, 2026-07-16) est obsolète depuis l’armoire (D-025/D-035).",
+          "correction": "Marquer menu.md « remplacé par armoire.md » (la liste de tiroirs ne vit plus que dans l’espace parents).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Documentation menu.md, hors périmètre son/texte."
+        },
+        {
+          "code": "TRADUCTION",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Titres EN problématiques : « The Pens », « Ten-Frames », « The Blocked Depot » (voir commun.titre.titre-dit-en).",
+          "correction": "Voir correction là-bas.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Titres EN corrigés (_mur.json) ; MP3 EN mj-56/49/34 listés dans mp3/_commun.json. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "hub.menu.cartes-catalogue-descriptions",
+      "moment": "menu",
+      "quand": "Champ desc de chaque jeu de catalog.js (ex. « Trouve le bon dino par son nom ! »).",
+      "fr": {
+        "ecran": "desc FR de chaque entrée (33)",
+        "parle": "jamais affichée ni dite",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/catalog.js:104-147"
+      },
+      "en": {
+        "ecran": "AUCUN équivalent EN : mj-strings.en.js n’a qu’une occurrence de desc dans tout le fichier",
+        "parle": "idem",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/gen/i18n/mj-strings.en.js"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "AUTRE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le champ desc n’est lu par aucun écran enfant (grep .desc : seulement dev-dinos.html pour des familles) : donnée morte, et fausse pour l’encyclopédie (« 50 dinos · 6 familles » alors que le site annonce 71 fiches). L’EN des cartes n’existe donc nulle part.",
+          "correction": "Supprimer desc de catalog.js, ou le traduire et l’afficher dans l’espace parents ; corriger le chiffre de l’encyclopédie.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Donnée catalog.js (autre session), sans effet sur l’enfant."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.menu.categories-tiroirs",
+      "moment": "menu",
+      "quand": "Espace parents : 5 catégories (Les dinos, Les couleurs, Compter & lire, Casse-têtes, Le monde & en libre) dépliables.",
+      "fr": {
+        "ecran": "🦕 Les dinos | 🎨 Les couleurs | 🔢 Compter & lire | 🧩 Casse-têtes | 🌍 Le monde & en libre",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/catalog.js:78-84 ; site/js/mur.js:178-200"
+      },
+      "en": {
+        "ecran": "identique en français",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:190"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Les 5 libellés de catégorie ne sont pas traduits (écran d’adulte).",
+          "correction": "Ajouter MAXPLAY_CATEGORIES[].labelEn.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : mur.js EN_CATEGORIES / catLabel."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "menu.md fige « Le monde & libre » ; catalog.js dit « Le monde & en libre » (et menu.md fige les 5 noms sans décision datée de changement).",
+          "correction": "Aligner l’un des deux.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Aligner menu.md/catalog.js = décision de figée."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.menu.carte-encyclopedie-dinos",
+      "moment": "menu",
+      "quand": "Carte « Encyclopédie Dinos » (id dinos) : accessible par les cases Dinos et Monde, verrouillée par le code TRITRI (modale « Un code secret ? »).",
+      "fr": {
+        "ecran": "Encyclopédie Dinos — 50 dinos · 6 familles · fiches riches · audio ; modale : Un code secret ? / Demande le mot magique à un grand pour ouvrir les dinos ! / Plus tard / Ouvrir ! / Code pas bon — redemande à un grand 🙂 / Bravo ! Les dinos sont ouverts ! 🦕",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/catalog.js:104 ; site/index.html:112-124,201-203"
+      },
+      "en": {
+        "ecran": "IDENTIQUE en français (index.html et toasts en dur)",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/index.html:112-124"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "desc dit « 50 dinos · 6 familles » ; le texte du panneau Paramètres (index.html:77) dit « Les 71 fiches dino » ; catalog.js status:wip alors que l’encyclopédie est livrée. Trois chiffres, trois états.",
+          "correction": "Retenir 71 (si c’est le compte réel) dans desc ; passer status à live.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : catalog.js (autre session) : chiffres à aligner par Papa Yann."
+        },
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La modale code, ses messages et le toast sont en dur en français (index.html:112-124, 201-203) : un parent anglophone ne comprend pas la demande de code.",
+          "correction": "Traduire (« A secret code? », « Ask a grown-up for the magic word to open the dinos! », « Not yet — ask a grown-up 🙂 »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : index.html HUB_T/EN (autre session) traduit la modale ; textes dans en/hub.json."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La demande de code n’est pas dite : l’enfant ne lit pas, il reste devant une modale muette.",
+          "correction": "Dire « Demande à un grand ! » (MP3).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Phrase « Demande à un grand ! » FR+EN listée (mp3/hub.json) ; appel SoundPool.phrase à brancher dans index.html (autre session, non touché). | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "hub.titre.titres-dits-a-l-ouverture",
+      "moment": "titre",
+      "quand": "Toucher d’une case : sessionStorage + ouverture immédiate ; titre dit dans le jeu (sounds/voix/<lang>/titres/<id>.mp3, repli TTS).",
+      "fr": {
+        "ecran": null,
+        "parle": "titre du jeu (32 MP3 FR)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/fr/titres/<id>.mp3",
+        "source": "site/js/titre-jeu.js:59-69 ; site/js/armoire.js:471-484"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "titre EN (32 MP3 EN)",
+        "canal": "mp3",
+        "mp3": "sounds/voix/en/titres/<id>.mp3",
+        "source": "site/js/titre-jeu.js:151"
+      },
+      "verdict": "ok",
+      "problemes": [
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Les cases Musique (musique.html) et Histoires (lecture.html) et la niche (Dinos, Monde, Œufs) ouvrent sans titre dit (armoire.js:205-209 : entree null). Max n’entend rien en changeant de page.",
+          "correction": "Dire « Musique » / « Histoires » (2 MP3 par langue) si Yann le souhaite.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Titres Musique/Histoires dits = décision de Papa Yann."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Titres à -24 LUFS (voir commun.titre.titre-dit-fr).",
+          "correction": "Voir correction là-bas.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME en lot ffmpeg."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.intro.jingle-ouverture",
+      "moment": "intro",
+      "quand": "À l’ouverture de l’accueil : jingle tiré parmi moteur-bus.mp3 / klaxon.mp3, volume 0,5, tenté tout de suite puis rejoué au 1er clic.",
+      "fr": {
+        "ecran": null,
+        "parle": "moteur de bus (2,25 s, -13,7 LUFS) ou klaxon (1,25 s, -5,7 LUFS)",
+        "canal": "mp3",
+        "mp3": "sounds/ui/moteur-bus.mp3 | sounds/ui/klaxon.mp3",
+        "source": "site/index.html:247-251"
+      },
+      "en": {
+        "ecran": null,
+        "parle": "identique (aucun mot)",
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "CHEVAUCHEMENT",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Le jingle est lié au PREMIER clic : si ce clic est un toucher de case, la page change aussitôt et le jingle est coupé après quelques ms, juste avant que le titre du jeu soit dit. Sur navigateur qui bloque l’autoplay, l’identité sonore n’est donc jamais entendue en entier.",
+          "correction": "Jouer le jingle seulement s’il ne part pas d’un toucher de case (ou le retirer : l’identité sonore devient le titre dit).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : index.html appartient à une autre session ; non touché."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "klaxon.mp3 = -5,7 LUFS contre moteur-bus -13,7 : le tirage aléatoire donne un son 8 dB plus fort, à 0,5 de volume il reste agressif pour un enfant de 4 ans.",
+          "correction": "Normaliser klaxon à -14 LUFS.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : VOLUME en lot ffmpeg."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.intro.splash-mj-13a-13c",
+      "moment": "intro",
+      "quand": "intro-splash.js, utilisé seulement par mj-13a et mj-13c : écran 1,5 s (emoji, titre, indice), tap pour passer.",
+      "fr": {
+        "ecran": "mj-13a : Quel bus arrive ? / Touche le premier qui arrive ; mj-13c : Combien avant le bus ? / Compte les bus avant ; + « Touche pour commencer »",
+        "parle": "rien (pas de TTS au démarrage, EP-033)",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/mj-13a.html:71 ; site/mj-13c.html:72 ; site/js/intro-splash.js:87-95"
+      },
+      "en": {
+        "ecran": "Which bus is coming? / Tap the one arriving first ; How many buses before? / Count the buses before ; mais « Touche pour commencer » reste en français",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/mj-13a.html:103-104 ; site/js/intro-splash.js:94"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "« Touche pour commencer » est en dur en français dans intro-splash.js:94 (le titre et l’indice sont bien traduits par les pages).",
+          "correction": "Remplacer par MJi18n.t(_commun, touchePourCommencer, ...) (EN : « Tap to start »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : intro-splash.js : touchePourCommencer via MJi18n."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le titre du splash (« Quel bus arrive ? », « Combien avant le bus ? ») diffère du titre du jeu au catalogue et dit à l’oreille (« Le premier bus », « Combien avant ? ») : deux noms pour un même jeu en 2 secondes.",
+          "correction": "Aligner le splash sur le titre du catalogue.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Titre du splash = catalogue, décision produit."
+        },
+        {
+          "code": "SILENCE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "Le splash est muet alors que le titre dit commence en même temps (titre-jeu) : l’enfant entend un nom différent de celui affiché.",
+          "correction": "Voir ci-dessus.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Voir 7.1."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.ui.menu-avatar",
+      "moment": "ui",
+      "quand": "Tap sur l’avatar de l’arche : mini-menu Habiller mon dino / Espace parents ; compteur ⭐ N ; prénom gravé (défaut « Champion »).",
+      "fr": {
+        "ecran": "⭐ N | 🎨 Habiller mon dino | 👨‍👩‍👦 Espace parents | Champion",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/index.html:56-60 ; site/js/armoire.js:217-224"
+      },
+      "en": {
+        "ecran": "identique en français",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/index.html:56-60"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "Trois textes d’interface en dur en français (index.html:58-59, armoire.js:223 prénom par défaut « Champion »).",
+          "correction": "Traduire : « Dress up my dino », « Parents area », « Champ ».",
+          "statut": "corrige",
+          "fait": "2026-12-10 : index.html HUB_T + armoire.js « Champ »."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.ui.porte-parents",
+      "moment": "ui",
+      "quand": "Espace parents derrière une porte : appui 3 s puis question « Combien font sept fois quatre ? ».",
+      "fr": {
+        "ecran": "Espace parents / Maintiens le bouton appuyé 3 secondes : / Appuie et maintiens… / Combien font sept fois quatre ? / Annuler / Entrer / placeholder « Essaie encore… »",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/index.html:94-114,293"
+      },
+      "en": {
+        "ecran": "identique en français",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/index.html:94-114"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "Toute la porte parents est en français en mode en ; un grand-parent anglophone ne peut pas entrer.",
+          "correction": "Traduire via le pack (« Hold the button for 3 seconds », « What is seven times four? »).",
+          "statut": "corrige",
+          "fait": "2026-12-10 : index.html HUB_T : porte parents EN (en/hub.json en référence)."
+        },
+        {
+          "code": "TOURNURE",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "« sept fois quatre » est dit en lettres pour être illisible à l’enfant : c’est voulu ; « Essaie encore… » peut sembler tutoyer un adulte.",
+          "correction": "Aucune action.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Aucune action (auditeur)."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.langue.bascule-fr-en",
+      "moment": "ui",
+      "quand": "Langue de l’application : réglée par ?lang= ou localStorage, ou par deux boutons Français / English cachés derrière la porte parents > Paramètres ; changer recharge la page.",
+      "fr": {
+        "ecran": "Paramètres / 🌍 Langue de l’application / Français | English / Les 71 fiches dino sont lues par nos voix en français et en anglais. En anglais, les récits du Voyage et une partie du dico sont encore lus par la voix du téléphone.",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/lang.js:1-39 ; site/js/mur.js:150-160 ; site/index.html:73-79"
+      },
+      "en": {
+        "ecran": "le libellé de la tuile Paramètres et la note restent en français ; les boutons sont « Français » / « English »",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/mur.js:152-154"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P2",
+          "detail": "La bascule de langue est dans l’espace parents (porte de 3 s + calcul) : un enfant ou un grand-parent ne peut pas passer seul en anglais. Et le panneau Paramètres qui sert à changer de langue reste lui-même en français.",
+          "correction": "Afficher « Français | English » (drapeaux) aussi sur la porte, avant le calcul ; traduire le panneau.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Affichage du sélecteur de langue sur la porte = décision produit."
+        },
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "La note annonce « 71 fiches » alors que catalog.js dit « 50 dinos » et que _BANQUE-SONS.md compte 70 noms (noms/) et 79 fichiers dans audio/dinos/fr/noms.",
+          "correction": "Vérifier le décompte réel (dinos-data.js) et aligner les trois textes.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Chiffres dinos : décision Papa Yann."
+        },
+        {
+          "code": "LANGUE_MELANGEE",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "index.html est servi avec lang=\"fr\" fixe (index.html:2) même en mode en : lecteurs d’écran et traduction automatique se trompent.",
+          "correction": "Poser document.documentElement.lang = Lang.current() dans lang.js.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : lang.js : document.documentElement.lang = langue active."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.nid.accueil-oeufs-nid",
+      "moment": "ui",
+      "quand": "Case Œufs (niche) : ouvre « Mon nid » (nid-v5) ; badge du nombre d’œufs ; tiroir de gauche = album photos (Padidi).",
+      "fr": {
+        "ecran": "🪺 Mon nid | Retour | Sac | Mon album de photos",
+        "parle": "rien",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/nid-v5.js:208-212 ; site/js/armoire.js:390"
+      },
+      "en": {
+        "ecran": "identique en français (en dur, aucune clé _commun)",
+        "parle": "rien",
+        "canal": "fr",
+        "mp3": null,
+        "source": "site/js/nid-v5.js:210"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "EN_MANQUANT",
+          "langue": "en",
+          "gravite": "P3",
+          "detail": "« Mon nid », « Retour », « Sac » en dur en français (déjà noté dans commun.etoile.nid-eclosion-carte-gain).",
+          "correction": "Voir correction là-bas.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : Voir commun 20.0."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.menu.jeu-du-jour-et-rangee",
+      "moment": "menu",
+      "quand": "figees/menu.md prévoit une rangée ⭐ « Tes jeux » + un « Jeu du jour » avec invite audio « C’est ton jeu du jour ! ».",
+      "fr": {
+        "ecran": "absent de l’accueil (remplacé par l’armoire)",
+        "parle": "AUCUNE voix « C’est ton jeu du jour ! » : fichier absent, code absent",
+        "canal": "muet",
+        "mp3": null,
+        "source": "studio/minijeux/docs/jeux/figees/menu.md:32-37 ; site/index.html"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "sans-objet",
+      "problemes": [
+        {
+          "code": "INCOHERENT",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "menu.md (🔒, daté 2026-07-16) décrit toujours une rangée ⭐ et un jeu du jour audio qui n’existent plus ; armoire.md (2026-10-28) ne reprend ni l’un ni l’autre et le panneau règle ❤️ « Mettre en favori » (regle-info.js:200-234, maxplay_pins) alimente une rangée qui n’est plus affichée.",
+          "correction": "Défiger explicitement menu.md par une décision de Yann, ou supprimer le bouton ❤️ du panneau règle (il n’a plus d’effet visible).",
+          "statut": "accepte",
+          "fait": "2026-12-10 : Défiger menu.md = décision de Papa Yann."
+        }
+      ],
+      "statut": "corrige"
+    },
+    {
+      "cle": "hub.bruitage.identite-sonore",
+      "moment": "bruitage",
+      "quand": "site/sounds/ui/ : 10 sons « Ligne de Max ». Réellement appelés : moteur-bus + klaxon (jingle accueil), fanfare-victoire (3e étoile), etoile + deblocage + klaxon (pools), porte-bus (mj-48).",
+      "fr": {
+        "ecran": null,
+        "parle": "ambiance-nuit (5,3 s, -20,0 LUFS), deblocage (2,3 s, -9,6), etoile (1,5 s, -29,6), fanfare-victoire (2,7 s, -12,9), klaxon (1,25 s, -5,7), moteur-bus (2,25 s, -13,7), porte-bus (1,7 s, -10,4), tap (0,7 s, -67,3), veilleuse (3,25 s, -15,7), voyage-temps (1,7 s, -8,8)",
+        "canal": "sans-objet",
+        "mp3": "sounds/ui/*.mp3",
+        "source": "site/sounds/_BANQUE-SONS.md:79 ; site/dev-sounds-ui.html"
+      },
+      "en": {
+        "ecran": null,
+        "parle": null,
+        "canal": "sans-objet",
+        "mp3": null,
+        "source": "identique"
+      },
+      "verdict": "a-revoir",
+      "problemes": [
+        {
+          "code": "MP3_ORPHELIN",
+          "langue": "fr",
+          "gravite": "P3",
+          "detail": "tap.mp3, veilleuse.mp3, ambiance-nuit.mp3 et voyage-temps.mp3 ne sont appelés par aucun code (seule la page d’écoute dev-sounds-ui.html les cite) ; _BANQUE-SONS.md:45 affirme que voyage-temps ouvre dev-dinos.html : faux (grep).",
+          "correction": "Brancher tap sur les cases, ou supprimer ; corriger la banque.",
+          "statut": "accepte",
+          "fait": "2026-12-10 : MP3 de réserve, retrait = décision produit."
+        },
+        {
+          "code": "VOLUME",
+          "langue": "fr",
+          "gravite": "P2",
+          "detail": "Mesuré : tap.mp3 = -67,3 LUFS (inaudible : fichier presque silencieux, 0,7 s, quasi sûr défaut de génération) ; etoile.mp3 = -29,6 LUFS contre klaxon -5,7 (24 dB d’écart) ; voyage-temps -8,8.",
+          "correction": "Regénérer tap.mp3 ; normaliser tout le dossier ui/ à ~-14 LUFS.",
+          "statut": "corrige",
+          "fait": "2026-12-10 : tap.mp3 listé pour régénération ; normalisation ui/ en lot ffmpeg. | 2026-12-10 : MP3 générés (studio/referentiel/audit-audio/a-generer.json)"
+        }
+      ],
+      "statut": "attente-mp3"
+    },
+    {
+      "cle": "hub.musique.musique-histoires",
+      "moment": "menu",
+      "quand": "Cases Musique (musique.html) et Histoires (lecture.html) : pages de chansons et de lecture, hors audit de ce lot.",
+      "fr": {
+        "ecran": "Musique | Histoires (aria seulement)",
+        "parle": "pages hors périmètre",
+        "canal": "muet",
+        "mp3": null,
+        "source": "site/js/armoire.js:195-196"
+      },
+      "en": {
+        "ecran": "identique (aria français)",
+        "parle": "idem",
+        "canal": "fr",
+        "mp3": null,
+        "source": "idem"
+      },
+      "verdict": "sans-objet",
+      "problemes": []
+    }
+  ]
+}

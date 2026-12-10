@@ -4,6 +4,7 @@
 //
 // Usage : node studio/minijeux/tests/i18n-dinos.spec.mjs
 import { chromium } from 'playwright';
+import './_muet.mjs';
 import { mkdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';

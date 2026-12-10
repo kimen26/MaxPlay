@@ -1,6 +1,7 @@
 // Captures de la barrière du pont des dinos : refus (le dino se cogne) et passage (barrière levée), par décor.
 // node _barriere.mjs "<url du dossier arcade/>" "<dossier de sortie>"
 import pw from 'playwright';
+import './_muet.mjs';
 const [, , BASE, OUT] = process.argv;
 const browser = await pw.chromium.launch(); const errs = [];
 const page = await browser.newPage({ viewport: { width: 780, height: 360 }, deviceScaleFactor: 2 });

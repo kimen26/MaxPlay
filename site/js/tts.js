@@ -80,6 +80,8 @@
       synth.cancel();
       // une voix MP3 SoundPool en cours est coupée aussi : une seule voix à la fois
       try { if (window.SoundPool && SoundPool.couperVoix) SoundPool.couperVoix(); } catch (e) {}
+      // un nombre dit par SayNombres (MP3) est coupé aussi (audit 2026-12 : chevauchements)
+      try { if (window.SayNombres && SayNombres.stop) SayNombres.stop(); } catch (e) {}
     }
     const spoken = (lang || '').toLowerCase().startsWith('fr') ? respellFr(text) : text;
     const u = new SpeechSynthesisUtterance(spoken);
@@ -96,9 +98,13 @@
     synth.speak(u);
   }
 
+  // Coupe TOUT ce qui parle : TTS, voix MP3 de SoundPool (ou enregistrées via
+  // SoundPool.registerVoice/startVoice) et nombre de SayNombres.
   function cancel() {
     if (synth) synth.cancel();
     finieAvant = 0;
+    try { if (window.SoundPool && SoundPool.couperVoix) SoundPool.couperVoix(); } catch (e) {}
+    try { if (window.SayNombres && SayNombres.stop) SayNombres.stop(); } catch (e) {}
   }
 
   // true tant que la phrase la plus récente n'a pas fini son temps de parole

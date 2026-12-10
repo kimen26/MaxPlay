@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaxPlay — Recette des jeux</title>
+<!-- Mode recette parent (PY 2026-12-06) : enchaîner tous les jeux et noter
+     chacun. La fiche vit dans js/recette.js, chargé par chaque jeu via mj-shell. -->
+<style>
+  body{margin:0;background:#10202f;color:#fff;font:1rem/1.4 system-ui,sans-serif}
+  .wrap{max-width:640px;margin:0 auto;padding:12px 12px 32px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  header a{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;
+    border-radius:50%;background:#243a52;color:#fff;text-decoration:none;font-size:1.4rem}
+  h1{font-size:1.3rem;margin:0}
+  p.aide{color:#c9d4e0;margin:6px 0 14px}
+  .barre{height:12px;border-radius:6px;background:#243a52;overflow:hidden;margin:6px 0 4px}
+  .barre i{display:block;height:100%;background:#2fbf8f}
+  .compte{color:#c9d4e0;font-size:.9rem;margin-bottom:14px}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .actions button{min-height:48px;border:none;border-radius:14px;font:900 1rem system-ui,sans-serif;cursor:pointer;padding:10px}
+  #go{min-height:60px;background:#ffd166;color:#1a2a3d;font-size:1.1rem}
+  #copier{background:#3b5675;color:#fff}
+  #quitter,#zero{background:transparent;color:#ffd166;border:2px solid #ffd166}
+  ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+  li a{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:12px;
+    background:#1a2a3d;color:#fff;text-decoration:none}
+  li a .etat{flex:0 0 auto;font-size:1.2rem}
+  li a .nom{flex:1 1 auto;min-width:0}
+  li a .nom small{display:block;color:#c9d4e0}
+  li a .verdict{flex:0 0 auto;font-size:.85rem;color:#ffd166;text-align:right}
+  .msg{min-height:1.3em;color:#9fe3c8;font-weight:700;margin:-6px 0 12px}
+  h2{font-size:1.05rem;margin:18px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="index.html" aria-label="Retour à l'accueil">‹</a>
+    <h1>🧪 Recette des jeux</h1>
+  </header>
+  <p class="aide">Tu enchaînes tous les jeux. Le bouton <b>📝 Noter</b> reste en bas à droite de chaque jeu ;
+    la fiche s'ouvre aussi toute seule à la fin d'une partie. Tu peux t'arrêter quand tu veux et reprendre plus tard.</p>
+  <div class="barre"><i id="barre"></i></div>
+  <div class="compte" id="compte"></div>
+  <div class="actions">
+    <button type="button" id="go">▶ Commencer</button>
+    <button type="button" id="copier">📋 Copier le bilan (à coller à Claude)</button>
+    <button type="button" id="quitter">Quitter le mode recette</button>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <h2>Les jeux, dans l'ordre</h2>
+  <ol id="liste"></ol>
+  <h2>Tout effacer</h2>
+  <div class="actions"><button type="button" id="zero">🔄 Recommencer à zéro (efface les fiches)</button></div>
+</div>
+<script src="js/catalog.js"></script>
+<script src="js/recette.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = window.RecetteTexte.STORAGE_KEY;
+  var QUESTIONS = window.RecetteTexte.QUESTIONS;
+  var EMOJI_GARDER = { garder: '👍', retravailler: '🔧', retirer: '🗑️' };
+
+  // Tous les jeux visibles du menu enfant (l'encyclopédie dino n'est pas un jeu).
+  function jeux() {
+    return window.catalogVisible().filter(function (e) { return e.type === 'html'; });
+  }
+  function entree(id) { return jeux().filter(function (e) { return e.id === id; })[0]; }
+
+  function lire() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || null; }
+    catch (e) { console.warn('[recette] état illisible', e); return null; }
+  }
+  function ecrire(etat) { localStorage.setItem(KEY, JSON.stringify(etat)); }
+
+  // L'ordre est figé au démarrage ; un jeu ajouté au catalogue depuis rejoint la fin.
+  function etatCourant() {
+    var etat = lire() || { actif: false, ordre: [], fiches: {} };
+    var ids = jeux().map(function (e) { return e.id; });
+    var ordre = (etat.ordre || []).filter(function (id) { return ids.indexOf(id) >= 0; });
+    ids.forEach(function (id) { if (ordre.indexOf(id) < 0) ordre.push(id); });
+    return Object.assign({}, etat, { ordre: ordre, fiches: etat.fiches || {} });
+  }
+
+  function premierANoter(etat) {
+    return etat.ordre.filter(function (id) { return !etat.fiches[id]; })[0] || null;
+  }
+
+  function lancer(id) {
+    var etat = Object.assign({}, etatCourant(), { actif: true });
+    if (!etat.debut) etat.debut = new Date().toISOString();
+    ecrire(etat);
+    location.href = entree(id).url;
+  }
+
+  function afficher() {
+    var etat = etatCourant();
+    var faits = etat.ordre.filter(function (id) { return etat.fiches[id]; }).length;
+    var total = etat.ordre.length;
+    document.getElementById('barre').style.width = (total ? (100 * faits / total) : 0) + '%';
+    document.getElementById('compte').textContent = faits + ' jeu' + (faits > 1 ? 'x' : '') + ' noté'
+      + (faits > 1 ? 's' : '') + ' sur ' + total + (etat.actif ? ' · mode recette actif' : '');
+    var suivant = premierANoter(etat);
+    var go = document.getElementById('go');
+    go.textContent = !faits ? '▶ Commencer' : (suivant ? '▶ Continuer : ' + entree(suivant).titre : '✅ Tout est noté');
+    go.disabled = !suivant;
+    document.getElementById('quitter').hidden = !etat.actif;
+
+    var ol = document.getElementById('liste');
+    ol.innerHTML = '';
+    etat.ordre.forEach(function (id, i) {
+      var e = entree(id), f = etat.fiches[id];
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = e.url;
+      a.innerHTML = '<span class="etat"></span><span class="nom"></span><span class="verdict"></span>';
+      a.querySelector('.etat').textContent = f ? '✅' : '⬜';
+      a.querySelector('.nom').textContent = (i + 1) + '. ' + e.titre;
+      var small = document.createElement('small');
+      small.textContent = id;
+      a.querySelector('.nom').appendChild(small);
+      a.querySelector('.verdict').textContent = f ? (EMOJI_GARDER[f.garder] || '📝') : '';
+      a.addEventListener('click', function (ev) { ev.preventDefault(); lancer(id); });
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+  }
+
+  function bilan() {
+    var etat = etatCourant();
+    var lignes = ['Recette MaxPlay du ' + new Date().toLocaleDateString('fr-FR')];
+    etat.ordre.forEach(function (id) {
+      var f = etat.fiches[id];
+      if (f) lignes.push('', window.RecetteTexte.ficheEnTexte(id, f));
+    });
+    var restants = etat.ordre.filter(function (id) { return !etat.fiches[id]; });
+    if (restants.length) lignes.push('', 'Pas encore notés : ' + restants.join(', '));
+    return lignes.join('\n');
+  }
+
+  function message(t) { document.getElementById('msg').textContent = t; }
+
+  document.getElementById('go').addEventListener('click', function () {
+    var id = premierANoter(etatCourant());
+    if (id) lancer(id);
+  });
+  document.getElementById('copier').addEventListener('click', function () {
+    var texte = bilan();
+    if (!navigator.clipboard) { message('Copie impossible sur ce navigateur.'); return; }
+    navigator.clipboard.writeText(texte).then(
+      function () { message('Bilan copié. Les fiches sont aussi parties dans Retours.'); },
+      function (e) { console.error('[recette] copie refusée', e); message('Copie refusée par le navigateur.'); });
+  });
+  document.getElementById('quitter').addEventListener('click', function () {
+    ecrire(Object.assign({}, etatCourant(), { actif: false }));
+    message('Mode recette coupé : le bouton 📝 disparaît des jeux. Les fiches sont gardées.');
+    afficher();
+  });
+  document.getElementById('zero').addEventListener('click', function () {
+    if (!confirm('Effacer toutes les fiches de recette de ce téléphone ? (Celles déjà parties dans Retours restent.)')) return;
+    localStorage.removeItem(KEY);
+    message('Fiches effacées.');
+    afficher();
+  });
+
+  afficher();
+})();
+</script>
+</body>
+</html>

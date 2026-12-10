@@ -68,7 +68,9 @@
       opacity:0; transition:opacity 0.3s;
     }
     .flash-ok { background:radial-gradient(circle, rgba(0,196,122,0.4), transparent 70%); }
-    .flash-ko { background:radial-gradient(circle, rgba(226,0,26,0.4), transparent 70%); }
+    .flash-ko { background:radial-gradient(circle, rgba(255,170,60,0.28), transparent 70%); } /* halo doux orange : zéro pénalité */
+    .bus-mover.aide { animation:aidePulse 0.7s ease-in-out 3; z-index:5; }
+    @keyframes aidePulse { 0%,100% { filter:none; } 50% { filter:drop-shadow(0 0 12px #ffd23f) drop-shadow(0 0 22px #ffd23f); } }
     .flash-ok.show, .flash-ko.show { opacity:1; }
   </style>
   <link rel="manifest" href="manifest.json">
@@ -105,16 +107,12 @@
       consigne: false, // consigne portée par #quest (spécifique, mise à jour à chaque manche)
       regle: {
         picto: '🎯🚌',
-        texte: 'Écoute la consigne et tape la bonne cible parmi toutes celles qui bougent !',
+        texte: 'Écoute ce qu’on te demande et touche la bonne cible qui bouge !',
         etapes: [
-          { t: 'J’écoute la cible 👂',
-            d: 'Une voix dit « Trouve le bus 162 ! » ou le nom d’un dino — et c’est écrit en haut, en jaune.' },
-          { t: 'Je regarde tout ce qui bouge 👀',
-            d: 'Des bus… et parfois des dinos se baladent dans l’écran !' },
+          { t: 'J’écoute 👂',
+            d: 'Une voix dit quoi chercher : un bus ou un dino.' },
           { t: 'Je tape la bonne cible 👆',
-            d: 'Si je me trompe, ce n’est pas grave : je réessaie, il n’y a pas de pénalité.' },
-          { t: 'Plus j’ai d’étoiles, plus ça bouge 💪',
-            d: 'Au début, peu de cibles lentes. Puis de plus en plus nombreuses et rapides !' }
+            d: 'Si je me trompe, je peux réessayer.' }
         ]
       }
     });
@@ -172,18 +170,56 @@
       return idx.slice(0, DINO_ROUNDS_N);
     })());
 
-    // Annonce dino : TTS dit l'amorce (« Trouve le… ») puis le MP3 réel dit le
-    // nom (même règle de voix que mj-24 ; repli TTS phrase complète si le MP3
-    // manque). Chaîne factorisée DinoOmbres.annoncer (anti-course + filet).
-    function sayDino(d){
-      DinoOmbres.annoncer(d.id, T('trouveLeDino', 'Trouve le {n} !', { n: d.name }), {
-        amorce: T('trouveLeAmorce', 'Trouve le…'), filet: 2200,
-      });
+    // ── Voix de la cible ─────────────────────────────────────────────────
+    // BUS : un gabarit complet par ligne (trouve-ligne-<num>.mp3, FR et EN), jamais
+    // d'assemblage. DINO : amorce MP3 « Trouve le dino… » puis le nom (MP3 du nom,
+    // jamais du TTS sauf repli). Une seule voix à la fois : phrase() coupe la précédente.
+    const KINDS = [
+      [/^N(\d+)$/, 'trouveNoctilien', 'Trouve le Noctilien {n} !'],
+      [/^V(\d+)$/, 'trouveValouette', 'Trouve la Valouette {n} !'],
+      [/^T(\d+)$/, 'trouveTram',      'Trouve le tram {n} !'],
+      [/^M(\d+)$/, 'trouveMetro',     'Trouve le métro {n} !'],
+      [/^RER (\w+)$/, 'trouveRer',    'Trouve le RER {n} !'],
+    ];
+    function ligneDite(num) {
+      for (const [re, cle, fr] of KINDS) { const m = re.exec(num); if (m) return { cle, fr, n: m[1] }; }
+      return { cle: 'trouveBus', fr: 'Trouve le bus {n} !', n: num };
     }
+    const slugLigne = (num) => 'trouve-ligne-' + String(num).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    let cible = null;       // { kind:'bus', num } | { kind:'dino', d }
+    let annonceTok = 0;
+    function direCible() {
+      if (!cible) return;
+      const tok = ++annonceTok;
+      try { DinoOmbres.stopNom(); } catch (e) {} // coupe un nom de dino encore en cours (jamais deux voix)
+      if (cible.kind === 'bus') {
+        const l = ligneDite(cible.num);
+        SoundPool.phrase(slugLigne(cible.num), T(l.cle, l.fr, { n: l.n }));
+        return;
+      }
+      const d = cible.d;
+      let fait = false;
+      const nom = () => { if (fait || tok !== annonceTok) return; fait = true; DinoOmbres.playNom(d.id, d.name); };
+      const a = SoundPool.phrase('trouve-le-dino', T('trouveLeAmorce', 'Trouve le dino…'));
+      if (a && a.addEventListener) a.addEventListener('ended', nom, { once: true });
+      setTimeout(nom, 2200); // filet : si l'amorce MP3 manque, le repli TTS n'émet pas 'ended' (jamais sur 'error' : le TTS de repli parlerait par-dessus le nom)
+    }
+    // 1re manche : on attend que le panneau de règle (ouvert tout seul) soit refermé
+    function direCiblePret() {
+      const att = (round === 0) ? 900 : 0;
+      setTimeout(function chk() {
+        const pan = document.getElementById('ri-panneau');
+        if (pan && pan.classList.contains('on')) { setTimeout(chk, 400); return; }
+        direCible();
+      }, att);
+    }
+    document.getElementById('quest').addEventListener('click', direCible); // tap = réécouter
+    let erreursManche = 0;
 
     function startRound() {
       locked = false;
       attempts = 1;
+      erreursManche = 0;
       const arena = document.getElementById('arena');
       arena.innerHTML = '';
       movers = [];
@@ -195,8 +231,9 @@
         const target = DinoOmbres.pick(OMBRES);
         const others = DinoOmbres.pickCousins(OMBRES, target, count, { minCousins: 0 });
         targetKey = 'd:' + target.id;
-        document.getElementById('quest').innerHTML = T('questDino', 'Trouve le <b>{n}</b> !', { n: target.name });
-        sayDino(target);
+        document.getElementById('quest').innerHTML = T('questDino', 'Trouve le dino <b>{n}</b> !', { n: target.name.replace(/\s*\(.*\)\s*$/, '') });
+        cible = { kind: 'dino', d: target };
+        direCiblePret();
         defs = DinoOmbres.shuffle([target, ...others]).map(d => ({
           key: 'd:' + d.id, dino: true,
           html: '<img src="' + d.src + '" alt="" style="width:64px;height:64px;object-fit:contain;pointer-events:none;">'
@@ -215,11 +252,10 @@
         // Cible parmi les bus présents (doublons = tous gagnants, comme avant)
         const target = pick(pool);
         targetKey = 'b:' + target.num;
-        document.getElementById('quest').innerHTML = T('questBus', 'Trouve le bus <b>{n}</b> !', { n: target.num });
-        // TTS partagé (cancel-then-speak, respell lexique FR) — garde try/catch WebKit/iOS
-        try {
-          if (window.TTS && TTS.speak) TTS.speak(T('trouveLeBusN', 'Trouve le bus {n}', { n: target.num }), { rate: 0.95 });
-        } catch(e) {}
+        { const l = ligneDite(target.num);
+          document.getElementById('quest').innerHTML = T(l.cle, l.fr, { n: '<b>' + l.n + '</b>' }); }
+        cible = { kind: 'bus', num: target.num };
+        direCiblePret();
         defs = pool.map(line => ({
           key: 'b:' + line.num, dino: false,
           html: busSVG(line.color, line.textColor, line.num, BUS_WIDTH)
@@ -322,7 +358,7 @@
         explodeAt(mv);
         mv.el.classList.add('captured');
         flash(true);
-        try { sndDing && sndDing(); } catch(e) {}
+        try { if (!SoundPool.occupe()) sndDing && sndDing(); } catch(e) {} // jamais un bruit par-dessus la voix
         try { confettiBurst(25); } catch(e) {}
         G.notePip(round, attempts, mv.el);
         if (typeof Tracker !== 'undefined') Tracker.logAnswer(true);
@@ -335,7 +371,13 @@
       } else {
         mv.el.classList.add('wrong');
         flash(false);
-        try { sndBuzz && sndBuzz(); } catch(e) {}
+        try { if (!SoundPool.occupe()) sndBuzz && sndBuzz(); } catch(e) {}
+        erreursManche++;
+        if (erreursManche === 3) { // aide : on redit la cible et on la fait briller (zéro pénalité)
+          const bonne = movers.find(m => m.key === targetKey);
+          if (bonne) { bonne.el.classList.add('aide'); setTimeout(() => bonne.el.classList.remove('aide'), 2200); }
+          SoundPool.quandLibre(direCible, 2500);
+        }
         attempts = Math.min(4, attempts + 1);
         if (typeof Tracker !== 'undefined') Tracker.logAnswer(false);
         setTimeout(() => mv.el.classList.remove('wrong'), 450);

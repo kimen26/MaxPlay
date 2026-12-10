@@ -23,7 +23,7 @@ for d in $DINOS; do
   if [ -f "$OUT/${d}-nom.mp3" ] && [ -f "$OUT/${d}-taille.mp3" ] && [ -f "$OUT/${d}-regime.mp3" ] && [ -f "$OUT/${d}-funfact.mp3" ]; then
     LIST=$(mktemp)
     for b in nom taille regime funfact; do echo "file '$(pwd)/$OUT/${d}-${b}.mp3'" >> "$LIST"; done
-    ffmpeg -y -f concat -safe 0 -i "$LIST" -af loudnorm -c:a libmp3lame -b:a 128k "$R" -loglevel error && echo "RECAP ${d} OK" || echo "RECAP ${d} KO"
+    ffmpeg -y -f concat -safe 0 -i "$LIST" -af loudnorm -c:a libmp3lame -b:a 64k "$R" -loglevel error && echo "RECAP ${d} OK" || echo "RECAP ${d} KO"
     rm -f "$LIST"
   fi
 done

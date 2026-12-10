@@ -32,6 +32,15 @@ function lister(p) {
 }
 
 // Silence de tête en ms : premier segment silencedetect qui commence à 0, sinon 0.
+/** Débit du fichier (ex. « 64k »), « 128k » si illisible : le re-encodage du padding le conserve. */
+function debitDe(fichier) {
+  try {
+    const out = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', fichier], { encoding: 'utf8' }).trim();
+    const kbps = Math.round(Number(out) / 1000);
+    return kbps > 0 ? `${kbps}k` : '128k';
+  } catch (e) { return '128k'; }
+}
+
 export function silenceTeteMs(fichier) {
   const r = spawnSync('ffmpeg', ['-hide_banner', '-i', fichier, '-af', `silencedetect=noise=${SEUIL_DB}dB:d=0.02`, '-f', 'null', '-'], { encoding: 'utf8' });
   const out = (r.stderr || '') + (r.stdout || '');
@@ -48,8 +57,8 @@ export function padTete(fichier, cibleMs = CIBLE_MS) {
   const ajout = cibleMs - avant;
   if (SIMULATION) return { fichier, avant, apres: cibleMs, modifie: true, simulation: true };
   const tmp = path.join(os.tmpdir(), `pad-${process.pid}-${path.basename(fichier)}`);
-  // adelay ajoute du silence numérique en tête sur tous les canaux ; on garde le débit d'origine (128k par défaut maison).
-  execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', fichier, '-af', `adelay=${ajout}:all=1`, '-codec:a', 'libmp3lame', '-b:a', '128k', tmp]);
+  // adelay ajoute du silence numérique en tête sur tous les canaux ; on garde le débit d'origine (128k voix, 64k récaps).
+  execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', fichier, '-af', `adelay=${ajout}:all=1`, '-codec:a', 'libmp3lame', '-b:a', debitDe(fichier), tmp]);
   fs.copyFileSync(tmp, fichier);
   fs.unlinkSync(tmp);
   let apres = silenceTeteMs(fichier);

@@ -127,13 +127,14 @@ function gapFile() {
   if (!fs.existsSync(g)) execFileSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', String(GAP_MS / 1000), '-codec:a', 'libmp3lame', '-b:a', '128k', g, '-loglevel', 'error']);
   return g;
 }
-function concatLoudnorm(parties, dest, avecGap) {
+// Récaps = 64k mono (limite 1 Gio de GitHub Pages, décision 2026-12-10) ; segments = 128k maison.
+function concatLoudnorm(parties, dest, avecGap, debit = '128k') {
   const liste = path.join(TMP, `_concat-${path.basename(dest, '.mp3')}.txt`);
   const gap = avecGap ? gapFile() : null;
   const lignes = [];
   parties.forEach((p, i) => { if (i && gap) lignes.push(`file '${gap.replace(/\\/g, '/')}'`); lignes.push(`file '${p.replace(/\\/g, '/')}'`); });
   fs.writeFileSync(liste, lignes.join('\n') + '\n');
-  execFileSync('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', liste, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-codec:a', 'libmp3lame', '-b:a', '128k', dest, '-loglevel', 'error']);
+  execFileSync('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', liste, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-codec:a', 'libmp3lame', '-b:a', debit, dest, '-loglevel', 'error']);
   fs.unlinkSync(liste);
   padTete(dest);
 }
@@ -215,7 +216,7 @@ let recaps = 0;
 for (const id of (HORS_FICHE ? [] : IDS)) {
   const blocs = ['nom', 'taille', 'regime', 'funfact'].map(b => path.join(OUT, `${id}-${b}.mp3`));
   if (!blocs.every(f => fs.existsSync(f))) { console.log(`RECAP ${id} SKIP (blocs manquants)`); continue; }
-  concatLoudnorm(blocs, path.join(OUT, `${id}-recap.mp3`), false);
+  concatLoudnorm(blocs, path.join(OUT, `${id}-recap.mp3`), false, '64k');
   recaps++; console.log(`RECAP ${id} OK (${duree(path.join(OUT, `${id}-recap.mp3`)).toFixed(1)} s)`);
 }
 console.log(`\n=== ${LANG} : blocs OK=${ok} KO=${echecs.length} · recaps=${recaps} ===`);

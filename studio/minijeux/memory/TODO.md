@@ -23,7 +23,7 @@
   - mj-57 : message de fin « Tous les œufs ont éclos ! » (figé mais faux) → « Bravo, cette grille est finie ! » ?
   - titres à renommer ou non : mj-34 « Le dépôt bloqué », mj-35 (graines), mj-49 « barquette », mj-19 « Trouve le bus ! » ;
   - figées à mettre à jour : mj-30 (tri par poids au niveau 3), mj-39 (grille 9×9 devenue 8×8), mj-18 (`#levelbar` absent) ;
-  - mj-24 : le bonus multilingue à 3 étoiles reste en voix du navigateur (décision PY #6376). C'est la seule voix par défaut qui reste. On le garde ou on le retire ?
+  - ~~mj-24 : bonus multilingue en voix du navigateur~~ fait 2026-12-10 (PY : « met une vraie voix ») : 8 amorces MP3 + noms par langue.
   - ~~mj-30 : mesures plus dites~~ fait 2026-12-10 (go PY) : 168 MP3 (FR 89, EN 79), une phrase par valeur. ~~mj-57 message de fin~~ fait 2026-12-10 (go PY) : « Bravo, cette grille est finie ! ».
 - [~] Idée PY 2026-12-05 : générique / jingle de 1 à 10 s aux couleurs du jeu, plusieurs dizaines de propositions à écouter (sous-session, `studio/chansons/jingles/`), choix à l'oreille avant tout branchement.
 

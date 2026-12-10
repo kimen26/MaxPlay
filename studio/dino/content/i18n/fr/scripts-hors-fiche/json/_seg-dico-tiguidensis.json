@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *tiguidensis*, c'est un nom de lieu : les falaises de Tiguidi, au Niger."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Jobaria tiguidensis. Le Jobaria des falaises de Tiguidi."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Jobar*, ce n'est ni du grec ni du latin : c'est un géant des vieilles histoires des Touaregs, un peuple du désert du Sahara."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[amazed] Jobaria. En voyant ses os énormes, on a pensé à ce géant."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *centro-* ou *kentron*, en grec, ça veut dire pointe, piquant."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[excited] Centrosaurus, le lézard à pointes. Sa collerette était bordée de petites pointes."
+    }
+  ]
+}

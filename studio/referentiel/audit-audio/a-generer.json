@@ -13433,6 +13433,86 @@
       "pourquoi": "mj-30 mesure dite après le nom du dino (PY 2026-12-10)",
       "lire": "one hundred and fifty-four pounds!",
       "code_langue": "en"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-en.mp3",
+      "texte": "Find the…",
+      "langue": "en",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "en",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-es-es.mp3",
+      "texte": "¡Encuentra el…",
+      "langue": "es",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "es",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-pt-br.mp3",
+      "texte": "Encontre o…",
+      "langue": "pt-br",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "pt",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-de.mp3",
+      "texte": "Finde den…",
+      "langue": "de",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "de",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-it.mp3",
+      "texte": "Trova il…",
+      "langue": "it",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "it",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-ja.mp3",
+      "texte": "を探して！",
+      "langue": "ja",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "ja",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-zh.mp3",
+      "texte": "找到…",
+      "langue": "zh",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "zh",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
+    },
+    {
+      "chemin": "sounds/voix/phrases/bonus-fr.mp3",
+      "texte": "Trouve…",
+      "langue": "fr",
+      "role": "narrateur_h",
+      "type": "consigne",
+      "code_langue": "fr",
+      "modele": "eleven_multilingual_v2",
+      "pourquoi": "mj-24 bonus 3 étoiles en vraie voix (PY 2026-12-10)"
     }
   ]
 }

@@ -2120,14 +2120,14 @@
     "date": "2026-11-03T22:01:46.057Z"
   },
   "patagotitan-nom": {
-    "empreinte": "7242c60acc76",
+    "empreinte": "c591228b9000",
     "repliques": 3,
-    "duree_s": 31.1,
+    "duree_s": 34.1,
     "pipeline": "sts-v2-dialogue",
     "voix_source": "Liam",
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
-    "date": "2026-11-03T22:03:25.386Z"
+    "date": "2026-12-10T19:46:06.065Z"
   },
   "patagotitan-taille": {
     "empreinte": "5b4b953a0253",
@@ -2140,24 +2140,24 @@
     "date": "2026-11-03T22:04:04.756Z"
   },
   "patagotitan-regime": {
-    "empreinte": "00a7e64526a6",
+    "empreinte": "9c14368495a9",
     "repliques": 3,
-    "duree_s": 17.8,
+    "duree_s": 18.1,
     "pipeline": "sts-v2-dialogue",
     "voix_source": "Liam",
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
-    "date": "2026-11-03T22:03:42.875Z"
+    "date": "2026-12-10T19:46:23.404Z"
   },
   "patagotitan-funfact": {
-    "empreinte": "5f9b73b7de98",
+    "empreinte": "8d975098b83b",
     "repliques": 3,
-    "duree_s": 22.8,
+    "duree_s": 26.3,
     "pipeline": "sts-v2-dialogue",
     "voix_source": "Liam",
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
-    "date": "2026-11-03T22:03:02.167Z"
+    "date": "2026-12-10T19:46:43.807Z"
   },
   "pentaceratops-nom": {
     "empreinte": "cd0dbfac7602",
@@ -2878,5 +2878,285 @@
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
     "date": "2026-11-22T19:47:25.017Z"
+  },
+  "afrovenator-nom": {
+    "empreinte": "9ba6d5f3f0f4",
+    "repliques": 3,
+    "duree_s": 24.2,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:48:30.048Z"
+  },
+  "afrovenator-taille": {
+    "empreinte": "982549500810",
+    "repliques": 3,
+    "duree_s": 18.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:36:27.950Z"
+  },
+  "afrovenator-regime": {
+    "empreinte": "180be5862435",
+    "repliques": 3,
+    "duree_s": 19.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:36:45.678Z"
+  },
+  "afrovenator-funfact": {
+    "empreinte": "7912d3225478",
+    "repliques": 3,
+    "duree_s": 18.4,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:37:03.258Z"
+  },
+  "arcovenator-nom": {
+    "empreinte": "ffa2ad4deb73",
+    "repliques": 5,
+    "duree_s": 28.3,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:37:31.574Z"
+  },
+  "arcovenator-taille": {
+    "empreinte": "fddc0411d312",
+    "repliques": 3,
+    "duree_s": 25.9,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:37:52.199Z"
+  },
+  "arcovenator-regime": {
+    "empreinte": "f6e412e3498e",
+    "repliques": 3,
+    "duree_s": 20.7,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:38:11.082Z"
+  },
+  "arcovenator-funfact": {
+    "empreinte": "decd81f5b431",
+    "repliques": 3,
+    "duree_s": 19,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:38:34.524Z"
+  },
+  "caletodraco-nom": {
+    "empreinte": "9dd16d1b7675",
+    "repliques": 5,
+    "duree_s": 36.8,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:39:05.276Z"
+  },
+  "caletodraco-taille": {
+    "empreinte": "04b1765565aa",
+    "repliques": 3,
+    "duree_s": 29.4,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:39:26.645Z"
+  },
+  "caletodraco-regime": {
+    "empreinte": "407675fa231d",
+    "repliques": 3,
+    "duree_s": 24.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:39:46.668Z"
+  },
+  "caletodraco-funfact": {
+    "empreinte": "04c0999f8680",
+    "repliques": 3,
+    "duree_s": 20.8,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:40:05.025Z"
+  },
+  "deinocheirus-nom": {
+    "empreinte": "8bfac860360f",
+    "repliques": 3,
+    "duree_s": 23.9,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:48:51.899Z"
+  },
+  "deinocheirus-taille": {
+    "empreinte": "d42e98aa1514",
+    "repliques": 3,
+    "duree_s": 23.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:40:43.548Z"
+  },
+  "deinocheirus-regime": {
+    "empreinte": "ddd116bf5dd0",
+    "repliques": 3,
+    "duree_s": 26,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:41:04.046Z"
+  },
+  "deinocheirus-funfact": {
+    "empreinte": "b79fbb46ffb7",
+    "repliques": 3,
+    "duree_s": 29,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:41:25.837Z"
+  },
+  "invictibellatrix-nom": {
+    "empreinte": "9809360bd719",
+    "repliques": 5,
+    "duree_s": 30.7,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:41:54.669Z"
+  },
+  "invictibellatrix-taille": {
+    "empreinte": "8d28a30f040e",
+    "repliques": 3,
+    "duree_s": 21,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:42:13.847Z"
+  },
+  "invictibellatrix-regime": {
+    "empreinte": "06382b419ffe",
+    "repliques": 3,
+    "duree_s": 24.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:42:33.992Z"
+  },
+  "invictibellatrix-funfact": {
+    "empreinte": "84c0a4ab68ae",
+    "repliques": 3,
+    "duree_s": 23.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:42:55.368Z"
+  },
+  "jobaria-nom": {
+    "empreinte": "8265b80183ec",
+    "repliques": 5,
+    "duree_s": 27.5,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:43:22.384Z"
+  },
+  "jobaria-taille": {
+    "empreinte": "be07282ab6e1",
+    "repliques": 3,
+    "duree_s": 21.8,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:43:42.758Z"
+  },
+  "jobaria-regime": {
+    "empreinte": "069ce5171ebf",
+    "repliques": 3,
+    "duree_s": 27.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:44:04.750Z"
+  },
+  "jobaria-funfact": {
+    "empreinte": "52923b94ea3c",
+    "repliques": 3,
+    "duree_s": 23.2,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:44:24.635Z"
+  },
+  "tsintaosaurus-nom": {
+    "empreinte": "4a1483d9aee1",
+    "repliques": 3,
+    "duree_s": 26.4,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:44:45.469Z"
+  },
+  "tsintaosaurus-taille": {
+    "empreinte": "016dfe1fd42b",
+    "repliques": 3,
+    "duree_s": 21.3,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:45:04.778Z"
+  },
+  "tsintaosaurus-regime": {
+    "empreinte": "345dd7bb0dd5",
+    "repliques": 3,
+    "duree_s": 20.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:45:22.594Z"
+  },
+  "tsintaosaurus-funfact": {
+    "empreinte": "c7477ff0564f",
+    "repliques": 3,
+    "duree_s": 19.7,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:45:42.320Z"
   }
 }

@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *toro-* ou *toros*, en grec, ça veut dire percé, troué. Et non, pas « taureau » !"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Torosaurus, le lézard à la collerette percée. Elle avait de grands trous, comme des fenêtres."
+    }
+  ]
+}

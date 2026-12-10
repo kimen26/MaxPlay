@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] DYE… no… KYE… rus. [curious] Two Greek words: \"deino,\" terrible, [whispers] and \"cheir,\" hand."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] The terrible hand?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[happily] Exactly. [proud] And its second name, \"mirificus,\" means extraordinary. [amazed] It lived in Mongolia, in what is now the Gobi Desert, 70 million years ago."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

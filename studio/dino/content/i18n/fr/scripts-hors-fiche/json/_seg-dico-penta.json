@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *penta-*, en grec, ça veut dire cinq. Comme un pentagone, qui a cinq côtés."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[excited] Pentaceratops. La face à cinq cornes."
+    }
+  ]
+}

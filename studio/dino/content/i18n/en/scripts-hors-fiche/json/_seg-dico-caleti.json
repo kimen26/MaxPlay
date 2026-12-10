@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Caleti*, that's not Greek — those are the Caletes, a people of ancient Gaul who lived in Normandy."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Caletodraco, the dragon of the Caletes. But those people lived there two thousand years ago, and the dinosaur long before."
+    }
+  ]
+}

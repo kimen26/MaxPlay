@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *scélido-*, en grec, ça veut dire patte — enfin presque : le savant qui l'a nommé s'est trompé de mot, et il a écrit « côte de bœuf » !"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[chuckles] Scélidosaure. Le lézard à grosses pattes, avec un nom un peu embrouillé."
+    }
+  ]
+}

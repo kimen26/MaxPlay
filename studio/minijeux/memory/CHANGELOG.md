@@ -10,6 +10,8 @@
 - « Range-les par taille » dit la mesure de chaque dino après son nom (« 9,5 mètres ! », « 31 feet! »).
 - « Œufs Surprise » finit une grille par « Bravo, cette grille est finie ! » (il reste souvent des œufs).
 - Mode recette dans l'Espace parents : enchaîner tous les jeux et noter chacun.
+- « Trouve le dino » à 3 étoiles : la consigne dans une autre langue est dite par de vraies voix (plus de voix robot).
+- Encyclopédie dino en anglais complète : fiches des 7 derniers dinos, Patagotitan, et les 19 derniers mots du dico en vraie voix, en français comme en anglais.
 
 ## 2026-11
 

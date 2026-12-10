@@ -8,10 +8,11 @@
 
 ## Audio (bloqué quota EL, reset 2026-09-11 passé — à revérifier)
 
-- **VOYAGE-V2 / GO** [~] — 12 récits Voyage fusionnés au canon, 12/12 audio FR régénérés et padés. Reste : EN (150 clips hors fiches, JSON prêt) au quota. Détail archive.
+- **VOYAGE-V2 / GO** [~] — 12 récits Voyage fusionnés au canon, 12/12 audio FR régénérés et padés. EN fait (150 clips hors fiches, vérifié 2026-12-10). Détail archive.
 - **EPIC-VOYAGE-V2** [~] — Refonte narrative du Voyage en épisodes enrichis, cadrage `PROPOSITION-VOYAGE-V2.md`. Détail archive.
 - **RECIT-EXTINCTION-V3 / SUSPENSE** [~] — Audio jugé « mou, plat » par PY malgré l'escalier de tags ; reprise EN MANUEL prévue (session dédiée PY). Pistes à tester listées en archive.
-- **AUDIO-EN-INTEGRAL** [!] — Fiches EN 71/71 + 56 clips hors-fiche (20 menus, 3 eres, 33 dico) generes le 2026-09-12, methode STS 2 passes. QUOTA EPUISE au 12/09 (reset 11/10, verifie le 13/09 : 121391/121391 consommes). Reste 94 clips / 37 492 caracteres / ~48 365 credits (13 recits Voyage, 68 dico, 8 speciaux, 5 periodes) : tout tient dans un seul quota mensuel. Brief pret : `docs/handoffs/HO-A02-audio-en-hors-fiche.md`.
+- **AUDIO-EN-INTEGRAL** [x] — Clos 2026-12-10 : fiches EN 79/79, 150 clips hors-fiche, Voyage et dico en MP3 EN. 19 racines du dico faites ensuite (FR + EN), voir rapport `docs/handoffs/rapports/2026-12-10-audio-en-manquant.md`.
+- [x] **GO PY 2026-12-10 « fais ce qu'il manque en anglais »** : fait. 31 blocs EN générés (7 derniers dinos + Patagotitan), manifeste régénéré, note Espace parents ajustée. Suite faite le même jour : les 19 racines du dico en MP3 FR + EN, plus aucune voix robot.
 - [ ] **Reset ElevenLabs du 2026-10-11, à passer AVANT le reste de AUDIO-EN-INTEGRAL** (quota vérifié le 2026-09-28 : 121 391 / 121 391 consommés, extension impossible) : `tyrannosaurus-nom` et `tyrannosaurus-regime` FR (étymologie L-D-84, régime désynchronisé), `minmi-funfact` en FR, EN, ES, PT (fait faux L-D-85), puis les `-recap` par concaténation (0 crédit). Coût mesuré sur les segments : environ 3 400 crédits, moins de 3 % du mois. Le bloc A anglais du T-Rex a le même trou d'étymologie : corriger le script EN avant de le générer. + audio NOM SEUL du Scélidosaure (manque au manifest DINO_NOM_AUDIO_BY_LANG.fr) + 5 811 caractères de blocs A (EP-D22).
 - **HO-012** [~] — Relecture croisée FR 71/71 PASS, polish top 10 non bloquant en cours.
 - **VITESSE** [~] — Champ `vitesse_kmh` collecté (HO-009), décision d'affichage UI à trancher avec PY (**VITESSE-UI** `[?]`).
@@ -160,10 +161,10 @@ sommaire visuel, et sa forme dit sa fonction sans un mot. Maquettes des 3 declin
 - [x] **Dinos invisibles sur la tablette (retour PY)** : `SW_VERSION` pas recalculé, service worker gardait l'ancien `dinos-data.js` (L-D-90). Corrigé 001d5ed5, déployé.
 - [ ] **Porte `sw-version` à jour** : faire échouer `npm run check` quand `site/js/gen/sw-version.js` ne correspond pas au hash recalculé de `PRECACHE_LIST` (L-D-90, rien ne l'attrape aujourd'hui).
 - [x] **5 dinos ajoutés** : fiches canon, scripts FR V3 + EN, 25 MP3 FR + 5 noms courts, étymologie, prononciation, 45 images paléoart (dont 10 combats), ombres, sprites, têtes, bébés. `check-dino-coherence` 76 OK, `dev-dinos.spec` GLOBAL PASS + 5 fiches PASS à 360/320. Fact-check : `content/sources/fiches/_FACTCHECK-vague-2026-11.md`.
-- [ ] **Audio EN des 5 nouveaux** (4 blocs + recap + nom court) : scripts EN prêts, respellings EN à valider (aucune entrée dans `i18n/lexiques-prononciation/en.md`). Racines EN du Dico absentes pour ces 5.
+- [x] **Audio EN des 7 derniers dinos** (4 blocs + recap + nom court) : fait 2026-12-10. Racines du Dico de ces dinos faites ensuite.
 - [ ] **Images de la vague à faire valider par PY** : reconstitutions d'Arcovenator, Caletodraco, Invictibellatrix (fossiles très partiels) ; la scène « proie » de Caletodraco montre un herbivore inconnu (hypothèse totale, dite dans `combats.json`).
 - [x] **Patagotitan demandé une seconde fois par PY** : il existait, affiché « Titanosaure ». Renommé « Patagotitan » le 2026-11-09 (vague suivante) : nom affiché, `nom_etym`, `desc`, script FR (A, C, D) et 5 MP3 FR + nom court refaits.
-- [ ] **Patagotitan, reliquats du renommage** : audio EN (script et MP3 disent encore « Titanosaur »), noms courts dans 10 autres langues, `name` es-es/pt-br (« Titanosaurio », « Titanossauro »), copie figée des données dans `site/mj-30.html` (« Titanosaure », 37 m, 70 t, chiffres périmés), signature MORPHO à 37 m dans `dino-morpho.mjs`.
+- [ ] **Patagotitan, reliquats du renommage** : (audio EN fait 2026-12-10), noms courts dans 10 autres langues, `name` es-es/pt-br (« Titanosaurio », « Titanossauro »), copie figée des données dans `site/mj-30.html` (« Titanosaure », 37 m, 70 t, chiffres périmés), signature MORPHO à 37 m dans `dino-morpho.mjs`.
 
 ## Vague 2026-11-09 — Deinocheirus, Tsintaosaure + Patagotitan renommé (demande PY)
 

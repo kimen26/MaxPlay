@@ -1,0 +1,154 @@
+{
+  "dico-venator": {
+    "empreinte": "a2e0d987628f",
+    "repliques": 2,
+    "duree_s": 11.5,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:52:45.004Z"
+  },
+  "dico-bellatrix": {
+    "empreinte": "f90496c1e05a",
+    "repliques": 2,
+    "duree_s": 9.3,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:52:49.749Z"
+  },
+  "dico-cheirus": {
+    "empreinte": "5d3d19aeb9cc",
+    "repliques": 2,
+    "duree_s": 9.9,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:52:54.792Z"
+  },
+  "dico-draco": {
+    "empreinte": "3c4dfd627fd7",
+    "repliques": 2,
+    "duree_s": 10.4,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:58:23.799Z"
+  },
+  "dico-afro": {
+    "empreinte": "50937a5a78aa",
+    "repliques": 2,
+    "duree_s": 8.2,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:03.782Z"
+  },
+  "dico-amberina": {
+    "empreinte": "9c406e11820f",
+    "repliques": 2,
+    "duree_s": 12.5,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:08.977Z"
+  },
+  "dico-arc": {
+    "empreinte": "1770e0f42f30",
+    "repliques": 2,
+    "duree_s": 12,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:14.524Z"
+  },
+  "dico-caleti": {
+    "empreinte": "2610af1e7adc",
+    "repliques": 2,
+    "duree_s": 14,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:21.628Z"
+  },
+  "dico-centro": {
+    "empreinte": "6a94fdb07c9f",
+    "repliques": 2,
+    "duree_s": 10.9,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:26.611Z"
+  },
+  "dico-invicti": {
+    "empreinte": "c588b982df4f",
+    "repliques": 2,
+    "duree_s": 9.6,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:30.915Z"
+  },
+  "dico-jobar": {
+    "empreinte": "eeb7fcce1136",
+    "repliques": 2,
+    "duree_s": 12.9,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:36.482Z"
+  },
+  "dico-kosmo": {
+    "empreinte": "7d0046fe1cb1",
+    "repliques": 2,
+    "duree_s": 11.7,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:42.481Z"
+  },
+  "dico-mirificus": {
+    "empreinte": "b9d46a6fedc8",
+    "repliques": 2,
+    "duree_s": 10.4,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:47.178Z"
+  },
+  "dico-penta": {
+    "empreinte": "9ccc1998d45e",
+    "repliques": 2,
+    "duree_s": 9.3,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:51.561Z"
+  },
+  "dico-richardsoni": {
+    "empreinte": "a06e451e2403",
+    "repliques": 2,
+    "duree_s": 10.1,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:53:56.126Z"
+  },
+  "dico-scelido": {
+    "empreinte": "db6ab9ec7b82",
+    "repliques": 2,
+    "duree_s": 14,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:54:01.232Z"
+  },
+  "dico-tiguidensis": {
+    "empreinte": "fcb7e8cd2ae2",
+    "repliques": 2,
+    "duree_s": 9.6,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:54:06.081Z"
+  },
+  "dico-toro": {
+    "empreinte": "20b9c79ae4fe",
+    "repliques": 2,
+    "duree_s": 12.9,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:54:12.461Z"
+  },
+  "dico-tsintao": {
+    "empreinte": "3e9f48d4e407",
+    "repliques": 2,
+    "duree_s": 11.2,
+    "pipeline": "text-to-dialogue-v3",
+    "language_code": "fr",
+    "date": "2026-12-10T19:54:18.810Z"
+  }
+}

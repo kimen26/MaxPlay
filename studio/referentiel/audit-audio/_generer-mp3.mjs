@@ -61,7 +61,7 @@ function valider(item, i) {
   if (!/^[\w\-./]+\.mp3$/.test(item.chemin || '')) throw new Error(`${ou} : chemin invalide « ${item.chemin} »`);
   if (!item.texte || !item.texte.trim()) throw new Error(`${ou} : texte vide`);
   if (INTERDITS.test(item.texte)) throw new Error(`${ou} : mot interdit dans « ${item.texte} »`);
-  if (!['fr', 'en', 'es', 'pt-br', 'de', 'ru', 'zh', 'ja'].includes(item.langue)) throw new Error(`${ou} : langue « ${item.langue} »`);
+  if (!['fr', 'en', 'es', 'pt-br', 'de', 'ru', 'zh', 'ja', 'it'].includes(item.langue)) throw new Error(`${ou} : langue « ${item.langue} »`);
 }
 
 async function genererUn(item, voiceId, apiKey) {

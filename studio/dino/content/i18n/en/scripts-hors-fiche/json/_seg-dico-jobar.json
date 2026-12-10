@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Jobar*, that's neither Greek nor Latin — it's a giant from the old stories of the Tuareg, a people of the Sahara desert."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[amazed] Jobaria. Seeing its huge bones, people thought of that giant."
+    }
+  ]
+}

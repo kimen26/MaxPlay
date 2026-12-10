@@ -102,19 +102,27 @@
     // et amorce-<slug>-l (variante devant voyelle, sans article : « Trouve… »).
     const AMORCE_SLUGS = ['trouve', 'ou-est', 'et-maintenant', 'tu-me-retrouves',
                           'cherche', 'montre-moi', 'a-toi-de-jouer', 'vite-trouve'];
+    // Bonus 3★ en VRAIE voix (PY 2026-12-10 : « retire [la voix robot] met une vraie voix ») :
+    // amorce enregistrée dans la langue (sounds/voix/phrases/bonus-<pack>.mp3) + nom du dino
+    // déjà enregistré dans cette langue (audio/dinos/<pack>/noms/<id>.mp3). Japonais : le nom
+    // vient AVANT « を探して ». Une langue sans le nom de ce dino n'est pas tirée.
     const I18N_PHRASES_BASE = [
-      { bcp47: 'en-US', t: 'Find the {n}!' },
-      { bcp47: 'es-ES', t: '¡Encuentra el {n}!' },
-      { bcp47: 'pt-BR', t: 'Encontre o {n}!' },
-      { bcp47: 'de-DE', t: 'Finde den {n}!' },
-      { bcp47: 'it-IT', t: 'Trova il {n}!' },
-      { bcp47: 'ja-JP', t: '{n} を探して！' },
-      { bcp47: 'zh-CN', t: '找到{n}！' }
+      { pack: 'en', t: 'Find the {n}!' },
+      { pack: 'es-es', t: '¡Encuentra el {n}!' },
+      { pack: 'pt-br', t: 'Encontre o {n}!' },
+      { pack: 'de', t: 'Finde den {n}!' },
+      { pack: 'it', t: 'Trova il {n}!' },
+      { pack: 'ja', t: '{n} を探して！', nomDabord: true },
+      { pack: 'zh', t: '找到{n}！' }
     ];
-    // En mode EN, « en-US » serait la langue de l'interface : le bonus devient le français.
+    // En mode EN, l'anglais est la langue de l'interface : le bonus devient le français.
     const I18N_PHRASES = (window.Lang && Lang.current() === 'en')
-      ? I18N_PHRASES_BASE.map(p => p.bcp47 === 'en-US' ? { bcp47: 'fr-FR', t: 'Trouve : {n} !' } : p)
+      ? I18N_PHRASES_BASE.map(p => p.pack === 'en' ? { pack: 'fr', t: 'Trouve : {n} !' } : p)
       : I18N_PHRASES_BASE;
+    const aLeNom = (p) => {
+      const set = window.DINO_NOM_AUDIO_BY_LANG && window.DINO_NOM_AUDIO_BY_LANG[p.pack];
+      return !!(set && target && set.has(target.id));
+    };
     let curFr = '', curIdx = 0, curI18n = null, annonceTok = 0;
 
     // Élision : « le Allosaure » -> « l'Allosaure » (nom commençant par une voyelle).
@@ -147,7 +155,7 @@
       curFr = FR_PHRASES[curIdx];
       curI18n = null;
       if (level >= 2 && Math.random() < 0.25){
-        const hit = shuffle(I18N_PHRASES.slice()).find(p => window.TTS && TTS.hasVoiceFor(p.bcp47));
+        const hit = shuffle(I18N_PHRASES.slice()).find(aLeNom);
         if (hit) curI18n = hit;
       }
     }
@@ -187,13 +195,32 @@
       setTimeout(nom, 3000); // filet : le nom part toujours
     }
 
+    // Bonus étranger : deux MP3 enchaînés (amorce puis nom, ou l'inverse en japonais),
+    // jamais superposés ; un fichier qui manque ramène à la voie FR (pas de voix robot).
+    function sayBonus(p){
+      const tok = ++annonceTok;
+      if (SoundPool.toutCouper) SoundPool.toutCouper();
+      const amorceSrc = 'sounds/voix/phrases/bonus-' + p.pack + '.mp3';
+      const nomSrc = 'audio/dinos/' + p.pack + '/noms/' + target.id + '.mp3';
+      const ordre = p.nomDabord ? [nomSrc, amorceSrc] : [amorceSrc, nomSrc];
+      const jouer = (i) => {
+        if (tok !== annonceTok || i >= ordre.length) return;
+        const a = SoundPool.file(ordre[i], 0.95);
+        let suite = false;
+        const apres = () => { if (suite) return; suite = true; setTimeout(() => jouer(i + 1), 120); };
+        a.addEventListener('ended', apres, { once: true });
+        a.addEventListener('error', () => { if (tok === annonceTok && !suite) { suite = true; sayFr(); } }, { once: true });
+        setTimeout(apres, 4000); // filet : la suite part toujours
+      };
+      jouer(0);
+    }
+
     // Affiche + dit la consigne courante. JAMAIS deux voix en meme temps.
     function sayPhrase(){
       shell.setConsigne(consigneTexte(), false); // l'audio custom suit
       if (curI18n){
         DinoOmbres.stopAnnonce(); // invalide un éventuel filet FR en attente
-        annonceTok++;
-        TTS.speak(curI18n.t.replace('{n}', genus()), { lang: curI18n.bcp47, pitch: 1.05, priority: true });
+        sayBonus(curI18n);
       } else {
         sayFr();
       }

@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *toro-* or *toros*, in Greek that means pierced, with holes. And no, not \"bull\"!"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Torosaurus, the lizard with the pierced frill. It had big holes, like windows."
+    }
+  ]
+}

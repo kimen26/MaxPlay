@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] Let's see how big. About 16 feet long — as long as a big SUV! [quickly] About 5 feet tall — as tall as a car — you'd have to look up! And about 900 pounds — [amazed] as heavy as 2 lions!"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Why do you say \"about\"?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] Because only a piece of its head was found, [curious] plus a few leg and tail bones. [confident] The rest, we guess from its cousin, Carnotaurus."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

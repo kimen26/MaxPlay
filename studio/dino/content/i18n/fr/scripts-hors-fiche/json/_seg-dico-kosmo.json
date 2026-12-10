@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *kosmo-* ou *kosmos*, en grec, ça veut dire orné, décoré, comme une parure."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[amazed] Kosmoceratops, la face à cornes décorée. Quinze cornes et pointes sur la tête."
+    }
+  ]
+}

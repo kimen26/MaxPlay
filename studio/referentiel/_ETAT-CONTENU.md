@@ -62,9 +62,9 @@ _… et 92 autres — détail complet dans `registre.json`._
 
 | Indicateur | Nombre |
 |---|---|
-| Clés recensées | **1461** |
+| Clés recensées | **1469** |
 | — domaine DINO | 395 |
-| — domaine JEU | 1066 |
+| — domaine JEU | 1074 |
 | Lignes suivies par le moteur de dette (clé × canal) | 711 |
 | 🔴 Dettes ouvertes | **132** |
 | Clés vérifiables automatiquement | 238 |
@@ -72,7 +72,7 @@ _… et 92 autres — détail complet dans `registre.json`._
 | 🟠 Audio en retard sur son script | **0** |
 | 🟡 Canaux manquants au contrat | 0 |
 | 🟡 Consignes lues sans voix réelle | 1 |
-| ⚪ Voix dont le texte verbatim n'est pas tracé | 579 |
+| ⚪ Voix dont le texte verbatim n'est pas tracé | 587 |
 | 🔴 Voix à refaire (la transcription ne dit pas le bon texte) | 2 |
 
 ## 🔴 Dérives de fait
@@ -101,11 +101,11 @@ Le Lot 0 les recense là où ils sont ; le Lot 3 leur en donnera un.
 
 | Famille | Clés |
 |---|---|
-| voix-produite | 738 |
+| voix-produite | 746 |
 | entrepot-vise | 328 |
 
 **1 consignes** sont lues à l'enfant par le moteur du navigateur, sans voix réelle enregistrée.
-**579 fichiers de voix** sont documentés dans [`site/sounds/_BANQUE-SONS.md`](../../site/sounds/_BANQUE-SONS.md)
+**587 fichiers de voix** sont documentés dans [`site/sounds/_BANQUE-SONS.md`](../../site/sounds/_BANQUE-SONS.md)
 (rôle, voix, méthode de génération), mais le **texte verbatim** envoyé à ElevenLabs — avec ses tags v3 —
 n'est stocké nulle part. On ne peut donc ni les régénérer à l'identique, ni les traduire, ni vérifier
 ce que l'enfant entend sans les écouter un par un.
@@ -120,7 +120,7 @@ Répartition :
 
 | Dossier | Fichiers |
 |---|---|
-| `site/sounds/voix/phrases/` | 576 |
+| `site/sounds/voix/phrases/` | 584 |
 | `site/sounds/voix/f/` | 1 |
 | `site/sounds/voix/h/` | 1 |
 | `site/sounds/voix/wex/` | 1 |

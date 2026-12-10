@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *mirificus*, in Latin that means extraordinary, wonderful."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[happily] Dye-no-KYE-rus mirificus. The terrible hand, the extraordinary one."
+    }
+  ]
+}

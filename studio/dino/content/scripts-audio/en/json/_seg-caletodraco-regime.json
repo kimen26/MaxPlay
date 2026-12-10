@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] It belonged to a family of hunters, [confident] so it was probably a meat-eater. [curious] What it hunted? Nobody knows: no animal was found with it."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] And how do we know its family, with so few bones?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] Its hip bones look like those of Carnotaurus and its cousins. [amazed] They all lived in South America. [proud] This one is the first of the family found anywhere else."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

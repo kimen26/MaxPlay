@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *-draco*, en latin, ça veut dire dragon."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[chuckles] Calé-to-draco, le dragon des Calètes. Pas un dragon qui crache du feu, un vrai dinosaure."
+    }
+  ]
+}

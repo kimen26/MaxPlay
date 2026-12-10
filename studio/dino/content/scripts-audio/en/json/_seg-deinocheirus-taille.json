@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] 36 feet long — as long as a school bus! [quickly] At the hip, about 11 feet tall — like two Dads standing on each other's shoulders! And about 14,000 pounds — [amazed] as heavy as an elephant and a rhino put together!"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[gasps] And how big were its arms?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[proud] 8 feet long: [amazed] the biggest arms of any two-legged dinosaur, with big claws at the end."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

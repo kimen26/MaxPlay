@@ -1,0 +1,28 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] kal… eh… toh… DRAY… koh. [curious] In Latin, \"draco\" means dragon."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[playful] A dragon that breathes fire?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[chuckles] No, it was a real dinosaur! [confident] And the first part, \"Caletes,\" is a people from ancient Gaul who lived in Normandy."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Did it live with them?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[amazed] Oh, no! The Caletes lived there two thousand years ago. [warmly] This one is a hundred million years old. [proud] The dragon of the Caletes, that's its whole name."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

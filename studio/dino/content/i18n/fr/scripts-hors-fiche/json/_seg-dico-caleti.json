@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Caleti*, ce n'est pas du grec : ce sont les Calètes, un peuple gaulois qui vivait en Normandie, dans le pays de Caux."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Caletodraco, le dragon des Calètes. Mais ces gens vivaient là il y a deux mille ans, et le dinosaure bien avant."
+    }
+  ]
+}

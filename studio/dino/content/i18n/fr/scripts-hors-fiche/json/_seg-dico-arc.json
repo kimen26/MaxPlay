@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Arc*, ce n'est pas un mot grec : c'est l'Arc, une rivière de Provence, tout près de l'endroit où on a trouvé ses os."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[happily] Arcovenator, le chasseur de l'Arc. Pas un arc pour tirer des flèches."
+    }
+  ]
+}

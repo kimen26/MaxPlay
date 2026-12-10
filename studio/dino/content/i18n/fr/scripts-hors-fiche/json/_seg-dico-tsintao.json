@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Tsintao*, ce n'est pas du grec : c'est l'ancienne façon d'écrire Qingdao, une grande ville de Chine, dans la province du Shandong."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[happily] Tsintaosaurus, le lézard de Tsintao."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *kosmo-* or *kosmos*, in Greek that means ornate, decorated, like a fine ornament."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[amazed] Kosmoceratops, the decorated horned face. Fifteen horns and spikes on its head."
+    }
+  ]
+}

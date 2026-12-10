@@ -1498,5 +1498,185 @@
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
     "date": "2026-11-04T07:24:11.514Z"
+  },
+  "dico-afro": {
+    "empreinte": "69de14166c6e",
+    "repliques": 2,
+    "duree_s": 10.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T20:00:59.981Z"
+  },
+  "dico-amberina": {
+    "empreinte": "28e085dbbbb6",
+    "repliques": 2,
+    "duree_s": 13.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:54:47.469Z"
+  },
+  "dico-arc": {
+    "empreinte": "2b1fcbf08c6b",
+    "repliques": 2,
+    "duree_s": 11.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:59:17.853Z"
+  },
+  "dico-bellatrix": {
+    "empreinte": "c3c59efdcf0e",
+    "repliques": 2,
+    "duree_s": 8.4,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:55:11.001Z"
+  },
+  "dico-caleti": {
+    "empreinte": "10ebab7916ea",
+    "repliques": 2,
+    "duree_s": 16,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:55:23.403Z"
+  },
+  "dico-centro": {
+    "empreinte": "ebda3a85f1d2",
+    "repliques": 2,
+    "duree_s": 12.2,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:59:29.721Z"
+  },
+  "dico-cheirus": {
+    "empreinte": "544702a719b6",
+    "repliques": 2,
+    "duree_s": 12.7,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:55:46.423Z"
+  },
+  "dico-draco": {
+    "empreinte": "e05bbfef1dad",
+    "repliques": 2,
+    "duree_s": 11.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T20:01:11.567Z"
+  },
+  "dico-invicti": {
+    "empreinte": "8ee9e0d4d432",
+    "repliques": 2,
+    "duree_s": 10.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:59:52.029Z"
+  },
+  "dico-jobar": {
+    "empreinte": "5501d05afcad",
+    "repliques": 2,
+    "duree_s": 13.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:56:20.236Z"
+  },
+  "dico-kosmo": {
+    "empreinte": "e710c92ed948",
+    "repliques": 2,
+    "duree_s": 13.9,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:56:32.256Z"
+  },
+  "dico-mirificus": {
+    "empreinte": "c72e49f9adaa",
+    "repliques": 2,
+    "duree_s": 11.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T20:01:22.175Z"
+  },
+  "dico-penta": {
+    "empreinte": "e50a0e16300e",
+    "repliques": 2,
+    "duree_s": 8.4,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:56:53.730Z"
+  },
+  "dico-richardsoni": {
+    "empreinte": "f87d85c858fb",
+    "repliques": 2,
+    "duree_s": 11.3,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T20:01:33.962Z"
+  },
+  "dico-tiguidensis": {
+    "empreinte": "bea336b424f2",
+    "repliques": 2,
+    "duree_s": 10.3,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T20:00:24.253Z"
+  },
+  "dico-toro": {
+    "empreinte": "16fae56c040b",
+    "repliques": 2,
+    "duree_s": 14.5,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:57:28.232Z"
+  },
+  "dico-tsintao": {
+    "empreinte": "e596103fda5f",
+    "repliques": 2,
+    "duree_s": 10.8,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:57:39.751Z"
+  },
+  "dico-venator": {
+    "empreinte": "41ddb94c96d9",
+    "repliques": 2,
+    "duree_s": 11.6,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-10T19:57:51.097Z"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] A plant-eater. It snipped off leaves and branches with its spoon-shaped teeth. [confident] Big and small Jobaria were found together, [curious] so it maybe lived in a herd."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Was its neck as long as Diplodocus's?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] A bit shorter. [softly] But long enough to reach way up above the ground. [nervous] And a hunter prowled nearby, Afrovenator. [serious] The grown-ups were probably too big for it, but the babies had to watch out."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

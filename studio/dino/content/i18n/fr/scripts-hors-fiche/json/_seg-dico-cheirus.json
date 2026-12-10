@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[confident] *-cheirus* ou *cheir*, en grec, ça veut dire main."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[amazed] Deinocheirus. La main terrible. On a d'abord trouvé seulement ses bras géants."
+    }
+  ]
+}

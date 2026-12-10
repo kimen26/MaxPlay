@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] It was a hunter, a meat-eater. [confident] It probably hunted the plant-eaters of its island, [curious] like Rhabdodon."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] But if almost everything is missing, how do we know it ate meat?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[playful] From its teeth! [confident] They had jagged edges, like a bread knife. [softly] And the bones of three Arcovenator were found in the same place."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

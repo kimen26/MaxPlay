@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "en",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *Tsintao*, that's not Greek — it's the old way of spelling Qingdao, a big city in China, in Shandong province."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[happily] Tsintaosaurus, the lizard of Tsintao."
+    }
+  ]
+}

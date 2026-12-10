@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] Let's see how big. About 20 feet long — as long as a road is wide — it takes up the whole street! [quickly] About 6 feet tall — as tall as a door! And about 1,500 pounds — [amazed] as heavy as a cow!"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[gasps] It blocked the whole street?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] Almost, yes. But those are guesses: [confident] only the bones of its hips and one tail bone were found. [curious] The rest, we guess from its cousin, Carnotaurus."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

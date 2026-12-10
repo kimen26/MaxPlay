@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[calm] It walked slowly along the rivers, [curious] grazing on plants with a wide, flat beak, like a duck's. [confident] It ate fish too."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] And what were its big claws for?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[hesitant] Scientists still aren't sure: [curious] digging, pulling down branches, or defending itself. [serious] Because Tarbosaurus, T. rex's big cousin, lived in the same place."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

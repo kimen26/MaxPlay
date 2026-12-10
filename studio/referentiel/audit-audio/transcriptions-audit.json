@@ -8146,6 +8146,46 @@
       "langue": "eng",
       "transcription": "8.8 tons.",
       "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-de.mp3": {
+      "langue": "fra",
+      "transcription": "Findedenn.",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-en.mp3": {
+      "langue": "fra",
+      "transcription": "Find the-",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-es-es.mp3": {
+      "langue": "fra",
+      "transcription": "Encuentra el-",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-fr.mp3": {
+      "langue": "fra",
+      "transcription": "Trouve.",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-it.mp3": {
+      "langue": "fra",
+      "transcription": "Trova il-",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-ja.mp3": {
+      "langue": "fra",
+      "transcription": "Au Sagaste.",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-pt-br.mp3": {
+      "langue": "fra",
+      "transcription": "En contre-haut.",
+      "le": "2026-12-10"
+    },
+    "sounds/voix/phrases/bonus-zh.mp3": {
+      "langue": "fra",
+      "transcription": "Chaudaud.",
+      "le": "2026-12-10"
     }
   }
 }

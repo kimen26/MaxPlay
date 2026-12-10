@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] In 1965, in the Gobi Desert, someone found two giant arms. [whispers] Just the arms! [curious] For almost 50 years, nobody knew what the rest looked like."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[amazed] A dinosaur we only knew by its arms."
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[amazed] Then in 2014, surprise: [excited] tall spines on its back, a duck beak, [playful] and more than a thousand little stones in its belly to crush its food."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

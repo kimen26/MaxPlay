@@ -1,0 +1,14 @@
+{
+  "model_id": "eleven_v3",
+  "language_code": "fr",
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[warmly] *amberina*, en latin, ça veut dire d'ambre. L'ambre, c'est la résine des arbres, dure et dorée."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Invictibellatrix amberina. Son deuxième nom parle d'ambre."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] TSIN… tow… SOR… us. [curious] \"Tsintao\" is the old name of a big city in China, Qingdao. [proud] And \"saurus,\" in Greek, means lizard."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] The lizard of Tsintao?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[happily] Exactly. [amazed] Its second name, \"spy… no… RYE… nus,\" means \"spine nose.\" [confident] It lived in China, 75 million years ago."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

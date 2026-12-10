@@ -4,7 +4,8 @@ ROOT = 'C:/ProjetsPerso/Claude_Projects/MaxPlay/'
 ST = ROOT + 'site/img/dinos/_new-refonte/valide/'
 P2P = ROOT + '.claude/skills/dino-images-lunii/scripts/png2prod.py'
 DEST = {'paris': 'paleoart', 'hero': 'paleoart', 'manger': 'paleoart', 'funfact': 'paleoart', 'ecosysteme': 'paleoart',
-        'proie': 'paleoart', 'ennemi': 'paleoart', 'rival': 'paleoart', 'headshot': 'paleoart', 'coloriage': 'paleoart'}
+        'proie': 'paleoart', 'ennemi': 'paleoart', 'rival': 'paleoart', 'headshot': 'paleoart', 'coloriage': 'paleoart',
+        'sprite': 'sprites', 'tete': 'sprites'}
 os.makedirs(ST + '_integre', exist_ok=True)
 for f in sorted(glob.glob(ST + '*.png')):
     nom = os.path.basename(f)[:-4]

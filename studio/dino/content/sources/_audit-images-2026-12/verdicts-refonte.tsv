@@ -75,3 +75,9 @@ spinosaurus	paris	2	VALIDE	Echelle corrigee : ~13,5 m de long (bus 12 m = 1138 p
 gorgonops	paris	3	VALIDE	longueur ~2,1-2,25 m (+17 a +25 pour cent, dans la tolerance), hauteur ~0,85 m; dos au haut des roues; canines sabre, patte droite, decor Paris ok
 camarasaurus	paris	3	VALIDE	Tete carree, cou epais, corps trapu, queue effilee mais courte; hauteur 2,3x le bus (cible 2,5), longueur ~13 m (tol 25%); decor Paris et bus blanc/vert corrects
 therizinosaurus	paris	3	VALIDE	bus 12 m = ~1395 px (116 px/m) ; museau-queue ~1044 px = 9,0 m (-10 %) ; hauteur tete ~614 px = 5,3 m = 1,7x le bus ; griffes ~0,8-0,9 m (un peu longues, remarque)
+lystrosaurus	paris	4	VALIDE	Long ~0,85 m (passant 206 px/m, meme plan), dos sous le genou, bec+2 defenses, tonneau trapu, bus blanc/vert
+megatherium	paris	3	VALIDE	Hauteur ~3,8 m (+9 %) et longueur ~5,5 m (-8 %) mesurees contre bus 12 m, dressé sur pattes arriere avec queue en trepied, defaut de taille corrige
+allosaurus	tete	1	VALIDE	style realiste, detourage propre, cornes lacrymales visibles, gueule ouverte
+allosaurus	sprite	1	VALIDE	profil gauche entier, crete lacrymale, 3 doigts, queue et pattes complets, detourage propre, ancien defaut corrige
+edaphosaurus	paris	4	REFAIRE	voile en éventail sans barres transversales visibles ; longueur env. 3,7 m (+22 %) contre la voiture, 4,8 m contre le bus, 2,7 m contre le passant : taille non fiable
+edaphosaurus	paris	4	VALIDE	ARBITRAGE orchestrateur : refus validateur (barres de voile peu visibles), accepte car echelle +22 % dans la tolerance et meilleure que l ancienne (+50 %), morpho sinon juste

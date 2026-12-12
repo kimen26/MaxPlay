@@ -154,6 +154,9 @@ function sectionDino(d, id) {
 // ⚠️ Le climat DOIT suivre l'époque réelle : le décor Mésozoïque par défaut (fougères/flaques/mousse tempéré)
 // est FAUX pour la mégafaune du Cénozoïque glaciaire (mammouth, smilodon, rhino laineux...) — corrigé 2026-07-04
 // suite REX Papa Yann (pelouse verte + flaques vues sur une scène âge de glace = incohérent).
+// Bêtes du désert de Djadokhta : le décor mésozoïque par défaut (fougères, conifères) mettait le
+// Vélociraptor en forêt (revue Papa Yann 2026-11-30). Nemegt (Tarbosaure, Gallimimus) reste humide.
+const DESERT_DJADOKHTA = new Set(['velociraptor', 'oviraptor', 'protoceratops']);
 function sectionDecor(d, epoqueMot, lieu) {
   const mange = ficheMange(d);
   const flore = mange && /herbivore|fougère|conifère|palmier|cycad|feuille|plante|végétation|prêle/i.test(mange)
@@ -162,7 +165,17 @@ function sectionDecor(d, epoqueMot, lieu) {
   const lignes = [`DÉCOR (très important, soigne-le) :`];
   lignes.push(`- ${lieu} du ${epoqueMot}, ambiance naturelle vivante et profonde.`);
 
-  if (d.periode === 'cenozoique') {
+  // Cénozoïque d'avant l'âge de glace (Titanis -3 Ma en Floride, Paraceratherium -30 Ma en Asie) :
+  // le décor glaciaire leur mettait de la neige, faux (revue Papa Yann 2026-11-30). Même à l'âge de
+  // glace, les Amériques (Megatherium, Glyptodon, Smilodon) avaient des plaines tempérées : la neige
+  // est réservée aux fiches dont la région dit « (froid) » (mammouth, rhinocéros laineux).
+  if (d.periode === 'cenozoique' && !/froid/i.test(d.region || '')) {
+    lignes.push(`- Climat ${/glace/i.test(d.epoque || '') ? 'tempéré' : 'chaud'} de l'époque, en ${d.region || 'sa région'} : plaine herbeuse ou forêt claire ensoleillée, grandes herbes sèches, buissons et arbres feuillus épars, ciel lumineux. Aucune neige, aucun givre.`);
+    lignes.push(`- Sol détaillé (terre sèche, herbes, cailloux, quelques troncs tombés) et petite faune discrète (insectes, petits oiseaux, petits mammifères) pour rendre la scène vivante.`);
+  } else if (DESERT_DJADOKHTA.has(d.id)) {
+    lignes.push(`- Désert de la formation de Djadokhta (Mongolie) : grandes dunes de sable ocre et rouge, falaises de grès orangé, rares buissons secs et petites mares saisonnières. Aucune forêt, aucune fougère.`);
+    lignes.push(`- Sol détaillé (sable ridé par le vent, cailloux, traces de pas) et petite faune discrète (lézards, petits mammifères, insectes) pour rendre la scène vivante.`);
+  } else if (d.periode === 'cenozoique') {
     // Mégafaune de l'âge de glace (Pléistocène) : steppe froide, PAS de prairie verte ni flaques d'été.
     lignes.push(`- Climat glaciaire : steppe froide et sèche, herbes rases jaunâtres/brunes, touffes de graminées et d'armoise éparses, plaques de neige et de glace au sol, ciel froid gris-bleu ou lumière rasante d'hiver. Reliefs vallonnés dénudés, quelques rochers gelés.`);
     lignes.push(`- Sol détaillé (terre gelée, neige tassée, givre, cailloux) et petite faune discrète adaptée au froid (traces de pas dans la neige, oiseaux nordiques au loin) pour rendre la scène vivante. Pas de végétation verte luxuriante ni de flaques d'eau tiède.`);

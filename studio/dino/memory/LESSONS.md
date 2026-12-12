@@ -242,3 +242,25 @@ encore « gate | tail » suivi d'un envoi (ajout noté au TODO transverse).
 **Cause** : pour une tête, le prompt reprend la signature générale de l'animal (grands bras, bosse, bec), pas la forme du crâne. Le dessinateur comble avec le bec le plus courant. Le nom proche de Deinonychus ajoute la confusion.
 
 **Règle** : un portrait (tête, headshot) se décrit par le crâne : forme du bout du museau vu de dessus, profondeur de la mâchoire, hauteur du crâne, taille de l'œil, dents ou non, avec la vue qui montre le trait (trois quarts franc pour une spatule). Le validateur compare chaque trait du crâne à la fiche, jamais un « ça ressemble ». Second piège payé le même jour : rembg laisse le fond blanc coincé entre épines ou plumes (Amargasaurus, Baryonyx) ; `_outils/nettoyer_fond.py` le retire, branché dans `refonte-file.mjs` après le détourage.
+
+
+## L-D-100 — Neige sur le Titanis, forêt pour le Vélociraptor : le décor suivait la période, pas le lieu (2026-12-12)
+
+**Symptôme** : la revue des galeries montre des décors qui ne collent pas à la bête.
+- Le Titanis (Floride, -3 Ma) et le Paraceratherium (Asie, -30 Ma) sont dans la neige.
+- Le Megatherium (pampa) aussi, sur son image principale.
+- Le Vélociraptor (désert de Djadokhta) est en forêt de fougères.
+
+**Cause** : `sectionDecor` de `batch-dino-series.mjs` donnait le décor glaciaire à toute la période Cénozoïque. Toutes les autres bêtes recevaient le décor mésozoïque par défaut, avec fougères et conifères. Aucun décor ne tenait compte du lieu de vie.
+
+**Règle** :
+- La neige ne va qu'aux fiches dont la région dit « (froid) ».
+- Les autres bêtes du Cénozoïque ont une plaine ou une forêt claire, chaude ou tempérée.
+- Les bêtes de Djadokhta (Vélociraptor, Oviraptor, Protocératops) ont le désert.
+- Avant de regénérer, lire la ligne DÉCOR du `--preview`.
+
+**Second piège, payé le même soir** : deux sessions ont piloté en même temps le même ChatGPT, dans Brave sur le port 9222. Chaque script a récupéré l'image de l'autre : des têtes d'ankylosaure et des Glyptodon sont arrivées dans les fichiers du Titanis et du Paraceratherium. Avant de lancer une série :
+- vérifier qu'aucune autre session n'écrit dans `_new-refonte`, `_new-xxl` ou `_new-headshots` (dates des fichiers, `ListAgents`) ;
+- regarder chaque image avant de la déployer, car le nom du fichier ne prouve pas ce qu'il contient.
+
+Porte : le code porte la règle du décor (`DESERT_DJADOKHTA`, test sur « (froid) »). La collision ChatGPT n'a pas encore de verrou automatique : un fichier verrou posé par `gpt-gen.mjs` est noté dans TODO.md.

@@ -234,3 +234,11 @@ encore « gate | tail » suivi d'un envoi (ajout noté au TODO transverse).
 
 **Règle** : la scène Paris se décrit par des repères qu'on voit : animal à côté du bus, parallèle, sur la même ligne de sol, de profil, pas plus près de la caméra ; hauteur dite en éléments du bus (roues, bas des vitres, toit) ; longueur en fenêtres du bus (six) ; pour un animal de moins de 4,5 m, une voiture garée juste derrière ; un passant adulte. Pas de `--ref` pour Paris, sauf erreur de morphologie. Chaque image est jugée tout de suite par un validateur qui mesure en pixels (`_outils/BRIEF-VALIDATEUR.md`), 3 essais au plus. Le tri automatique ne doit appliquer un verdict qu'à l'essai qu'il juge (`trier.py` lit le numéro d'essai dans `_JOURNAL.tsv`) : sans ce garde, un verdict de l'essai 1 a classé quatre images de l'essai 2.
 
+
+## L-D-99 — Tête de Deinocheirus en bec de héron : le prompt ne décrivait pas le crâne (2026-12-10)
+
+**Symptôme** : refonte des têtes. Papa Yann voit la tête du Deinocheirus et demande « il a un bec comme ça réellement ? ». Bec long, fin et pointu comme celui d'un héron, crâne haut et rond d'oiseau, grand œil. Le vrai crâne (Lee et al. 2014) : long et bas, bec édenté qui s'élargit en spatule de canard, mâchoire inférieure profonde, petits yeux. Le validateur l'avait refusé, mais seulement après génération.
+
+**Cause** : pour une tête, le prompt reprend la signature générale de l'animal (grands bras, bosse, bec), pas la forme du crâne. Le dessinateur comble avec le bec le plus courant. Le nom proche de Deinonychus ajoute la confusion.
+
+**Règle** : un portrait (tête, headshot) se décrit par le crâne : forme du bout du museau vu de dessus, profondeur de la mâchoire, hauteur du crâne, taille de l'œil, dents ou non, avec la vue qui montre le trait (trois quarts franc pour une spatule). Le validateur compare chaque trait du crâne à la fiche, jamais un « ça ressemble ». Second piège payé le même jour : rembg laisse le fond blanc coincé entre épines ou plumes (Amargasaurus, Baryonyx) ; `_outils/nettoyer_fond.py` le retire, branché dans `refonte-file.mjs` après le détourage.

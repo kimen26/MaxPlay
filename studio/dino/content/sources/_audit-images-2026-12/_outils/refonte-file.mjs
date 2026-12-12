@@ -36,7 +36,11 @@ for (const l of lignes) {
   if (code === 0 && (scene === 'sprite' || scene === 'tete') && existsSync(png)) {
     const brut = `${out}/${base}_${scene}_brut.png`;
     renameSync(png, brut);
-    try { execFileSync('python', [ROOT + '/studio/dino/content/scripts/images-grok/sprite_from_hero.py', brut, png], { stdio: 'inherit' }); }
+    try {
+      execFileSync('python', [ROOT + '/studio/dino/content/scripts/images-grok/sprite_from_hero.py', brut, png], { stdio: 'inherit' });
+      // rembg garde le fond blanc coincé entre épines ou plumes (Amargasaurus, Baryonyx, 2026-12-10).
+      execFileSync('python', [ROOT + '/studio/dino/content/sources/_audit-images-2026-12/_outils/nettoyer_fond.py', png], { stdio: 'inherit' });
+    }
     catch (e) { code = 7; }
   }
   appendFileSync(journal, `${new Date().toISOString()}\t${id}\t${scene}\t${essai || 1}\t${code}\t${Math.round((Date.now() - t0) / 1000)}s\n`);

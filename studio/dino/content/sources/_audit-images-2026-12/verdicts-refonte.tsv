@@ -81,3 +81,21 @@ allosaurus	tete	1	VALIDE	style realiste, detourage propre, cornes lacrymales vis
 allosaurus	sprite	1	VALIDE	profil gauche entier, crete lacrymale, 3 doigts, queue et pattes complets, detourage propre, ancien defaut corrige
 edaphosaurus	paris	4	REFAIRE	voile en éventail sans barres transversales visibles ; longueur env. 3,7 m (+22 %) contre la voiture, 4,8 m contre le bus, 2,7 m contre le passant : taille non fiable
 edaphosaurus	paris	4	VALIDE	ARBITRAGE orchestrateur : refus validateur (barres de voile peu visibles), accepte car echelle +22 % dans la tolerance et meilleure que l ancienne (+50 %), morpho sinon juste
+afrovenator	tete	1	VALIDE	Tete isolee 3/4 vers la droite, crane long bas lisse, dents en lame, cou seul, detourage propre sans bras ni decor
+albertosaurus	sprite	1	VALIDE	Profil gauche entier, grac ile, 2 doigts, crete oculaire; detourage propre sur fond magenta, plus de barre ni traînees
+amargasaurus	sprite	1	REFAIRE	Identite OK (cou epineux, queue lisse, entier, gauche) mais blanc opaque en voile entre les epines du cou (detourage rate)
+archaeopteryx	sprite	1	VALIDE	Net, entier, profil gauche, plumes de vol asymetriques + queue emplumee + griffes + dents; detourage propre sur fond magenta (52 px blancs opaques sur 206k), ancien flou corrige
+arcovenator	tete	1	VALIDE	Tête seule trois quarts vers la droite, museau court arrondi, bourrelets sourciliers et petite coupole, aucun bras ni corps, détourage propre
+carcharodontosaurus	sprite	1	VALIDE	bipede de profil a gauche, entier, crane long dents en lame, bras courts 3 doigts, queue ~60% de la longueur, livree sable-brun rayee, detourage propre
+caletodraco	tete	1	VALIDE	Tete seule, 3/4 vers la droite, museau court et profil lisse arrondi, ecailles en mosaique, detourage propre, brut deja bon
+brachiosaurus	tete	1	VALIDE	crane court, narines hautes sans corne, dents spatule, regarde a droite, detourage propre
+camarasaurus	sprite	1	VALIDE	Tete carree a grandes narines, cou epais plus court qu un diplodocus, corps trapu, profil gauche, detourage propre sans halo
+baryonyx	sprite	1	REFAIRE	brut bon (identite, profil gauche, entier) ; detourage rate : liseré blanc de fond reste entre les épines du dos et du cou
+coelodonta	tete	1	VALIDE	Deux cornes (frontale longue, courbe en sabre, base large; nasale petite), fourrure brun-roux epaisse, oreilles petites, trois quarts vers la droite, decoupe propre sans brume blanche, rien de coupe hors le cou.
+deinocheirus	tete	1	REFAIRE	detourage et cadrage OK, mais bec de profil pointu et mince type heron, machoire inferieure mince, oeil grand : pas le bec spatule de canard ni la machoire profonde de Deinocheirus
+centrosaurus	tete	1	VALIDE	Une corne nasale recourbee, petites cornes sus-orbitaires, collerette a crochets, bec de perroquet, 3/4 vers la droite; detourage propre (plus de brouillard sous le cou, 49 px blancs opaques seulement)
+ceratosaurus	sprite	1	VALIDE	Bipede de profil a gauche, corne nasale + cretes oculaires + osteodermes dorsaux + bras courts a 3-4 doigts, livree orange-brun ; detourage propre sur fond magenta, aucun halo ni aplat, animal entier
+amargasaurus	sprite	1	REFAIRE	detourage encore sale entre les epines du cou : liseré gris festonne reliant les pointes, coins blancs a la base, tache grise pres de x=520/800
+baryonyx	sprite	1	VALIDE	liseré blanc disparu entre les épines cou/dos/queue sur fond magenta (zoom x4), morpho gharial + griffe pouce OK
+deinonychus	sprite	1	VALIDE	Profil gauche entier, griffe faucille relevee sur 2e orteil, bras emplumes griffus, queue raide, crane raptor dente; detourage propre sur magenta sans halo ni membre fantome
+dilophosaurus	sprite	1	VALIDE	Entier de profil gauche, detourage propre sur magenta (pas de halo ni fantome), 2 cretes lisibles, bipede 3 doigts, livree brun-roux rayee ; encoche machoire peu visible (mineur)

@@ -17,6 +17,8 @@ from scipy import ndimage
 BLANC_MIN = 185      # chaque canal au moins à cette valeur (le liseré gris clair du bord compte)
 GRIS_MAX = 18        # écart max entre canaux : blanc ou gris neutre, pas crème ni beige
 TRANSPARENT = 16     # alpha sous ce seuil = vide extérieur
+POCHE_MIN = 400      # poche fermée de blanc PUR (fond emprisonné, ex. entre trompe et joue) : px minimum
+BLANC_PUR = 248      # seuil du blanc pur pour ces poches fermées (l'ivoire, la crème restent)
 PONT = 3             # distance max (px) entre le vide et un creux blanc pour l'y rattacher
 
 
@@ -30,6 +32,13 @@ def nettoyer(chemin, ecrire=True):
     # Graines : blanc à moins de PONT px du vide (rembg laisse souvent un liseré sombre d'1-2 px).
     graines = ndimage.binary_dilation(vide, structure=croix, iterations=PONT) & blanc
     atteint = ndimage.binary_propagation(graines, structure=croix, mask=blanc)
+    # Poches fermées : grand amas de blanc pur sans lien au vide (mammouth, 2026-12-12).
+    pur = (rgb.min(axis=2) >= BLANC_PUR) & (rgb.max(axis=2) - rgb.min(axis=2) <= 6) & (alpha >= TRANSPARENT) & ~atteint
+    lab, nb = ndimage.label(pur, structure=croix)
+    if nb:
+        tailles = ndimage.sum(pur, lab, index=np.arange(1, nb + 1))
+        grandes = np.flatnonzero(tailles >= POCHE_MIN) + 1
+        atteint = atteint | np.isin(lab, grandes)
     n = int(atteint.sum())
     if ecrire and n:
         im[..., 3][atteint] = 0

@@ -99,3 +99,35 @@ amargasaurus	sprite	1	REFAIRE	detourage encore sale entre les epines du cou : li
 baryonyx	sprite	1	VALIDE	liseré blanc disparu entre les épines cou/dos/queue sur fond magenta (zoom x4), morpho gharial + griffe pouce OK
 deinonychus	sprite	1	VALIDE	Profil gauche entier, griffe faucille relevee sur 2e orteil, bras emplumes griffus, queue raide, crane raptor dente; detourage propre sur magenta sans halo ni membre fantome
 dilophosaurus	sprite	1	VALIDE	Entier de profil gauche, detourage propre sur magenta (pas de halo ni fantome), 2 cretes lisibles, bipede 3 doigts, livree brun-roux rayee ; encoche machoire peu visible (mineur)
+dimetrodon	sprite	1	VALIDE	Profil gauche entier, voile haute sur épines, pattes écartées, crâne haut à dents inégales, détourage propre sur magenta
+edaphosaurus	sprite	1	VALIDE	Detourage propre (1 composante, 1 px blanc, aucun bord touche), voile a barres transversales, petite tete, tonneau, pattes ecartees, profil gauche, entier
+diplodocus	tete	1	REFAIRE	crane court et profond, museau arrondi, dents sur toute la machoire, narine basse au bout du museau (type Camarasaurus)
+dimetrodon	tete	1	REFAIRE	MORPHO : crane long, bas et arrondi type theropode (pas haut et etroit), dents petites quasi uniformes sans grandes canines nettes, ressemble a un dinosaure ; voile et detourage ok
+edaphosaurus	tete	1	REFAIRE	Voile a barres OK, detourage propre ; mais tete grande (long museau haut type theropode, ~350 px de long contre voile ~560 px de haut) et epaule/corps visible en bas a gauche
+edmontonia	sprite	1	REFAIRE	MORPHO : decoupage propre (plus de fumee ni halo) mais les grandes epines d epaule ont la base pres de la tete et la pointe vers l arriere/haut (vers la queue) au lieu de pointer vers l avant ; reste ok (plaques, queue fine sans massue, quadrupede bas, regarde a gauche)
+edmontonia	tete	1	REFAIRE	MORPHO : les 3 grandes epines du cou/epaule pointent vers l arriere (vers le corps), pas vers l avant ; detourage et crane OK
+elasmosaurus	sprite	1	REFAIRE	Image = oiseau-terreur à bec crochu avec un enfant et un décor de prairie, aucun plésiosaure
+edmontosaurus	sprite	1	VALIDE	profil gauche entier, bec de canard large sans crete osseuse, petite crete de chair rouge, 4 pattes, queue horizontale, detourage propre sur magenta sans halo ni decor, ancien defaut (touffe, halo, museau etroit) corrige
+glyptodon	sprite	1	REFAIRE	Massue a pointes au bout de la queue (piege Doedicurus), ancien defaut non corrige; reste correct: dome rosettes, casque, profil gauche, detourage
+giganotosaurus	tete	1	VALIDE	crane long et bas, dents fines en lame, rugosites sus-orbitaires, ecailles sans plumes, livree brun-vert; decoupe propre (cou coupe par le cadre seulement); remarque mineure: gueule transparente entre les dents
+euoplocephalus	tete	1	VALIDE	Ankylosauridé juste (crâne large plaques, cornes pyramidales joue, bec large, paupière osseuse, regarde à droite), fumée et épaule corrigées, détourage propre sauf micro-trous sur pointes
+glyptodon	tete	1	VALIDE	Glyptodon mammifere blinde: casque osseux en plaques, museau court et profond, petits yeux, oreille courte, fourrure au cou, regarde a droite, detourage propre, ancien defaut (tete d ankylosaure) corrige
+gorgonops	tete	1	REFAIRE	MORPHO: crane court et haut au museau bombe (pas long et bas), peau plissee a grain ecailleux de reptile au lieu de peau nue lisse, cou long arque; canines en sabre et detourage OK
+gorgonops	sprite	1	VALIDE	Gorgonops de profil a gauche, canines sabre, crane long, pattes redressees, peau nue, detourage propre sans halo ni fantome
+hatzegopteryx	sprite	1	REFAIRE	Cou long (pas court) et bec fin type Quetzalcoatlus, crane peu massif, 5 pieds visibles dont un membre en trop sous le ventre ; detourage propre
+liopleurodon	tete	1	REFAIRE	MORPHO : narine au bout du museau (croco) au lieu de reculee pres des yeux, museau etroit de gavial, peau a ecailles granuleuses (joue, cou) au lieu de lisse, cou long et fin qui monte au lieu de court et epais
+iguanodon	sprite	1	VALIDE	Iguanodon quadrupede de profil a gauche, pouce en pointe conique visible, bec edente, queue raide, detourage propre sans halo ni membre fantome
+liopleurodon	sprite	1	VALIDE	Pliosaure de profil tete a gauche, cou court, 4 nageoires, queue courte, detourage propre (1 composante, 0 magenta)
+lystrosaurus	sprite	1	VALIDE	Bec corné, 2 défenses vers le bas, tonneau trapu, pattes courtes, queue courte conique, peau nue ; détourage propre sur magenta, plus de halo gris
+kosmoceratops	tete	1	REFAIRE	MORPHO : 10 crochets de peigne + 2 grands crochets de coin = 12 (fiche : 10 au total) ; crochets longs, droits, dresses en croc (L-D-95)
+lystrosaurus	tete	1	VALIDE	Bec corne sans dents, 2 defenses vers le bas, oeil haut, peau nue ecailleuse ; detourage propre (1 composante, 0 px opaque au bord droit), plus de patte ni de bavure
+minmi	tete	1	VALIDE	Tete ankylosaure primitive, bec etroit, petites plaques, pas de grandes cornes, detourage net, regarde a droite
+maiasaura	sprite	1	VALIDE	Hadrosaure a bec plat, petite bosse pleine devant les yeux, regarde a gauche, entier, detourage propre (RGBA, sans halo ni sol ni nuage)
+maiasaura	tete	1	REFAIRE	Bavures corrigees, hadrosaure de profil mais museau etroit et pointu (pas de large bec de canard plat), second dome de crete sur le haut du crane derriere l'oeil
+minmi	sprite	1	VALIDE	Ankylosaure quadrupede de profil a gauche, plaques et osselets dorsaux, ventre plaque, pattes longues, queue pointue sans massue, detourage propre (plus de fumee)
+mammuthus	tete	1	REFAIRE	mammouth laineux juste (dome, defenses, oreille, fourrure) mais aplat blanc opaque non detoure entre joue et trompe (~4000 px)
+megatherium	tete	1	REFAIRE	Bien un paresseux geant (progres vs lama) mais museau court et large type ours, mandibule peu profonde, levre superieure non preheensile visible
+moschops	tete	1	VALIDE	Tete isolee (cou seul coupe), crane bombe epais, museau court arrondi, peau nue, sans corne ni plume, regarde a droite, decoupe propre sans epaule ni patte
+mosasaurus	tete	1	VALIDE	Tete de varan marin robuste, dents coniques sur deux rangees (petites dents de palais visibles), ecailles fines, pas de crocodile ni requin, detourage propre RGBA
+mammuthus	tete	1	VALIDE	Aplat blanc joue/trompe disparu (transparent), 395 px quasi-blancs opaques seulement, defenses et fourrure intactes, liseré gris clair résiduel mineur en bas
+mosasaurus	sprite	1	REFAIRE	queue : lobe superieur nettement plus grand (~240 px au-dessus de l'axe contre ~120 px dessous), inverse de la fiche ; reste conforme (4 palettes, tete de varan, dents coniques, livree ardoise, detourage propre)

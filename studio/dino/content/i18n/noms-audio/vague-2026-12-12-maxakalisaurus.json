@@ -126,21 +126,22 @@
   {
     "id": "maxakalisaurus",
     "langue": "zh",
-    "texte_envoye": "[excited] 马萨卡利龙",
-    "transcription_controle": "玛萨卡利隆。",
+    "texte_envoye": "[excited] 马克萨卡利龙",
+    "transcription_controle": "马克萨卡利隆！",
     "remplace_2026_12_12": "[excited] 马萨卡利龙 => 玛萨卡利龙。",
     "decision": "PY 2026-12-13 : « Maksa », x = ks (abandon de la prononciation brésilienne « Macha »)",
     "fichier": "site/audio/dinos/zh/noms/maxakalisaurus.mp3",
-    "duree_s": 2.66,
-    "date": "2026-12-13T19:57:40.398Z",
-    "note": "nom officiel (Wikipédia zh) : fait entendre « Ma-sa », pas « Maks »",
+    "duree_s": 2.29,
+    "date": "2026-12-13T22:36:00.050Z",
+    "note": "PY 2026-12-13 : fait entendre « Max » (Ma-ke-sa) plutôt que le nom officiel 马萨卡利龙 (« Ma-sa »)",
     "pipeline": "sts-v2",
     "voix_source": "Jun",
     "voice_id_source": "5s3UifUu3OJ90z17rRMA",
     "modele_tts": "eleven_v3",
     "language_code": "zh",
     "modele_sts": "eleven_multilingual_sts_v2",
-    "voix_finale": "narrateur_h"
+    "voix_finale": "narrateur_h",
+    "remplace_2026_12_13": "[excited] 马萨卡利龙 => 玛萨卡利隆。"
   },
   {
     "id": "maxakalisaurus",

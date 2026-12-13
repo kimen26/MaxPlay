@@ -853,7 +853,7 @@
   },
   {
     "id": "maxakalisaurus",
-    "texte_envoye": "[excited] 马萨卡利龙",
+    "texte_envoye": "[excited] 马克萨卡利龙",
     "pipeline": "sts-v2",
     "voix_source": "Jun",
     "voice_id_source": "5s3UifUu3OJ90z17rRMA",
@@ -861,6 +861,6 @@
     "language_code": "zh",
     "modele_sts": "eleven_multilingual_sts_v2",
     "voix_finale": "narrateur_h",
-    "date": "2026-12-13T19:57:40.398Z"
+    "date": "2026-12-13T22:36:00.050Z"
   }
 ]

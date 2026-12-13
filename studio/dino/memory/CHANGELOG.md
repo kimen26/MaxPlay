@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- Sept animaux retrouvent leur vrai paysage : plus de neige pour le Titanis de Floride, le Paraceratherium d'Asie ni le Megatherium d'Amérique du Sud, le Vélociraptor vit dans son désert de Mongolie, et le Cératosaure, le Carnotaure et le Platéosaure ont une image principale dans le même style que le reste de leur galerie.
 - Les fiches ne montrent plus les vieilles images dessinées grossièrement (toute l'ancienne série Grok) ni 10 vieilles images d'internet (découpes cassées, dinos dressés comme des kangourous, légendes en turc). Chaque image restante a été regardée une à une ; celles qui sont encore fausses (souvent trop grosses à côté du bus de Paris) sont listées pour être refaites.
 
 ## 2026-11

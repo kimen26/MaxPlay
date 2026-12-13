@@ -211,3 +211,8 @@ oviraptor	hero	3	VALIDE	arbitrage orchestrateur apres 3 essais : desert Djadokht
 smilodon	hero	3	VALIDE	arbitrage orchestrateur apres 3 essais : plaine doree sans neige, canines en sabre, echelle juste (garrot ~0,9 m), nettement mieux que l ancien ; RESERVE : robe a discretes barres sombres de type tabby et bout de queue sombre, la fiche dit fauve uni ou legerement tacheté
 microraptor	hero	1	VALIDE	RESERVE (orchestrateur) : filigrane tres discret, a peine lisible sur un tronc en haut a droite
 protoceratops	hero	3	VALIDE	Enfant debout ~4-5 ans (593 px = 1 m), animal 1045 px long = ~1,8 m et ~0,65 m de haut, plus bas que l enfant, desert Djadokhta correct, decor corrige
+afrovenator	funfact	1	VALIDE	Afrovenator 3 griffes, bras longs, crane lisse bas; sauropode au cou moyen (Jobaria plausible), Jurassique, desert/rivière, aucun sang
+afrovenator	manger	1	REFAIRE	ECHELLE/MORPHO : hanche ~525 px pour ~1250 px de long (0,42 au lieu de 0,27 de la fiche, soit ~2,8 m au lieu de 1,9 m) et torse trop epais ; repas (lezard vivant sans sang), decor, 3 griffes OK
+albertosaurus	manger	1	REFAIRE	MORPHO/ECHELLE : hanche ~475 px pour ~1030 px de long (0,46 au lieu de ~0,21-0,28 de la fiche, soit ~4 m au lieu de 2 m) et torse trop epais/massif (fiche : elance, plus leger que le T-Rex) ; proie hadrosaure allongee lisible sans sang, crete oculaire, decor Crétace OK
+afrovenator	manger	1	VALIDE	Arbitrage orchestrateur (image ouverte): proie lisible, silhouette elancee, le rapport mesure sur pose penchee etait fausse
+albertosaurus	manger	1	VALIDE	Arbitrage orchestrateur (image ouverte): hadrosaure couche lisible sans sang, pose penchee fausse la mesure de hanche

@@ -36,6 +36,8 @@ Tu es exigeant : une image fausse apprend une erreur à un enfant. Tu ne génèr
    - Repères : bus 12 m de long et 3 m de haut, voiture 4,5 m de long et 1,5 m de haut, adulte 1,7 m.
    - Ne compare que des objets au MÊME plan (pieds sur la même ligne de sol). Un objet plus près
      de la caméra paraît plus grand : dis-le si la perspective empêche de mesurer.
+   - Pose penchée, accroupie ou tête baissée (scène manger surtout) : la hauteur de hanche ne se
+     mesure pas, mesure la longueur du corps (2026-12-14 : deux faux REFAIRE sur des repas).
    - Mesure en pixels la longueur et la hauteur de l'animal et du repère, fais la règle de trois,
      et compare aux mesures de la fiche. Tolérance : 25 %. Au-delà, c'est faux.
    - Poids : la masse doit se lire (trapu, svelte, massif) comme la fiche le dit.

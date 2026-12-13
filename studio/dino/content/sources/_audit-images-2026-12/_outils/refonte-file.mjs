@@ -1,7 +1,7 @@
 // Génère en série les images d'une file de refonte (une ligne = id<TAB>scene[<TAB>note]).
 // Une image à la fois, chat neuf, pause entre deux. Écrit dans le staging --out, jamais en prod.
 // Usage : node refonte-file.mjs <file.tsv> <dossier-staging> [--pause 90]
-import { readFileSync, existsSync, appendFileSync, renameSync } from 'node:fs';
+import { readFileSync, existsSync, appendFileSync, renameSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const ROOT = 'C:/ProjetsPerso/Claude_Projects/MaxPlay';
 const GEN = ROOT + '/.claude/skills/dino-images-lunii/scripts/batch-dino-series.mjs';
@@ -34,7 +34,10 @@ for (const l of lignes) {
   // Sprite et tête : détourage immédiat (rembg), le validateur juge l'image détourée. Le brut est gardé.
   const png = `${out}/${base}_${scene}.png`;
   // Génération « réussie » sans image (ex. TimeoutError de navigation avalée) : échec explicite.
-  if (code === 0 && (scene === 'sprite' || scene === 'tete') && !existsSync(png)) code = 8;
+  // Toute scène : sans PNG neuf (absent, ou plus vieux que ce lancement), c'est un échec, même si le
+  // générateur a rendu 0 (2026-12-14 : ECONNREFUSED sur le CDP rendu code=0 pour un hero).
+  const attendu = scene === 'hero' ? `${out}/${base}.png` : png;
+  if (code === 0 && (!existsSync(attendu) || statSync(attendu).mtimeMs < t0)) code = 8;
   if (code === 0 && (scene === 'sprite' || scene === 'tete') && existsSync(png)) {
     const brut = `${out}/${base}_${scene}_brut.png`;
     renameSync(png, brut);

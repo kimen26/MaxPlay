@@ -47,12 +47,14 @@
       const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       respellMap = {};
       Object.keys(lex).forEach(k => { respellMap[k.toLowerCase()] = lex[k]; });
+      // Left boundary captured as group 1 instead of a lookbehind: lookbehind
+      // only exists from Safari / iOS 16.4, and the iPad mini 4 stops at 15.8.
       respellRe = new RegExp(
-        '(?<![\\p{L}\\p{N}])(' + Object.keys(lex).map(esc).join('|') + ')(?![\\p{L}\\p{N}])',
+        '(^|[^\\p{L}\\p{N}])(' + Object.keys(lex).map(esc).join('|') + ')(?![\\p{L}\\p{N}])',
         'giu'
       );
     }
-    return text.replace(respellRe, m => respellMap[m.toLowerCase()] || m);
+    return text.replace(respellRe, (m, avant, mot) => avant + (respellMap[mot.toLowerCase()] || mot));
   }
 
   // ── État "une voix parle" exposé aux modules partagés (mj-golden.js…) ───────

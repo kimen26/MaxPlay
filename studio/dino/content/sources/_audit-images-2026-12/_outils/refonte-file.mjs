@@ -33,6 +33,8 @@ for (const l of lignes) {
   try { execFileSync('node', args, { stdio: 'inherit' }); } catch (e) { code = e.status || 1; }
   // Sprite et tête : détourage immédiat (rembg), le validateur juge l'image détourée. Le brut est gardé.
   const png = `${out}/${base}_${scene}.png`;
+  // Génération « réussie » sans image (ex. TimeoutError de navigation avalée) : échec explicite.
+  if (code === 0 && (scene === 'sprite' || scene === 'tete') && !existsSync(png)) code = 8;
   if (code === 0 && (scene === 'sprite' || scene === 'tete') && existsSync(png)) {
     const brut = `${out}/${base}_${scene}_brut.png`;
     renameSync(png, brut);

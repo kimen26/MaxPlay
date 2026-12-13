@@ -24,6 +24,9 @@ Tu es exigeant : une image fausse apprend une erreur à un enfant. Tu ne génèr
 1. **Identité et morpho** : est-ce bien CET animal ? Crâne, crête, cornes, voile, plaques, nombre de
    doigts, bipède ou quadrupède, posture des pattes, longueur du cou et de la queue, plumes ou
    écailles selon la fiche. Le trait signature de la fiche doit se voir.
+   Ne réclame jamais un trait que la fiche ne dit pas, ni son contraire : relis la fiche avant
+   d'écrire ta consigne (2026-12-13 : un validateur a exigé un « museau court » au Liopleurodon,
+   dont la fiche dit « longues mâchoires »).
 2. **Taille** (scène de Paris surtout) : mesure, ne devine pas.
    - Repères : bus 12 m de long et 3 m de haut, voiture 4,5 m de long et 1,5 m de haut, adulte 1,7 m.
    - Ne compare que des objets au MÊME plan (pieds sur la même ligne de sol). Un objet plus près

@@ -829,8 +829,8 @@ window.DINO_ASSETS = {
  },
  "Maxakalisaurus": {
   "ombre": "img/dinos/ombres/Maxakalisaurus_ombre.png",
-  "sprite": null,
-  "tete": null,
+  "sprite": "img/dinos/sprites/Maxakalisaurus_sprite.webp",
+  "tete": "img/dinos/sprites/Maxakalisaurus_tete.webp",
   "bebe": "img/dinos/bebes/Maxakalisaurus_bebe.webp",
   "avatar": null,
   "paleoart": {

@@ -11,7 +11,9 @@ for f in sorted(glob.glob(ST + '*.png')):
     nom = os.path.basename(f)[:-4]
     scene = nom.rsplit('_', 1)[1]
     cible = ROOT + 'site/img/dinos/' + DEST[scene] + '/' + nom + '.webp'
-    if not os.path.exists(cible):
+    # --creer <Nom> : autorise la création pour un dino neuf (ex. --creer Maxakalisaurus), sinon refus.
+    creer = sys.argv[sys.argv.index('--creer') + 1] if '--creer' in sys.argv else None
+    if not os.path.exists(cible) and not (creer and nom.startswith(creer + '_')):
         sys.exit('cible absente, refus: ' + cible)
     subprocess.run([sys.executable, P2P, f, cible], check=True)
     shutil.move(f, ST + '_integre/' + nom + '.png')

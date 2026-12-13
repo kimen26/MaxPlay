@@ -61,3 +61,4 @@ Complétude par dino : voir `memory/_ETAT-DINOS.md` (généré). Compte dinos/fa
 ## Fichiers clés
 
 Voir [`../CLAUDE.md`](../CLAUDE.md) § Où vit quoi et [`../INDEX.md`](../INDEX.md) pour la carte complète.
+- 2026-12-13 (suite) : refonte des scènes restantes (112) déléguée à des orchestrateurs Sonnet par lot (brief `_audit-images-2026-12/_outils/BRIEF-ORCHESTRATEUR.md`), un lot à la fois car ChatGPT est une seule file. Lot 1 = héros + headshots (25) lancé.

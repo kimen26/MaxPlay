@@ -173,3 +173,41 @@ gorgonops	tete	3	VALIDE	cou court et epais, crane long et bas, canines sabre ent
 edmontonia	sprite	3	VALIDE	arbitrage orchestrateur apres 3 essais : animal, plaques, crane et queue sans massue justes, detourage propre, nettement mieux que l'ancien ; RESERVE : les grandes epines d'epaule pointent vers l'arriere, le generateur ignore la consigne en texte (il faudrait une image de reference)
 edmontonia	tete	3	VALIDE	arbitrage orchestrateur apres 3 essais : animal, plaques, crane et queue sans massue justes, detourage propre, nettement mieux que l'ancien ; RESERVE : les grandes epines d'epaule pointent vers l'arriere, le generateur ignore la consigne en texte (il faudrait une image de reference)
 maiasaura	tete	2	VALIDE	Bec corne arrondi evase au bout, une seule bosse pleine devant/au-dessus de l oeil, pas de 2e crete, ancien museau pointu corrige; reste de profil (largeur du bec non lisible), rien coupe hors cou
+camarasaurus	hero	1	REFAIRE	MORPHO: dents pointues de carnivore et bouche ouverte au lieu de dents en cuillere; tete longue peu carree; longueur ~11 m mesuree vs 15 m fiche
+carnotaurus	hero	1	REFAIRE	Morpho ok (bipede, cornes, bras minuscules, peau bosselee) mais echelle fausse: dos a 1,7 enfants de haut (attendu 2,5), longueur 5,7 enfants (attendu 8)
+ceratosaurus	hero	1	VALIDE	Corne nasale, crêtes oculaires, ostéodermes, dents, bipède, bras courts (défaut corrigé); hauteur ~1,8 m et longueur ~5,4-6 m vs enfant, dans la tolérance
+corythosaurus	hero	1	VALIDE	dos ~1,55 m (2 m fiche, -21%), long ~6,5-7 m (7,6-9 fiche), dans les 25% ; crete casque plat arrondi, bec canard, 4 pattes saines, Cretace juste
+glyptodon	hero	1	VALIDE	Queue annelee a pointe arrondie sans massue; dome unique, casque cephalique; haut ~1,25 m et long ~2,6 m vs enfant (dans la tolerance 25 pct)
+dilophosaurus	hero	1	REFAIRE	MORPHO: une seule grande crete en eventail arrondi haut sur l arriere du crane, pas deux lames paralleles basses; echelle limite (~5 m vs 7 m)
+megatherium	hero	1	VALIDE	Debout ~3,25 enfants (812 px / 250 px) pour 3,5 attendu ; foret claire sans neige ; morpho paresseux geant juste, griffes, queue en trepied
+ichthyosaurus	hero	1	REFAIRE	ECHELLE: animal ~1155 px de long vs enfant accroupi ~420 px, mais plus loin que l enfant: environ 2,9 m estimes au lieu de 2 m (tolerance 2,5 m). Morpho OK.
+microraptor	hero	1	VALIDE	Echelle corrigee : ~835 px de long (0,77 m) pour un enfant accroupi, hauteur ~0,2 m, 4 ailes et noir irise ok
+mosasaurus	hero	1	VALIDE	Signature absente aux 4 coins; morpho conforme (corps serpentiforme, 4 palettes, queue en croissant, machoires longues dentees); animal entier, enfant en echelle (~12 enfants de long, enfant plus pres, donc marge)
+oviraptor	hero	1	REFAIRE	MORPHO: main proche a 4 doigts griffus au lieu de 3. Reste OK (desert Djadokhta, crete rousse, bec sans dent, queue en eventail, ~2,2 m et 0,7 m de hauteur).
+plateosaurus	hero	1	VALIDE	Bipede a cou long, petite tete allongee, griffe au pouce, 3 orteils; longueur ~8 m et hauteur ~2,9 m mesurees par rapport a l enfant (203 px = 1 m, meme plan); flore du Trias OK
+paraceratherium	hero	1	REFAIRE	ECHELLE: enfant ~195 px, dos au garrot ~635 px = 3,3 enfants (fiche 5 m), tete ~3,9; museau-croupe ~5,5 m (fiche 7-8 m), -30 %; morpho et decor chaud corriges
+pteranodon	hero	1	VALIDE	Echelle corrigee: hauteur crete ~1,4-1,5 enfants (270 px enfant, ~375 px animal), envergure ~5,7 m pour 6 m; crete arriere, bec sans dents, ailes sur 4e doigt, ptérosaure fidele
+protoceratops	hero	1	REFAIRE	decor desert OK, morpho OK ; enfant ~1,6x trop grand (accroupi 510 px = 1 m, animal dos 370 px = 0,75 m), parait 7-8 ans
+smilodon	hero	1	REFAIRE	MORPHO: robe a rayures de tigre (fiche: fauve uni ou legerement tachete), corps trop long (~2,0 m pour 1 m garrot, ratio 2,3 vs 1,75 attendu); environnement corrige
+titanis	hero	1	VALIDE	Savane chaude de Floride sans neige, enfant 450 px pour oiseau 750 px (x1,67, tolerance ok), bec massif crochu, ailes reduites, anatomie propre
+troodon	hero	1	REFAIRE	ECHELLE: longueur museau-queue ~2,5 m (+12 a 18%), hanche ~0,76 m pour 0,6 m en fiche (+27%), enfant = 532 px pour 1 m; ancien defaut (4x) corrige mais animal encore trop haut sur pattes
+utahraptor	hero	1	REFAIRE	ECHELLE/ANATOMIE: dos ~1,3 m et tete ~1,5 m pour 1,7-2 m en fiche (enfant 290 px, dos 370 px, soit x1,3 au lieu de x2), longueur ~5,5 m ok mais bout de queue coupe par le bord droit; morpho, plumage roux et griffe-faucille OK
+velociraptor	hero	1	VALIDE	desert Djadokhta corrige; longueur/hauteur au dos 3,7 (fiche 3,6), dos ~0,5 m; plumes, griffes-faucilles, anatomie propre
+carnotaurus	hero	2	VALIDE	Bipede trapu, bras minuscules, 2 cornes, peau bosselee; longueur ~7,9 m et hauteur ~2,5 m (enfant 195 px = 1 m)
+camarasaurus	hero	2	VALIDE	Tete grande, profonde et carree, narines hautes, bouche fermee sans croc; quadrupede trapu; echelle ok (garrot ~3,8 m, tete ~5 m, enfant sous le ventre)
+dilophosaurus	hero	2	REFAIRE	MORPHO: toujours une seule crete en eventail rouge-orange, pas de 2 lames paralleles; animal ~4,6 m au lieu de 7 m (~4,5 enfants de long)
+ichthyosaurus	hero	2	VALIDE	longueur ~1218 px contre enfant accroupi ~400 px (~615 px/m) = ~2 m, dans la tolerance ; morpho dauphin, bec a dents, aileron et queue en croissant justes
+paraceratherium	hero	2	REFAIRE	decor OK (foret claire chaude) mais garrot ~3,7 m (670 px pour enfant 180 px = 1 m) au lieu de 5 m, jambes trop courtes et tronc trop profond
+troodon	hero	2	VALIDE	longueur ~1,9 m (-15%), dos ~0,55 m, tete ~0,6 m: echelle et hauteur corrigees, enfant accroupi au meme plan; morpho conforme (grands yeux, emplume, griffe, tete allongee)
+utahraptor	hero	2	VALIDE	dos ~1,45-1,5 m (fiche 1,7-2 m, dans les 25 %), longueur ~5,3-5,5 m, queue entiere, griffes-faucilles visibles, plumage brun-roux, decor semi-aride Utah
+smilodon	hero	2	REFAIRE	decor ok, taille ok (~0,96 m au garrot vs enfant), mais robe encore rayee de tigre sur flancs et epaule, bout de queue noir, tronc trop long (~2,1 m tete-croupe)
+oviraptor	hero	2	REFAIRE	Decor desert OK, mais 4 doigts griffus encore sur chaque main (fiche : 3)
+protoceratops	hero	2	REFAIRE	Decor et morpho justes, mais enfant accroupi d allure 6-7 ans, echelle illisible, dos animal ~0,53-0,55 m vs 0,75 fiche
+dilophosaurus	hero	3	VALIDE	2 cretes paralleles en lames visibles; longueur ~5,6-6 m (fiche 6-7 m), hanche ~1,3 m, limite basse mais dans 25 pct
+paraceratherium	hero	3	VALIDE	garrot ~4,2-4,4 m apres correction de perspective (3,7 m brut), pattes 51% de la hauteur, decor chaud sans neige, sans corne, anatomie propre
+oviraptor	hero	3	REFAIRE	decor Djadokhta OK, crete rouge OK, mais main lointaine (gauche image) a 4 griffes visibles au lieu de 3; dos a ~1 m (fiche 0,7 m)
+smilodon	hero	3	REFAIRE	decor et echelle OK (garrot ~0,9 m, longueur ~2,0 m soit +14%) mais robe encore a bandes verticales de tigre sur flancs et queue a bout noir
+oviraptor	hero	3	VALIDE	arbitrage orchestrateur apres 3 essais : desert Djadokhta, crete rousse, bec sans dents, animal entier, nettement mieux que l ancien ; RESERVE : une main eloignee peut se lire a 4 griffes (zoom) et l animal un peu haut au dos (~1 m pour 0,7 m)
+smilodon	hero	3	VALIDE	arbitrage orchestrateur apres 3 essais : plaine doree sans neige, canines en sabre, echelle juste (garrot ~0,9 m), nettement mieux que l ancien ; RESERVE : robe a discretes barres sombres de type tabby et bout de queue sombre, la fiche dit fauve uni ou legerement tacheté
+microraptor	hero	1	VALIDE	RESERVE (orchestrateur) : filigrane tres discret, a peine lisible sur un tronc en haut a droite
+protoceratops	hero	3	VALIDE	Enfant debout ~4-5 ans (593 px = 1 m), animal 1045 px long = ~1,8 m et ~0,65 m de haut, plus bas que l enfant, desert Djadokhta correct, decor corrige

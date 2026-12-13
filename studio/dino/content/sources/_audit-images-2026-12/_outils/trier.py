@@ -12,9 +12,12 @@ gen = {}
 for r in csv.reader(open(ST + '_JOURNAL.tsv', encoding='utf8'), delimiter='	'):
     if len(r) >= 5 and r[4] == '0':
         gen[(r[1], r[2])] = r[3]
-for f in glob.glob(ST + '*_*.png'):
+for f in glob.glob(ST + '*.png'):
     nom = os.path.basename(f)
-    base, scene = nom[:-4].rsplit('_', 1)
+    if nom.startswith('_'):
+        continue
+    # Héros : fichier <Nom>.png sans suffixe de scène (ajout 2026-12-13).
+    base, scene = nom[:-4].rsplit('_', 1) if '_' in nom[:-4] else (nom[:-4], 'hero')
     v = last.get((base.lower(), scene))
     if not v:
         continue

@@ -9,7 +9,8 @@ DEST = {'paris': 'paleoart', 'hero': 'paleoart', 'manger': 'paleoart', 'funfact'
 os.makedirs(ST + '_integre', exist_ok=True)
 for f in sorted(glob.glob(ST + '*.png')):
     nom = os.path.basename(f)[:-4]
-    scene = nom.rsplit('_', 1)[1]
+    # Héros : <Nom>.png sans suffixe de scène, cible paleoart/<Nom>.webp (ajout 2026-12-13).
+    scene = nom.rsplit('_', 1)[1] if '_' in nom else 'hero'
     cible = ROOT + 'site/img/dinos/' + DEST[scene] + '/' + nom + '.webp'
     # --creer <Nom> : autorise la création pour un dino neuf (ex. --creer Maxakalisaurus), sinon refus.
     creer = sys.argv[sys.argv.index('--creer') + 1] if '--creer' in sys.argv else None

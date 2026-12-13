@@ -196,9 +196,27 @@
     }).join('');
   }
 
+  // Animations (mode léger) : réglage LOCAL à l'appareil, voir PerfMode dans mp-theme.js.
+  function renderPerf() {
+    var row = $('perf-row');
+    if (!row || !global.PerfMode) return;
+    var T = global.HUB_T || function (x) { return x; };
+    var cur = global.PerfMode.get(), eff = global.PerfMode.effective();
+    var OPTS = [
+      { v: 'auto', t: 'Automatique', d: 'S\'adapte à l\'appareil', d2: eff === 'leger' ? 'actuellement : allégées' : 'actuellement : complètes' },
+      { v: 'complet', t: 'Complètes', d: 'Ordinateur, tablette ou téléphone récent' },
+      { v: 'leger', t: 'Allégées', d: 'Appareil de plus de 5 ans' }
+    ];
+    row.innerHTML = OPTS.map(function (o) {
+      return '<button type="button" class="perf-btn' + (o.v === cur ? ' active' : '') + '" data-perf="' + o.v +
+        '" aria-pressed="' + (o.v === cur) + '"><b>' + T(o.t) + '</b><span>' + T(o.d) + '</span>' + (o.d2 ? '<span>' + T(o.d2) + '</span>' : '') + '</button>';
+    }).join('');
+  }
+
   var parentsRendered = false;
   function renderParents() {
     renderLangs();
+    renderPerf();
     if (parentsRendered) return;
     parentsRendered = true;
     var cats = global.MAXPLAY_CATEGORIES || [];
@@ -264,6 +282,9 @@
       // choix de langue : lang.js persiste puis recharge la page
       var lbtn = ev.target.closest('.lang-btn[data-lang]');
       if (lbtn) { if (global.Lang) global.Lang.set(lbtn.dataset.lang); return; }
+      // choix du mode d'animations : appliqué tout de suite, mémorisé sur l'appareil
+      var pfbtn = ev.target.closest('.perf-btn[data-perf]');
+      if (pfbtn) { if (global.PerfMode) { global.PerfMode.set(pfbtn.dataset.perf); renderPerf(); } return; }
       // tiroir parents : un seul ouvert à la fois
       var head = ev.target.closest('.mp-drawer-head');
       if (head && head.closest('#parents-board')) {

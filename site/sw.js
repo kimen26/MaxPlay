@@ -35,7 +35,7 @@
 
 // Tampon recopié de SW_VERSION par gen-sw-version.mjs : fait changer sw.js à chaque
 // version, pour les navigateurs qui ignorent un changement d'importScripts (L-D-90).
-// SW_STAMP: 3fbdda34f92a
+// SW_STAMP: f80f856d8211
 importScripts('./js/gen/sw-version.js');
 
 const VERSION = self.SW_VERSION || 'dev';
@@ -233,15 +233,106 @@ function staleWhileRevalidate(request, cacheName, maxEntries) {
     const networkFetch = fetch(request)
       .then((response) => {
         // opaque : feuille CSS des polices Google (balise <link> sans CORS)
-        if (response && (response.ok || response.type === 'opaque')) {
-          cache.put(request, response.clone());
-          trimCache(cacheName, maxEntries);
+        // jamais de 206 (cache.put le refuse) ; rejet de put/trim attrapé
+        if (response && (response.status === 200 || response.type === 'opaque')) {
+          cache.put(request, response.clone())
+            .then(() => trimCache(cacheName, maxEntries))
+            .catch(() => undefined);
         }
         return response;
       })
       .catch(() => undefined);
     return cached || networkFetch;
   });
+}
+
+/** Interprète un en-tête Range (une seule plage) sur `total` octets.
+ *  → {start, end} (inclusifs) | {unsatisfiable: true} | null (absent/illisible : réponse 200 entière). */
+function parseRange(header, total) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(header || '').trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null;
+  if (total <= 0) return { unsatisfiable: true };
+  let start;
+  let end;
+  if (m[1] === '') { // suffixe : les N derniers octets
+    const n = Number(m[2]);
+    if (n === 0) return { unsatisfiable: true };
+    start = Math.max(0, total - n);
+    end = total - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1);
+    if (start >= total || end < start) return { unsatisfiable: true };
+  }
+  return { start, end };
+}
+
+/** Premiers téléchargements en vol (url → Promise<{buffer,type}|null>) : N Range simultanés
+ *  d'un même fichier non caché ne déclenchent qu'UN fetch. Retiré à l'issue (succès ou échec). */
+const inflightFull = new Map();
+/** Mémo d'UN seul fichier (le dernier servi) : les Range successifs d'un même média
+ *  ne relisent pas arrayBuffer() à chaque requête. Remplacé dès qu'une autre URL passe. */
+let lastFull = null; // {url, buffer, type}
+
+/** Copie entière du média (cache puis réseau). null = pas cachable/lisible : l'appelant refetch brut. */
+function loadFull(request, cacheName, maxEntries) {
+  const url = request.url;
+  if (lastFull && lastFull.url === url) return Promise.resolve(lastFull);
+  let p = inflightFull.get(url);
+  if (p) return p;
+  p = (async () => {
+    const cache = await caches.open(cacheName);
+    let full = await cache.match(url); // URL seule : le Range ne participe pas à la clé
+    if (!full) {
+      const network = await fetch(new Request(url, { credentials: request.credentials, mode: request.mode }));
+      if (network.status !== 200 || network.type === 'opaque') return null;
+      cache.put(url, network.clone())
+        .then(() => trimCache(cacheName, maxEntries))
+        .catch(() => undefined);
+      full = network;
+    }
+    const buffer = await full.arrayBuffer();
+    lastFull = { url, buffer, type: full.headers.get('Content-Type') || 'audio/mpeg' };
+    return lastFull;
+  })();
+  inflightFull.set(url, p);
+  const clear = () => { inflightFull.delete(url); };
+  p.then(clear, clear);
+  return p;
+}
+
+/** Média (audio/sounds) demandé avec Range : Safari (iPadOS 15) refuse une 200 entière
+ *  en réponse à un Range, et un 206 réseau n'est pas cachable. On garde donc une copie
+ *  ENTIÈRE en cache et on fabrique le 206 nous-mêmes. Repli : fetch brut, jamais pire qu'avant. */
+async function serveRange(request, cacheName, maxEntries) {
+  try {
+    const full = await loadFull(request, cacheName, maxEntries);
+    if (!full) return fetch(request);
+    const { buffer } = full;
+    const total = buffer.byteLength;
+    const headers = { 'Content-Type': full.type, 'Accept-Ranges': 'bytes' };
+    const range = parseRange(request.headers.get('range'), total);
+    if (!range) return new Response(buffer, { status: 200, headers: { ...headers, 'Content-Length': String(total) } });
+    if (range.unsatisfiable) return new Response(null, { status: 416, headers: { ...headers, 'Content-Range': `bytes */${total}` } });
+    return new Response(buffer.slice(range.start, range.end + 1), {
+      status: 206,
+      headers: {
+        ...headers,
+        'Content-Range': `bytes ${range.start}-${range.end}/${total}`,
+        'Content-Length': String(range.end - range.start + 1),
+      },
+    });
+  } catch (err) {
+    return fetch(request);
+  }
+}
+
+/** audio/sounds : Range → copie entière + 206 maison ; sinon stale-while-revalidate. */
+function mediaResponse(request, cacheName) {
+  const max = CACHE_LIMITS[cacheName];
+  return request.headers.has('range')
+    ? serveRange(request, cacheName, max)
+    : staleWhileRevalidate(request, cacheName, max);
 }
 
 /** network-first : réseau si possible, repli cache sinon (ou si le réseau tarde
@@ -300,11 +391,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.pathname.includes('/audio/')) {
-    event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHES.audio, CACHE_LIMITS[RUNTIME_CACHES.audio]));
+    event.respondWith(mediaResponse(request, RUNTIME_CACHES.audio));
     return;
   }
   if (url.pathname.includes('/sounds/')) {
-    event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHES.sounds, CACHE_LIMITS[RUNTIME_CACHES.sounds]));
+    event.respondWith(mediaResponse(request, RUNTIME_CACHES.sounds));
     return;
   }
 

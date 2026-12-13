@@ -127,6 +127,16 @@
   color:var(--parent); font-weight:900; font-size:13.5px; font-family:inherit; cursor:pointer;
 }
 .lang-btn.active { background:var(--parent); color:#fff; }
+/* Animations : 3 choix empilés, cibles >= 48 px, le texte peut passer sur plusieurs lignes (360 px) */
+.perf-row { display:flex; flex-direction:column; gap:8px; }
+.perf-btn {
+  display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; width:100%;
+  min-height:48px; padding:10px 14px; border-radius:16px; border:1px solid var(--parent); background:transparent;
+  color:var(--parent); font-family:inherit; cursor:pointer;
+}
+.perf-btn b { font-weight:900; font-size:14.5px; }
+.perf-btn span { font-size:12px; font-weight:700; opacity:.85; }
+.perf-btn.active { background:var(--parent); color:#fff; }
 
 /* secousse + toast (repris de l'index v2) */
 @keyframes mur-shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }

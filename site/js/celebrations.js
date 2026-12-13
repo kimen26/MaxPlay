@@ -33,6 +33,22 @@
 (function (global) {
   'use strict';
 
+  /* ── mode léger (appareil faible) : html[data-perf="leger"] posé par mp-theme.js ──
+     Moins de particules (÷3), pas de traînées, ni lueurs (box-shadow, filter). */
+  var LIGHT_DIV = 3;
+  function LIGHT() { return document.documentElement.getAttribute('data-perf') === 'leger'; }
+  function N(n) { return LIGHT() ? Math.max(1, Math.round(n / LIGHT_DIV)) : n; }
+  var GLOW_RE = /(^|;)\s*(?:box-shadow|filter)\s*:[^;]*(?=;|$)/g;
+  function lightCss(css) { return LIGHT() ? css.replace(GLOW_RE, '$1') : css; }
+  function lightFrames(frames) {
+    if (!LIGHT() || !Array.isArray(frames)) return frames;
+    return frames.map(function (f) {
+      var c = {};
+      for (var k in f) if (k !== 'filter' && k !== 'boxShadow') c[k] = f[k];
+      return c;
+    });
+  }
+
   /* ── couleurs ─────────────────────────────────────────────────────── */
   var DEF = { green: '#2fbf8f', orange: '#f2a25c', red: '#e06a5a', gold: '#ffd166', accent: '#7fb4ff' };
   function themeColors() {
@@ -59,7 +75,7 @@
   }
   function mk(ov, css, txt) {
     var d = document.createElement('div');
-    d.style.cssText = 'position:absolute;pointer-events:none;' + css;
+    d.style.cssText = 'position:absolute;pointer-events:none;' + lightCss(css);
     if (txt) d.textContent = txt;
     ov.appendChild(d);
     return d;
@@ -70,7 +86,7 @@
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function anim(node, frames, opts) {
-    var a = node.animate(frames, opts);
+    var a = node.animate(lightFrames(frames), opts);
     return a.finished.catch(function () {});
   }
   function commonContainer(a, b) {
@@ -98,14 +114,18 @@
     c.width = Math.max(r.width, 10); c.height = Math.max(r.height, 10);
     c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
     ov.appendChild(c);
-    var ctx = c.getContext('2d'), parts = [], raf = null;
-    function tick() {
+    var ctx = c.getContext('2d'), parts = [], raf = null, lastTs = 0;
+    function tick(ts) {
+      /* mesure passive de fluidité (PerfMode, mode auto) : 1re image d'une boucle ignorée */
+      if (lastTs && global.PerfMode && PerfMode.sample) PerfMode.sample(ts - lastTs);
+      lastTs = ts;
       ctx.clearRect(0, 0, c.width, c.height);
-      var alive = false;
+      var alive = false, live = [];
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i];
         if (p.life <= 0) continue;
         alive = true;
+        live.push(p);
         if (p.kind === 'conf') {
           p.y += p.vy; p.ph += 0.045; p.rot += p.vr; p.life -= p.dl;
           if (p.y > c.height + 20) p.life = 0;
@@ -124,12 +144,14 @@
         }
       }
       ctx.globalAlpha = 1;
-      if (alive) raf = requestAnimationFrame(tick); else { raf = null; ctx.clearRect(0, 0, c.width, c.height); }
+      parts = live; /* les particules mortes sortent du tableau */
+      if (alive) raf = requestAnimationFrame(tick); else { raf = null; lastTs = 0; ctx.clearRect(0, 0, c.width, c.height); }
     }
     function run() { if (!raf) raf = requestAnimationFrame(tick); }
     return {
       el: c,
       burst: function (x, y, n, cols, pow) {
+        n = N(n);
         for (var i = 0; i < n; i++) {
           var a = Math.PI * 2 * i / n + Math.random() * 0.35;
           var v = (pow || 3) * (0.55 + Math.random() * 0.7);
@@ -138,16 +160,19 @@
         run();
       },
       trail: function (x, y, col, n) {
+        if (LIGHT()) return; /* pas de traînée en mode léger */
         for (var i = 0; i < (n || 2); i++)
           parts.push({ x: x, y: y, vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.6, life: 0.55, dl: 0.035, r: 1.6 + Math.random() * 1.6, col: col, g: 0 });
         run();
       },
       fountain: function (x, dir, n, cols) {
+        n = N(n);
         for (var i = 0; i < n; i++)
           parts.push({ x: x + (Math.random() - 0.5) * 16, y: c.height + 8, vx: dir * (0.4 + Math.random() * 1.6), vy: -(7.5 + Math.random() * 3.5), life: 1, dl: 0.007 + Math.random() * 0.004, r: 2 + Math.random() * 2.2, col: cols[(Math.random() * cols.length) | 0] });
         run();
       },
       confetti: function (n, cols) {
+        n = N(n);
         for (var i = 0; i < n; i++)
           parts.push({ kind: 'conf', x: Math.random() * c.width, y: -20 - Math.random() * 240, vy: 1.1 + Math.random() * 1.3, ph: Math.random() * Math.PI * 2, sw: 24 + Math.random() * 30, w: 7 + Math.random() * 5, h: 4 + Math.random() * 3, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.16, life: 1, dl: 0.0035, col: cols[(Math.random() * cols.length) | 0] });
         run();
@@ -198,9 +223,7 @@
             if (sp > 8.5) { j.vx *= 8.5 / sp; j.vy *= 8.5 / sp; }
           }
           fxp.trail(j.x, j.y, col);
-          glyphEl.style.left = (j.x - 16) + 'px';
-          glyphEl.style.top = (j.y - 16) + 'px';
-          glyphEl.style.transform = 'scale(' + (1 + j.sq) + ',' + (1 - j.sq) + ')';
+          glyphEl.style.transform = 'translate(' + (j.x - p0.x) + 'px,' + (j.y - p0.y) + 'px) scale(' + (1 + j.sq) + ',' + (1 - j.sq) + ')';
           requestAnimationFrame(step);
         })();
       });
@@ -1189,11 +1212,11 @@
   /* ── MaxFX.glow — la "respiration" réutilisable sur tout élément ──── */
   function glow(el, opts) {
     opts = opts || {};
-    return el.animate([
+    return el.animate(lightFrames([
       { transform: 'scale(1)', filter: 'brightness(1) drop-shadow(0 0 10px rgba(255,209,102,.5))' },
       { transform: 'scale(' + (opts.scale || 1.2) + ')', filter: 'brightness(1.7) drop-shadow(0 0 28px rgba(255,209,102,.95))' },
       { transform: 'scale(1)', filter: 'brightness(1) drop-shadow(0 0 10px rgba(255,209,102,.5))' }
-    ], { duration: opts.duration || 1100, iterations: opts.iterations || 3, easing: 'ease-in-out' });
+    ]), { duration: opts.duration || 1100, iterations: opts.iterations || 3, easing: 'ease-in-out' });
   }
 
   /* ── Contenants de naissance (GO PY 2026-09-25) ────────────────────────
@@ -1316,7 +1339,7 @@
         var img = document.createElement('img');
         img.src = opts.imgSrc;
         img.alt = '';
-        img.style.cssText = 'max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));';
+        img.style.cssText = lightCss('max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));');
         reveal.appendChild(img);
       }
       reveal.animate(POP, { duration: 700, delay: 260, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'both' });

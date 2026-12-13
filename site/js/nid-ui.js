@@ -91,6 +91,13 @@
     if (/collection-dinos\.js$/.test(src)) return !!global.Collection && typeof global.Collection.configure !== 'function';
     return false;
   }
+  // 'idle' (init jamais appelé) → 'loading' → 'done' (succès ou erreur de script).
+  var _depsState = 'idle';
+  var _pendingOpen = false;
+  function valleeVisible() {
+    var mur = document.getElementById('mur-view');
+    return !!mur && mur.style.display !== 'none' && !document.hidden;
+  }
   function loadSeq(list, done) {
     if (!list.length) { done(); return; }
     var src = list[0];
@@ -398,6 +405,10 @@
   }
 
   function openChambre() {
+    // Dépendances encore en cours de chargement (iPad lent) : on retient UNE demande
+    // (les doubles taps se fondent en une) et on rejoue à la fin de loadSeq. Sans ça,
+    // Collection arrive avant nid-v5.js et l'ancienne chambre s'ouvrait à tort.
+    if (_depsState === 'loading') { _pendingOpen = true; return; }
     // NID v5 (HO-MJ-25) : l'écran des 3 nids prend la main dès que le moteur expose l'API v3.
     // Sans elle (moteur v2 ou mock de harnais), on garde la chambre historique ci-dessous.
     if (global.NidV5 && global.NidV5.supporte()) { global.NidV5.ouvrir(); return; }
@@ -930,7 +941,17 @@
   }
 
   function init() {
+    // Seul le 1er init pilote l'état (un init rappelé pendant le chargement verrait
+    // les scripts en vol comme déjà présents et finirait trop tôt).
+    var owner = (_depsState === 'idle');
+    if (owner) _depsState = 'loading';
     loadSeq(DEPS, function () {
+      if (owner) {
+        _depsState = 'done';
+        // Rejoué seulement si l'enfant est encore dans la vallée (armoire visible) : parti
+        // ailleurs (espace parents…), le nid s'ouvrirait par-dessus un autre écran → on jette.
+        if (_pendingOpen) { _pendingOpen = false; if (valleeVisible()) openChambre(); }
+      }
       // théâtre du 1er œuf au retour dans la vallée (one-shot)
       setTimeout(maybeNidIntro, 700);
       if (global.MurScene && typeof global.MurScene.refresh === 'function') global.MurScene.refresh();

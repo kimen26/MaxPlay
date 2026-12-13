@@ -78,6 +78,11 @@
         <div class="params-note">Les fiches dino sont lues par nos voix en français et en anglais.</div>
       </div>
       <div class="params-bloc">
+        <div class="params-titre">✨ Animations</div>
+        <div class="perf-row" id="perf-row"></div>
+        <div class="params-note">Réglage propre à cet appareil. Allégées = moins de confettis, jeux plus fluides sur une vieille tablette.</div>
+      </div>
+      <div class="params-bloc">
         <div class="params-titre">🎮 Tous les jeux, même les cachés</div>
         <div class="col" style="gap:10px" id="parents-board"></div>
       </div>
@@ -179,7 +184,14 @@
       'Mon armoire': 'My wardrobe', 'Mon dino': 'My dino', 'Retour à l\'armoire': 'Back to the wardrobe', 'Code': 'Code',
       'Bravo ! Les dinos sont ouverts ! 🦕': 'Hooray! The dinos are open! 🦕',
       'Code pas bon — redemande à un grand 🙂': 'Not the right code — ask a grown-up again 🙂',
-      'Essaie encore…': 'Try again…'
+      'Essaie encore…': 'Try again…',
+      '✨ Animations': '✨ Animations',
+      'Réglage propre à cet appareil. Allégées = moins de confettis, jeux plus fluides sur une vieille tablette.':
+        'Setting for this device only. Light = fewer confetti, smoother games on an old tablet.',
+      'Automatique': 'Automatic', 'S\'adapte à l\'appareil': 'Adapts to the device',
+      'actuellement : complètes': 'currently: full', 'actuellement : allégées': 'currently: light',
+      'Complètes': 'Full', 'Ordinateur, tablette ou téléphone récent': 'Computer, or a recent tablet or phone',
+      'Allégées': 'Light', 'Appareil de plus de 5 ans': 'Device more than 5 years old'
     };
     var en = window.Lang && Lang.current && Lang.current() === 'en';
     window.HUB_T = function (fr) { return (en && EN[fr]) || fr; };

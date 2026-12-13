@@ -369,3 +369,13 @@ jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoomb
 - **Symptôme** : sur l'iPad mini 4 d'une proche (iOS 13.5), l'accueil s'affiche écrasé : l'armoire est vide, le meuble tassé en bas de l'écran.
 - **Cause** : le site utilise des fonctions de navigateur récentes sans solution de repli. Côté mise en page, `aspect-ratio` (iOS 15) et `inset` (iOS 14.1). Côté voix, `tts.js` utilisait un lookbehind de regex (`(?<!…)`), connu seulement à partir d'iOS 16.4 : construire la regex lève une erreur, donc pas de voix sur tout iPad plus ancien. L'iPad mini 4 ne dépasse pas iPadOS 15.8.
 - **Règle** : le plancher réel des appareils de la famille est iPadOS 15.8. Jamais de lookbehind dans une regex. Toute fonction CSS ou JS plus récente qu'iOS 15 doit avoir un repli (`@supports`, comme pour `svh` dans armoire.css). Corrigé : lookbehind remplacé par une capture du caractère d'avant, résultat identique sur les 56 entrées du lexique.
+
+## L-183 — Sur l'iPad, il faut taper trois fois pour entendre un son (2026-12-13)
+- **Symptôme** : sur l'iPad mini 4 (iPadOS 15.8), les voix et les sons, souvent les noms de dinos, ne partent qu'au 2e ou 3e appui. Les mêmes iPad montrent aussi l'ancien écran des œufs (sac à dos) au lieu des nids dehors.
+- **Cause** :
+  - Sons : Safari demande les médias par morceaux (en-tête `Range`). Le service worker répondait par le fichier entier en 200 (Safari le refuse) ou laissait passer un 206 réseau, que `cache.put` rejette : l'audio n'était jamais en cache et ratait au hasard.
+  - Œufs : `openChambre` retombait sur l'ancienne chambre dès que `collection.js` était chargé, alors que `nid-v5.js`, plus loin dans la même file de chargement, ne l'était pas encore. Sur une tablette lente, l'enfant tape avant la fin.
+- **Règle** :
+  - Un service worker qui sert de l'audio ou de la vidéo doit gérer `Range` : garder la copie entière en cache et fabriquer le 206 lui-même (`serveRange` dans `sw.js`).
+  - Ne jamais mettre en cache un 206.
+  - Un repli vers un ancien écran ne se décide qu'une fois les dépendances chargées : jamais pendant le chargement.

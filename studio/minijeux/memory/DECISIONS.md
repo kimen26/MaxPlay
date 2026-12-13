@@ -330,3 +330,20 @@ difficulté, la progression, le graphisme, garder ou non, la case de l'armoire, 
   le bilan » pour le coller à Claude. Aucun nouveau circuit de synchro.
 - Pas de dictée dans la fiche : le micro du clavier Android suffit (pas de 2e copie de celle de `comments.js`).
 
+
+### D-047 – 2026-12-13 · Mode léger des animations : propre à l'appareil, automatique par défaut
+
+Demande PY 2026-12-13 : sur l'iPad mini 4, la pastille de bonne réponse, les confettis et les bus saccadent.
+- **Réglage de l'appareil, pas du profil** : il dépend du matériel, il n'est donc jamais synchronisé (clés `maxplay_perf_*`, absentes de `cloud.js`). Le même compte peut tourner en « complètes » sur une tablette récente et en « allégées » sur le vieil iPad.
+- **Trois choix dans Espace parents › Paramètres › Animations** : Automatique (défaut), Complètes (ordinateur, tablette ou téléphone récent), Allégées (appareil de plus de 5 ans). Pas de question au premier lancement : les parents ne connaissent pas toujours l'âge de l'appareil.
+- **La mesure automatique est passive** : elle cumule les vraies images des célébrations (120 au moins, sur plusieurs pages). Si la moyenne dépasse 22 ms par image, ou si plus de 10 % des images dépassent 50 ms, l'appareil passe en « allégées ». Une charge synthétique a été écartée après la relecture Opus, pour deux raisons :
+  - elle faisait saccader l'appareil pendant que l'enfant jouait ;
+  - elle ne mesurait pas les vraies animations.
+- **Une mesure « allégées » est définitive** : re-mesurer sous charge allégée ferait remonter l'appareil en « complètes », il saccaderait de nouveau 7 jours, puis redescendrait. Seul le bouton parents la lève. Une mesure « complètes » est refaite tous les 7 jours.
+- **Allégé** :
+  - particules divisées par 3, sans traînées ;
+  - pas de `box-shadow` ni de `filter` dans les célébrations ;
+  - pas de `backdrop-filter` ;
+  - pas de `drop-shadow` en ligne.
+
+  Les `filter` qui portent du sens (verrous en gris, recoloration des bus) restent. Les ombres propres à chaque mini-jeu sont traitées jeu par jeu, si un jeu saccade encore.

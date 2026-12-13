@@ -15,7 +15,10 @@ Start-Process $brave -ArgumentList @(
   "--user-data-dir=c:/tmp/brave-debug",
   "https://chatgpt.com/"
 )
-Start-Sleep -Seconds 3
+# Brave met parfois plus de 3 s à ouvrir le port (2026-12-14) : on attend jusqu'à 20 s.
+foreach ($i in 1..20) {
+  try { Invoke-WebRequest -Uri "http://127.0.0.1:9222/json/version" -TimeoutSec 2 -UseBasicParsing | Out-Null; break } catch { Start-Sleep -Seconds 1 }
+}
 try {
   $r = Invoke-WebRequest -Uri "http://127.0.0.1:9222/json/version" -TimeoutSec 3 -UseBasicParsing
   Write-Host "OK — port debug 9222 actif. Logue-toi à ChatGPT dans la fenêtre si demandé."

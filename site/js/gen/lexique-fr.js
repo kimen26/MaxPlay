@@ -36,7 +36,7 @@ window.LEXIQUE_FR = {
   "Invictibellatrix": "In-vic-ti-bel-la-triks",
   "Kosmocératops": "Kosmocératops",
   "Lystrosaure": "Lis-tro-saure",
-  "Maxakalisaure": "Macha-ka-li-saure",
+  "Maxakalisaure": "Maksa-ka-li-saure",
   "Mégathérium": "Mé-ga-té-rioum",
   "Mosasaurus": "Mo-sa-saure",
   "Moschops": "Mos-kops",

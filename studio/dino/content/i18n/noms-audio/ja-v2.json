@@ -850,5 +850,17 @@
     "modele_sts": "eleven_multilingual_sts_v2",
     "voix_finale": "narrateur_h",
     "date": "2026-11-22T19:43:33.046Z"
+  },
+  {
+    "id": "maxakalisaurus",
+    "texte_envoye": "[excited] マクサカリサウルス",
+    "pipeline": "sts-v2",
+    "voix_source": "Benny",
+    "voice_id_source": "NAxeyUWAqw6FpqcuJJzW",
+    "modele_tts": "eleven_v3",
+    "language_code": "ja",
+    "modele_sts": "eleven_multilingual_sts_v2",
+    "voix_finale": "narrateur_h",
+    "date": "2026-12-13T19:57:40.322Z"
   }
 ]

@@ -2,7 +2,7 @@
 
 > Titanosaure (famille `cou_long`, clé technique dinos-data.js), Crétacé · environ 70 millions d'années · Brésil (Minas Gerais, Formation d'Adamantina). Format 4 blocs A/B/C/D (5e MP3 `-recap` = concat automatique ffmpeg des 4 blocs).
 > Chiffres data (`studio/dino/content/dinos/maxakalisaurus.json`) : 12,5 m long · 3,2 m haut (estimation, aucune source ne la donne) · 5 t · vitesse non mesurée (champ omis). Comparaisons = sortie EXACTE de _compLong(12.5) / _compHaut(3.2) / _compPoids(5) : `aussi long qu'un bus RATP !` / `aussi haut qu'un panier de basket !` / `aussi lourd qu'un éléphant !`.
-> Étymologie : *Maxakali* = peuple autochtone du Minas Gerais (mot non grec) + grec *sauros* (lézard) = « le lézard des Maxakali » ; *topai* = Topa, divinité de ce peuple. Prononciation « Macha-ka-li-saure » (le x de Maxakali se dit « ch », comme en portugais du Brésil).
+> Étymologie : *Maxakali* = peuple autochtone du Minas Gerais (mot non grec) + grec *sauros* (lézard) = « le lézard des Maxakali » ; *topai* = Topa, divinité de ce peuple. Prononciation « Maksa-ka-li-saure » (x = « ks », tranché PY 2026-12-13 ; au Brésil le peuple dit « Machakali », non dit à l'enfant).
 > Fact-check (2026-12-12) : voir `content/sources/fiches/_FACTCHECK-maxakalisaurus-2026-12-12.md`. Longueur 12,1-13 m, poids 4,2-9 t selon les sources : dit « environ » et la fourchette est dite à l'audio (bloc B). Squelette partiel (cou, dos, queue, pattes avant, bout de mâchoire), crâne complet inconnu, dents striées, un ostéoderme : bloc D. Pas de chasseur connu près des os : on ne l'invente pas.
 > Grep-interdits OK (le nom de l'animal contient « Max » : seul faux positif du grep non borné, le grep `\bmax\b` du skill est propre). Wex FR standard, aucun tic écrit, jamais de `!` final.
 
@@ -10,8 +10,8 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Macha-ka-li-saure. [curious] Un nom qui vient de deux mondes. « Machakali », c'est un peuple du Brésil, qui vit encore là où on l'a trouvé. [whispers] Et « saure », en grec, c'est le lézard.
-**WEX** [curious] : Alors c'est le lézard du peuple Machakali ?
+**NARRATEUR H** [excited] : Maksa-ka-li-saure. [curious] Un nom qui vient de deux mondes. « Maksakali », c'est un peuple du Brésil, qui vit encore là où on l'a trouvé. [whispers] Et « saure », en grec, c'est le lézard.
+**WEX** [curious] : Alors c'est le lézard du peuple Maksakali ?
 **NARRATEUR H** [happily] : Exactement. [warmly] Il vivait dans l'État de Minas Gérais, au Brésil, il y a environ 70 millions d'années. [curious] Son deuxième nom, « topaï », vient de Topa, une divinité de ce peuple.
 
 ### BLOC B — Taille

@@ -98,7 +98,7 @@ L'hindi n'a pas de tradition de traduction sémantique des noms de dinosaures : 
 | patagotitan | *Patagotitan* | पैटागोटाइटन | genre récent (2017), translit. Patagonia + titan |
 | pentaceratops | *Pentaceratops* | पेंटासेराटॉप्स | « cinq cornes » |
 | kosmoceratops | *Kosmoceratops* | कॉस्मोसेराटॉप्स | ऑ ouvert ; la variante कोस्मो… est entendue « cosmos are atoms », rejetée ; vérifié STT 2026-11-22 |
-| maxakalisaurus | *Maxakalisaurus* | माशाकालिसॉरस | ऑ ouvert ; vérifié STT 2026-12-12 (entendu माशाकालीसोरस) ; à relire natif |
+| maxakalisaurus | *Maxakalisaurus* | मैक्साकालिसॉरस | tranché PY 2026-12-13 : « Maksa », x = ks (la prononciation brésilienne « Macha » du 2026-12-12 est abandonnée) ; मैक्स au début ; vérifié STT 2026-12-13 (entendu मैक्साकालीसोरास) ; à relire natif |
 | plateosaurus | *Plateosaurus* | प्लेटियोसॉरस | ⚠ -teo- rendu टियो (plateyo-) — à relire natif |
 | protoceratops | *Protoceratops* | प्रोटोसेराटॉप्स | direct |
 | pteranodon | *Pteranodon* | टेरानोडोन | ptérosaure (reptile volant), non-dino ; Pt→ट (p muet, usage anglais) |

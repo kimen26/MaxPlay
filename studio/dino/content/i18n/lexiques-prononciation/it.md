@@ -99,7 +99,7 @@ Colonne: `id` · nome scientifico · **FORMA DA SCRIVERE PER IL TTS** (forma ita
 | patagotitan | *Patagotitan* | **Patagotitano** — Pa-ta-go-TI-ta-no | g dura (`go`); forma it. «Patagotitano» |
 | pentaceratops | *Pentaceratops* | **Pentaceratopo** — Pen-ta-ce-RA-to-po | `ce`=«tche»; -ops→-opo (forma it. come Triceratopo) |
 | kosmoceratops | *Kosmoceratops* | **Kosmoceratopo** — Kos-mo-ce-RA-to-po | `ce`=«tche»; -ops→-opo (come Triceratopo) ; vérifié STT 2026-11-22 |
-| maxakalisaurus | *Maxakalisaurus* | **Masciakalisauro** — Ma-scia-ka-li-SAU-ro | sc+ia = « ch » français ; vérifié STT 2026-12-12 (entendu « Masha Kalisauro ») |
+| maxakalisaurus | *Maxakalisaurus* | **Maksakalisauro** — Mak-sa-ka-li-SAU-ro | tranché PY 2026-12-13 : « Maksa », x = ks (la prononciation brésilienne « Macha » du 2026-12-12 est abandonnée) ; « Maxakalisauro » était entendu « Maxacalissauro », moins net ; vérifié STT 2026-12-13 (entendu « Max Saccalisauro ») |
 | plateosaurus | *Plateosaurus* | **Plateosauro** — Pla-te-o-SAU-ro | — |
 | protoceratops | *Protoceratops* | **Protoceratopo** — Pro-to-ce-RA-to-po | `ce`=«tche»; -ops→-opo |
 | pteranodon | *Pteranodon* | **Pteranodonte** — Pte-ra-no-DON-te | Pt- iniziale pronunciato; forma it. «Pteranodonte» |

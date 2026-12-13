@@ -90,7 +90,7 @@ Le chinois **ne transcrit pas les sons** grec/latin : il **traduit le sens** de 
 | patagotitan | *Patagotitan* | 巴塔哥泰坦龙 | bātǎgētàitǎnlóng | translit. Patagonie + Titan + 龙 | ⚠ récent (2017) ; phonétique. Aussi 巴塔哥巨龙 bātǎgējùlóng |
 | pentaceratops | *Pentaceratops* | 五角龙 | wǔjiǎolóng | « dragon à cinq cornes » | 五 wǔ = cinq, 角 jiǎo = corne |
 | kosmoceratops | *Kosmoceratops* | 华丽角龙 | huálì jiǎolóng | « dragon à cornes magnifique » | nom chinois établi (pas de translittération) ; vérifié STT 2026-11-22 |
-| maxakalisaurus | *Maxakalisaurus* | 马萨卡利龙 | mǎsàkǎlìlóng | transcription phonétique + 龙 | titre Wikipédia lié à l'article EN (langlinks) (馬薩卡利龍屬) en simplifié ; vérifié STT 2026-12-12 (entendu 玛萨卡利龙) |
+| maxakalisaurus | *Maxakalisaurus* | 马萨卡利龙 | mǎsàkǎlìlóng | transcription phonétique + 龙 | nom officiel (titre Wikipédia zh 馬薩卡利龍屬, simplifié), GARDÉ à la demande de PY 2026-12-13 mais il dit « Ma-sa », pas « Maks » ; 马克萨卡利龙 (mǎkèsàkǎlìlóng) dit bien « Maks » si PY préfère ; vérifié STT 2026-12-13 (entendu 玛萨卡利隆) |
 | plateosaurus | *Plateosaurus* | 板龙 | bǎnlóng | « dragon-plaque/plat » | 板 bǎn = planche/plaque |
 | protoceratops | *Protoceratops* | 原角龙 | yuánjiǎolóng | « dragon à cornes primitif/originel » | 原 yuán = originel/primitif |
 | pteranodon | *Pteranodon* | 无齿翼龙 | wúchǐyìlóng | « ptérosaure sans dents » | ⚠ ptérosaure (reptile volant) ; 翼 yì = aile, 无齿 wúchǐ = sans dents |

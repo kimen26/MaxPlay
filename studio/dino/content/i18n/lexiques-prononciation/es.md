@@ -93,7 +93,7 @@ El español ya tiene una tradición fija de castellanizar los nombres de dinosau
 | patagotitan | *Patagotitan* | **Pa-ta-go-ti-TÁN** | nombre hispano (Patagonia) — natural |
 | pentaceratops | *Pentaceratops* | **Pen-ta-CE-ra-tops** | c ante e = /θ/ |
 | kosmoceratops | *Kosmoceratops* | **Kos-mo-ce-RÁ-tops** | c ante e = /θ/ ; prod « Kosmocerátops » (es-es y es-mx, vérifié STT 2026-11-22) |
-| maxakalisaurus | *Maxakalisaurus* | **Machakalisaurio** | x portugais → « ch » (le plus proche en espagnol) ; « Mashakali… » est entendu « Bashakali… » ; es-es et es-mx ; vérifié STT 2026-12-12 |
+| maxakalisaurus | *Maxakalisaurus* | **Maksakalisaurio** | tranché PY 2026-12-13 : « Maksa », x = ks (la prononciation brésilienne « Macha » du 2026-12-12 est abandonnée) ; es-mx : texte envoyé « Maxakalisaurio » (même résultat) ; x = ks, la voix ne dit ni « j » ni « ch » ; vérifié STT 2026-12-13 (entendu « Maxakalisaurio ») |
 | plateosaurus | *Plateosaurus* | **Pla-te-o-SAU-rio** | forma directa |
 | protoceratops | *Protoceratops* | **Pro-to-CE-ra-tops** | c ante e = /θ/ |
 | pteranodon | *Pteranodon* | **Pte-ra-no-don** | Pt inicial se pronuncia en ES |

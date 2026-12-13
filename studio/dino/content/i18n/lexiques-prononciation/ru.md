@@ -104,7 +104,7 @@ Le russe possède une tradition fixe de translittération des noms paléontologi
 | patagotitan | Patagotitan | **патаготитан** | genre récent (2017), translittération directe |
 | pentaceratops | Pentaceratops | **пентацератопс** | c devant e → ц |
 | kosmoceratops | Kosmoceratops | **Космоцера́топс** | c devant e → ц ; accent écrit sur ра (sans lui la voix hésite) ; vérifié STT 2026-11-22 |
-| maxakalisaurus | Maxakalisaurus | **Машакализавр** | ш pour le « ch » du peuple Maxakali ; -завр ; vérifié STT 2026-12-12 (transcrit à l'identique) |
+| maxakalisaurus | Maxakalisaurus | **Максакализавр** | tranché PY 2026-12-13 : « Maksa », x = ks (la prononciation brésilienne « Macha » du 2026-12-12 est abandonnée) ; -завр ; vérifié STT 2026-12-13 (entendu « Максакелизавр ») |
 | plateosaurus | Plateosaurus | **платеозавр** | direct |
 | protoceratops | Protoceratops | **протоцератопс** | c devant e → ц |
 | pteranodon | Pteranodon | **птеранодон** | пт- initial SE PRONONCE (contrairement à l'anglais) ; ptérosaure |

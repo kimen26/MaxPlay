@@ -3160,14 +3160,14 @@
     "date": "2026-12-10T19:45:42.320Z"
   },
   "maxakalisaurus-nom": {
-    "empreinte": "b5ecc85c7b60",
+    "empreinte": "9a1507c885cc",
     "repliques": 3,
-    "duree_s": 32.1,
+    "duree_s": 28.8,
     "pipeline": "sts-v2-dialogue",
     "voix_source": "Liam",
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
-    "date": "2026-12-13T09:55:40.868Z"
+    "date": "2026-12-13T19:59:07.471Z"
   },
   "maxakalisaurus-taille": {
     "empreinte": "43312fe944f5",

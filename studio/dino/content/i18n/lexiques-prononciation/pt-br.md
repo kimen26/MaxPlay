@@ -97,7 +97,7 @@ Le portugais brésilien a déjà des formes vernaculaires pour la plupart des di
 | patagotitan | Patagotitan | **Pa-ta-go-ti-TÃ** | -tan final nasalisé fort « -tã » (BR) |
 | pentaceratops | Pentaceratops | **Pen-ta-se-RÁ-tops** | ce→se, tonique RÁ ; -tops gardé |
 | kosmoceratops | Kosmoceratops | **Cos-mo-ce-RÁ-tops** | K→C (forme BR « Cosmocerátops ») ; tonique RÁ ; vérifié STT 2026-11-22 |
-| maxakalisaurus | Maxakalisaurus | **Maxakalissauro** | x = « ch » (portugais du Brésil, le nom du peuple) ; ss comme Ti-ra-no-SSAU-ro ; vérifié STT 2026-12-12 |
+| maxakalisaurus | Maxakalisaurus | **Maksakalissauro** | tranché PY 2026-12-13 : « Maksa », x = ks (la prononciation brésilienne « Macha » du 2026-12-12 est abandonnée) ; en portugais le x graphique se lit « ch » (« Maxakalisauro » était entendu « Masha Kalisaurus »), d'où le k explicite ; ss comme Ti-ra-no-SSAU-ro ; vérifié STT 2026-12-13 (entendu « Max Sacalissauro ») |
 | plateosaurus | Plateosaurus | **Pla-te-o-SSAU-ro** | ss |
 | protoceratops | Protoceratops | **Pro-to-se-RÁ-tops** | ce→se, tonique RÁ ; -tops gardé |
 | pteranodon | Pteranodon | **Pte-ra-no-DON** | Pt- initial articulé, on nasalisé |

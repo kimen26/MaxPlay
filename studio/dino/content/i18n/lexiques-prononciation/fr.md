@@ -128,7 +128,7 @@ Textes envoyés à ElevenLabs pour les noms courts, langue par langue, avec la t
 
 | Nom | Respelling | Pourquoi |
 |---|---|---|
-| Maxakalisaure | **Macha-ka-li-saure** (nom court et bloc A de la fiche) · « Machakali » (le peuple, dans la phrase) | Le `x` de Maxakali se dit « ch » (portugais du Brésil ; la Wikipédia japonaise écrit マシャカリ…). Écrit « Maxakali », la voix dit « Max-sa-… » ; écrit « Ma-cha-ka-li-sau-re », elle entendait « Machayali Saurer ». `-saure` final sans « -us ». Vérifié STT 2026-12-12 (le premier mot, découpé seul, ressort « Machakalisor » ; en phrase la transcription varie, « Machayali ») |
+| Maxakalisaure | **Maksa-ka-li-saure** (nom court et bloc A de la fiche) · « Maksakali » (le peuple, dans la phrase, sans tirets) | Tranché PY 2026-12-13 : le x se dit « ks », il veut entendre « Max » au début (la prononciation brésilienne « Macha-ka-li » du 2026-12-12 est abandonnée). Au Brésil le peuple dit réellement « Machakali » : non dit à l'enfant. `-saure` final sans « -us ». Écrit « Maxakali » la voix dit déjà « Max-a-… » ; « Maksa-ka-li-saure » est entendu « Maxacalysor ». Vérifié STT 2026-12-13 (bloc A : « Maxakalisaurus … Maxakali » ×2) |
 | Gondwanatitan (voisin cité) | **Gon-dwa-na-ti-tan** | « Gondwana » à la française : `wa` plutôt que « ou-a » |
 
 Textes envoyés à ElevenLabs pour les noms courts, langue par langue, avec la transcription de contrôle : `../noms-audio/vague-2026-12-12-maxakalisaurus.json`.

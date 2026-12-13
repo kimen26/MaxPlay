@@ -91,7 +91,7 @@ Stress = CAPS. Hyphens split syllables for the TTS.
 | patagotitan | Patagotitan | **PA-tah-goh-TYE-tan** | -titan = "TYE-tan" |
 | pentaceratops | Pentaceratops | **PEN-tah-SEH-rah-tops** | ce→"se" |
 | kosmoceratops | Kosmoceratops | **KOZ-moh-SEH-rah-tops** | ce→"se" ; prod sends the plain scientific name (vérifié STT 2026-11-22) |
-| maxakalisaurus | Maxakalisaurus | **Mashakalisaurus** | x du peuple Maxakali = « sh » (portugais du Brésil, comme la Wikipédia japonaise マシャカリ…) ; dérogation à « nom scientifique envoyé tel quel » : le nom brut est lu « Max-a-… » ; vérifié STT 2026-12-12 (entendu « Machakaleosaurus », prise variable) |
+| maxakalisaurus | Maxakalisaurus | **Maxakalisaurus** | tranché PY 2026-12-13 : « Maksa », x = ks (la prononciation brésilienne « Macha » du 2026-12-12 est abandonnée) ; nom scientifique envoyé tel quel, MAX-a-ka-li-SOR-us ; vérifié STT 2026-12-13 |
 | plateosaurus | Plateosaurus | **PLAT-ee-oh-SOR-us** (PLAY-tee-) | ate→"at"/"ate" |
 | protoceratops | Protoceratops | **proh-toh-SEH-rah-tops** | ce→"se" |
 | pteranodon | Pteranodon | **teh-RAN-oh-don** | Pt→silent p |

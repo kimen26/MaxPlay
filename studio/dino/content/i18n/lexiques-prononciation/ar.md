@@ -101,6 +101,7 @@ L'arabe n'a pas de tradition de « traduction sémantique » des dinos comme le 
 | patagotitan | Patagotitan | باتاغوتيتان | g→غ (Patagonie ≈ باتاغونيا) |
 | pentaceratops | Pentaceratops | بِنْتاسِيراتوبْس | voyelles courtes écrites : la forme nue était entendue « بنت سيراتوبس » (coupée) ; vérifié STT 2026-11-22 |
 | kosmoceratops | Kosmoceratops | كوزْموسِيراتوبْس | voyelles courtes écrites : sans elles la voix coupe le mot en deux ; vérifié STT 2026-11-22 |
+| maxakalisaurus | Maxakalisaurus | ماشاكاليسورس | « ch » = ش (x portugais) ; pas de page Wikipédia arabe ; avec voyelles courtes la voix coupe en « ما شاكالي » (ma = « quoi »), la forme nue est transcrite en un seul nom ; vérifié STT 2026-12-12, à relire natif |
 | plateosaurus | Plateosaurus | بلاتيوصور | |
 | protoceratops | Protoceratops | بروتوسيراتوبس | |
 | pteranodon | Pteranodon | بتيرانودون | ptérosaure, non-dino |

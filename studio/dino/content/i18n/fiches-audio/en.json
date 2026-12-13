@@ -3158,5 +3158,45 @@
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
     "date": "2026-12-10T19:45:42.320Z"
+  },
+  "maxakalisaurus-nom": {
+    "empreinte": "b5ecc85c7b60",
+    "repliques": 3,
+    "duree_s": 32.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-13T09:55:40.868Z"
+  },
+  "maxakalisaurus-taille": {
+    "empreinte": "43312fe944f5",
+    "repliques": 3,
+    "duree_s": 25.3,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-13T09:56:15.948Z"
+  },
+  "maxakalisaurus-regime": {
+    "empreinte": "96c0576bd7dd",
+    "repliques": 3,
+    "duree_s": 20.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-13T09:56:36.229Z"
+  },
+  "maxakalisaurus-funfact": {
+    "empreinte": "cc4eef89c22c",
+    "repliques": 3,
+    "duree_s": 25.1,
+    "pipeline": "sts-v2-dialogue",
+    "voix_source": "Liam",
+    "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
+    "language_code": "en",
+    "date": "2026-12-13T09:56:58.900Z"
   }
 }

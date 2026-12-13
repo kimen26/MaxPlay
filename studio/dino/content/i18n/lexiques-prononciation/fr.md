@@ -124,6 +124,16 @@
 
 Textes envoyés à ElevenLabs pour les noms courts, langue par langue, avec la transcription de contrôle : `../noms-audio/vague-2026-11-22-ceratopsiens.json`.
 
+## 2sexies. Noms AJOUTÉS 2026-12-12 (Maxakalisaure)
+
+| Nom | Respelling | Pourquoi |
+|---|---|---|
+| Maxakalisaure | **Macha-ka-li-saure** (nom court et bloc A de la fiche) · « Machakali » (le peuple, dans la phrase) | Le `x` de Maxakali se dit « ch » (portugais du Brésil ; la Wikipédia japonaise écrit マシャカリ…). Écrit « Maxakali », la voix dit « Max-sa-… » ; écrit « Ma-cha-ka-li-sau-re », elle entendait « Machayali Saurer ». `-saure` final sans « -us ». Vérifié STT 2026-12-12 (le premier mot, découpé seul, ressort « Machakalisor » ; en phrase la transcription varie, « Machayali ») |
+| Gondwanatitan (voisin cité) | **Gon-dwa-na-ti-tan** | « Gondwana » à la française : `wa` plutôt que « ou-a » |
+
+Textes envoyés à ElevenLabs pour les noms courts, langue par langue, avec la transcription de contrôle : `../noms-audio/vague-2026-12-12-maxakalisaurus.json`.
+
+---
 ## 3. Noms qui se lisent BIEN tels quels (pas de respelling)
 
 Spinosaure · Giganotosaure · Allosaure · Tarbosaure · Albertosaure · Gorgosaure · Cératosaure · Carnotaure · Acrocanthosaure · Apatosaure · Camarasaure · Amargasaure · Plateosaure · Ankylosaure · Stégosaure · Kéntrosaure · Tricératops · Torosaure · Protocératops · Pentacératops · Edmontosaure · Vélociraptor · Utahraptor · Microraptor · Oviraptor · Dimétrodon · Élasmosaure · Liopleurodon · Minmi · Scutellosaure · Maiasaura · Gorgonops · Centrosaure · Ichtyosaure · Mammouth · Smilodon · Jobaria (Jo-ba-ri-a) · Afrovénator (A-fro-vé-na-tor) · Arcovénator (Ar-co-vé-na-tor) · Calétodraco (Ca-lé-to-dra-co).

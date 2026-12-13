@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] About 40 feet long — as long as a school bus! [quickly] About 10 feet tall — as tall as a basketball hoop! And about 11,000 pounds — [amazed] as heavy as an elephant!"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Why always \"about\"?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] Because we don't have his whole skeleton. [calm] Scientists measured what we have, then worked out the rest. [curious] They think he weighed between 9,000 and 20,000 pounds."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

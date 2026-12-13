@@ -543,6 +543,13 @@
 → **« la face à cornes décorée »** (15 cornes et pointes : 1 nasale, 2 au-dessus des yeux, 2 sur les joues, 10 crochets de collerette)
 [nom_etym OK — vérifié Sampson et al. 2010 PLoS ONE (« ornamented horned face », https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0012292) + Wikipédia EN + Grokipedia, 2026-11-22. Grokipedia dit aussi « James » Richardson et « paléontologue du BLM » : non retenu, le PLoS dit Scott Richardson, volunteer. Formation de Kaiparowits, Utah, ~76 Ma, nommé 2010]
 
+## maxakalisaurus — Maxakalisaure (Maxakalisaurus topai)
+- **Maxakali** (nom de peuple, pas du grec) = peuple autochtone du Minas Gerais, au Brésil, qui vit encore dans la région de la découverte
+- **-saurus / sauros** (grec) = lézard
+- **topai** (nom maxakali, nom propre) = Topa, divinité du peuple Maxakali
+→ **« le lézard des Maxakali, de la divinité Topa »**
+[nom_etym OK — vérifié Wikipédia EN (Kellner et al. 2006 : genre pour le peuple Maxakali, espèce pour Topa) + Grokipedia (page introuvable, 404 le 2026-12-12). Pas de racine grecque dans la partie Maxakali : c'est un nom de peuple. Fact-check : `sources/fiches/_FACTCHECK-maxakalisaurus-2026-12-12.md`]
+
 ---
 
 _Fichier généré 2026-05-17. 67 dinos, ordre `DINOS` de `dinos-data.js`. Racines vérifiées (grec/latin). Cas recherchés en ligne : Euoplocephalus, Therizinosaurus, Carcharodontosaurus, Diplodocus. 2026-08-03 : +17 entrées (Edmontonia, Hatzegopteryx, 6 marins, Patagotitan, 8 Cénozoïque) — vérifiées Wikipedia / etymonline / American Heritage. Prépare EP-D-GED-03._

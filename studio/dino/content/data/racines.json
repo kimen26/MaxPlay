@@ -3,8 +3,8 @@
     "source": "studio/dino/content/sources/etymo/_ETYMO-RACINES-50.md",
     "genere_par": "scripts/export/_etymo2racines.cjs",
     "note": "STRUCTURE seulement — la source de vérité reste le .md (fact-checké). Curation pédagogique du dico = dino-conseiller.",
-    "nb_racines": 119,
-    "nb_dinos": 86
+    "nb_racines": 121,
+    "nb_dinos": 87
   },
   "racines": [
     {
@@ -13,7 +13,7 @@
       "translitteration": "sauros",
       "sens": "lézard",
       "type": "racine",
-      "n": 41,
+      "n": 42,
       "variantes": [
         "-saura",
         "-saure",
@@ -47,6 +47,7 @@
         "kentrosaurus",
         "lystrosaurus",
         "maiasaura",
+        "maxakalisaurus",
         "mosasaurus",
         "ophthalmosaurus",
         "pachycephalosaurus",
@@ -1301,6 +1302,20 @@
       ]
     },
     {
+      "cle": "Maxakali",
+      "langue": "grec",
+      "translitteration": null,
+      "sens": "peuple autochtone du Minas Gerais, au Brésil, qui vit encore dans la région de la découverte",
+      "type": "nom_propre",
+      "n": 1,
+      "variantes": [
+        "Maxakali"
+      ],
+      "dinos": [
+        "maxakalisaurus"
+      ]
+    },
+    {
       "cle": "méga- / megas",
       "langue": "grec",
       "translitteration": null,
@@ -1738,6 +1753,20 @@
       ],
       "dinos": [
         "titanis"
+      ]
+    },
+    {
+      "cle": "topai",
+      "langue": null,
+      "translitteration": null,
+      "sens": "Topa, divinité du peuple Maxakali",
+      "type": "nom_propre",
+      "n": 1,
+      "variantes": [
+        "topai"
+      ],
+      "dinos": [
+        "maxakalisaurus"
       ]
     },
     {
@@ -3686,6 +3715,32 @@
           "cle": "richardsoni",
           "langue": "latin",
           "sens": "en l'honneur de Scott Richardson, bénévole qui a trouvé le crâne"
+        }
+      ],
+      "nom_etym": "ok"
+    },
+    "maxakalisaurus": {
+      "nom": "Maxakalisaure",
+      "full": "Maxakalisaurus topai",
+      "sens": "le lézard des Maxakali, de la divinité Topa",
+      "racines": [
+        {
+          "racine": "Maxakali",
+          "cle": "Maxakali",
+          "langue": "grec",
+          "sens": "peuple autochtone du Minas Gerais, au Brésil, qui vit encore dans la région de la découverte"
+        },
+        {
+          "racine": "-saurus / sauros",
+          "cle": "-saure",
+          "langue": "grec",
+          "sens": "lézard"
+        },
+        {
+          "racine": "topai",
+          "cle": "topai",
+          "langue": null,
+          "sens": "Topa, divinité du peuple Maxakali"
         }
       ],
       "nom_etym": "ok"

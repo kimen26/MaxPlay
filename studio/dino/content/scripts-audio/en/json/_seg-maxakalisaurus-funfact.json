@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[whispers] His skeleton is a puzzle with missing pieces. [softly] We found part of his neck... [serious] of his back... [nervous] of his tail... [excited] and even teeth, lined with fine ridges!"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] And his head?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[amazed] Nobody has ever found his whole skull! [proud] For long-necked giants, teeth like his are rare. [warmly] Scientists keep looking for the rest."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

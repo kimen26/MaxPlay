@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[calm] C'était un herbivore. [warmly] Avec son long cou, il broutait des feuilles et des branches. [curious] Il vivait près de rivières, avec d'autres géants à long cou, comme le Gon-dwa-na-ti-tan."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[nervous] Il avait un chasseur à craindre ?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] On n'en connaît aucun près de ses os. [confident] Mais là-bas vivaient des crocodiles chasseurs, qui marchaient sur la terre ferme."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "fr",
+  "apply_text_normalization": "auto"
+}

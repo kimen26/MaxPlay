@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[excited] Environ 12 mètres et demi de long — aussi long qu'un bus RATP ! [quickly] Environ 3 mètres 20 de haut — aussi haut qu'un panier de basket ! Et à peu près 5 000 kilos — [amazed] aussi lourd qu'un éléphant !"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Pourquoi toujours « environ » ?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] Parce qu'on n'a pas tout son squelette. [calm] Les savants ont mesuré ce qu'on a, puis ils ont calculé le reste. [curious] Selon eux, il pesait entre 4 et 9 tonnes."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "fr",
+  "apply_text_normalization": "auto"
+}

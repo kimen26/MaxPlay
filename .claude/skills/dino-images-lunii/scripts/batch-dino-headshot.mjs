@@ -53,6 +53,9 @@ const MORPHO = { ...MORPHO_COMMUN,
   ichthyosaurus: "reptile marin en forme de dauphin d'environ 2 à 4 m, museau long et fin garni de petites dents, grands yeux, nageoire dorsale triangulaire, queue verticale en croissant",
   // Synchro 2026-07-05 avec batch-dino-series.mjs (théropodes/ornithischiens sans fiche captée + mégafaune).
   ceratosaurus: "grand théropode carnivore, UNE corne osseuse dressée sur le museau au-dessus des narines (son trait unique), deux petites crêtes au-dessus des yeux, gueule garnie de dents de carnivore",
+  // Crâne complet inconnu (seul un bout de mâchoire, avec des dents) : tête reconstituée d'après les
+  // titanosaures cousins (Tapuiasaurus, Brésil). Le trait connu, à montrer, ce sont les dents rayées (2026-12-13).
+  maxakalisaurus: "titanosaure (sauropode) de taille moyenne, long cou. TÊTE PETITE ET ALLONGÉE comme celle des titanosaures cousins : museau long et bas, arrondi vu de dessus, narines placées HAUT sur le crâne, en arrière du museau, petit œil. Bouche entrouverte qui montre LES DENTS (son trait unique) : petites dents droites en forme de chevilles, alignées seulement à l'avant des mâchoires, chacune RAYÉE de fines crêtes verticales. Peau à fines écailles en mosaïque, cou épais",
   amargasaurus: "petit sauropode au long cou, DEUX rangées parallèles de très hautes épines osseuses dressées le long du cou (son trait unique, comme une double crinière de piques), petite tête",
   pachycephalosaurus: "dinosaure herbivore bipède, ÉNORME dôme osseux bombé et lisse au sommet du crâne (jusqu'à 22 cm d'os épais, son trait unique, comme un casque), museau court bordé de petits noeuds et pointes osseuses",
   carcharodontosaurus: "gigantesque théropode carnivore, immense crâne allongé garni de longues dents plates tranchantes en lame de couteau (comme un requin), museau puissant",

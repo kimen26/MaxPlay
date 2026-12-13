@@ -87,6 +87,7 @@ La règle maîtresse est différente du français ou de l'espagnol : **l'alleman
 | patagotitan | Patagotitan | **Patagotitan** | inchangé (Patagonie + Titan) |
 | pentaceratops | Pentaceratops | **Pentaceratops** | inchangé |
 | kosmoceratops | Kosmoceratops | **Kosmoceratops** | inchangé (ce = ts, forme allemande) ; vérifié STT 2026-11-22 |
+| maxakalisaurus | Maxakalisaurus | **Maschakalisaurus** | sch = /ʃ/ (le x du peuple se dit « ch » en portugais du Brésil) ; la forme « Maxakalisaurus » est lue Max-a… ; vérifié STT 2026-12-12 |
 | plateosaurus | Plateosaurus | **Plateosaurus** | inchangé ; dinosaure « national » allemand (fossiles abondants en Allemagne) |
 | protoceratops | Protoceratops | **Protoceratops** | inchangé |
 | pteranodon | Pteranodon | **Pteranodon** | inchangé ; P initial muet à l'oral |

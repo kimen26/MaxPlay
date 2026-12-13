@@ -827,6 +827,24 @@ window.DINO_ASSETS = {
    "rival": "img/dinos/paleoart/Mammuthus_rival.webp"
   }
  },
+ "Maxakalisaurus": {
+  "ombre": "img/dinos/ombres/Maxakalisaurus_ombre.png",
+  "sprite": null,
+  "tete": null,
+  "bebe": "img/dinos/bebes/Maxakalisaurus_bebe.webp",
+  "avatar": null,
+  "paleoart": {
+   "hero": "img/dinos/paleoart/Maxakalisaurus.webp",
+   "coloriage": "img/dinos/paleoart/Maxakalisaurus_coloriage.webp",
+   "ecosysteme": "img/dinos/paleoart/Maxakalisaurus_ecosysteme.webp",
+   "ennemi": "img/dinos/paleoart/Maxakalisaurus_ennemi.webp",
+   "funfact": "img/dinos/paleoart/Maxakalisaurus_funfact.webp",
+   "headshot": "img/dinos/paleoart/Maxakalisaurus_headshot.webp",
+   "manger": "img/dinos/paleoart/Maxakalisaurus_manger.webp",
+   "paris": "img/dinos/paleoart/Maxakalisaurus_paris.webp",
+   "rival": "img/dinos/paleoart/Maxakalisaurus_rival.webp"
+  }
+ },
  "Megatherium": {
   "ombre": "img/dinos/ombres/Megatherium_ombre.png",
   "sprite": "img/dinos/sprites/Megatherium_sprite.webp",

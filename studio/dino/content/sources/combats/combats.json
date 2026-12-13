@@ -2368,5 +2368,35 @@
     "preuve": "HYPOTHÈSE : aucun combat n'est connu. Chez les becs de canard à crête, les savants pensent que la crête servait à se reconnaître et à se montrer. La forme complète de sa crête est en partie reconstituée."
    }
   ]
+ },
+ "maxakalisaurus": {
+  "livree": "gris-brun chaud, dos marbré de taches ocre, ventre crème, fines bandes sombres sur le cou et la queue",
+  "habitat": "La plaine chaude et plutôt sèche de la formation d'Adamantina, au Brésil (Minas Gerais), à la fin du Crétacé : des rivières lentes bordées d'arbres, des étangs saisonniers, des buissons et des conifères bas, sous un ciel lumineux.",
+  "scenes": [
+   {
+    "type": "ennemi",
+    "adversaire": "Baurusuchus, un crocodile chasseur qui courait sur la terre ferme",
+    "adversaire_latin": "Baurusuchus",
+    "adversaire_id": null,
+    "adversaire_morpho": "un crocodile terrestre aux longues pattes droites placées sous le corps, au museau haut et étroit comme celui d'un chien, aux grandes dents en lame, au dos couvert de plaques osseuses, à la queue longue",
+    "adversaire_mesures": "3.5m/0.9m/0.15t",
+    "adversaire_livree": "brun olive, dos plus sombre, flancs tachetés de brun, ventre clair",
+    "rapport_taille": "le Baurusuchus (3,5 m, environ 150 kg) est presque quatre fois moins long que le Maxakalisaure adulte (12,5 m, 5 t) et plus de trente fois plus léger : il ne peut viser qu'un petit resté à l'écart.",
+    "action": "Un Baurusuchus s'avance à pas rapides vers un jeune Maxakalisaure qui boit au bord d'un étang ; la mère se tourne, abaisse son long cou vers lui et balance sa queue de côté, et le crocodile fait demi-tour.",
+    "preuve": "Aucune trace de combat n'a été retrouvée entre eux. Ce qui est sûr : des Baurusuchus et le Maxakalisaure ont été trouvés dans la même formation géologique du Brésil (Adamantina), à la même époque. Aucun grand dinosaure chasseur n'est connu près de ses os ; le Baurusuchus est le chasseur terrestre le mieux connu de cette région. La scène est imaginée."
+   },
+   {
+    "type": "rival",
+    "adversaire": "un autre Maxakalisaure",
+    "adversaire_latin": "Maxakalisaurus topai",
+    "adversaire_id": "maxakalisaurus",
+    "adversaire_morpho": "même dinosaure à long cou de taille moyenne, petite tête allongée, quatre pattes-colonnes, longue queue en fouet",
+    "adversaire_mesures": "12.5m/3.2m/5t",
+    "adversaire_livree": "gris-brun plus foncé, taches ocre moins marquées",
+    "rapport_taille": "deux Maxakalisaures adultes de taille presque égale : ce n'est pas une question de force mais de place sous les meilleures branches.",
+    "action": "Deux Maxakalisaures tendent le cou vers la même branche haute et se poussent doucement de l'épaule, jusqu'à ce que l'un cède la place et aille brouter plus loin.",
+    "preuve": "Aucune trace de combat entre Maxakalisaures : on n'a retrouvé qu'un seul squelette partiel. La poussée pour une branche est une scène imaginée, comme on en voit chez les grands herbivores d'aujourd'hui."
+   }
+  ]
  }
 }

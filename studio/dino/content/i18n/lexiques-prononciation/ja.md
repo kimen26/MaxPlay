@@ -95,6 +95,7 @@ Colonne **カタカナ (à lire par le TTS)** = forme native. **Romaji** = contr
 | patagotitan | Patagotitan | パタゴティタン | Patagotitan | ti→ティ ; -titan→ティタン |
 | pentaceratops | Pentaceratops | ペンタケラトプス | Pentakeratopusu | c→ケ (k) ; -tops→トプス |
 | kosmoceratops | Kosmoceratops | コスモケラトプス | Kosumokeratopusu | c→ケ (k) ; -tops→トプス ; vérifié STT 2026-11-22 |
+| maxakalisaurus | Maxakalisaurus | マシャカリサウルス | Mashakarisaurusu | titre Wikipédia lié à l'article EN (langlinks) ; vérifié STT 2026-12-12 |
 | plateosaurus | Plateosaurus | プラテオサウルス | Purateosaurusu | — |
 | protoceratops | Protoceratops | プロトケラトプス | Purotokeratopusu | c→ケ (k) ; -tops→トプス |
 | pteranodon | Pteranodon | プテラノドン | Puteranodon | Pt→プt ; -don→ドン |

@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[whispers] Son squelette, c'est un puzzle auquel il manque des pièces. [softly] On a trouvé une partie de son cou... [serious] de son dos... [nervous] de sa queue... [excited] et même des dents, rayées de fines crêtes !"
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[curious] Et sa tête ?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[amazed] Son crâne entier, personne ne l'a jamais trouvé ! [proud] Chez les géants à long cou, des dents comme les siennes, c'est rare. [warmly] Les savants continuent de chercher le reste."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "fr",
+  "apply_text_normalization": "auto"
+}

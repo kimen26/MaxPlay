@@ -1421,6 +1421,24 @@ window.DINO_STRINGS = {
    "fait": "For 55 years, it was drawn with a thin horn on its head, like a unicorn! In 2013, scientists realized that this \"horn\" was only the bottom of a much bigger, rounded crest. Part of that crest is still missing: we fill it in from its cousins.",
    "desc": "Tsintaosaurus was a duck-billed dinosaur from China. It walked on four legs and could rear up on its back legs to reach high leaves or keep watch. On its head, it wore a big rounded crest.",
    "continent": "Asia"
+  },
+  "maxakalisaurus": {
+   "name": "Maxakalisaurus",
+   "full": "Maxakalisaurus topai",
+   "epoque": "Cretaceous · 70 million years ago",
+   "region": "Brazil (Minas Gerais)",
+   "comp_taille": "as long as a school bus!",
+   "comp_hauteur": "as tall as a basketball hoop!",
+   "comp_poids": "as heavy as an elephant!",
+   "nom_etym": "\"Maxakalisaurus,\" a name that is not only Greek! Maxakali is the name of a people who still live today in the part of Brazil where it was found. Saurus, in Greek, means lizard. And its second name, topai, comes from Topa, a god of that people. All together: the lizard of the Maxakali, of the god Topa!",
+   "regime": "🌿 Herbivore",
+   "superpower": "Teeth lined with fine ridges: a real rarity among long-necked dinosaurs!",
+   "chasseurs": "No big hunter known next to its bones. Hunting crocodiles that walked on land, the Baurusuchus, lived in its region.",
+   "proies": "Eats plants: leaves and branches",
+   "amis": "Its region was home to other long-necked giants, like Gondwanatitan, and lots of crocodiles",
+   "fait": "Its bones were found in 1998 in Brazil, in the state of Minas Gerais, near a country road. Back then, it was the biggest dinosaur ever found in that country! We did not find its whole skeleton: a big part of its neck, back, tail and front legs, and a piece of jaw with teeth. Its whole skull is still unknown.",
+   "desc": "Maxakalisaurus was a titanosaur, a long-necked, long-tailed giant that lived in Brazil. Its teeth were lined with fine ridges, which is rare among these giants. We even found a small plate of bone that came from its skin. Its whole skull, its color and its everyday life, we do not know.",
+   "continent": "South America"
   }
  },
  "familles": {

@@ -1243,5 +1243,21 @@ window.DINO_COMBATS = {
    "adversaire": "Tsintaosaure",
    "adversaire_latin": "Tsintaosaurus spinorhinus"
   }
+ ],
+ "maxakalisaurus": [
+  {
+   "file": "Maxakalisaurus_ennemi.webp",
+   "type": "ennemi",
+   "meme_espece": false,
+   "adversaire": "Baurusuchus",
+   "adversaire_latin": "Baurusuchus"
+  },
+  {
+   "file": "Maxakalisaurus_rival.webp",
+   "type": "rival",
+   "meme_espece": true,
+   "adversaire": "Maxakalisaure",
+   "adversaire_latin": "Maxakalisaurus topai"
+  }
  ]
 };

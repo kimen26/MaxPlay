@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[calm] He was a herbivore. [warmly] With his long neck, he nibbled leaves and branches. [curious] He lived near rivers, with other long-necked giants, like Gon-DWAH-nuh-TIE-tan."
+    },
+    {
+      "voice_id": "G54e8CyYslC2Y4ZupTlg",
+      "text": "[nervous] Was there a hunter to watch out for?"
+    },
+    {
+      "voice_id": "cbRcktt2xvoeFpdvW2wg",
+      "text": "[serious] We don't know of any near his bones. [confident] But hunting crocodiles lived there, and they walked on dry land."
+    }
+  ],
+  "model_id": "eleven_v3",
+  "output_format": "mp3_44100_128",
+  "language_code": "en",
+  "apply_text_normalization": "auto"
+}

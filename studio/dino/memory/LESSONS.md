@@ -263,4 +263,5 @@ encore « gate | tail » suivi d'un envoi (ajout noté au TODO transverse).
 - vérifier qu'aucune autre session n'écrit dans `_new-refonte`, `_new-xxl` ou `_new-headshots` (dates des fichiers, `ListAgents`) ;
 - regarder chaque image avant de la déployer, car le nom du fichier ne prouve pas ce qu'il contient.
 
+Troisième piège, le lendemain : `gen-sw-version.mjs` calcule la version du service worker sur le dossier de travail. Ce dossier contenait le Maxakalisaure d'un sous-agent, pas encore commité. Le commit du groupe C a donc reçu une version qui comptait déjà ces fichiers, et le commit du Maxakalisaure a retrouvé la même version : la tablette aurait gardé l'ancienne liste. Quand d'autres sessions ont des fichiers en cours, il faut calculer la version sur une copie propre du commit (`git worktree add --detach <dossier> HEAD`, lancer le script dedans, recopier `sw-version.js`).
 Porte : le code porte la règle du décor (`DESERT_DJADOKHTA`, test sur « (froid) »). La collision ChatGPT n'a pas encore de verrou automatique : un fichier verrou posé par `gpt-gen.mjs` est noté dans TODO.md.

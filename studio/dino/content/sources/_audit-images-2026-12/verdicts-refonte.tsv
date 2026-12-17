@@ -323,3 +323,16 @@ saurolophus	coloriage	3	VALIDE	ARBITRAGE orchestrateur. RESERVE: la pointe de cr
 quetzalcoatlus	headshot	3	VALIDE	ARBITRAGE orchestrateur. RESERVE: crete en lame encore visible (~1/5 de la tete) ; plus basse que l ancienne, bec long sans dents, cou long
 hatzegopteryx	coloriage	3	REFAIRE	ARBITRAGE orchestrateur: refuse apres 3 essais, crete pointue et cou long de pteranodon persistent ; ancienne image gardee
 dilophosaurus	proie	3	REFAIRE	ARBITRAGE orchestrateur: refuse apres 3 essais, Scutellosaure x2,8 plus petit au lieu de x5,8 et queue coupee ; ancienne image gardee
+hatzegopteryx	coloriage	4	REFAIRE	crete absente (corrige) mais cou en tige fine sous une tete enorme, pas epais ; pattes arriere et aile confuses
+dilophosaurus	proie	4	REFAIRE	Queue du Dilophosaure coupee par le bord gauche du cadre (fine, touche x=0) ; echelle ok (>=6,5x, 943+ px vs 145 px) ; Scutellosaure bipede a plaques lisible
+quetzalcoatlus	headshot	4	VALIDE	pas de crete, bec long pointu sans dents, cou long, pycnofibres, decor conifères/fougères/rivière OK
+edmontonia	coloriage	4	VALIDE	pas de massue, queue fine pointue, 3 grandes epines dEpaule vers la tete, tete allongee a bec, ratio long/haut ~3,1 pour 6,6/2 m
+saurolophus	coloriage	4	VALIDE	crete en pointe droite pleine, prolonge le crane vers arriere/haut, museau de canard, 4 pattes propres, trait ferme
+hatzegopteryx	coloriage	5	VALIDE	Tête énorme à bec profond (~40 % de la longueur totale), cou court et épais, aucune crête, 4 pattes, ailes repliées sur le dos
+dilophosaurus	proie	5	VALIDE	queue entiere dans le cadre; Dilo ~787 px / Scutello ~162 px = x4,9 (attendu 5,8, tolerance ok), meme ligne de sol; 2 cretes, scutello bipede a plaques
+apatosaurus	ombre	4	VALIDE	ARBITRAGE orchestrateur (regarde en personne) : cou epais, petite tete, 4 piliers, queue fouet
+camarasaurus	ombre	4	VALIDE	ARBITRAGE orchestrateur (regarde en personne) : grosse tete carree, cou court et epais, trapu
+arcovenator	ombre	4	VALIDE	ARBITRAGE orchestrateur (regarde en personne) : bipede, bras atrophies, tete courte (reserve : museau un peu long)
+liopleurodon	ombre	4	VALIDE	ARBITRAGE orchestrateur (regarde en personne) : 4 nageoires, queue pointue sans fluke ni aileron, grosse tete (RESERVE: dents blanches ajourees dans la gueule)
+lystrosaurus	ombre	4	VALIDE	ARBITRAGE orchestrateur (regarde en personne) : museau en bec, 2 defenses vers le bas, tonneau, 4 pattes visibles, contour net sans trous
+quetzalcoatlus	ombre	4	VALIDE	ARBITRAGE orchestrateur (regarde en personne) : aucune crete, long cou, long bec pointu (RESERVE: ailes repliees un peu confuses)

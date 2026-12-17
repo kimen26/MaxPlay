@@ -10,8 +10,6 @@ const GEN = SCRIPTS + 'batch-dino-series.mjs';
 const COMBAT = new Set(['ennemi', 'proie', 'rival']);
 const IMG = ROOT + '/site/img/dinos/';
 const STAGING_PROPRE = { coloriage: '_new-coloriage', headshot: '_new-headshots', bebe: '_new-bebes' };
-// Ces trois générateurs n'ont pas d'option --note : la correction n'est pas transmise (signalé au journal).
-const SANS_NOTE = new Set(['coloriage', 'headshot', 'bebe']);
 const MARINS = new Set(['liopleurodon', 'mosasaurus', 'ophthalmosaurus', 'elasmosaurus', 'shonisaurus', 'ichthyosaurus']);
 const [file, out] = process.argv.slice(2);
 const pi = process.argv.indexOf('--pause');
@@ -23,7 +21,7 @@ const sleep = (s) => execFileSync('node', ['-e', `setTimeout(()=>{},${s * 1000})
 // Ligne de commande du générateur de la scène. Renvoie [script, ...arguments].
 function construireArgs(id, scene, { base, hero, heroFaux, note, essai, ref, out }) {
   const refManuelle = ref && ref !== 'ref' && existsSync(ref) ? ref : null;
-  // Colonne ref = « ref » sur coloriage ou combat : le héros sert de référence d'anatomie (ces générateurs n'ont pas de --note pour la correction, la référence est le seul levier de reprise).
+  // Colonne ref = « ref » sur coloriage ou combat : le héros sert de référence d'anatomie (la note de correction est transmise par --note, la référence reste un levier en plus).
   const refAnatomie = refManuelle || (ref === 'ref' && existsSync(hero) && !heroFaux ? hero : null);
   if (COMBAT.has(scene)) {
     // --try unique : le PNG brut ne recouvre pas un ancien essai du staging _new-combats.
@@ -32,10 +30,13 @@ function construireArgs(id, scene, { base, hero, heroFaux, note, essai, ref, out
     if (note) a.push('--fix', note);
     return a;
   }
-  if (scene === 'coloriage') return [SCRIPTS + 'batch-dino-coloriage.mjs', id, ...(refAnatomie ? ['--ref', refAnatomie] : [])];
-  if (scene === 'bebe') return [SCRIPTS + 'batch-dino-bebe.mjs', id];
+  const noteArgs = note ? ['--note', note] : [];
+  if (scene === 'coloriage') return [SCRIPTS + 'batch-dino-coloriage.mjs', id, ...(refAnatomie ? ['--ref', refAnatomie] : []), ...noteArgs];
+  if (scene === 'bebe') return [SCRIPTS + 'batch-dino-bebe.mjs', id, ...noteArgs];
+  // Ombre chinoise (2026-12-17) : générée dans le staging de la refonte, brute ; convertie plus bas (ombre_seuil.py).
+  if (scene === 'ombre') return [SCRIPTS + 'batch-dino-ombre.mjs', id, '--out', out, '--force', ...noteArgs];
   const refHero = (scene !== 'paris' || ref === 'ref') && existsSync(hero) && !heroFaux ? hero : null;
-  if (scene === 'headshot') return [SCRIPTS + 'batch-dino-headshot.mjs', id, ...(refHero || refManuelle ? ['--ref', refHero || refManuelle] : [])];
+  if (scene === 'headshot') return [SCRIPTS + 'batch-dino-headshot.mjs', id, ...(refHero || refManuelle ? ['--ref', refHero || refManuelle] : []), ...noteArgs];
   const args = [GEN, id, '--only', scene, '--out', out];
   if (MARINS.has(id)) args.push('--marin');
   // Paris : pas de référence jointe, elle impose son angle et sa taille de héros (2026-12-07).
@@ -71,7 +72,6 @@ for (const l of lignes) {
   const hero = `${ROOT}/site/img/dinos/paleoart/${base}.webp`;
   const heroFaux = refaire.includes(`\tpaleoart/${base}.webp\t`);
   const args = construireArgs(id, scene, { base, hero, heroFaux, note, essai, ref, out });
-  if (note && SANS_NOTE.has(scene)) console.log(`@@AVERTISSEMENT ${id} ${scene} : ce générateur n'a pas de --note, correction non transmise`);
   if (n++) sleep(PAUSE);
   const t0 = Date.now();
   let code = 0;
@@ -85,6 +85,13 @@ for (const l of lignes) {
   // générateur a rendu 0 (2026-12-14 : ECONNREFUSED sur le CDP rendu code=0 pour un hero).
   const attendu = scene === 'hero' ? `${out}/${base}.png` : png;
   if (code === 0 && (!existsSync(attendu) || statSync(attendu).mtimeMs < t0)) code = 8;
+  // Ombre : le brut (noir sur fond clair) devient une silhouette noire sur alpha, 600 px de large (circuit des 69 ombres).
+  if (code === 0 && scene === 'ombre' && existsSync(png)) {
+    const brut = `${out}/${base}_ombre_brut.png`;
+    renameSync(png, brut);
+    try { execFileSync('python', [ROOT + '/studio/dino/content/sources/_audit-images-2026-12/_outils/ombre_seuil.py', brut, png], { stdio: 'inherit' }); }
+    catch (e) { code = 7; }
+  }
   if (code === 0 && (scene === 'sprite' || scene === 'tete') && existsSync(png)) {
     const brut = `${out}/${base}_${scene}_brut.png`;
     renameSync(png, brut);

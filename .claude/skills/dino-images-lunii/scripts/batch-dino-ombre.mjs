@@ -19,11 +19,18 @@ const USE_GROK = process.argv.includes('--grok');
 const GEN = USE_GROK ? SKILL + '/grok-gen-dino.mjs' : SKILL + '/gpt-gen-dino.mjs';
 const GPTS = 'https://chatgpt.com/g/g-p-6a2c67ebc22c8191971eecf695ec5fec-dinosaure/project';
 
-const OUTD = ROOT + '/site/img/dinos/_new-ombre';
+// --out <dossier> : staging propre (refonte 2026-12) pour ne pas écraser les masters de _new-ombre.
+const outI = process.argv.indexOf('--out');
+const OUTD = outI > -1 ? process.argv[outI + 1] : ROOT + '/site/img/dinos/_new-ombre';
+// --note "<texte>" : correction prioritaire après un essai refusé (comme batch-dino-series).
+const noteI = process.argv.indexOf('--note');
+const NOTE = noteI > -1 ? process.argv[noteI + 1] : null;
+// --force : régénère même si l'id figure déjà dans _BATCH-STATE.json (reprise d'une ombre refusée).
+const FORCE = process.argv.includes('--force');
 const PROGRESS = OUTD + '/_PROGRESS.tsv';
 mkdirSync(OUTD, { recursive: true });
 
-const ids = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--') && (outI === -1 || i + 2 !== outI + 1) && (noteI === -1 || i + 2 !== noteI + 1));
 const fichesTxt = existsSync(FICHES) ? readFileSync(FICHES, 'utf8') : '';
 
 // Signatures morphologiques manuelles pour les dinos sans fiche.
@@ -150,13 +157,14 @@ function buildOmbrePrompt(d, id) {
   
   lignes.push(`CAMÉRA : plan moyen, dinosaure entier visible, bien centré, posture naturelle.`);
   lignes.push(STYLE_OMBRE);
+  if (NOTE) lignes.push(`CORRECTION IMPÉRATIVE (l'essai précédent était faux sur ce point) : ${NOTE}`);
   
   return lignes.join('\n');
 }
 
 for (const id of ids) {
   // Skip si déjà complété aujourd'hui
-  if (batch.isCompleted(state, id)) {
+  if (!FORCE && batch.isCompleted(state, id)) {
     console.log(`\n========== ${id} — DÉJÀ FAIT (skip) ==========`);
     continue;
   }

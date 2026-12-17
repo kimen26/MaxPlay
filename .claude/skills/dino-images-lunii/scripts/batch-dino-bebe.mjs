@@ -146,7 +146,11 @@ function nextFree(nom) {
 }
 
 const PREVIEW = process.argv.includes('--preview');
-const ids = process.argv.slice(2).filter(a => !a.startsWith('--'));
+// --note "<texte>" : correction prioritaire demandée après un essai refusé (comme batch-dino-series).
+const noteI = process.argv.indexOf('--note');
+const NOTE = noteI > -1 ? process.argv[noteI + 1] : null;
+const noteSuffix = NOTE ? `\n\nCORRECTION IMPÉRATIVE (l'essai précédent était faux sur ce point) : ${NOTE}` : '';
+const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--') && (noteI === -1 || i + 2 !== noteI + 1));
 if (!ids.length) { console.log('usage: node batch-dino-bebe.mjs [--preview] <id1> [id2] ...'); process.exit(1); }
 
 for (const id of ids) {
@@ -154,7 +158,7 @@ for (const id of ids) {
   const sig = BEBE[id];
   if (!sig && !viv) { console.log(`⏭  ${id} : id sans signature bébé — ignoré`); continue; }
   const { nom, name } = nomFichier(id);
-  const p = viv ? promptVivipare(name, viv[0], viv[1]) : prompt(name, sig);
+  const p = (viv ? promptVivipare(name, viv[0], viv[1]) : prompt(name, sig)) + noteSuffix;
   if (PREVIEW) { console.log(p); continue; }
   const out = nextFree(nom);
   console.log(`\n🥚 ${name} → ${out}`);

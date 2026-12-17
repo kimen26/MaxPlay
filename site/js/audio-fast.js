@@ -32,6 +32,8 @@
   if (NativeAudio.__audioFast) return; // déjà installé
   try { new EventTarget(); } catch (e) { return; } // Safari < 14 : on ne touche à rien
   if (/[?&]audiofast=0(&|$)/.test(global.location.search)) return;
+  // file:// (harnais CI, ouverture locale) : fetch y est interdit → comportement d'origine.
+  if (!/^https?:$/.test(global.location.protocol)) return;
 
   var MAX_DECODE_S = 15;                // au-delà : lecture native
   var MAX_BYTES = 900 * 1024;           // garde-fou avant décodage

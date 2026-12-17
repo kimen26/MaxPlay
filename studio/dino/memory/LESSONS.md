@@ -278,3 +278,8 @@ Règle : couleur et motif (rayures, taches, teintes) sont libres, sauf couleur p
 - **Cause** : on a traité l'empreinte comme une illustration de plus, alors qu'une trace fossile est une donnée : un ichnotaxon trouvé, attribué, publié.
 - **Règle** : une trace montrée à l'enfant est une vraie trace fossile, avec son nom (ichnotaxon), son lieu et sa source. Si aucune trace n'est attribuée à la bête, on le dit au lieu d'en fabriquer une.
 - **Précision (même jour)** : le dessin est ORIGINAL, fait d'après la description scientifique (faits), jamais calqué sur une photo de fossile. Les photos du web ont un auteur ; Papa Yann : « des images originales (de nous) pour les droits ».
+
+## L-D-103 — Ne pas infantiliser une image documentaire (2026-12-17)
+- **Symptôme** : prompts d'empreintes écrits « pour un jeu d'enfant de 4 ans », en pictogramme plat. Papa Yann : « arrête de lui écrire pour un jeu de 4 ans, je veux des vraies empreintes crédibles, réelles ».
+- **Cause** : le public de l'encyclopédie a été recopié dans le prompt, ce qui pousse ChatGPT vers le dessin simplifié.
+- **Règle** : une image qui montre une chose réelle (empreinte, fossile, plante) se demande comme un document scientifique réaliste. L'âge de l'enfant n'entre jamais dans le prompt ; la simplicité se règle à l'affichage, pas en déformant l'objet.

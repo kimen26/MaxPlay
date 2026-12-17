@@ -4,6 +4,8 @@
 
 ## 2026-12
 
+- Quand un bébé sort d'un œuf du nid (gagné dans un mini-jeu), son image apparaît en tête des images de sa fiche, avec « Ton bébé ! ». Les bébés pas encore gagnés restent cachés.
+- Une centaine d'images de dinos redessinées et vérifiées une à une (héros, repas, mondes, coloriages, combats, portraits, bébés, 6 ombres chinoises).
 - Sept animaux retrouvent leur vrai paysage : plus de neige pour le Titanis de Floride, le Paraceratherium d'Asie ni le Megatherium d'Amérique du Sud, le Vélociraptor vit dans son désert de Mongolie, et le Cératosaure, le Carnotaure et le Platéosaure ont une image principale dans le même style que le reste de leur galerie.
 - Nouveau dinosaure : le Maxakalisaure, un géant à long cou du Brésil dont le nom vient d'un peuple qui vit encore dans la région où on l'a trouvé. Sa fiche est parlée en français, avec ce qu'on sait de lui (ses dents rayées, son squelette incomplet) et ce qu'on ne sait pas (son crâne), et son nom est dit dans 12 langues. Ses images arrivent ensuite : en attendant, sa fiche affiche une petite girafe de remplacement sur fond vert.
 - Les fiches ne montrent plus les vieilles images dessinées grossièrement (toute l'ancienne série Grok) ni 10 vieilles images d'internet (découpes cassées, dinos dressés comme des kangourous, légendes en turc). Chaque image restante a été regardée une à une ; celles qui sont encore fausses (souvent trop grosses à côté du bus de Paris) sont listées pour être refaites.

@@ -72,3 +72,4 @@ Détail complet : [`../EQUIPE.md`](../EQUIPE.md).
 ## Commandes audit
 
 `/game-pmo-audit` → `game-pmo` Mode AUDIT (FOND + FORME en un passage).
+- 2026-12-17 (pôle DINO) : version du service worker relancée pour la fiche dino (bébé gagné en tête de galerie, dev-dinos.html charge collection.js). Aucun mini-jeu modifié.

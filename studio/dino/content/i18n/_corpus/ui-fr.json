@@ -62,6 +62,7 @@
   "extra_label_combat_proie": "Sa proie :",
   "extra_label_combat_rival": "Son rival :",
   "extra_label_combat_duel": "Le duel !",
+  "extra_label_bebe": "Ton bébé !",
 
   "journey_intro": "Le voyage dans le temps, raconté. Appuie sur ▶ pour écouter chaque époque, de la première vie jusqu'à aujourd'hui. La flèche 👉 montre où continuer.",
   "journey_bouton_ecoute": "Écoute {episode}",

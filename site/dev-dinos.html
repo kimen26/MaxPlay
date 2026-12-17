@@ -667,6 +667,9 @@ body { background:linear-gradient(180deg, var(--bg0), var(--bg1)); }
 <script src="js/gen/dinos-audio-manifest.js"></script>
 <script src="js/gen/dinos-ui.js"></script>
 <script src="js/gen/dinos-combats.js"></script>
+<script src="js/gen/dinos-assets.js"></script>
+<script src="js/collection-tirage.js"></script>
+<script src="js/collection.js"></script>
 <script>
 
 /* ── i18n UI statique (dictionnaire dino-ui.js) ── */
@@ -1667,6 +1670,14 @@ function _ficheGoto(idx) {
   if (vignettes[_ficheIdx]) vignettes[_ficheIdx].scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
 }
 
+// Image du bébé si ce dino est sorti d'un œuf (ou d'une tanière) du nid : rien tant qu'il n'est pas gagné.
+function bebeGagne(id) {
+  if (typeof Collection === 'undefined' || typeof DINO_ASSETS === 'undefined') return [];
+  const a = DINO_ASSETS[id.charAt(0).toUpperCase() + id.slice(1)];
+  if (!a || !a.bebe || !Collection.owned().includes(id)) return [];
+  return [{ src: a.bebe, label: T('extra_label_bebe'), type: 'bebe' }];
+}
+
 function buildFiche(d) {
   const cat = DINO_CATEGORIES.find(c => c.id === d.cat);
   const scroll = document.getElementById('fiche-scroll');
@@ -1698,7 +1709,8 @@ function buildFiche(d) {
     label: c.meme_espece ? T('extra_label_combat_duel') : `${T('extra_label_combat_' + c.type)} ${fr ? c.adversaire : c.adversaire_latin}`,
     type: 'paleoart'
   }));
-  const extras = [...grokExtras, ...localExtras, ...combatExtras, ...wikiExtras];
+  // Bébé éclos dans le nid : son image n'entre dans la galerie qu'une fois gagné (Papa Yann 2026-12-17).
+  const extras = [...bebeGagne(d.id), ...grokExtras, ...localExtras, ...combatExtras, ...wikiExtras];
 
   const regEmoji = regimeIcon(d.cat);
   const perLabel = (DINO_PERIODES.find(p => p.id === d.periode) || {}).label || '';

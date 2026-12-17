@@ -123,5 +123,6 @@ window.DINO_UI_STRINGS = {
  "extra_label_combat_ennemi": "Seu inimigo:",
  "extra_label_combat_proie": "Sua presa:",
  "extra_label_combat_rival": "Seu rival:",
- "extra_label_combat_duel": "O duelo!"
+ "extra_label_combat_duel": "O duelo!",
+ "extra_label_bebe": "Seu bebê!"
 };

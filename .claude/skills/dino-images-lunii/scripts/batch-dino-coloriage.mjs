@@ -25,7 +25,11 @@ mkdirSync(OUTD, { recursive: true });
 // --ref <image> : gros plan validé joint au prompt (L-D-59), comme pour la série 5 scènes.
 const refI = process.argv.indexOf('--ref');
 const REF = refI > -1 ? process.argv[refI + 1] : null;
-const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--') && (refI === -1 || i + 2 !== refI + 1));
+// --note "<texte>" : correction prioritaire demandée après un essai refusé (comme batch-dino-series).
+const noteI = process.argv.indexOf('--note');
+const NOTE = noteI > -1 ? process.argv[noteI + 1] : null;
+const noteSuffix = NOTE ? `\n\nCORRECTION IMPÉRATIVE (l'essai précédent était faux sur ce point) : ${NOTE}` : '';
+const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--') && (refI === -1 || i + 2 !== refI + 1) && (noteI === -1 || i + 2 !== noteI + 1));
 const fichesTxt = existsSync(FICHES) ? readFileSync(FICHES, 'utf8') : '';
 
 // Signatures morphologiques manuelles pour les dinos sans fiche.
@@ -190,7 +194,7 @@ for (const id of ids) {
   console.log(`\n========== ${id} (${d.name}) — COLORIAGE ==========`);
   
   logProgress(id, 'coloriage', 'start');
-  const prompt = buildColoriagePrompt(d, id);
+  const prompt = buildColoriagePrompt(d, id) + noteSuffix;
   
   if (PREVIEW) {
     console.log(`\n--- [${baseName}_coloriage.png] ---\n${prompt}`);

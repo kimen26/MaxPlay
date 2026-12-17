@@ -50,8 +50,8 @@
      + espace parents (retour PY 2026-07-30) -->
 <div class="avatar-menu" id="avatar-menu" style="display:none">
   <div class="mp-stars-total" id="stars-total">⭐ 0</div>
-  <button type="button" id="am-atelier">🎨 Habiller mon dino</button>
-  <button type="button" id="parents-btn">👨‍👩‍👦 Espace parents</button>
+  <button type="button" class="am-principal" id="am-atelier">🎨 Habiller mon dino</button>
+  <button type="button" class="am-parents" id="parents-btn">Espace parents</button>
 </div>
 
 <!-- ══════════════ VUE PARENTS (derrière le gate) ══════════════ -->
@@ -252,7 +252,12 @@
       } catch (e) {}
       el.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        menu.style.display = menu.style.display === 'none' ? '' : 'none';
+        if (menu.style.display !== 'none') { menu.style.display = 'none'; return; }
+        // posé juste sous le bonhomme, gardé dans l'écran
+        const r = el.getBoundingClientRect();
+        menu.style.top = Math.max(8, Math.round(r.bottom + 6)) + 'px';
+        menu.style.left = Math.max(8, Math.round(r.left)) + 'px';
+        menu.style.display = '';
       });
       document.getElementById('am-atelier').addEventListener('click', () => { location.href = 'avatar-atelier.html'; });
       document.addEventListener('click', (ev) => {

@@ -31,8 +31,12 @@ const MARIN_FLAG = process.argv.includes('--marin');
 const refIdxH = process.argv.indexOf('--ref');
 const REF = refIdxH > -1 ? process.argv[refIdxH + 1] : null;
 // La valeur de --ref ne commence pas par -- : sans ce filtre elle serait prise pour un id de dino.
+// --note "<texte>" : correction prioritaire demandée après un essai refusé (comme batch-dino-series).
+const noteI = process.argv.indexOf('--note');
+const NOTE = noteI > -1 ? process.argv[noteI + 1] : null;
+const noteSuffix = NOTE ? `\n\nCORRECTION IMPÉRATIVE (l'essai précédent était faux sur ce point) : ${NOTE}` : '';
 const ids = process.argv.slice(2).filter((a, i) => !a.startsWith('--')
-  && (refIdxH === -1 || i + 2 !== refIdxH + 1));
+  && (refIdxH === -1 || i + 2 !== refIdxH + 1) && (noteI === -1 || i + 2 !== noteI + 1));
 
 const fichesTxt = existsSync(FICHES) ? readFileSync(FICHES, 'utf8') : '';
 
@@ -257,7 +261,7 @@ for (const id of ids) {
   console.log(`\n========== ${id} (${d.name}) — HEADSHOT ==========`);
   
   logProgress(id, 'headshot', 'start');
-  const prompt = buildHeadshotPrompt(d, id);
+  const prompt = buildHeadshotPrompt(d, id) + noteSuffix;
   
   if (PREVIEW) {
     console.log(`\n--- [${baseName}_headshot.png] ---\n${prompt}`);

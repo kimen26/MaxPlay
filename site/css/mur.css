@@ -277,14 +277,27 @@
   background:var(--gold); color:#3a2a00; font-weight:900; font-size:11.5px;
   display:flex; align-items:center; justify-content:center; padding:0 4px;
 }
+/* Mini-menu du bonhomme. position:fixed + z-index 70 : .armoire ne crée pas
+   de contexte d'empilement, ses vantaux (55-60) passaient PAR-DESSUS l'ancien
+   menu (z-index 50) — retour PY 2026-12-15 sur iPad. Placé sous l'avatar par
+   le JS à chaque ouverture (top/left), sous les modales (100). */
 .avatar-menu {
-  position:absolute; left:14px; top:64px; z-index:50; display:flex; flex-direction:column; gap:8px;
-  background:var(--card, #16233f); border:1px solid var(--line); border-radius:16px; padding:10px;
+  position:fixed; left:14px; top:64px; z-index:70; display:flex; flex-direction:column; gap:8px;
+  min-width:220px; max-width:calc(100vw - 28px);
+  background:var(--card, #16233f); border:1px solid var(--line); border-radius:16px; padding:12px;
   box-shadow:0 12px 30px rgba(0,0,0,.5);
 }
-.avatar-menu button {
-  border:none; border-radius:12px; background:rgba(255,255,255,.07); color:var(--ink);
-  font-family:inherit; font-weight:800; font-size:14px; padding:11px 14px; cursor:pointer; text-align:left;
+.avatar-menu .am-principal {
+  border:none; border-radius:14px; background:var(--gold, #ffd633); color:#3a2a00;
+  font-family:inherit; font-weight:900; font-size:17px; min-height:56px; padding:12px 16px;
+  cursor:pointer; text-align:left;
+}
+/* Lien parents discret (retour PY 2026-12-15) : petit texte souligné, mais
+   cible tactile 48 px pour un adulte. */
+.avatar-menu .am-parents {
+  border:none; background:none; color:var(--ink); opacity:.75;
+  font-family:inherit; font-weight:700; font-size:13px; text-decoration:underline;
+  min-height:48px; padding:0 6px; cursor:pointer; align-self:flex-end;
 }
 
 /* ── THÉÂTRE D'ÉCLOSION (spec v0.7 §6.1) + affordance frisson ── */

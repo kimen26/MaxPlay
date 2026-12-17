@@ -379,3 +379,8 @@ jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoomb
   - Un service worker qui sert de l'audio ou de la vidéo doit gérer `Range` : garder la copie entière en cache et fabriquer le 206 lui-même (`serveRange` dans `sw.js`).
   - Ne jamais mettre en cache un 206.
   - Un repli vers un ancien écran ne se décide qu'une fois les dépendances chargées : jamais pendant le chargement.
+
+## L-185 — Le menu du bonhomme passe derrière l'armoire (2026-12-15)
+- **Symptôme** : sur l'iPad, le tap sur le bonhomme ouvre un panneau vert à moitié caché derrière les portes de l'armoire.
+- **Cause** : `.armoire` ne crée pas de contexte d'empilement, donc ses vantaux (z-index 55-60) se battent avec tout le reste de la page ; le menu était à 50.
+- **Règle** : un menu ou une bulle posé sur l'armoire est en `position:fixed` avec un z-index au-dessus de 60 (sous les modales à 100), et se vérifie avec `elementFromPoint` sur chaque bouton, pas seulement à l'œil sur desktop.

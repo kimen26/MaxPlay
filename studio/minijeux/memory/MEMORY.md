@@ -73,3 +73,4 @@ Détail complet : [`../EQUIPE.md`](../EQUIPE.md).
 
 `/game-pmo-audit` → `game-pmo` Mode AUDIT (FOND + FORME en un passage).
 - 2026-12-17 (pôle DINO) : version du service worker relancée pour la fiche dino (bébé gagné en tête de galerie, dev-dinos.html charge collection.js). Aucun mini-jeu modifié.
+- 2026-12-17 (pôle DINO) : fusion avec origin (audio-fast iPad) ; conflit sur le tampon de sw.js réglé en régénérant gen-sw-version. Modifs non commitées de mj-22.html (bravo-pays en MP3) et du CHANGELOG minijeux (Dinomino) mises de côté puis réappliquées, toujours non commitées.

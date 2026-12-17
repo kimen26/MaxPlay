@@ -5,7 +5,10 @@
 let _AC = null;
 function getAC() {
   if (!_AC) {
-    _AC = new (window.AudioContext || window.webkitAudioContext)();
+    // Contexte partagé avec audio-fast.js (iOS limite le nombre de contextes,
+    // et celui d'audio-fast est déjà débloqué au premier geste).
+    _AC = (window.AudioFast && window.AudioFast.ctx()) ||
+      new (window.AudioContext || window.webkitAudioContext)();
   }
   // Réveille le contexte si suspendu (politique autoplay navigateur)
   if (_AC.state === 'suspended') {

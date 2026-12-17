@@ -97,6 +97,10 @@ Voix résolues via `studio/narration/personnages/voix-meta/voice-map.json` (jama
 
 ## 2. Comment on réutilise (API — 2 fichiers JS)
 
+### `site/js/audio-fast.js` — lecture instantanée (transparent, D-048 pôle JEU)
+
+Remplace `window.Audio` sur toutes les pages : un son court (≤ 15 s) déjà décodé part immédiatement via Web Audio, avec la même API qu'un `Audio`. **Rien à faire pour en profiter** ; continuer à utiliser les API ci-dessous. Optionnel : `AudioFast.warm(urls)` (décoder d'avance des sons courts), `AudioFast.prefetch(urls)` (mettre un MP3 long en cache SW), `AudioFast.stats()`. Diagnostic : `?audiofast=0` dans l'URL.
+
 ### `site/js/victory-sounds.js` — pools + voix + phrases (chargé par tous les mj-XX)
 ```js
 SoundPool.play(theme, volume)   // theme: victory | end-doux | success | error | apparition |

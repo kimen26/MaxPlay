@@ -79,25 +79,36 @@
   // ── JEU : le verrou des sons ─────────────────────────────────────────
   var Media = global.HTMLMediaElement && HTMLMediaElement.prototype;
   var ss = global.speechSynthesis;
-  var _play = Media && Media.play, _pause = Media && Media.pause;
+  // Deux sortes de sons à verrouiller : les <audio> natifs ET les sons décodés
+  // d'audio-fast.js (FastAudio, qui n'hérite pas de HTMLMediaElement).
+  var FA = global.AudioFast && global.AudioFast.FastAudio && global.AudioFast.FastAudio.prototype;
+  var _protos = [Media].concat(FA ? [FA] : []).filter(Boolean)
+    .map(function (p) { return { p: p, play: p.play, pause: p.pause }; });
+  function _orig(el) {
+    for (var i = 0; i < _protos.length; i++) if (_protos[i].p.isPrototypeOf(el)) return _protos[i];
+    return _protos[0];
+  }
+  function _play0(el) { return _orig(el).play.call(el); }
   var _speak = ss && ss.speak, _cancel = ss && ss.cancel;
   var _file = [];         // { el, ok, ko } (MP3) ou { u } (voix du navigateur)
 
   function verrouiller() {
-    Media.play = function () {
-      var el = this;
-      return new Promise(function (ok, ko) { _file.push({ el: el, ok: ok, ko: ko }); });
-    };
-    // le jeu coupe un son encore en file (« une voix à la fois ») : il n'est jamais joué
-    Media.pause = function () {
-      var el = this;
-      _file = _file.filter(function (x) {
-        if (x.el !== el) return true;
-        x.ko(new DOMException('coupé avant la fin du titre', 'AbortError'));
-        return false;
-      });
-      return _pause.call(el);
-    };
+    _protos.forEach(function (o) {
+      o.p.play = function () {
+        var el = this;
+        return new Promise(function (ok, ko) { _file.push({ el: el, ok: ok, ko: ko }); });
+      };
+      // le jeu coupe un son encore en file (« une voix à la fois ») : il n'est jamais joué
+      o.p.pause = function () {
+        var el = this;
+        _file = _file.filter(function (x) {
+          if (x.el !== el) return true;
+          x.ko(new DOMException('coupé avant la fin du titre', 'AbortError'));
+          return false;
+        });
+        return o.pause.call(el);
+      };
+    });
     if (ss) {
       ss.speak = function (u) { _file.push({ u: u }); };
       ss.cancel = function () { _file = _file.filter(function (x) { return !x.u; }); };
@@ -105,14 +116,13 @@
   }
 
   function deverrouiller() {
-    Media.play = _play;
-    Media.pause = _pause;
+    _protos.forEach(function (o) { o.p.play = o.play; o.p.pause = o.pause; });
     if (ss) { ss.speak = _speak; ss.cancel = _cancel; }
     var file = _file;
     _file = [];
     file.forEach(function (x) {
       if (x.u) { ss.speak(x.u); return; }
-      var p = _play.call(x.el);
+      var p = _play0(x.el);
       if (p && p.then) p.then(x.ok, x.ko); else x.ok();
     });
   }
@@ -152,7 +162,7 @@
     a.volume = VOLUME;
     a.addEventListener('ended', fin, { once: true });
     a.addEventListener('error', repliVoix, { once: true }); // MP3 absent -> voix du navigateur
-    var lecture = _play.call(a);
+    var lecture = _play0(a);   // natif ou FastAudio : jamais retenu par le verrou
     if (lecture && lecture.catch) lecture.catch(function (err) {
       // son refusé par le navigateur (pas de toucher récent) : on ne retient rien
       if (err && err.name === 'NotAllowedError') fin();

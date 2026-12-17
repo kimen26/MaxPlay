@@ -590,6 +590,7 @@ body { background:linear-gradient(180deg, var(--bg0), var(--bg1)); }
 </style>
   <link rel="manifest" href="manifest.json">
   <script src="js/sw-register.js"></script>
+  <script src="js/audio-fast.js"></script>
 </head>
 <body data-ambiance="nuit">
 
@@ -1131,6 +1132,10 @@ function playRecit(id, btnEl) {
   _stopDinoAudio();
   if (wasThis) return;
   _dinoAudio = new Audio(src);
+  if (window.AudioFast && location.protocol !== 'file:') { // récit suivant du voyage préchargé pendant que celui-ci joue
+    const i = JOURNEY.findIndex(ep => ep.id === id), nx = JOURNEY[i + 1];
+    if (i >= 0 && nx) AudioFast.prefetch(window.AUDIO_DINOS + 'recit-' + nx.id + '.mp3');
+  }
   _dinoAudioBtn = btnEl || null;
   if (_dinoAudioBtn) _dinoAudioBtn.classList.add('playing');
   _dinoAudio.onended = () => { _stopDinoAudio(); _markRecitDone(id); };
@@ -1252,9 +1257,17 @@ function scrollToPeriode(id) {
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* Préchargement des MP3 LONGS d'une fiche dans le cache du SW (js/audio-fast.js) : le tap 🔊 suivant
+   lit sans réseau. Aucun effet sans AudioFast ; aucun son créé, joué ni modifié. */
+function _prefetchFiche(id, blocs) {
+  if (!window.AudioFast || location.protocol === 'file:' || !id || !dinoHasAudio(id)) return;
+  const a = DINO_AUDIO[id];
+  AudioFast.prefetch((blocs || ['recap', 'nom', 'taille', 'regime', 'funfact']).map(b => a[b]).filter(Boolean));
+}
 function showFiche(d) {
   if (!d) return;
   currentDino = d;
+  _prefetchFiche(d.id);
   buildFiche(d);
   const hdr = document.getElementById('fiche-hdr-name');
   if (hdr) hdr.textContent = d.name;
@@ -1965,6 +1978,18 @@ function playSpecial(which, btnEl) {
   _dinoAudio.onerror = _stopDinoAudio;
   _dinoAudio.play().catch(_stopDinoAudio);
 }
+
+/* Carte dino tapée : on lance le préchargement dès le pointerdown (avant le click + 350 ms d'animation). */
+document.addEventListener('pointerdown', e => {
+  if (!window.AudioFast || location.protocol === 'file:' || !e.target.closest) return;
+  const card = e.target.closest('.dino-card');
+  if (!card || card.classList.contains('plante-card')) return;
+  const nm = card.querySelector('.card-name');
+  const d = nm && DINOS.find(x => x.name === nm.textContent.trim());
+  if (d) _prefetchFiche(d.id, ['recap', 'nom']);
+}, { passive: true });
+/* Voix de menu (courtes) décodées d'avance pour un départ instantané. */
+if (window.AudioFast && location.protocol !== 'file:') AudioFast.warm(Object.values(MENU_VOICE));
 
 /* ── Init ── */
 buildMenu();

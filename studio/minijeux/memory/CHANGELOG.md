@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- Sur iPad, les sons partent tout de suite : consignes, bruitages et voix d'encouragement ne laissent plus de blanc avant de démarrer (dès la 2e ouverture d'un jeu). Les fiches dino se préparent pendant qu'on les ouvre. Les volumes prévus sont enfin respectés sur iPad : certains petits bruitages sont plus doux qu'avant.
 - Tous les mini-jeux parlent avec nos voix enregistrées, en français et en anglais : consignes, règles, fins de partie, encouragements, nombres, sons des lettres, noms des lignes de bus et des dinos. La voix robot du navigateur ne sert plus que de secours si un fichier manque.
 - Plus de double son : les petits bruitages (pop, ding, fanfare) attendent la fin de la voix.
 - L'accueil, le nid et les écrans de fin sont traduits en anglais ; la langue se choisit avant la question pour les grands.

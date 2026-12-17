@@ -31,6 +31,7 @@
 - [ ] **FAITS-FR-FAUX (2026-11-04)** — trouvés en relisant l'anglais, corrigés en EN, pas en FR (audio FR déjà en ligne) : `special-pangee` bloc D « en cent ans, la longueur d'une main » (plaques ≈ 2,5 cm/an, donc ≈ 2,5 m : « du sol au plafond ») ; `special-extinction` bloc B « les Brachiosaures » meurent à la fin du Crétacé (jurassique : mettre Edmontosaure) ; `RECITS-EPOQUES.md` Diplodocus « presque une piscine olympique » (26 m contre 50), Liopleurodon 9 m « un court de tennis » (fiche : 7 m), Plateosaure « presque dix mètres » (fiche : 8 m). Corriger le texte FR puis régénérer les MP3 FR touchés (GO crédits).
 
 ## Data / branchage / dette GED
+- [ ] Empreintes (traces) : 8 à refaire (ankylosaurus, brachiosaurus, diplodocus, mammuthus, mosasaurus, pteranodon, triceratops, velociraptor, défauts dans `content/sources/_audit-images-2026-12/a-refaire.tsv`). Aucun générateur versionné (série du commit 969a02b4, Grok + `detoure_sprite.py`) : écrire `batch-dino-trace.mjs` (un prompt par famille de pied) et refaire les 15 d'un coup pour garder le style. Attend le go de Papa Yann (2026-12-17).
 
 - [x] **REC-2026-09-19** — Soldé 2026-09-25 : `oviraptor.chasseurs` EN corrigé (« Velociraptor, other carnivores », `studio/dino/content/i18n/en/strings.json` + régénéré). Les 4 écarts `check-coherence-data-narre` étaient tous une limite du parseur (edmontonia : nombres en toutes lettres non reconnus ; hatzegopteryx/titanis : vitesse dite en BLOC C, hors de la zone scannée) — script corrigé (cardinaux FR 0-20 + vitesse cherchée sur tout le document), 0 vrai écart de fond. `npm run check`/coherence-data-narre : 71 fiches, 0 écart.
 
@@ -182,6 +183,7 @@ sommaire visuel, et sa forme dit sa fonction sans un mot. Maquettes des 3 declin
 - [ ] **Palier `_compLong` à 16 m** : « bus accordéon » (18 m) dès 16 m, soit 12,5 % d'écart à la borne. Vu sur Jobaria (retenu 17 m, dans la fourchette 16-18,2). Vérifier les dinos existants entre 16 et 16,3 m.
 - [ ] **Hauteur Jobaria 4,5 m** : une seule source (Grokipedia), non recoupée.
 - [ ] **Audit des prononciations des noms de dinos dans toutes les langues** (demande PY 2026-11-21) : réécouter les MP3 de chaque langue contre son lexique `i18n/lexiques-prononciation/<lang>.md`, en transcription automatique plus écoute. Cas signalé par PY : Deinocheirus. PY a entendu dire que le `ch` se dit « ch » ; notre règle et l'usage savant disent « k » (grec *kheir*, la main ; EN « dye-no-KYE-rus »). Vérifier ce que disent réellement les MP3 FR et EN, et trancher avec PY si une langue le dit autrement.
+  - [x] Audit fait 2026-12-10 (869 noms courts, 12 langues) + suite : 70 noms courts des 7 derniers dinos créés, silences de fin coupés, 5 des 7 FAUX corrigés. **Reste pour PY (écoute)** : Deinocheirus FR/EN/ru (ch=k), « ceratops » EN (c doux), Scelidosaurus EN (« se- » ou « sk- » ?), les DOUTEUX du rapport, 2 FAUX non corrigés (Torosaurus ru, Mammuthus hi), « Tsin- » initial dans les nouveaux noms.
 
 ## Vague 2026-12-12 — Maxakalisaure (demande orchestrateur « ajoute le Maxakalisaurus », origines brésiliennes)
 

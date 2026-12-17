@@ -272,3 +272,8 @@ Porte : le code porte la règle du décor (`DESERT_DJADOKHTA`, test sur « (froi
 Symptôme : les validateurs d'images mettaient en réserve ou refaisaient un animal parce que sa robe ne collait pas à la couleur de la fiche (Smilodon tigré alors que la fiche dit « fauve uni »). D'où des images toutes pareilles, sans variance.
 Cause : la couleur des fiches est une hypothèse, mais le brief la traitait comme un fait.
 Règle : couleur et motif (rayures, taches, teintes) sont libres, sauf couleur prouvée par un fossile ; seule la morpho est jugée stricte. La règle est gravée dans `BRIEF-VALIDATEUR.md`.
+
+## L-D-102 — Une empreinte se prouve, elle ne se dessine pas (2026-12-17)
+- **Symptôme** : lot lancé pour générer 15 empreintes avec ChatGPT, un prompt par « famille de pied ». Papa Yann l'a arrêté : « pas des fausses traces, des vraies traces vérifiées ».
+- **Cause** : on a traité l'empreinte comme une illustration de plus, alors qu'une trace fossile est une donnée : un ichnotaxon trouvé, attribué, publié.
+- **Règle** : une trace montrée à l'enfant est une vraie trace fossile, avec son nom (ichnotaxon), son lieu et sa source. Si aucune trace n'est attribuée à la bête, on le dit au lieu d'en fabriquer une.

@@ -347,3 +347,14 @@ Demande PY 2026-12-13 : sur l'iPad mini 4, la pastille de bonne réponse, les co
   - pas de `drop-shadow` en ligne.
 
   Les `filter` qui portent du sens (verrous en gris, recoloration des bus) restent. Les ombres propres à chaque mini-jeu sont traitées jeu par jeu, si un jeu saccade encore.
+
+
+### D-048 – 2026-12-17 · Sons instantanés sur iPad : Web Audio derrière `new Audio`, sans toucher aux jeux
+
+Demande PY 2026-12-17 : sur iPad, délai avant que les sons des mini-jeux et des fiches dino démarrent. L'hébergeur n'y est pour rien (Vercel écarté : CDN équivalent, le SW sert déjà depuis le cache) ; la cause est `new Audio(src).play()` sur Safari iOS, qui ignore le préchargement et re-décode à chaque lecture.
+- **Un seul module, [`site/js/audio-fast.js`](../../../site/js/audio-fast.js)**, inclus en `<head>` de toutes les pages juste après `sw-register.js` et précaché. Il remplace `window.Audio` en gardant l'API `HTMLAudioElement` : aucun des ~30 appels existants (SoundPool, voice.js, say-nombres, mj-kit, jeux) n'est réécrit.
+- **Son court (≤ 15 s) déjà décodé → Web Audio**, départ immédiat ; sinon `Audio` natif comme avant, et décodage en tâche de fond pour la fois suivante. Chaque page **retient** ses sons courts (`localStorage maxplay_audiofast:<page>` + liste commune `sounds/fx|ui|voix`) et les décode à l'ouverture suivante. Budget mémoire 64 Mo (LRU).
+- **Jamais pire qu'avant** : pas encore de geste → natif ; contexte qui ne se réveille pas en 350 ms → natif ; fichiers longs (fiches 20-35 s, musiques) → toujours natifs, mais préchargés dans le cache du SW (`AudioFast.prefetch`, branché dans `dev-dinos.html`) ; `?audiofast=0` coupe tout.
+- **« Une voix à la fois » préservé** : `pause()` pendant le réveil du contexte annule la lecture et résout sans rejeter (pas de TTS de secours parasite) ; filet de fin si `ended` ne vient pas (iPad en veille) ; le verrou du titre (`titre-jeu.js`) couvre aussi les sons décodés. `sounds.js` partage le même `AudioContext`.
+- **Effet audible assumé** : iOS ignorait `audio.volume` (tout à fond) ; Web Audio applique les volumes écrits dans le code, certains bruitages sont donc plus doux sur iPad.
+- Test : `node studio/minijeux/tests/audio-fast.spec.mjs`.

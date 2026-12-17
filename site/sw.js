@@ -35,7 +35,7 @@
 
 // Tampon recopié de SW_VERSION par gen-sw-version.mjs : fait changer sw.js à chaque
 // version, pour les navigateurs qui ignorent un changement d'importScripts (L-D-90).
-// SW_STAMP: 2a3fbfd716b0
+// SW_STAMP: cf9de55cc5b2
 importScripts('./js/gen/sw-version.js');
 
 const VERSION = self.SW_VERSION || 'dev';
@@ -127,6 +127,7 @@ const PRECACHE_LIST = [
   'js/titre-jeu.js',
   'js/armoire.js',
   'js/sw-register.js',
+  'js/audio-fast.js',
   'img/maxplay-icon-192.png',
   'img/maxplay-icon-512.png',
   'img/maxplay-icon-maskable-192.png',

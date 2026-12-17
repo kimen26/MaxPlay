@@ -62,3 +62,4 @@ Complétude par dino : voir `memory/_ETAT-DINOS.md` (généré). Compte dinos/fa
 
 Voir [`../CLAUDE.md`](../CLAUDE.md) § Où vit quoi et [`../INDEX.md`](../INDEX.md) pour la carte complète.
 - 2026-12-13 (suite) : refonte des scènes restantes (112) déléguée à des orchestrateurs Sonnet par lot (brief `_audit-images-2026-12/_outils/BRIEF-ORCHESTRATEUR.md`), un lot à la fois car ChatGPT est une seule file. Lot 1 = héros + headshots (25) lancé.
+- 2026-12-17 : refonte images, 4 lots orchestrés par Sonnet (un validateur par image). Intégrés : 20 héros + 4 héros corrigés, 32 repas/anecdotes, 10 écosystèmes, 34 coloriages/combats/portraits/bébés (commits cef18179, 3e878bb5, f4105d83, ff7369b9). Reste : Hatzegopteryx coloriage et Dilophosaurus proie (refusés après 3 essais, faute de `--note` dans les générateurs coloriage/headshot/bébé), 6 ombres et 8 traces gelées par STOP silhouettes. Règles gravées : couleur et motif libres (L-D-101), mesure de longueur sur pose penchée.

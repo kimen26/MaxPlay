@@ -12,7 +12,7 @@ var WORLD = { W: 1536, H: 1024 };
 // cal : le calage d'une peinture (ponts mesurés sur l'image), sinon le plan dessiné
 function pontGeo(viewW, viewH, cal) {
   var W = WORLD.W, H = WORLD.H, hz = H * 0.24, cx = W * 0.48, half = W * 0.075;
-  var G = { W: W, H: H, hz: hz, base: Math.min(viewH * 0.14, viewW * 0.09), branch: [H * 0.54, H * 0.6], y: { haut: H * 0.4, bas: H * 0.735 } };
+  var G = { W: W, H: H, hz: hz, base: Math.min(viewH * 0.14, viewW * 0.09) * (cal && cal.dinoScale || 1), branch: [H * 0.54, H * 0.6], y: { haut: H * 0.4, bas: H * 0.735 } };
   // bords de la rivière à la hauteur y : plus étroite vers l'horizon (perspective), un peu sinueuse
   G.edge = function (y) {
     var f = 0.45 + 0.55 * (y - hz) / (H - hz), w = Math.sin(y / H * 9) * W * 0.008;
@@ -27,7 +27,8 @@ function pontGeo(viewW, viewH, cal) {
     haut: { x0: W * 0.66, x1: W * 0.92, y0: H * 0.34, y1: H * 0.49 },
     bas: { x0: W * 0.66, x1: W * 0.92, y0: H * 0.67, y1: H * 0.79 }
   };
-  G.slot = function (i) { return { x: W * (0.08 + (i % 3) * 0.09), y: H * (0.58 + Math.floor(i / 3) * 0.15) }; };
+  if (cal && cal.zone) G.zone = cal.zone;   // prairie d'arrivée : haut et bas séparés
+  G.slot = cal && cal.slot ? function (i) { var q = cal.slot; return { x: q.x + (i % q.cols) * q.dx, y: q.y + Math.floor(i / q.cols) * q.dy }; } : function (i) { return { x: W * (0.08 + (i % 3) * 0.09), y: H * (0.58 + Math.floor(i / 3) * 0.15) }; };
   G.water = riverPath(G);
   return G;
 }
@@ -301,6 +302,17 @@ var PEINTS = [
   { nom: 'La gorge aux falaises', img: '/*IMG:decors/pont-gorge.webp*/', plan: 2,
     bridge: { haut: { x0: 605, x1: 850, y: 410 }, bas: { x0: 590, x1: 900, y: 755 } } },
   { nom: 'Le soir aux nénuphars', img: '/*IMG:decors/pont-soir.webp*/', plan: 3,
-    bridge: { haut: { x0: 605, x1: 855, y: 402 }, bas: { x0: 572, x1: 888, y: 738 } } }
+    bridge: { haut: { x0: 605, x1: 855, y: 402 }, bas: { x0: 572, x1: 888, y: 738 } } },
+  // Le volcan (ChatGPT, 2026-12-18) : deux chemins de terre empilés, haut = le secret, bas = tous les autres. Départ :
+  // grande prairie à gauche (slot : grille de 4 colonnes x 5 rangées = 20 places). Arrivée : prairie à droite, moitié
+  // haute pour ceux du haut, moitié basse pour ceux du bas (15 à 20 dinos par zone : zones de 300 x 150 environ).
+  { nom: 'Le volcan et ses deux chemins', img: '/*IMG:decors/pont-volcan.webp*/', plan: 1, defaut: true, cy: 430, dinoScale: 0.75,   // cy : recadrage remonté pour voir le cône du volcan ; dinoScale : dinos à 75 % dans ce décor
+    // étapes peintes sur le décor (rectangles repeints, box = x, y, largeur, hauteur) : volcan e1..e5, terrain u1, u2, u4 (jamais u3, les trous)
+    etapes: {
+      volcan: { box: [740, 16, 600, 290], imgs: ['/*IMG:decors/volcan-etapes/rec/v1.webp*/', '/*IMG:decors/volcan-etapes/rec/v2.webp*/', '/*IMG:decors/volcan-etapes/rec/v3.webp*/', '/*IMG:decors/volcan-etapes/rec/v4.webp*/', '/*IMG:decors/volcan-etapes/rec/v5.webp*/'] },
+      chemins: { box: [300, 370, 960, 380], imgs: ['/*IMG:decors/volcan-etapes/rec/c1.webp*/', '/*IMG:decors/volcan-etapes/rec/c2.webp*/', '/*IMG:decors/volcan-etapes/rec/c4.webp*/'] },
+      meteore: '/*IMG:decors/volcan-etapes/rec/meteore.webp*/' },
+    bridge: { haut: { x0: 410, x1: 1110, y: 424 }, bas: { x0: 350, x1: 1190, y: 608 } },
+    zone: { haut: { x0: 1170, x1: 1500, y0: 375, y1: 500 }, bas: { x0: 1170, x1: 1500, y0: 580, y1: 735 } },
+    slot: { x: 50, y: 430, dx: 68, dy: 56, cols: 5 } }
 ];
-

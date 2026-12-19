@@ -315,6 +315,30 @@ Quatrième amendement 2026-12-05 (PY : « un croco moche qui sort de nulle part,
 rejeté. Le refus doit venir d'un gardien original et surprenant qui fait partie du monde (le pont lui-même ou le
 décor). Cinq idées peintes sont proposées, PY choisit ; le croco reste dans le code en attendant (L-178).
 
+Cinquième amendement 2026-12-18 (PY, vision donnée en texte après L-179) : le décor et le refus sont tranchés.
+**Décor** : un cinquième décor peint, « le volcan et ses deux chemins » (`arcade/decors/pont-volcan.webp`, n° 2 des
+propositions faites par ChatGPT sur trois images de référence apportées par PY), devient le décor par défaut. Deux
+chemins de pierre empilés traversent de gauche à droite, une grande prairie de départ à gauche, une grande prairie
+d'arrivée à droite, le volcan au fond. Les dinos passés en haut restent dans la partie haute de la prairie d'arrivée,
+ceux du bas dans la partie basse, sans jamais se mélanger (exigence PY). Le recadrage de ce décor est remonté (`cy`)
+pour que le volcan se voie sur un téléphone en paysage ; les boutons de décor 1 à 5 ne s'affichent plus qu'avec
+`?decors=1`. **Refus** : un dino envoyé sur le mauvais chemin fait cracher au volcan une boule de lave qui tombe
+devant lui sur ce chemin ; il retourne en courant à sa place. Chaque coup abîme le chemin touché (fissures, trous,
+morceau manquant) et le volcan s'énerve avec le total des coups (fumée, lueur, coulées de lave). Un chemin tient
+5 coups : au 5e il casse et **la partie est perdue**, avec un bouton « On recommence » qui relance la même troupe
+avec un nouveau secret. C'est une exception voulue par PY à la règle « zéro pénalité » du standard MJ (tension,
+défaite tardive : entre 5 et 9 erreurs) ; l'indice après deux refus du même dino reste. La barrière rayée provisoire
+(L-179) et le croco sont retirés du code.
+
+Sixième amendement 2026-12-18 (PY : « seul le volcan s'énerve, on peut affaiblir le terrain mais pas de trous, et
+les dinos doivent être plus petits ») : le refus du cinquième amendement est remplacé le jour même. Les dégâts ne sont
+plus dessinés à la main : ChatGPT a repeint le décor volcan par étapes (`arcade/decors/volcan-etapes/`, même cadrage,
+décalage mesuré 0 px), et le jeu fond la zone du volcan ou des chemins de l'image d'étape sur le décor avec un masque à
+bord flou. Compteur **global** d'erreurs : volcan calme, puis fumée (2 erreurs), lueur (4), coulées de lave (6),
+éruption (8) ; chemins fissurés à 3 et 6 erreurs, jamais troués. À chaque erreur, une météorite peinte tombe **à la
+verticale** du haut de l'écran devant le dino, qui retourne à sa place. À la 8e, l'éruption coupe les deux chemins et
+la partie est perdue (« On recommence », même troupe, nouveau secret). Dinos à 75 % dans ce décor (`dinoScale`).
+
 ### D-046 – 2026-12-07 · Mode recette : noter tous les jeux à la suite, depuis l'application
 
 Demande PY 2026-12-06 : passer dans tous les jeux d'un coup et laisser, pour chacun, un avis sur les voix, la

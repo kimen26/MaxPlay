@@ -2,6 +2,8 @@
 // Usage: node gpt-gen.mjs "<prompt>" <out.png> [--new] [--url <chatgpt-url>] [--grab] [--ref <image>]
 //   --text      = attend une réponse écrite et l'enregistre dans <out> (critique, avis)
 //   --ref <img> = joint une image de référence au prompt (upload avant l'envoi)
+//   --tab       = travaille dans un ONGLET NEUF à soi (ctx.newPage), sans jamais lire ni utiliser un onglet existant
+//                 (plusieurs sessions en parallèle) ; l'onglet est fermé en fin, même en cas d'erreur
 //   --new       = ouvre un nouveau chat DANS LE PROJET « Dinosaure » (sinon reste dans le chat courant)
 //   --url <u>   = navigue d'abord vers cette URL (ex. un GPTs custom) puis envoie le prompt.
 //                 Démarre une conversation fraîche avec ce GPTs. Supplante --new.
@@ -15,6 +17,7 @@ const { chromium } = pw;
 const PROMPT = process.argv[2];
 const OUT = process.argv[3];
 const NEW = process.argv.includes('--new');
+const TAB = process.argv.includes('--tab');
 const urlIdx = process.argv.indexOf('--url');
 const URL = urlIdx > -1 ? process.argv[urlIdx + 1] : null;
 if (!PROMPT || !OUT) {
@@ -27,7 +30,13 @@ const PROJET = 'https://chatgpt.com/g/g-p-6a2c67ebc22c8191971eecf695ec5fec-dinos
 // Images générées : anciennement servies en backend-api/estuary, désormais en blob:
 // (UI 2026-09). On repère une image NEUVE par son src, pleine résolution, stable.
 const GEN_SEL = 'img[src*="backend-api/estuary/content"], img[src^="blob:https://chatgpt.com"]';
-const genSrcs = () => page.$$eval(GEN_SEL, a => a.filter(i => i.naturalWidth >= 700).map(i => i.src));
+// --tab : on ne regarde QUE les images des réponses de MA conversation (DOM réel 2026-12 : galerie dans
+// [data-response-body]) et seulement tant que l'onglet est bien sur /c/<mon id>.
+let CONV = null;
+const GEN_SEL_TAB = '[data-response-body] img[src^="blob:https://chatgpt.com"], [data-response-body] img[src*="backend-api/estuary/content"]';
+const genSrcs = () => (TAB && CONV && !page.url().includes(CONV))
+  ? Promise.resolve([])
+  : page.$$eval(TAB ? GEN_SEL_TAB : GEN_SEL, a => a.filter(i => i.naturalWidth >= 700).map(i => i.src));
 const refIdx = process.argv.indexOf('--ref');
 const REF = refIdx > -1 ? process.argv[refIdx + 1] : null; // image(s) de référence jointe(s), séparées par des virgules
 const GRAB = process.argv.includes('--grab'); // récupère la dernière image du chat courant sans rien envoyer
@@ -39,13 +48,20 @@ try {
 } catch (e) { console.log('⚠ liste des onglets illisible :', e.message); }
 const browser = await chromium.connectOverCDP(CDP);
 const ctx = browser.contexts()[0];
-let page = ctx.pages().find(p => p.url().includes('chatgpt.com'));
-if (!page) { page = await ctx.newPage(); await page.goto('https://chatgpt.com/'); }
+let page = TAB ? null : ctx.pages().find(p => p.url().includes('chatgpt.com'));
+// Sortie propre : en mode --tab on ferme SON onglet (jamais un autre), puis la connexion CDP.
+const shutdown = async () => { if (TAB && page) await page.close().catch(() => {}); await browser.close().catch(() => {}); };
+if (TAB) {
+  page = await ctx.newPage();
+  await page.goto('https://chatgpt.com/');
+  process.on('uncaughtException', async e => { console.error('✗', e.message); await shutdown(); process.exit(1); });
+  process.on('unhandledRejection', async e => { console.error('✗', e?.message ?? e); await shutdown(); process.exit(1); });
+} else if (!page) { page = await ctx.newPage(); await page.goto('https://chatgpt.com/'); }
 await page.bringToFront();
 
 if (await page.getByRole('button', { name: /se connecter|log in/i }).count() > 0) {
   console.log('✗ PAS LOGUÉ — logue-toi dans la fenêtre Brave puis relance.');
-  await browser.close(); process.exit(2);
+  await shutdown(); process.exit(2);
 }
 
 // Bannière cookies éventuelle
@@ -89,7 +105,7 @@ if (REF && !GRAB) {
     await fc.setFiles(files[i]);
     let ok = false;
     for (let t = 0; t < 60 && !ok; t++) { await page.waitForTimeout(1000); ok = (await thumbs()) >= base + i + 1; }
-    if (!ok) { console.log('✗ image jointe non visible après 60 s :', files[i]); await browser.close(); process.exit(4); }
+    if (!ok) { console.log('✗ image jointe non visible après 60 s :', files[i]); await shutdown(); process.exit(4); }
   }
   await page.waitForTimeout(4000); // fin de téléversement après l'apparition de la vignette
   console.log('✓ référence jointe :', REF);
@@ -134,6 +150,16 @@ if (!GRAB) {
     await page.waitForTimeout(8000);
     for (const u of await genSrcs()) before.add(u);
   }
+  if (TAB) {
+    // l'URL de MON onglet doit passer à /c/<id> : c'est ma conversation, la seule où l'on cherche l'image
+    for (let t = 0; t < 60 && !CONV; t++) {
+      const m = page.url().match(/\/c\/([0-9a-f-]{20,})/);
+      if (m) CONV = m[1]; else await page.waitForTimeout(1000);
+    }
+    if (!CONV) { console.log('✗ --tab : pas de conversation /c/<id> après 60 s'); await shutdown(); process.exit(5); }
+    console.log('✓ conversation de cet onglet :', CONV);
+    for (const u of await genSrcs()) before.add(u);
+  }
   console.log('✓ prompt envoyé, attente image…');
 }
 
@@ -151,7 +177,7 @@ if (process.argv.includes('--text')) {
   console.log('');
   writeFileSync(OUT, prev, 'utf-8');
   console.log('✓ texte →', OUT, `(${prev.length} car.)`);
-  await browser.close(); process.exit(prev ? 0 : 3);
+  await shutdown(); process.exit(prev ? 0 : 3);
 }
 
 const start = Date.now();
@@ -170,11 +196,12 @@ console.log('');
 if (!url) {
   console.log('✗ timeout (300s sans nouvelle image)');
   await page.screenshot({ path: OUT.replace(/\.png$/, '-timeout.png') });
-  await browser.close(); process.exit(3);
+  await shutdown(); process.exit(3);
 }
 
+if (TAB && !page.url().includes(CONV)) { console.log('✗ --tab : l\'onglet a quitté la conversation', CONV, '→', page.url()); await shutdown(); process.exit(6); }
 const buf = await page.evaluate(async (u) =>
   Array.from(new Uint8Array(await (await fetch(u)).arrayBuffer())), url);
 writeFileSync(OUT, Buffer.from(buf));
 console.log('✓ →', OUT, `(${buf.length} o)`);
-await browser.close(); // ne ferme PAS Brave, juste la connexion CDP
+await shutdown(); // ne ferme PAS Brave, juste la connexion CDP

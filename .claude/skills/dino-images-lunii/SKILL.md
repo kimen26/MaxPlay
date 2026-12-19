@@ -53,9 +53,10 @@ Pour un dino précis, prendre la ⭐ **signature** et le bloc CONTEXTE dans :
 2. **Vérifier la connexion** : `node scripts/gpt-gen.mjs` sans args affiche l'usage ; le 1ᵉʳ appel teste le login.
 3. **Générer 1 image** (toujours valider 1 brique avant de batcher) :
    ```
-   node scripts/gpt-gen.mjs "<prompt>" <out.png> [--new] [--url <gpts-url>]
+   node scripts/gpt-gen.mjs "<prompt>" <out.png> [--new] [--url <gpts-url>] [--tab]
    ```
    - `--new` = nouveau chat. Pour une **série cohérente**, rester dans le MÊME chat (sans `--new`) → ChatGPT mémorise le style.
+   - `--tab` = onglet NEUF à soi (ctx.newPage), n'utilise ni ne lit aucun onglet existant, le ferme en fin : obligatoire quand une autre session utilise déjà le Brave de debug.
    - `--url <gpts-url>` = cible un **GPTs précis** (ex. **Dinosaure XXL** pour les fiches app). Démarre une conv fraîche avec ce GPTs.
 4. **Post-traiter selon le preset** :
    - **`logo Lunii`** → `bash scripts/to-lunii.sh <out.png> <out-lunii.png>` → 320×240 + 16 gris + `<out-lunii-zoom.png>` (×3 inspection).

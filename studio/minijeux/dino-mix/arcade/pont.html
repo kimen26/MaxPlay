@@ -14,9 +14,11 @@ button{min-width:48px;min-height:48px;font:inherit;font-size:1.3rem;font-weight:
 button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
 #b-back{position:absolute;top:14px;left:14px}
 .decors{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.decors[hidden]{display:none}
 .decors button{background:rgba(255,255,255,.88)}
 .decors button[aria-pressed="true"]{background:#1f1d1a;color:#fff}
 #b-again{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:96px;min-height:96px;font-size:2.4rem;background:#ffe07a;border-width:3px}
+#b-again.wide{left:12px;top:auto;bottom:12px;transform:none;min-width:0;min-height:56px;padding:0 14px;font-size:1.15rem}
 #b-again[hidden]{display:none}
 </style>
 </head>
@@ -43,16 +45,19 @@ button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
 // tire une. Les dinos qui la portent ne passent QUE par le pont du haut, tous les autres QUE
 // par celui du bas : chaque dino a toujours exactement un pont, on ne reste jamais bloqué. Passés, ils restent
 // groupés sur leur rive (l'île du haut ou la rive du bas) et s'y promènent sans en sortir.
-// Refusé (PY 2026-12-06 : « simple, pas méchant, juste ça passe pas ») : une barrière rayée à l'entrée de chaque pont.
-// Bon dino : elle se lève (ding), il passe dessous. Sinon elle reste baissée, il s'y cogne doucement (boing), la barrière
-// tremble et il revient, sans pénalité. Deux refus : le bon pont brille pour lui.
+// Refus (PY 2026-12-18) : un dino envoyé sur le mauvais chemin y avance, une météorite tombe à la verticale juste devant
+// lui ; il sursaute et retourne en courant à sa place. Compteur GLOBAL d'erreurs : seul le volcan s'énerve (5 étapes
+// peintes, à 0, 2, 4, 6 et 8 erreurs) et le terrain s'affaiblit (fissures à 3, éclats à 6, jamais de trous). À 8
+// erreurs : éruption, chemins coupés, partie perdue (bouton « On recommence » : même troupe, nouveau secret). Les
+// images d'étape (volcan, chemins) sont posées sur le décor avec un masque à bord adouci. Deux refus du même dino :
+// le bon chemin brille. Sinon aucune pénalité.
 var TOP = 5, HINT_AFTER = 2, SPEED = 0.32;   // SPEED : largeurs de scène par seconde (une traversée en 2 s environ)
 var PLUR = { vert: 'verts', bleu: 'bleus', rose: 'roses', jaune: 'jaunes', violet: 'violets', orange: 'orange', rouge: 'rouges', turquoise: 'turquoise' };
 var FEET_SAY = { nus: 'aux pieds nus', rollers: 'en rollers', ressorts: 'à ressorts', skate: 'en skate', helice: 'au parapluie', oeuf: 'dans leur coquille', meteorite: 'sur une météorite', nuage: 'sur un nuage' };
-var BRIDGES = ['haut', 'bas'];
+var BRIDGES = ['haut', 'bas'], MAX_ERR = 8, FLIGHT = 0.85, SHAKE_T = 0.3, FADE = 0.6, FEATHER = 40;   // MAX_ERR : erreurs au total avant la casse ; FADE : fondu entre deux étapes (s)
+var VOL_AT = [0, 2, 4, 6, 8], CHEM_AT = [3, 6];   // erreurs qui font passer à l'étape suivante du volcan (e1..e5) et du terrain (u1, u2)
 var list = null, dinos = [], parcs = null, rule = null, cur = null, busy = false, won = 0, talked = false;
-var gate = { haut: { a: 0, open: 0, bump: -9 }, bas: { a: 0, open: 0, bump: -9 } };   // a : 0 baissée, 1 levée
-var LIFT_T = 0.35, BUMP_PAUSE = 0.5;   // temps de levée, arrêt du dino contre la barrière (s)
+var total = 0, lost = false, meteor = null, parts = [], shakeE = 9, fx = null;
 var G = null, decor = 0, bg = null, st = null, view = null;
 // ?plan=N : le plan dessiné n° N (référence envoyée à ChatGPT) au lieu des peintures
 var PLAN = +(new URLSearchParams(location.search).get('plan') || 0), IMGS = [];
@@ -85,46 +90,65 @@ function ruleWords() {
 function newParcs() { return { haut: new Parc(G.zone.haut, G.base), bas: new Parc(G.zone.bas, G.base) }; }
 function start(avoid) {
   rule = pickRule(list, avoid); won = 0; busy = false; parcs = newParcs();
+  total = 0; lost = false; meteor = null; parts = []; shakeE = 9; fx = { vol: { i: 0, from: 0, e: 9 }, chem: { i: -1, from: -1, e: 9 } };
   dinos = list.map(function (d, i) { var s = G.slot(i); return { d: d, x: s.x, y: s.y, dir: 1, hop: 0, ph: 0, path: [], fails: 0, slot: i }; });
-  cur = dinos[0]; document.getElementById('b-again').hidden = true;
+  cur = dinos[0]; showAgain(false);
 }
 function walk(m, pts, done) { m.path = pts.slice(); m.done = done; }
 function zoneSpot(z) { return { x: z.x0 + Math.random() * (z.x1 - z.x0), y: z.y0 + Math.random() * (z.y1 - z.y0) }; }
 
+function showAgain(on, lostMsg) {
+  var b = document.getElementById('b-again'); b.hidden = !on; b.classList.toggle('wide', !!lostMsg);
+  b.textContent = lostMsg ? '↻ On recommence' : '↻'; b.setAttribute('aria-label', lostMsg ? 'On recommence, avec un nouveau secret' : 'Encore, avec un nouveau secret');
+}
 function send(bridge) {
-  if (busy || !cur) return;
+  if (busy || !cur || lost) return;
   var m = cur, r = G.bridge(bridge); busy = true; blip(520, 0.1);
-  var stop = gateX(r) - G.base * 0.45;                    // il s'arrête devant la barrière
-  walk(m, [{ x: stop, y: r.y }], function () {
-    if (accepts(bridge, m.d)) {
-      gate[bridge].open = 1; blip(784, 0.12); setTimeout(function () { blip(1046, 0.18); }, 110);
-      walk(m, [{ x: r.x1 + G.W * 0.02, y: r.y }, zoneSpot(G.zone[bridge])], function () {
-        dinos.splice(dinos.indexOf(m), 1);                 // il rejoint sa rive et s'y promène
-        parcs[bridge].add(m.d, m.x, m.y).hop = NOW();
-        gate[bridge].open = 0; busy = false; next();
-      });
-      m.pause = LIFT_T;                                    // il attend que la barrière soit levée
-    } else {
-      walk(m, [{ x: stop + G.base * 0.22, y: r.y }], function () {   // il avance et se cogne doucement
-        m.fails++; m.hop = NOW(); gate[bridge].bump = NOW();
-        blip(180, 0.12); setTimeout(function () { blip(150, 0.2); }, 120); say('La barrière reste baissée. Essaie l’autre pont !');
-        walk(m, [{ x: stop, y: r.y }, G.slot(m.slot)], function () { busy = false; m.dir = 1; });
-        m.pause = BUMP_PAUSE;
-      });
-    }
+  if (accepts(bridge, m.d)) {
+    walk(m, [{ x: r.x0, y: r.y }, { x: r.x1 + G.W * 0.02, y: r.y }, zoneSpot(G.zone[bridge])], function () {
+      dinos.splice(dinos.indexOf(m), 1);                   // il rejoint sa rive et s'y promène
+      parcs[bridge].add(m.d, m.x, m.y).hop = NOW();
+      busy = false; next();
+    });
+    return;
+  }
+  var px = r.x0 + (r.x1 - r.x0) * (0.2 + 0.1 * (total % 5));   // les chutes se répartissent le long du chemin
+  walk(m, [{ x: r.x0, y: r.y }, { x: px, y: r.y }], function () {
+    launch(px + G.base * 0.9, r.y, total + 1 >= MAX_ERR, function () {   // la météorite tombe d'en haut, juste devant lui
+      m.fails++; m.hop = NOW(); m.fast = 1; hit(px + G.base * 0.9, r.y);
+      walk(m, [G.slot(m.slot)], function () { m.fast = 0; m.dir = 1; if (lost) endLost(); else busy = false; });
+    });
   });
+}
+function launch(tx, ty, big, cb) { meteor = { e: 0, to: { x: tx, y: ty }, big: big, cb: cb }; blip(big ? 90 : 130, 0.4); }
+// Les étapes à afficher selon le total d'erreurs : volcan 0..4 (e1..e5), terrain -1 (intact), 0 (u1), 1 (u2), 2 (u4 coupé)
+function stageOf(arr, n) { var k = -1; arr.forEach(function (v, i) { if (n >= v) k = i; }); return k; }
+function setFx(k, i) { var f = fx[k]; if (f.i === i) return; f.from = f.i; f.i = i; f.e = 0; }
+function hit(x, y) {
+  total++; shakeE = 0; burst(x, y);
+  blip(70, 0.35); setTimeout(function () { blip(95, 0.2); }, 90);
+  lost = total >= MAX_ERR;
+  setFx('vol', stageOf(VOL_AT, total)); setFx('chem', lost ? 2 : stageOf(CHEM_AT, total));
+  if (lost) say('Oh non, le chemin est cassé !'); else say('Le volcan ne veut pas ! Essaie l’autre chemin.');
+}
+function endLost() { setTimeout(function () { showAgain(true, true); }, 900); }
+// Poussière et éclats à l'impact (peu de particules : vieilles tablettes)
+function burst(x, y) {
+  var i, a;
+  for (i = 0; i < 7; i++) parts.push({ k: 'dust', x: x + (i - 3) * G.base * 0.06, y: y, vx: (i - 3) * 14, vy: -22 - (i % 3) * 8, e: 0, life: 0.9, r: G.base * 0.1 });
+  for (i = 0; i < 9; i++) { a = -Math.PI * (0.15 + 0.7 * i / 8); parts.push({ k: 'chip', x: x, y: y - 6, vx: Math.cos(a) * 150, vy: Math.sin(a) * 190, e: 0, life: 0.8, r: G.base * (0.025 + 0.02 * (i % 3)) }); }
 }
 function next() {
   if (dinos.length) { cur = dinos[0]; return; }
   cur = null; won = NOW();
   say('Bravo ! Le pont du haut aime les dinos ' + ruleWords() + '. Tous les autres passent en bas.');
-  setTimeout(function () { document.getElementById('b-again').hidden = false; }, 1200);
+  setTimeout(function () { showAgain(true); }, 1200);
 }
 
 // ----- Dessin -----
 function drawBridge(c, b, t) {
   var r = deckRect(G, b, 0);
-  var hint = cur && cur.fails >= HINT_AFTER && !cur.path.length && accepts(b, cur.d);
+  var hint = !lost && cur && cur.fails >= HINT_AFTER && !cur.path.length && accepts(b, cur.d);
   if (PLAN) {
     if (hint) { c.fillStyle = 'rgba(255,224,122,' + (0.45 + 0.35 * Math.sin(t * 6)) + ')'; c.beginPath(); c.roundRect(r.x0 - 10, r.y0 - G.base * 0.5, r.x1 - r.x0 + 20, r.y1 - r.y0 + G.base * 0.6, 12); c.fill(); }
     BRIDGE_DRAW[DECORS[decor].bridge](c, r, G);
@@ -132,7 +156,6 @@ function drawBridge(c, b, t) {
     // pont peint : le bon pont s'éclaire par-dessus
     if (hint) { c.strokeStyle = 'rgba(255,214,64,' + (0.55 + 0.4 * Math.sin(t * 6)) + ')'; c.lineWidth = 8; c.beginPath(); c.roundRect(r.x0 - 12, r.y0 - G.base * 0.7, r.x1 - r.x0 + 24, r.y1 - r.y0 + G.base * 0.85, 16); c.stroke(); }
   }
-  drawGate(c, b, r, t);
   if (won) drawSign(c, b === 'haut', r);
 }
 // Une fois gagné, le secret s'affiche à l'entrée de chaque pont : le trait aimé en haut, « … » (tous les autres) en bas
@@ -145,46 +168,75 @@ function drawSign(c, liked, r) {
   var b = pieceBox(o.img), k = Math.min(s / b[2], s / b[3]) * 0.85;
   c.drawImage(o.img, b[0], b[1], b[2], b[3], x + (s - b[2] * k) / 2, y + (s - b[3] * k) / 2, b[2] * k, b[3] * k);
 }
-// La barrière : un poteau à l'entrée du pont, un bras rayé rouge et blanc couché au-dessus du tablier, un feu en haut
-// (rouge baissée, vert levée : la position du bras dit déjà tout, le feu le redit). Cognée, elle tremble.
-function gateX(r) { return r.x0 + G.base * 0.12; }
-function drawGate(c, b, r, t) {
-  var g = gate[b], u = G.base, px = gateX(r), foot = r.y1, top = r.y - u * 0.62, len = u * 1.05, th = u * 0.13;
-  var e = t - g.bump, wob = e >= 0 && e < 0.6 ? Math.sin(e * 40) * 0.09 * (1 - e / 0.6) : 0;
-  var ang = -Math.PI / 2 * (1 - Math.pow(1 - g.a, 2)) + wob;
-  c.save();
-  c.fillStyle = 'rgba(20,40,60,.25)'; c.beginPath(); c.ellipse(px, foot, u * 0.16, u * 0.05, 0, 0, 7); c.fill();
-  c.fillStyle = '#5b5a55'; c.strokeStyle = '#2f2e2b'; c.lineWidth = 2;
-  c.beginPath(); c.roundRect(px - u * 0.05, top, u * 0.1, foot - top, u * 0.04); c.fill(); c.stroke();
-  c.translate(px, top + u * 0.08); c.rotate(ang);
-  c.beginPath(); c.roundRect(0, -th / 2, len, th, th / 2); c.fillStyle = '#fff'; c.fill();
-  c.save(); c.clip();
-  c.fillStyle = '#e0453a'; for (var k = 0; k < 6; k += 2) c.fillRect(len * k / 6, -th, len / 6, th * 2);
-  c.restore();
-  c.strokeStyle = '#2f2e2b'; c.stroke();
-  c.restore();
-  c.fillStyle = g.a > 0.5 ? '#3fbf5a' : '#e0453a'; c.strokeStyle = '#2f2e2b'; c.lineWidth = 2;
-  c.beginPath(); c.arc(px, top - u * 0.06, u * 0.09, 0, 7); c.fill(); c.stroke();
+// ----- Images d'étape (volcan, terrain) posées sur le décor, bord adouci, fondu entre deux étapes -----
+// Chaque image est un rectangle du décor repeint (box = x, y, l, h) : un masque à bord flou cache le raccord (grain différent).
+function feathered(im) {
+  var w = im.width, h = im.height, cv = document.createElement('canvas'), m = document.createElement('canvas'), c, mc;
+  cv.width = m.width = w; cv.height = m.height = h; c = cv.getContext('2d'); mc = m.getContext('2d');
+  c.drawImage(im, 0, 0);
+  mc.shadowColor = '#000'; mc.shadowBlur = FEATHER; mc.shadowOffsetX = w + 300; mc.fillRect(-w - 300 + FEATHER, FEATHER, w - 2 * FEATHER, h - 2 * FEATHER);   // l'ombre floue du rectangle sert de masque
+  c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0);
+  return cv;
+}
+function buildLayers(P) {
+  var E = P.etapes;
+  return Promise.all(E.volcan.imgs.concat(E.chemins.imgs, [E.meteore]).map(loadImg)).then(function (r) {
+    var nv = E.volcan.imgs.length;
+    P.layers = { vol: { box: E.volcan.box, cv: r.slice(0, nv).map(feathered) }, chem: { box: E.chemins.box, cv: r.slice(nv, r.length - 1).map(feathered) }, meteore: r[r.length - 1] };
+  });
+}
+function drawLayers(c) {
+  var L = !PLAN && PEINTS[decor].layers; if (!L || !fx) return;
+  ['vol', 'chem'].forEach(function (k) {
+    var f = fx[k], a = Math.min(1, f.e / FADE), box = L[k].box, cvs = L[k].cv;
+    if (a < 1 && f.from >= 0) c.drawImage(cvs[f.from], box[0], box[1]);
+    if (f.i >= 0) { c.globalAlpha = a; c.drawImage(cvs[f.i], box[0], box[1]); c.globalAlpha = 1; }
+  });
+}
+// ----- La météorite tombe à la verticale du haut de l'écran en grossissant, avec son ombre au sol -----
+function drawMeteor(c) {
+  if (!meteor) return;
+  var f = Math.min(1, meteor.e / FLIGHT), q = f * f, top = -view.oy / view.s, to = meteor.to, sc = meteor.big ? 1.6 : 1;
+  var h = G.base * 1.9 * sc * (0.65 + 0.35 * f), w = h * 138 / 256, yb = top + (to.y - top) * q;   // yb : le bas de la roche
+  c.fillStyle = 'rgba(40,30,20,' + (0.1 + 0.25 * f) + ')'; c.beginPath(); c.ellipse(to.x, to.y, w * (0.2 + 0.4 * f), G.base * 0.09 * sc, 0, 0, 7); c.fill();   // l'ombre qui grandit sur le chemin
+  var im = PEINTS[decor].layers && PEINTS[decor].layers.meteore;
+  if (im) c.drawImage(im, to.x - w / 2, yb - h * 0.94, w, h);
+  else { c.fillStyle = '#5b4640'; c.beginPath(); c.arc(to.x, yb - h * 0.3, h * 0.2, 0, 7); c.fill(); c.fillStyle = '#ff8a2a'; c.beginPath(); c.arc(to.x, yb - h * 0.45, h * 0.1, 0, 7); c.fill(); }
+}
+function drawParts(c) {
+  parts.forEach(function (p) {
+    var f = p.e / p.life;
+    if (p.k === 'dust') { c.fillStyle = 'rgba(190,165,125,' + 0.55 * (1 - f) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r * (1 + 1.6 * f), 0, 7); c.fill(); }
+    else if (p.k === 'chip') { c.fillStyle = 'rgba(110,90,70,' + (1 - f * 0.6) + ')'; c.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
+    else { c.fillStyle = 'rgba(255,' + Math.round(170 - 90 * f) + ',40,' + 0.7 * (1 - f) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r * (1 - f * 0.5), 0, 7); c.fill(); }   // flamme de la traîne
+  });
 }
 function depth(y) { return 0.8 + 0.2 * y / G.H; }
 function update(dt) {
   dinos.forEach(function (m) {
     if (!m.path.length) return;
-    if (m.pause > 0) { m.pause -= dt; return; }          // il attend la barrière, ou se remet du choc
-    var p = m.path[0], dx = p.x - m.x, dy = p.y - m.y, dist = Math.hypot(dx, dy), v = G.W * SPEED * dt;
+    if (m.pause > 0) { m.pause -= dt; return; }          // il attend
+    var p = m.path[0], dx = p.x - m.x, dy = p.y - m.y, dist = Math.hypot(dx, dy), v = G.W * SPEED * dt * (m.fast ? 1.8 : 1);
     if (Math.abs(dx) > 1) m.dir = dx > 0 ? 1 : -1;
     m.ph += dt * 1.6;
     if (dist <= v) { m.x = p.x; m.y = p.y; m.path.shift(); if (!m.path.length && m.done) { var f = m.done; m.done = null; f(); } return; }
     m.x += dx / dist * v; m.y += dy / dist * v;
   });
-  BRIDGES.forEach(function (b) { var g = gate[b]; g.a = g.open ? Math.min(1, g.a + dt / LIFT_T) : Math.max(0, g.a - dt / LIFT_T); });
+  shakeE += dt; fx.vol.e += dt; fx.chem.e += dt;
+  if (meteor) {
+    meteor.e += dt;
+    if (meteor.e >= FLIGHT) { var mt = meteor; meteor = null; mt.cb(); }
+  }
+  parts = parts.filter(function (p) { p.e += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.k === 'chip') p.vy += 520 * dt; return p.e < p.life; });
   parcs.haut.update(dt, G.W); parcs.bas.update(dt, G.W);
 }
 function draw(c, t) {
   var dpr = window.devicePixelRatio || 1;
-  c.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.ox, dpr * view.oy);   // on dessine dans le monde 1536 × 1024
+  var sk = shakeE < SHAKE_T ? Math.sin(shakeE * 70) * 7 * (1 - shakeE / SHAKE_T) * view.s : 0;   // petite secousse de l'écran
+  c.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * (view.ox + sk), dpr * (view.oy + sk * 0.6));   // on dessine dans le monde 1536 × 1024
   c.drawImage(bg, 0, 0, G.W, G.H);
   if (PLAN) { animWater(c, G, t); DECORS[decor].anim(c, G, t); }
+  drawLayers(c);
   BRIDGES.forEach(function (b) { drawBridge(c, b, t); });
   if (cur && !cur.path.length) {                         // le dino en tête : un anneau jaune à ses pieds
     c.fillStyle = 'rgba(255,214,64,.6)'; c.beginPath(); c.ellipse(cur.x, cur.y, G.base * 0.55, G.base * 0.16, 0, 0, 7); c.fill();
@@ -195,6 +247,7 @@ function draw(c, t) {
     drawSmall(c, m, G.base, depth(m.y), moving ? Math.floor(m.ph * FRAMES) % FRAMES : 1, moving ? 1 : 0, t);
   });
   parcs.bas.draw(c, t);
+  drawMeteor(c); drawParts(c);
   if (won) {                                             // des étoiles qui montent
     var e = t - won; c.fillStyle = '#f5c518';
     for (var i = 0; i < 14; i++) disc(c, (i * 97 % 100) / 100 * G.W, G.H - ((e * 120 + i * 53) % G.H), 5);
@@ -217,7 +270,7 @@ function tap(ev) {
     if (dinos.indexOf(m) >= 0 && !busy) cur = m;
     return;
   }
-  if (won || x < G.bridge('bas').x0 - G.W * 0.05) return;
+  if (won || lost || x < G.bridge('bas').x0 - G.W * 0.05) return;
   send(y < (G.y.haut + G.y.bas) / 2 ? 'haut' : 'bas');   // toute la moitié haute ou basse : un geste large
 }
 
@@ -225,7 +278,8 @@ function tap(ev) {
 function layout() {
   st = fitBox(document.getElementById('stage'));
   var s = Math.max(st.w / WORLD.W, st.h / WORLD.H);
-  view = { s: s, ox: (st.w - WORLD.W * s) / 2, oy: (st.h - WORLD.H * s) / 2 };
+  var cy = !PLAN && PEINTS[decor].cy || WORLD.H / 2;   // cy : ligne du monde au centre de l'écran (calage du décor ; sinon le milieu)
+  view = { s: s, ox: (st.w - WORLD.W * s) / 2, oy: Math.min(0, Math.max(st.h - WORLD.H * s, st.h / 2 - cy * s)) };
   G = pontGeo(st.w / s, st.h / s, PLAN ? null : PEINTS[decor]);
   bg = PLAN ? paintDecor(G, DECORS[decor], 1) : IMGS[decor]; SPRITES.clear();
 }
@@ -236,6 +290,7 @@ function setDecor(i) {
   document.querySelectorAll('.decors button').forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
 }
 var choix = decodeTroupe((location.hash.match(/t=([^&]*)/) || [])[1]);
+if (!new URLSearchParams(location.search).get('decors')) document.querySelector('.decors').hidden = true;   // boutons de décor : seulement avec ?decors=1
 document.getElementById('b-back').onclick = function () { location.href = 'choix-demo.html'; };
 (PLAN ? DECORS : PEINTS).forEach(function (D, i) {
   var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', 'Décor ' + (i + 1) + ' : ' + D.nom);
@@ -244,9 +299,10 @@ document.getElementById('b-back').onclick = function () { location.href = 'choix
 function loadImg(src) {
   return new Promise(function (ok, ko) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ko(new Error('décor illisible : ' + src.slice(0, 40))); }; im.src = src; });
 }
-Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return loadImg(P.img); }))]).then(function (r) {
+Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return loadImg(P.img).then(function (im) { return P.etapes ? buildLayers(P).then(function () { return im; }) : im; }); }))]).then(function (r) {   // images d'étape préchargées : pas de clignotement au premier fondu
   IMGS = r[1]; list = choix || randomTroupe(MAX_TROUPE);
-  var d = PLAN ? PLAN - 1 : +(new URLSearchParams(location.search).get('d') || 1) - 1;
+  var dd = new URLSearchParams(location.search).get('d'), def = PEINTS.findIndex(function (P) { return P.defaut; });   // décor par défaut : le volcan
+  var d = PLAN ? PLAN - 1 : dd ? +dd - 1 : Math.max(0, def);
   decor = (PLAN ? DECORS : PEINTS)[d] ? d : 0; setDecor(decor); start('');
   document.getElementById('stage').addEventListener('click', tap);
   window.addEventListener('resize', function () {
@@ -255,7 +311,7 @@ Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return
     BRIDGES.forEach(function (b) { arrived[b].forEach(function (d) { var s = zoneSpot(G.zone[b]); parcs[b].add(d, s.x, s.y); }); });
     dinos.forEach(function (m) { var s = G.slot(m.slot); m.x = s.x; m.y = s.y; m.path = []; m.done = null; }); busy = false;
   });
-  document.getElementById('b-again').onclick = function () { start(ruleKey(rule)); say('Nouveau secret ! Touche un pont.'); };
+  document.getElementById('b-again').onclick = function () { start(ruleKey(rule)); say('Nouveau secret ! Touche un chemin.'); };
   var last = NOW();
   (function loop() {
     var t = NOW(), dt = Math.min(0.05, t - last); last = t;
@@ -263,7 +319,7 @@ Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return
     requestAnimationFrame(loop);
   })();
   window.__pont = { send: send, get rule() { return rule; }, get dinos() { return dinos; }, get parcs() { return parcs; }, accepts: accepts,
-    pickRule: pickRule, randomTroupe: randomTroupe, traitIndex: traitIndex, setDecor: setDecor, get cur() { return dinos[0]; }, get gate() { return gate; }, ready: true };
+    pickRule: pickRule, randomTroupe: randomTroupe, traitIndex: traitIndex, setDecor: setDecor, get cur() { return dinos[0]; }, get lost() { return lost; }, get total() { return total; }, get meteor() { return meteor; }, ready: true };
 });
 })();
 </script>

@@ -380,6 +380,11 @@ jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoomb
   - Ne jamais mettre en cache un 206.
   - Un repli vers un ancien écran ne se décide qu'une fois les dépendances chargées : jamais pendant le chargement.
 
+## L-184 — Le volcan plaqué sur l'ancien plan (2026-12-14)
+- **Symptôme** : PY demande un pont défendu par un volcan ; je fais peindre 4 décors qui reprennent le plan de la vallée vue de dessus (rivière, deux ponts) avec un volcan posé à côté. PY : « Mais aucun !!! Je veux un volcan avec 2 chemins pour le contourner, on doit voir les 2, en semi 3D mais 2D. »
+- **Cause** : le brief de peinture a figé l'ancienne composition comme « non négociable » au lieu de partir de l'image que PY décrivait. Le volcan devient un accessoire au lieu d'être le centre de la scène.
+- **Règle** : quand PY décrit une nouvelle scène, le brief part de SA scène (le sujet au centre, sa vue), et l'ancien plan n'impose que les contraintes de jeu (deux chemins visibles, place pour la troupe, bande du téléphone). Avant de lancer les images, redire la scène en une phrase.
+
 ## L-185 — Le menu du bonhomme passe derrière l'armoire (2026-12-15)
 - **Symptôme** : sur l'iPad, le tap sur le bonhomme ouvre un panneau vert à moitié caché derrière les portes de l'armoire.
 - **Cause** : `.armoire` ne crée pas de contexte d'empilement, donc ses vantaux (z-index 55-60) se battent avec tout le reste de la page ; le menu était à 50.

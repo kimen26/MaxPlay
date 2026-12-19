@@ -291,7 +291,7 @@ function setDecor(i) {
 }
 var choix = decodeTroupe((location.hash.match(/t=([^&]*)/) || [])[1]);
 if (!new URLSearchParams(location.search).get('decors')) document.querySelector('.decors').hidden = true;   // boutons de décor : seulement avec ?decors=1
-document.getElementById('b-back').onclick = function () { location.href = 'choix-demo.html'; };
+document.getElementById('b-back').onclick = function () { location.href = '__LIEN_TROUPE__'; };
 (PLAN ? DECORS : PEINTS).forEach(function (D, i) {
   var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', 'Décor ' + (i + 1) + ' : ' + D.nom);
   b.onclick = function () { setDecor(i); say(D.nom); }; document.querySelector('.decors').appendChild(b);

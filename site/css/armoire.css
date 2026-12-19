@@ -320,3 +320,29 @@ body { background:linear-gradient(180deg, #e2b87e 0%, #d3a166 55%, #b98551 100%)
   filter:drop-shadow(0 calc(var(--cab-w) * .008) calc(var(--cab-w) * .014) rgba(40, 18, 2, .45));
 }
 .avatar img { width:100%; height:100%; object-fit:contain; }
+
+/* ── La manette par terre = porte d'entrée de Dinomino (PY 2026-12-19) ───
+   Posée sur le PARQUET, hors de .armoire (reconstruit par armoire.js), dans
+   .piece : elle hérite de --cab-w, donc suit la scène. Le parquet ne fait que
+   ~46 px de haut sous l'armoire (33 px en paysage bas) : la cible fait 96 × 80
+   (plancher STANDARD-MJ 80 × 80), son image pose la manette en BAS de la
+   boîte, le haut transparent mord sur le socle sans cacher d'objet.
+   z-index 45 : au-dessus du meuble (10-40), sous les vantaux ouverts (55+). */
+.manette {
+  position:absolute; z-index:45; display:block;
+  bottom:3px; left:50%; width:96px; height:80px; margin-left:-48px;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.manette img {
+  position:absolute; left:0; bottom:0; width:100%; height:auto; display:block;
+  pointer-events:none; user-select:none; -webkit-user-drag:none;
+  filter:drop-shadow(0 3px 2px rgba(25, 10, 0, .45));
+  transition:transform .12s;
+}
+.manette:active img { transform:scale(.94); }
+.manette:focus-visible { outline:3px solid #fff; outline-offset:2px; border-radius:12px; }
+/* Paysage bas : l'armoire est étroite et centrée, le parquet n'a que 33 px sous
+   elle. La manette passe à GAUCHE du meuble, sur le parquet nu. */
+@media (orientation:landscape) and (max-height:520px) {
+  .manette { left:calc(50% - var(--cab-w) * .5 - 150px); }
+}

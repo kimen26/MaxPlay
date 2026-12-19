@@ -8,6 +8,9 @@ Les repères /*IMG:chemin.webp*/ (dans un fichier inclus ou la page) deviennent 
 reste un seul fichier qu'on ouvre sur le téléphone.
 
 Usage : python arcade/build_maquette.py arcade/choix.html  -> arcade/choix-demo.html
+        python arcade/build_maquette.py arcade/choix.html --site ../../../site/dinomino/index.html
+        (--site : page DÉPLOYÉE dans le site ; les liens __LIEN_*__ visent les pages du site et la flèche
+         d'accueil apparaît. Sans --site : liens entre les maquettes -demo, pas de flèche d'accueil.)
 Prérequis : python build.py (dino-mix-demo.html à jour).
 """
 import base64
@@ -44,16 +47,28 @@ def image(path: Path) -> str:
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
+LIENS_MAQUETTE = {"__LIEN_PONT__": "pont-demo.html", "__LIEN_TROUPE__": "choix-demo.html", "__LIEN_ACCUEIL__": ""}
+LIENS_SITE = {"__LIEN_PONT__": "pont.html", "__LIEN_TROUPE__": "index.html", "__LIEN_ACCUEIL__": "../index.html"}
+
+
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    site_out = None
+    if len(args) == 3 and args[1] == "--site":
+        site_out = (Path.cwd() / args[2]).resolve()
+        args = args[:1]
+    if len(args) != 1:
         raise SystemExit(__doc__)
-    src = Path(sys.argv[1]).resolve()
+    src = Path(args[0]).resolve()
     page = src.read_text(encoding="utf-8")
     if MARK not in page:
         raise SystemExit(f"repère {MARK} absent de {src}")
     page = re.sub(r"/\*INCLUDE:([\w.-]+)\*/", lambda m: include(src.parent / m.group(1)), page)
     page = re.sub(r"/\*IMG:([\w./-]+)\*/", lambda m: image(src.parent / m.group(1)), page)
-    out = src.with_name(src.stem + "-demo.html")
+    for repere, lien in (LIENS_SITE if site_out else LIENS_MAQUETTE).items():
+        page = page.replace(repere, lien)
+    out = site_out or src.with_name(src.stem + "-demo.html")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page.replace(MARK, engine(DEMO.read_text(encoding="utf-8"))), encoding="utf-8")
     print(f"OK {out} ({out.stat().st_size // 1024} Ko)")
 

@@ -98,7 +98,7 @@ function buildPanel() {
 }
 // Cases carrées, les plus grandes qui tiennent sur la hauteur (8 cases par colonne).
 function sizeCells() {
-  var r = document.querySelector('.panel').getBoundingClientRect(), n = Math.max(8, PIEDS.length);
+  var r = { height: document.querySelector('.panel').clientHeight }, n = Math.max(8, PIEDS.length);
   var st = document.documentElement.style;
   st.setProperty('--cell', Math.floor(Math.min((r.height - (n - 1) * GAP) / n, CELL_MAX)) + 'px'); st.setProperty('--cols', TRAITS.length);
 }
@@ -168,7 +168,7 @@ function scenery(c, W, Hh) {
   c.lineTo(W, Hh); c.lineTo(0, Hh); c.closePath(); c.fill();
 }
 function stageTap(ev) {
-  var r = ev.currentTarget.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  var pl = paysageLocal(ev, ev.currentTarget), x = pl.x, y = pl.y;
   var m = parc.hit(x, y);
   if (m) { m.hop = NOW(); say(nameOf(m.d)); blip(300 + m.d.head * 70, 0.18); return; }
   var b = layout.big;

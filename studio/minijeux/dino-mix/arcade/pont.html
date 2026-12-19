@@ -262,7 +262,7 @@ function hitDino(x, y) {
   return best;
 }
 function tap(ev) {
-  var r = ev.currentTarget.getBoundingClientRect(), x = (ev.clientX - r.left - view.ox) / view.s, y = (ev.clientY - r.top - view.oy) / view.s;
+  var pl = paysageLocal(ev, ev.currentTarget), x = (pl.x - view.ox) / view.s, y = (pl.y - view.oy) / view.s;
   if (!talked) { talked = true; say('Aide chaque dino à traverser. Touche un pont !'); }
   var m = hitDino(x, y) || parcs.haut.hit(x, y) || parcs.bas.hit(x, y);
   if (m) {

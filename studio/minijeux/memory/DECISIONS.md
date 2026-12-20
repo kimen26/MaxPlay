@@ -389,3 +389,11 @@ Demande PY 2026-12-17 : sur iPad, délai avant que les sons des mini-jeux et des
 - **« Une voix à la fois » préservé** : `pause()` pendant le réveil du contexte annule la lecture et résout sans rejeter (pas de TTS de secours parasite) ; filet de fin si `ended` ne vient pas (iPad en veille) ; le verrou du titre (`titre-jeu.js`) couvre aussi les sons décodés. `sounds.js` partage le même `AudioContext`.
 - **Effet audible assumé** : iOS ignorait `audio.volume` (tout à fond) ; Web Audio applique les volumes écrits dans le code, certains bruitages sont donc plus doux sur iPad.
 - Test : `node studio/minijeux/tests/audio-fast.spec.mjs`.
+
+### D-049 – 2026-12-20 · L'appli installée s'ouvre en plein écran, sans la barre du téléphone
+
+- **Décision** (Papa Yann, 2026-12-20) : `site/manifest.json` passe de `standalone` à `fullscreen`. L'heure, le réseau et la batterie disparaissent dans tous les jeux.
+- **Pourquoi** : en paysage la barre mange une grande part de l'écran, et la demande de plein écran faite au toucher dans Dinomino n'a pas suffi sur son téléphone.
+- **Repli** : un navigateur qui ne connaît pas `fullscreen` retombe de lui-même sur `standalone` (règle de la norme), rien à écrire en plus.
+- **Limite** : ne vaut que pour l'appli installée. Un téléphone déjà équipé reçoit le réglage par la mise à jour automatique de Chrome, pas dans l'instant.
+- **Non prouvé** : l'effet reste à confirmer sur le vrai téléphone.

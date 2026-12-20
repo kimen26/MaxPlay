@@ -4,7 +4,7 @@
   "description": "Les jeux de Max : bus, dinos et histoires. Menu classique.",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#0b1c30",
   "theme_color": "#16304a",

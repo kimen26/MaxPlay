@@ -339,6 +339,13 @@ bord flou. Compteur **global** d'erreurs : volcan calme, puis fumée (2 erreurs)
 verticale** du haut de l'écran devant le dino, qui retourne à sa place. À la 8e, l'éruption coupe les deux chemins et
 la partie est perdue (« On recommence », même troupe, nouveau secret). Dinos à 75 % dans ce décor (`dinoScale`).
 
+Septième amendement 2026-12-20 (retours PY sur son téléphone) : Dinomino est en ligne (`site/dinomino/`), ouvert par
+une manette peinte posée par terre devant l'armoire, hors catalogue. Téléphone debout, plus de voile « Tourne l'écran »
+(D-044) : le jeu s'affiche couché d'un quart de tour et reste jouable, l'enfant tourne le téléphone de lui-même. La troupe
+va jusqu'à **15 dinos** (6 avant), toujours tous différents ; sur le pont ils gardent la taille validée à 6 et occupent
+toute la prairie, en haut comme en bas. La casse reste à 8 erreurs quel que soit le nombre de dinos. Le plein écran est
+demandé au lever du doigt, sur chaque page, et redemandé s'il est perdu : la barre d'état mangeait 12 % de la hauteur.
+
 ### D-046 – 2026-12-07 · Mode recette : noter tous les jeux à la suite, depuis l'application
 
 Demande PY 2026-12-06 : passer dans tous les jeux d'un coup et laisser, pour chacun, un avis sur les voix, la

@@ -189,7 +189,10 @@ loadKit().then(function () {
   var cv = document.getElementById('stage'), st = fitBox(cv);
   layout = place(st.w, st.h); parc = new Parc(layout.zone, layout.small);
   cv.addEventListener('click', stageTap);
-  window.addEventListener('resize', function () { st = fitBox(cv); layout = place(st.w, st.h); parc.resize(layout.zone, layout.small); buildPanel(); sizeCells(); refresh(); });
+  window.addEventListener('resize', function () {
+    var ow = st.w, oh = st.h; st = fitBox(cv); layout = place(st.w, st.h);
+    parc.resize(layout.zone, layout.small, ow ? st.w / ow : 1, oh ? st.h / oh : 1); buildPanel(); sizeCells(); refresh();
+  });
   buildPanel(); sizeCells(); refresh();
   var last = NOW();
   (function loop() {

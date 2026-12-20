@@ -313,6 +313,10 @@ var PEINTS = [
       chemins: { box: [300, 370, 960, 380], imgs: ['/*IMG:decors/volcan-etapes/rec/c1.webp*/', '/*IMG:decors/volcan-etapes/rec/c2.webp*/', '/*IMG:decors/volcan-etapes/rec/c4.webp*/'] },
       meteore: '/*IMG:decors/volcan-etapes/rec/meteore.webp*/' },
     bridge: { haut: { x0: 410, x1: 1110, y: 424 }, bas: { x0: 350, x1: 1190, y: 608 } },
-    zone: { haut: { x0: 1170, x1: 1500, y0: 375, y1: 500 }, bas: { x0: 1170, x1: 1500, y0: 580, y1: 735 } },
+    // Prairies d'arrivée : TOUTE la hauteur de l'herbe à droite, coupée en deux entre les deux chemins (haut et bas restent
+    // séparés). Prairie de départ (depart) : toute l'herbe à gauche ; les dinos y sont rangés en quinconce (slot : l'ancienne
+    // grille, gardée pour les autres décors).
+    zone: { haut: { x0: 1150, x1: 1510, y0: 340, y1: 505 }, bas: { x0: 1150, x1: 1510, y0: 545, y1: 748 } },
+    depart: { x0: 50, x1: 330, y0: 400, y1: 745 },
     slot: { x: 50, y: 430, dx: 68, dy: 56, cols: 5 } }
 ];

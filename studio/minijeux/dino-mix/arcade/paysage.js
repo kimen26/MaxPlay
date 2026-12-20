@@ -34,14 +34,44 @@
     return { x: window.innerHeight - ev.clientY - ox, y: ev.clientX - oy };
   };
 
-  function lockLandscape() {
-    var root = document.documentElement;
-    if (!root.requestFullscreen || document.fullscreenElement) return;
-    root.requestFullscreen()
-      .then(function () { return screen.orientation && screen.orientation.lock ? screen.orientation.lock('landscape') : null; })
-      .catch(function (e) { console.info('paysage non verrouillé, le jeu reste couché :', e.message); });
+  // ----- Plein écran (PY 2026-12-19, vrai téléphone Android : la barre d'état restait affichée) -----
+  // Cause : la demande partait sur `pointerdown`. Au doigt, Chrome Android ne compte PAS pointerdown comme un geste
+  // de l'utilisateur (seuls pointerup, touchend et click le comptent) : requestFullscreen() était refusé, l'erreur
+  // avalée par un console.info, et l'écouteur était déjà retiré après ce premier essai raté. De plus le plein écran
+  // ne survit pas à un changement de page (« ma troupe » -> pont) : il faut le redemander à chaque page.
+  // Ici : on retente à chaque lever de doigt / clic jusqu'à ce qu'il passe, sur CHAQUE page ; un refus (navigateur,
+  // iPhone sans l'API) ne casse rien. Le jeu se remet en page tout seul (événement resize à chaque changement de hauteur).
+  var plein = false;
+  function enPlein() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function verrouPaysage() {
+    try {
+      var o = screen.orientation;
+      if (o && o.lock) o.lock('landscape').catch(function (e) { console.info('verrou paysage refusé :', e.message); });
+    } catch (e) { console.info('verrou paysage absent :', e.message); }
   }
-  if (window.matchMedia('(pointer: coarse)').matches) {
-    document.addEventListener('pointerdown', function first() { document.removeEventListener('pointerdown', first); lockLandscape(); });
+  function demandePlein() {
+    var root = document.documentElement, req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (plein || !req || enPlein()) return;
+    try {
+      var r = req.call(root, { navigationUI: 'hide' });
+      if (r && r.then) r.then(function () { plein = true; verrouPaysage(); }).catch(function (e) { console.info('plein écran refusé :', e.message); });
+      else plein = true;
+    } catch (e) { console.info('plein écran impossible :', e.message); }
   }
+  ['pointerup', 'touchend', 'click'].forEach(function (nom) {
+    document.addEventListener(nom, function (ev) {
+      if (plein || (nom === 'pointerup' && ev.pointerType === 'mouse')) return;
+      if (window.matchMedia('(pointer: coarse)').matches) demandePlein();
+    }, true);
+  });
+  // Sortie du plein écran (changement d'appli, geste retour) : la barre du téléphone est revenue pour de bon, le prochain
+  // toucher le redemande (sinon `plein` resterait vrai et rien ne serait retenté).
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (nom) {
+    document.addEventListener(nom, function () { if (!enPlein()) plein = false; mesure(); });
+  });
+  // Hors de la page, on rend l'écran comme avant (l'accueil n'a pas de verrou).
+  window.addEventListener('pagehide', function () {
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* rien à rendre */ }
+  });
+  window.__paysage = { enPlein: enPlein };
 })();

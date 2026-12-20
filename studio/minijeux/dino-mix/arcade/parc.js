@@ -20,15 +20,38 @@ function sprite(d, H, frame, go) {
 function Parc(zone, baseH) {
   this.zone = zone; this.baseH = baseH; this.dinos = []; this.exit = false;
 }
-Parc.prototype.resize = function (zone, baseH) { this.zone = zone; this.baseH = baseH; SPRITES.clear(); };
-Parc.prototype.target = function (m) {
-  var z = this.zone; m.tx = z.x0 + Math.random() * (z.x1 - z.x0); m.ty = z.y0 + Math.random() * (z.y1 - z.y0);
+// Plus la troupe est grande, plus les dinos sont petits (par paliers, pour ne pas redessiner leurs images à chaque arrivant).
+function crowdFactor(n) { return n <= 6 ? 1 : n <= 9 ? 0.85 : n <= 12 ? 0.72 : 0.62; }
+// sizeFn / scaleFn (facultatifs) : le pont impose SA taille et SON échelle de profondeur, les mêmes qu'au départ.
+Parc.prototype.size = function () { return this.sizeFn ? this.sizeFn() : Math.round(this.baseH * crowdFactor(this.dinos.length)); };
+// Nouvelle zone (rotation, plein écran, autre taille d'écran) : les dinos gardent leur place RELATIVE dans la scène
+// (kx, ky = rapport nouvelle taille / ancienne) puis rentrent dans la zone, pieds sur l'herbe, jamais dans le ciel.
+Parc.prototype.resize = function (zone, baseH, kx, ky) {
+  var z = zone;
+  this.zone = zone; this.baseH = baseH; SPRITES.clear();
+  if (!kx || !ky) return;
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  this.dinos.forEach(function (m) {
+    m.x = clamp(m.x * kx, z.x0, z.x1); m.y = clamp(m.y * ky, z.y0, z.y1);
+    m.tx = clamp(m.tx * kx, z.x0, z.x1); m.ty = clamp(m.ty * ky, z.y0, z.y1);
+  });
 };
+// Un point de la zone, le plus loin possible des autres dinos (meilleur de 10 tirages) : la prairie se remplit sans tas.
+Parc.prototype.spot = function (self) {
+  var z = this.zone, best = null, bd = -1, i, j, o = this.dinos;
+  for (i = 0; i < 10; i++) {
+    var x = z.x0 + Math.random() * (z.x1 - z.x0), y = z.y0 + Math.random() * (z.y1 - z.y0), d = 1e9;
+    for (j = 0; j < o.length; j++) if (o[j] !== self) d = Math.min(d, Math.hypot(x - o[j].x, (y - o[j].y) * 2), Math.hypot(x - (o[j].tx || o[j].x), (y - (o[j].ty || o[j].y)) * 2));
+    if (d > bd) { bd = d; best = { x: x, y: y }; }
+  }
+  return best;
+};
+Parc.prototype.target = function (m) { var p = this.spot(m); m.tx = p.x; m.ty = p.y; };
 Parc.prototype.add = function (d, x, y) {
   var m = { d: d, x: x, y: y, dir: 1, wait: 0.6 + Math.random(), ph: Math.random(), hop: 0 };
   this.target(m); this.dinos.push(m); return m;
 };
-Parc.prototype.scaleAt = function (y) { var z = this.zone; return 0.78 + 0.22 * Math.max(0, Math.min(1, (y - z.y0) / (z.y1 - z.y0))); };
+Parc.prototype.scaleAt = function (y) { if (this.scaleFn) return this.scaleFn(y); var z = this.zone; return 0.78 + 0.22 * Math.max(0, Math.min(1, (y - z.y0) / (z.y1 - z.y0))); };
 Parc.prototype.update = function (dt, W) {
   var self = this;
   this.dinos.forEach(function (m) {
@@ -46,7 +69,7 @@ Parc.prototype.draw = function (c, t) {
   var self = this;
   this.dinos.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (m) {
     var moving = m.wait <= 0, go = moving ? 1 : 0, frame = moving ? Math.floor(m.ph * FRAMES) % FRAMES : 1;
-    drawSmall(c, m, self.baseH, self.scaleAt(m.y), frame, go, t);
+    drawSmall(c, m, self.size(), self.scaleAt(m.y), frame, go, t);
   });
 };
 // Un petit dino m ({ d, x, y, dir, hop }) recollé depuis sa vignette, à l'échelle k, avec son saut s'il vient d'être touché.
@@ -61,7 +84,7 @@ function drawSmall(c, m, baseH, k, frame, go, t) {
 Parc.prototype.hit = function (x, y) {
   var self = this, best = null;
   this.dinos.forEach(function (m) {
-    var H = self.baseH * self.scaleAt(m.y);
+    var H = self.size() * self.scaleAt(m.y);
     if (Math.abs(x - m.x) < H * 0.7 && y > m.y - H * 1.4 && y < m.y + 8 && (!best || m.y > best.y)) best = m;
   });
   return best;

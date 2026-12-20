@@ -1,7 +1,7 @@
 // ----- La troupe (arcade Dinomino) : ce que partagent l'écran « ma troupe » et les niveaux -----
 // Un dino = { head, body, feet, color } : head, body et color sont des numéros, feet un nom de FEET.
 // Deux dinos de la troupe ne sont jamais identiques sur les quatre caractères (retour PY 2026-12-03).
-var MAX_TROUPE = 6, TRAITS = ['head', 'body', 'feet', 'color'];
+var MAX_TROUPE = 15, TRAITS = ['head', 'body', 'feet', 'color'];
 var PRE = ['Tricé', 'Paraso', 'Spino', 'Diplo', 'Ankylo', 'Rapto', 'Carno', 'Stégo'];
 var END = ['ratops', 'lophus', 'nosaure', 'docus', 'losaure', 'raptor', 'notaure', 'gosaure'];
 // Transports mis de côté pour l'arcade (D-044) : retirés du choix, jamais supprimés du kit.

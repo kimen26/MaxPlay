@@ -51,6 +51,7 @@ button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
 // erreurs : éruption, chemins coupés, partie perdue (bouton « On recommence » : même troupe, nouveau secret). Les
 // images d'étape (volcan, chemins) sont posées sur le décor avec un masque à bord adouci. Deux refus du même dino :
 // le bon chemin brille. Sinon aucune pénalité.
+var TROUPE_DEMO = 6;   // taille de la troupe tirée au hasard quand l'adresse n'en donne pas
 var TOP = 5, HINT_AFTER = 2, SPEED = 0.32;   // SPEED : largeurs de scène par seconde (une traversée en 2 s environ)
 var PLUR = { vert: 'verts', bleu: 'bleus', rose: 'roses', jaune: 'jaunes', violet: 'violets', orange: 'orange', rouge: 'rouges', turquoise: 'turquoise' };
 var FEET_SAY = { nus: 'aux pieds nus', rollers: 'en rollers', ressorts: 'à ressorts', skate: 'en skate', helice: 'au parapluie', oeuf: 'dans leur coquille', meteorite: 'sur une météorite', nuage: 'sur un nuage' };
@@ -87,7 +88,11 @@ function ruleWords() {
   return p === 'color' ? PLUR[COLORS[v].id] : p === 'head' ? 'à tête de ' + KIT.heads[v].name : p === 'body' ? 'au corps de ' + KIT.bodies[v].name : FEET_SAY[PIEDS[v]];
 }
 
-function newParcs() { return { haut: new Parc(G.zone.haut, G.base), bas: new Parc(G.zone.bas, G.base) }; }
+function newParcs() {
+  var ps = { haut: new Parc(G.zone.haut, G.base), bas: new Parc(G.zone.bas, G.base) };
+  BRIDGES.forEach(function (b) { ps[b].sizeFn = startSize; ps[b].scaleFn = depth; });   // même taille qu'au départ, jamais de saut à l'arrivée
+  return ps;
+}
 function start(avoid) {
   rule = pickRule(list, avoid); won = 0; busy = false; parcs = newParcs();
   total = 0; lost = false; meteor = null; parts = []; shakeE = 9; fx = { vol: { i: 0, from: 0, e: 9 }, chem: { i: -1, from: -1, e: 9 } };
@@ -105,7 +110,7 @@ function send(bridge) {
   if (busy || !cur || lost) return;
   var m = cur, r = G.bridge(bridge); busy = true; blip(520, 0.1);
   if (accepts(bridge, m.d)) {
-    walk(m, [{ x: r.x0, y: r.y }, { x: r.x1 + G.W * 0.02, y: r.y }, zoneSpot(G.zone[bridge])], function () {
+    walk(m, [{ x: r.x0, y: r.y }, { x: r.x1 + G.W * 0.02, y: r.y }, parcs[bridge].spot()], function () {
       dinos.splice(dinos.indexOf(m), 1);                   // il rejoint sa rive et s'y promène
       parcs[bridge].add(m.d, m.x, m.y).hop = NOW();
       busy = false; next();
@@ -239,12 +244,12 @@ function draw(c, t) {
   drawLayers(c);
   BRIDGES.forEach(function (b) { drawBridge(c, b, t); });
   if (cur && !cur.path.length) {                         // le dino en tête : un anneau jaune à ses pieds
-    c.fillStyle = 'rgba(255,214,64,.6)'; c.beginPath(); c.ellipse(cur.x, cur.y, G.base * 0.55, G.base * 0.16, 0, 0, 7); c.fill();
+    c.fillStyle = 'rgba(255,214,64,.6)'; c.beginPath(); c.ellipse(cur.x, cur.y, startSize() * 0.55, startSize() * 0.16, 0, 0, 7); c.fill();
   }
   parcs.haut.draw(c, t);
   dinos.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (m) {
     var moving = m.path.length > 0;
-    drawSmall(c, m, G.base, depth(m.y), moving ? Math.floor(m.ph * FRAMES) % FRAMES : 1, moving ? 1 : 0, t);
+    drawSmall(c, m, startSize(), depth(m.y), moving ? Math.floor(m.ph * FRAMES) % FRAMES : 1, moving ? 1 : 0, t);
   });
   parcs.bas.draw(c, t);
   drawMeteor(c); drawParts(c);
@@ -253,10 +258,12 @@ function draw(c, t) {
     for (var i = 0; i < 14; i++) disc(c, (i * 97 % 100) / 100 * G.W, G.H - ((e * 120 + i * 53) % G.H), 5);
   }
 }
+// Taille des dinos qui attendent au départ : plus la troupe est grande, plus ils sont petits (comme dans le parc)
+function startSize() { return Math.round(G.base * G.f); }
 function hitDino(x, y) {
   var best = null;
   dinos.forEach(function (m) {
-    var H = G.base * depth(m.y);
+    var H = startSize() * depth(m.y);
     if (Math.abs(x - m.x) < H * 0.7 && y > m.y - H * 1.4 && y < m.y + 8 && (!best || m.y > best.y)) best = m;
   });
   return best;
@@ -281,6 +288,36 @@ function layout() {
   var cy = !PLAN && PEINTS[decor].cy || WORLD.H / 2;   // cy : ligne du monde au centre de l'écran (calage du décor ; sinon le milieu)
   view = { s: s, ox: (st.w - WORLD.W * s) / 2, oy: Math.min(0, Math.max(st.h - WORLD.H * s, st.h / 2 - cy * s)) };
   G = pontGeo(st.w / s, st.h / s, PLAN ? null : PEINTS[decor]);
+  // Les prairies d'arrivée ne sortent jamais de la partie VISIBLE du monde (recadrage « cover » : sur un écran bas ou
+  // couché, le bas de la prairie est coupé) : un dino arrivé n'a ni les pieds ni la tête hors de l'écran.
+  var vt = -view.oy / s, vb = (st.h - view.oy) / s, vl = -view.ox / s, vr = (st.w - view.ox) / s, Z = {};
+  ['haut', 'bas'].forEach(function (b) {
+    var z = G.zone[b], y1 = Math.min(z.y1, vb - G.base * 0.1), y0 = Math.min(Math.max(z.y0, vt + G.base * 1.1), y1 - 6);
+    Z[b] = { x0: Math.max(z.x0, vl + G.base * 0.5), x1: Math.min(z.x1, vr - G.base * 0.5), y0: y0, y1: y1 };
+  });
+  G.zone = Z;
+  // Prairie de départ : toute l'herbe visible à gauche, dinos en quinconce. On cherche la plus grande taille (f, 1 = taille
+  // de base, jamais moins de 0,6) pour laquelle les rangées tiennent sans se manger de plus qu'un léger chevauchement.
+  var dep = !PLAN && PEINTS[decor].depart, n = list ? list.length : 6;
+  G.f = 1;
+  if (dep) {
+    var ax0 = Math.max(dep.x0, vl + G.base * 0.55), ax1 = dep.x1, ay0 = Math.max(dep.y0, vt + G.base * 1.35), ay1 = Math.min(dep.y1, vb - G.base * 0.12), f, pts = null;
+    for (f = 1; f >= 0.6 && !pts; f -= 0.05) {
+      var dx = G.base * f * 0.95, dyMin = G.base * f * 0.5, cols = Math.max(1, Math.floor((ax1 - ax0) / dx) + 1), rows = 1;
+      while (rows * cols - Math.floor(rows / 2) < n) rows++;
+      var dy = rows > 1 ? (ay1 - ay0) / (rows - 1) : 0;
+      if (rows > 1 && dy < dyMin) continue;
+      dy = Math.min(dy, G.base * f * 1.6);                                    // pas plus aéré que nécessaire
+      var cx = Math.min((ax1 - ax0) / Math.max(1, cols - 1), G.base * f * 1.5), p = [], r, k;
+      for (r = 0; r < rows && p.length < n; r++) {
+        var cnt = (r % 2 && cols > 1) ? cols - 1 : cols, off = (r % 2 && cols > 1) ? cx / 2 : 0;
+        for (k = 0; k < cnt && p.length < n; k++) p.push({ x: ax0 + off + k * cx, y: ay0 + r * dy });
+      }
+      pts = p; G.f = f;
+    }
+    if (!pts) { G.f = 0.6; pts = []; for (var i = 0; i < n; i++) pts.push({ x: ax0 + (i % 5) * G.base * 0.5, y: ay0 + Math.floor(i / 5) * G.base * 0.4 }); }
+    G.slot = function (i) { return pts[i] || pts[pts.length - 1]; };
+  }
   bg = PLAN ? paintDecor(G, DECORS[decor], 1) : IMGS[decor]; SPRITES.clear();
 }
 // En cours de partie, changer de décor replace tout le monde comme un changement de taille d'écran
@@ -300,7 +337,7 @@ function loadImg(src) {
   return new Promise(function (ok, ko) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ko(new Error('décor illisible : ' + src.slice(0, 40))); }; im.src = src; });
 }
 Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return loadImg(P.img).then(function (im) { return P.etapes ? buildLayers(P).then(function () { return im; }) : im; }); }))]).then(function (r) {   // images d'étape préchargées : pas de clignotement au premier fondu
-  IMGS = r[1]; list = choix || randomTroupe(MAX_TROUPE);
+  IMGS = r[1]; list = choix || randomTroupe(TROUPE_DEMO);
   var dd = new URLSearchParams(location.search).get('d'), def = PEINTS.findIndex(function (P) { return P.defaut; });   // décor par défaut : le volcan
   var d = PLAN ? PLAN - 1 : dd ? +dd - 1 : Math.max(0, def);
   decor = (PLAN ? DECORS : PEINTS)[d] ? d : 0; setDecor(decor); start('');
@@ -319,6 +356,16 @@ Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return
     requestAnimationFrame(loop);
   })();
   window.__pont = { send: send, get rule() { return rule; }, get dinos() { return dinos; }, get parcs() { return parcs; }, accepts: accepts,
+    // mesure (tests) : largeur à l'écran de chaque dino visible (boîte opaque de son image × profondeur × échelle de la scène)
+    measure: function () {
+      var all = dinos.concat(parcs.haut.dinos, parcs.bas.dinos), H = startSize();
+      var ws = all.map(function (m) {
+        var s = sprite(m.d, H, 1, 0), c = s.cv.getContext('2d'), d = c.getImageData(0, 0, s.cv.width, s.cv.height).data, x0 = s.cv.width, x1 = 0, x, y;
+        for (y = 0; y < s.cv.height; y += 2) for (x = 0; x < s.cv.width; x += 2) if (d[(y * s.cv.width + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+        return (x1 - x0) / (window.devicePixelRatio || 1) * depth(m.y) * view.s;
+      });
+      return { H: H, f: G.f, s: view.s, n: ws.length, mean: ws.reduce(function (a, b) { return a + b; }, 0) / ws.length, min: Math.min.apply(null, ws), max: Math.max.apply(null, ws) };
+    },
     pickRule: pickRule, randomTroupe: randomTroupe, traitIndex: traitIndex, setDecor: setDecor, get cur() { return dinos[0]; }, get lost() { return lost; }, get total() { return total; }, get meteor() { return meteor; }, ready: true };
 });
 })();

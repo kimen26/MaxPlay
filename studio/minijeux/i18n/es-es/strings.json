@@ -1420,6 +1420,64 @@
    "regle-mj-59": "¡Divide el valle: cada piedra debe tener su terreno, justo a su medida!. Miro el número . Cada piedra lleva un número: es el tamaño de su terreno.. Deslizo mi dedo . Parto de una casilla y deslizo hasta otra: aparece un rectángulo.. Apunto a la cuenta correcta . El número de casillas se muestra en grande mientras deslizo.. Suelto . ¡Si es correcto, un pequeño dinosaurio se instala! Si no, se borra suavemente.. ¡Responde bien a la primera en todas las preguntas para ganar la estrella de campeón!"
   }
  },
+ "mj-60": {
+  "titre": "El código secreto",
+  "regle": {
+   "texte": "Hay colores escondidos en la caja: encuentra el código secreto.",
+   "etapes": [
+    {
+     "t": "Elijo colores 👆",
+     "d": "Toco un color: se pone en un agujero."
+    },
+    {
+     "t": "Toco el botón grande ✅",
+     "d": "Pequeñas fichas se colocan en el cuadrado de al lado."
+    },
+    {
+     "t": "Miro el cuadrado 👀",
+     "d": "Ficha negra: un dino está bien colocado. Ficha blanca: un dino debe cambiar de sitio. Agujero vacío: un dino no está en el código."
+    },
+    {
+     "t": "Abro la caja 🎉",
+     "d": "Cuando todo está bien colocado, se abre el código secreto."
+    }
+   ],
+   "etoiles": ""
+  },
+  "ui": {
+   "cherche": "¡Encuentra los colores escondidos!",
+   "place": "¿Una ficha blanca? ¡Un dino debe cambiar de sitio!",
+   "autre": "¿Un agujero vacío? ¡Un dino no está en el código!",
+   "trouve": "¡Muy bien, has encontrado el código!",
+   "aide": "Te ayudo: ¡aquí tienes un buen color!",
+   "valider": "¡Lo compruebo!",
+   "rouge": "Rojo",
+   "jaune": "Amarillo",
+   "bleu": "Azul",
+   "vert": "Verde",
+   "rose": "Rosa",
+   "trou": "Agujero vacío",
+   "retirer": "Quitar el color",
+   "noir": "bien colocado",
+   "blanc": "otro sitio",
+   "perdu": "¡Oh no, ya no hay sitio! Aquí tienes el código secreto.",
+   "recommencer": "Empezamos otra vez",
+   "orange": "Naranja",
+   "marron": "Marrón",
+   "violet": "Morado"
+  },
+  "voix": {
+   "regle-mj-60": "Hay colores escondidos en la caja: encuentra el código secreto. Elijo colores. Toco un color: se pone en un agujero. Toco el botón grande. Pequeñas fichas se colocan en el cuadrado de al lado. Miro el cuadrado. Ficha negra: un dino está bien colocado. Ficha blanca: un dino debe cambiar de sitio. Agujero vacío: un dino no está en el código. Abro la caja. Cuando todo está bien colocado, se abre el código secreto.",
+   "trouve-les-couleurs-cachees": "¡Encuentra los colores escondidos!",
+   "un-pion-blanc-un-dino-doit-changer-de-place": "¿Una ficha blanca? ¡Un dino debe cambiar de sitio!",
+   "un-trou-vide-un-dino-n-est-pas-dans-le-code": "¿Un agujero vacío? ¡Un dino no está en el código!",
+   "bravo-tu-as-trouve-le-code": "¡Muy bien, has encontrado el código!",
+   "je-t-aide-voila-une-bonne-couleur": "Te ayudo: ¡aquí tienes un buen color!",
+   "je-verifie": "¡Lo compruebo!",
+   "oh-non-plus-de-place-voila-le-code-secret": "¡Oh no, ya no hay sitio! Aquí tienes el código secreto.",
+   "on-recommence": "Empezamos otra vez"
+  }
+ },
  "compte": {
   "regle": {
    "texte": "",

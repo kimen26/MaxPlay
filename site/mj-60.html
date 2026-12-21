@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MJ-60 – Le code secret</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mp-theme.css">
+  <style>
+    /* ─── Styles SPÉCIFIQUES à ce jeu. Zéro règle .hdr locale (mp-theme.css fait autorité). ─── */
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
+    body { font-family:'Fredoka One',sans-serif; color:#fff; display:flex; flex-direction:column; height:100dvh; overflow:hidden; }
+    #app { display:flex; flex-direction:column; height:100dvh; max-width:680px; margin:0 auto; width:100%; }
+
+    /* Tailles : rangée de 50 px (cible tactile ≥ 48), réserve 80 px, 64 px sous 360 px */
+    .stage {
+      --pal: 80px;
+      --rowh: 50px;
+      --hole-d: calc(var(--rowh) - 8px);      /* diamètre du trou gravé */
+      --tete: min(calc(var(--rowh) * 1.08), calc(var(--cellw) - 1px));   /* image du pion : la tête (82 %) couvre le trou sans mordre sur la colonne voisine */
+      --n: 4;
+      --base: 50px;                             /* tout ce qui n'est ni trou ni carré d'indices, sur une rangée */
+      --cellw: min(60px, calc((100vw - var(--base) - var(--cluew)) / var(--n)));   /* trous : largeur restante / nombre de trous */
+      --ccols: 2;
+      --num: 18px;
+      --peg: 21px;
+      --cluew: 48px;
+      --peg-noir: #0b0b0b;
+      --peg-noir-bord: #e8e8e8;
+      --peg-blanc: #ffffff;
+      --peg-blanc-bord: #6b5a45;
+      --minrows: 4;
+      flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+      overflow-y:auto; overflow-x:hidden; padding:2px 4px 2px; gap:3px;
+    }
+    .stage > * { flex-shrink:0; }
+    /* piste et consigne du gabarit : marges serrées sur cette page pour gagner des rangées */
+    #pips { padding:2px 12px 0; }
+    .mp-consigne { padding:6px 12px; }
+
+    /* DESSIN DU BOIS (plateau + casier de réserve) : une seule règle, une image */
+    .board, .tray {
+      background:linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,0) 30%, rgba(0,0,0,.28)), url(img/mj-60/bois.webp) center / cover no-repeat, #4a2a1c;
+      border:2px solid #2b100a; border-radius:18px;
+      box-shadow: inset 0 0 0 2px rgba(196,114,74,.35), inset 0 0 22px rgba(0,0,0,.6), 0 6px 14px rgba(0,0,0,.6);
+    }
+    .board {
+      position:relative; flex:1 0 auto !important; width:100%; max-width:420px;
+      display:flex; flex-direction:column; justify-content:space-between; gap:3px; padding:1px;
+    }
+
+    /* ── Un seul plateau : rangées numérotées, la rangée 1 en haut, on descend ── */
+    .rows {
+      flex:1 1 0; min-height:calc(var(--minrows) * var(--rowh)); overflow-y:auto; overflow-x:hidden;
+      scroll-snap-type:y mandatory; display:flex; flex-direction:column;
+    }
+    /* Cartouche d'une rangée (numéro + trous + carré d'indices) */
+    .rrow {
+      flex-shrink:0; height:var(--rowy, var(--rowh)); scroll-snap-align:start; box-sizing:border-box;
+      display:flex; align-items:stretch; justify-content:center; gap:4px; padding:0 4px;
+      border-radius:14px; background:rgba(0,0,0,.14);
+      box-shadow: inset 0 3px 7px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(26,8,5,.65), 0 1px 0 rgba(255,185,138,.28);
+    }
+    .rrow.active { background:radial-gradient(ellipse at 50% 40%, rgba(255,231,180,.33), rgba(255,200,106,.13) 70%); box-shadow: inset 0 3px 7px rgba(0,0,0,.5), inset 0 0 0 2px #ffd27a, 0 0 12px rgba(255,200,96,.8); }
+    /* Numéro gravé dans le bois, lisible (≥ 4,5:1) */
+    .rnum {
+      width:var(--num); flex:0 0 var(--num); display:flex; align-items:center; justify-content:center;
+      font-family:'Nunito',sans-serif; font-size:16px; font-weight:900; color:#f1d9b0; letter-spacing:-.5px;
+      text-shadow:0 -1px 0 rgba(0,0,0,.85), 0 1px 0 rgba(255,190,140,.3);
+    }
+    .rslots { display:flex; flex:0 0 auto; width:calc(var(--n) * var(--cellw)); }
+
+    /* DESSIN DU TROU : une seule règle (trou d'essai, case de rangée, case de réserve), une image gravée dans le bois */
+    .hole, .slot, .pal {
+      background:url(img/mj-60/trou-grand.webp) center / var(--hole-d) var(--hole-d) no-repeat;
+      border:0; padding:0; border-radius:10px; position:relative;
+    }
+    .pal { background-size:62px 62px; }
+    .hole, .pal { cursor:pointer; touch-action:manipulation; }
+    .hole, .slot { flex:1 1 0; min-width:0; }
+    .hole:focus-visible, .pal:focus-visible, .okbtn:focus-visible { outline:3px solid #fff; outline-offset:-3px; }
+
+    /* DESSIN DU PION-CLOU vu du dessus : l'image est posée tête centrée sur le trou ; la tige est coupée
+       au bord du cartouche (le pion semble planté dans son trou, sans mordre sur la rangée voisine) */
+    .pion { position:absolute; left:50%; top:50%; width:var(--P); height:var(--P); transform:translate(-50%, -46.3%); pointer-events:none; }
+    .pion img { display:block; width:100%; height:100%; }
+    .hole .pion, .slot .pion { --P:var(--tete); clip-path:inset(0 0 8% 0); }
+    .pal .pion { --P:76px; }
+    .pion.plant { animation:plant .18s ease-out; }
+    @keyframes plant { 0% { transform:translate(-50%, -46.3%) translateY(-14px) scale(1.12); } 100% { transform:translate(-50%, -46.3%); } }
+    /* pion posé par l'aide douce : petite coche verte en coin (jamais sur la tête) */
+    .hole.locked::after {
+      content:'✓'; position:absolute; top:0; right:0; width:18px; height:18px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--ok); color:#052a1d; font-family:'Nunito',sans-serif; font-size:12px; font-weight:900;
+      box-shadow:0 1px 3px rgba(0,0,0,.6);
+    }
+
+    /* ── Carré d'indices à côté de la rangée : noir = bien placé, blanc = autre place, trou vide = absent ── */
+    .rclues {
+      display:grid; grid-template-columns:repeat(var(--ccols), var(--peg)); gap:2px; padding:2px; box-sizing:border-box;
+      width:var(--cluew); flex:0 0 var(--cluew); align-content:center; justify-content:center;
+      align-self:center; border-radius:11px; background:rgba(0,0,0,.17);
+      box-shadow:inset 0 2px 5px rgba(0,0,0,.65), 0 1px 0 rgba(255,185,138,.27);
+    }
+    /* DESSIN DES PETITS PIONS D'INDICE : une règle par état. Le trou vide est une image ; noir et blanc sont
+       dessinés en CSS (tête ronde lisse, reflet net, liseré) pour rester nets à 21 px */
+    .clue { width:var(--peg); height:var(--peg); background:url(img/mj-60/trou-petit.webp) center / contain no-repeat; }
+    .clue.b, .clue.w { width:calc(var(--peg) - 4px); height:calc(var(--peg) - 4px); margin:2px; border-radius:50%; background-image:none; }
+    .clue.b { background:radial-gradient(circle at 32% 27%, #bdbdbd 0 10%, #3a3a3a 34%, var(--peg-noir) 80%); box-shadow:0 0 0 1.5px var(--peg-noir-bord), 0 2px 3px rgba(0,0,0,.7); }
+    .clue.w { background:radial-gradient(circle at 35% 30%, #ffffff 0 35%, var(--peg-blanc) 58%, #e3dccb 100%); box-shadow:0 0 0 1px var(--peg-blanc-bord), 0 2px 3px rgba(0,0,0,.7); }
+    /* les indices apparaissent un par un (≤ 4 × 100 ms + 200 ms = 600 ms) ; pendant ce temps un pion est translucide, donc grisé */
+    .rclues.fresh .clue.b, .rclues.fresh .clue.w { animation:pegIn .2s ease-out both; animation-delay:calc(var(--k) * 100ms); }
+    @keyframes pegIn { 0% { opacity:0; transform:translateY(-8px) scale(1.2); } 100% { opacity:1; transform:none; } }
+
+    /* Code caché, en bas du plateau : même cartouche, couvercles « ? » sur les trous */
+    
+    .rspace { flex:0 0 var(--cluew); }
+    /* DESSIN DU CACHE « ? » : une seule règle, une image (le dino n'existe pas dans la page avant la victoire) */
+    .cache { position:absolute; left:50%; top:50%; --c:min(calc(var(--rowh) * 1.1), calc(var(--cellw) - 2px)); width:var(--c); height:var(--c); transform:translate(-50%, -47%); pointer-events:none; }
+    .cache.lift { animation:lift .45s ease-in forwards; }
+    @keyframes lift { 0% { opacity:1; transform:translate(-50%, -47%); } 100% { opacity:0; transform:translate(-50%, -47%) translateY(-18px) scale(1.15); } }
+
+    /* ── Bouton et réserve ── */
+    .tray {
+      width:100%; max-width:420px; display:flex; flex-direction:column; align-items:center; gap:6px;
+      padding:3px 4px;
+    }
+    .okbtn {
+      min-width:220px; min-height:58px; padding:8px 22px; border:0; border-radius:29px; cursor:pointer;
+      font-family:'Fredoka One',sans-serif; font-size:1.25rem; color:#fff; line-height:1.2;
+      background:linear-gradient(180deg, #25a874, #167a52);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 4px 0 #0e4d33, 0 6px 8px rgba(0,0,0,.4);
+      touch-action:manipulation;
+    }
+    .okbtn:active:not(:disabled) { transform:translateY(2px); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 2px 0 #0e4d33; }
+    .okbtn:disabled { background:#6b5a45; color:#f6ecd9; box-shadow:inset 0 2px 6px rgba(0,0,0,.45); cursor:default; }
+    .pal-wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; }
+    .pal { width:var(--pal); height:var(--pal); }
+    /* pion déjà posé : le trou de la réserve reste visible, le pion est presque effacé */
+    .pal.used .pion { opacity:.18; }
+    /* 5 trous : carré d'indices en 3 + 2, pions d'indice plus petits pour garder des trous ≥ 48 px */
+    .stage.cinq { --ccols:3; --peg:17px; --cluew:59px; }
+    /* 6 et 8 couleurs : la réserve prend deux rangées + le bouton, le plateau garde au moins 3 rangées */
+    .stage.reserve-haute { --minrows:3; --rowh:48px; }
+    .stage.reserve-haute .tray { padding:2px 4px; }
+    @media (max-width:359px) {
+      /* 320 px : 5 trous ≥ 48 px = 240 px ; tout le reste (marges, numéro, carré d'indices) tient dans les 80 px qui restent */
+      .stage { --pal:64px; --minrows:3; --base:30px; --num:14px; padding:2px 2px; gap:3px; }
+      .stage.cinq { --peg:14px; --cluew:48px; --ccols:3; }
+      .stage.reserve-haute { --minrows:2; }
+      .board { padding:0; }
+      .rrow { gap:2px; padding:0 1px; }
+      .rclues { gap:1px; }
+      .pal { background-size:50px 50px; }
+      .pal .pion { --P:60px; }
+      .tray { padding:2px 4px; gap:4px; }
+      .tray[data-k="5"] { row-gap:2px; }
+    }
+    /* 6 couleurs (3 × 2) et 8 couleurs (4 × 2) : le gros bouton prend toute la largeur sous la réserve */
+    .tray[data-k="6"], .tray[data-k="8"] { display:grid; grid-template-columns:repeat(var(--cols), 1fr); justify-items:center; align-items:center; row-gap:0; }
+    .tray[data-k="6"] { --cols:3; }
+    .tray[data-k="8"] { --cols:4; }
+    .tray[data-k="6"] .pal-wrap, .tray[data-k="8"] .pal-wrap { display:contents; }
+    .tray[data-k="6"] .okbtn, .tray[data-k="8"] .okbtn { grid-column:1 / -1; grid-row:3; width:min(100%, 260px); min-width:0; min-height:56px; height:56px; padding:4px 22px; margin-top:2px; }
+    /* 5 couleurs : 3 + 2 couleurs, et le gros bouton à côté de la 2e rangée (gagne une rangée de hauteur) */
+    .tray[data-k="5"] { display:grid; grid-template-columns:repeat(3, 1fr); justify-items:center; align-items:center; row-gap:2px; }
+    .tray[data-k="5"] .pal-wrap { display:contents; }
+    .tray[data-k="5"] .okbtn { grid-row:2; grid-column:3; width:calc(100% - 4px); min-width:0; min-height:56px; height:var(--pal); padding:4px; font-size:1.05rem; border-radius:20px; }
+
+    /* ── Partie finie sans trouver : le code s'ouvre, puis « On recommence » (même style que Dinomino) ── */
+    .encorebtn { min-width:220px; min-height:64px; padding:8px 28px; border:3px solid #1f1d1a; border-radius:32px; cursor:pointer; background:#ffe07a; color:#2a2000; font-family:'Fredoka One',sans-serif; font-size:1.3rem; line-height:1.2; box-shadow:0 4px 0 #8a6d00, 0 6px 8px rgba(0,0,0,.4); touch-action:manipulation; }
+    .encorebtn[hidden] { display:none; }
+    .encorebtn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    .tray.perdu { display:flex !important; justify-content:center; }
+    .tray.perdu > :not(.encorebtn) { display:none !important; }
+    .wig { animation:wig .3s ease-in-out; }
+    @keyframes wig { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .wig, .pion.plant, .cache.lift, .rclues.fresh .clue { animation:none !important; }
+    }
+  </style>
+  <link rel="manifest" href="manifest.json">
+  <script src="js/sw-register.js"></script>
+  <script src="js/audio-fast.js"></script>
+</head>
+<body data-ambiance="jungle">
+<div id="app">
+
+  <div class="hdr">
+    <a href="index.html" class="back">&#8592;</a>
+    <span class="htitle" id="htitle">🔐 Le code secret</span>
+  </div>
+
+  <div class="stage">
+    <div class="board">
+      <div class="rrow codebox" id="codebox" aria-hidden="true"></div>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="tray">
+      <button type="button" class="okbtn" id="btn-ok" disabled></button>
+      <div class="pal-wrap" id="pal"></div>
+      <button type="button" class="encorebtn" id="btn-encore" hidden></button>
+    </div>
+  </div>
+
+</div>
+  <script src="js/mj-shell.js"></script>
+  <script>
+  MJ.ready(function () {
+    'use strict';
+    // ─── MJ-60 : Le code secret — trouver une rangée de dinos cachés (sans doublon). ───
+    // Après chaque essai, un carré d'indices à côté de la rangée : noir = bien placé · blanc = autre place · trou vide = absent.
+    // Nombre d'essais limité par niveau (8 / 10 / 12) : au dernier essai raté le code s'ouvre, puis « On recommence » (défaite douce, D-050).
+    // L'aide douce pose un bon pion après N + 1 essais ratés ; elle rend la partie plus courte, sans la rendre « sans faute ».
+    const GAME_ID = 'mj-60';
+    document.title = 'MJ-60 – ' + MJi18n.titre(GAME_ID, 'Le code secret');
+    const htitleEl = document.getElementById('htitle');
+    if (htitleEl) htitleEl.textContent = '🔐 ' + MJi18n.titre(GAME_ID, 'Le code secret');
+
+    const shell = MJ.init({
+      id: GAME_ID, emoji: '🔐', titre: MJi18n.titre(GAME_ID, 'Le code secret'),
+      golden: true, consigne: true, questions: [1, 1, 1],   // UNE partie = UN code à trouver = 1 victoire
+      regle: {
+        picto: '🔐',
+        texte: 'Des couleurs sont cachées dans la boîte : trouve le code secret !',
+        etapes: [
+          { t: 'Je choisis des couleurs 👆', d: 'Je touche une couleur : elle se pose dans un trou.' },
+          { t: 'Je touche le gros bouton ✅', d: 'Des petits pions se posent dans le carré à côté.' },
+          { t: 'Je regarde le carré 👀', d: 'Pion noir : un dino est bien placé. Pion blanc : un dino doit changer de place. Trou vide : un dino n’est pas dans le code.' },
+          { t: 'J’ouvre la boîte 🎉', d: 'Quand tout est bien placé, le code secret s’ouvre !' }
+        ]
+      }
+    });
+    const G = shell.G;
+    const T = (cle, fr, params) => (window.MJi18n ? MJi18n.t(GAME_ID, cle, fr, params) : fr);
+
+    // ── Textes (contrat partagé) ──
+    const CONS_CHERCHE = T('cherche', 'Trouve les couleurs cachées !');
+    const CONS_PLACE = T('place', 'Un pion blanc ? Un dino doit changer de place !');
+    const CONS_AUTRE = T('autre', 'Un trou vide ? Un dino n’est pas dans le code !');
+    const CONS_TROUVE = T('trouve', 'Bravo, tu as trouvé le code !');
+    const CONS_AIDE = T('aide', 'Je t’aide : voilà une bonne couleur !');
+    const LABEL_VALIDER = T('valider', 'Je vérifie !');
+    const ARIA_TROU = T('trou', 'Trou vide');
+    const ARIA_RETIRER = T('retirer', 'Enlever la couleur');
+    const CONS_PERDU = T('perdu', 'Oh non, plus de place ! Voilà le code secret.');
+    const LABEL_RECOMMENCER = T('recommencer', 'On recommence');
+    const ARIA_NOIR = T('noir', 'bien placé');
+    const ARIA_BLANC = T('blanc', 'autre place');
+    // Une couleur = un dino (la forme double la couleur) ; l'index suit l'ordre d'apparition par niveau.
+    const NOMS = [T('rouge', 'rouge'), T('jaune', 'jaune'), T('bleu', 'bleu'), T('vert', 'vert'), T('rose', 'rose'), T('orange', 'orange'), T('marron', 'marron'), T('violet', 'violet')];
+    const CLES_DINO = ['rouge', 'jaune', 'bleu', 'vert', 'rose', 'orange', 'marron', 'violet'];
+    const DOSSIER_IMG = 'img/mj-60/';
+    const SRC_DINO = CLES_DINO.map(function (k) { return DOSSIER_IMG + 'pion-' + k + '.webp'; });
+    // Préchargement : les images restent en mémoire, pas de clignotement à chaque rendu.
+    const PRECHARGE = SRC_DINO.concat(['cache', 'trou-grand', 'trou-petit', 'bois'].map(function (n) { return DOSSIER_IMG + n + '.webp'; }))
+      .map(function (src) { const im = new Image(); im.src = src; return im; });
+
+    // ── Niveaux : trous, couleurs, N = essais « sans faute » ──
+    // Pour étendre : ajouter une entrée ici, une couleur dans NOMS / CLES_DINO (+ image pion-<clé>.webp) ;
+    // la réserve est en grille (3 colonnes pour 5-6 couleurs, 4 pour 8) : prévoir sa mise en page pour un autre nombre.
+    // « pari » = N, le pire cas du joueur logique (simulation de la spec : 5 exact ; ≈ 7 et ≈ 9 par échantillonnage),
+    // c'est-à-dire qu'un joueur qui raisonne est toujours « sans faute ». Un seul endroit pour le durcir.
+    const NIVEAUX = [
+      { trous: 3, couleurs: 5, pari: 5 },
+      { trous: 4, couleurs: 6, pari: 7 },
+      { trous: 5, couleurs: 8, pari: 9 }
+    ];
+    const SANS_FAUTE_POUR_MONTER = 3;     // parties « sans faute » CUMULÉES depuis le dernier niveau franchi (= gagner 1 étoile)
+    const CLE_COMPTE = 'maxplay_sansfaute_mj-60';   // localStorage brut, comme mj-34 (Tracker ne garde que les stats de session)
+    // Essais max par niveau = nombre de rangées du plateau = pire cas du joueur logique + 3 (simulation : 5 / ~7 / ~9).
+    // Au dernier essai raté : la partie est « finie sans trouver » (le code s'ouvre, puis « On recommence » au même niveau).
+    // Jamais de descente de niveau, aucune étoile retirée ; le compte « sans faute » n'est pas touché. null = illimité.
+    const ESSAIS_MAX = [8, 10, 12];
+    const AIDE_APRES = 1;      // l'aide douce démarre après N + 1 essais ratés (les 3 dernières rangées sont « avec aide »)
+    const DELAI_CODE_MS = 1500;          // le code s'ouvre au moins ce temps avant que le bouton puisse arriver
+    const ATTENTE_DING_MS = 1500;        // garde-fou : la phrase « Bravo » part au plus tard après ce délai, ding fini ou non
+    const ATTENTE_BRAVO_MS = 8000;       // garde-fou : l'écran de fin s'affiche au plus tard après ce délai, voix finie ou non
+    const ATTENTE_PERDU_MS = 5000;       // garde-fou : le bouton « On recommence » arrive au plus tard après ce délai
+    const VOIX_IMMINENTE_MS = 400;       // la voix démarre ~100-300 ms après setConsigne : on la laisse partir avant de tester « libre ? » (victory-sounds.js)
+    const RANGEES_VIDES = 3;   // (seulement si les essais sont illimités)   // rangées vides toujours présentes sous la rangée en cours
+
+    const rowsEl = document.getElementById('rows');
+    const codeEl = document.getElementById('codebox');
+    const palEl = document.getElementById('pal');
+    const trayEl = document.querySelector('.tray');
+    const btnEncore = document.getElementById('btn-encore');
+    const stageEl = document.querySelector('.stage');
+    const btnOk = document.getElementById('btn-ok');
+    const icoEl = document.createElement('span');
+    icoEl.setAttribute('aria-hidden', 'true');
+    icoEl.textContent = '✅ ';
+    btnOk.appendChild(icoEl);
+    btnOk.appendChild(document.createTextNode(LABEL_VALIDER));
+    btnEncore.textContent = '↻ ' + LABEL_RECOMMENCER;
+    btnEncore.setAttribute('aria-label', LABEL_RECOMMENCER);
+
+    // ── État ──
+    let testMode = false;
+    // current = la rangée en cours ; locked = pions posés par l'aide douce (seuls pions verrouillés).
+    let secret = [], current = [], locked = [], history = [];
+    let active = 0, attempts = 0, helpUsed = false, busy = false;
+    let prevKey = '', lastNote = 0, placed = -1;
+    let montee = false, gel = false, essaisMax = ESSAIS_MAX.slice();
+    let perdu = false, attente = null;
+
+    function params() { return NIVEAUX[Math.max(0, Math.min(2, G.level))]; }
+
+    // ── Logique pure ──
+    // Indices d'un essai : noirs (bon dino, bon trou), puis blancs (bon dino, autre trou), puis trous vides
+    // (dino absent). Rangés dans cet ordre : jamais de position révélée.
+    function cluesOf(sec, guess) {
+      let b = 0, w = 0;
+      guess.forEach(function (c, i) { if (c === sec[i]) b++; else if (sec.indexOf(c) >= 0) w++; });
+      const out = [];
+      for (let i = 0; i < guess.length; i++) out.push(i < b ? 'b' : (i < b + w ? 'w' : 'e'));
+      return out;
+    }
+    function newSecret(K, N, evite) {
+      let s, tries = 0;
+      do {
+        const pool = Array.from({ length: K }, function (_, i) { return i; });
+        for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+        s = pool.slice(0, N);
+        tries++;
+      } while (s.join() === evite && tries < 60);
+      return s;
+    }
+    function firstEmpty() { return current.indexOf(null); }
+    function usedColors() { return current.filter(function (c) { return c !== null; }); }
+    function won() { return history.length > 0 && history[history.length - 1].clues.indexOf('b') >= 0 && history[history.length - 1].clues.every(function (c) { return c === 'b'; }); }
+
+    // ── Rendu ──
+    // DESSIN DU PION : la SEULE fonction qui dessine un dino (image, alt vide : le bouton parent porte l'aria-label).
+    function pion(idx, cls) {
+      const el = document.createElement('span');
+      el.className = 'pion' + (cls ? ' ' + cls : '');
+      const im = document.createElement('img');
+      im.alt = '';
+      im.draggable = false;
+      im.decoding = 'sync';
+      im.src = SRC_DINO[idx];
+      el.appendChild(im);
+      return el;
+    }
+    function wiggle(el) {
+      if (!el) return;
+      el.classList.remove('wig'); void el.offsetWidth; el.classList.add('wig');
+    }
+
+    // DESSIN DU CACHE : image cache.webp sur chaque trou. Les pions du code n'entrent dans la page qu'à la victoire,
+    // et les couvercles s'envolent alors (retirés tout de suite si animations coupées).
+    function renderCode(open) {
+      codeEl.innerHTML = '';
+      const quick = testMode || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const sp1 = document.createElement('span'); sp1.className = 'rnum'; sp1.setAttribute('aria-hidden', 'true');
+      codeEl.appendChild(sp1);
+      const slots = document.createElement('div');
+      slots.className = 'rslots';
+      secret.forEach(function (c) {
+        const sl = document.createElement('span');
+        sl.className = 'slot';
+        const lid = document.createElement('img');
+        lid.className = 'cache' + (open ? ' lift' : '');
+        lid.alt = ''; lid.draggable = false;
+        lid.src = DOSSIER_IMG + 'cache.webp';
+        if (open) {
+          sl.appendChild(pion(c, 'plant'));
+          if (!quick) { sl.appendChild(lid); setTimeout(function () { lid.remove(); }, 480); }
+        } else {
+          sl.appendChild(lid);
+        }
+        slots.appendChild(sl);
+      });
+      codeEl.appendChild(slots);
+      const sp2 = document.createElement('span'); sp2.className = 'rspace'; sp2.setAttribute('aria-hidden', 'true');
+      codeEl.appendChild(sp2);
+    }
+
+    function clueSquare(clues, fresh) {
+      const sq = document.createElement('div');
+      sq.className = 'rclues' + (fresh ? ' fresh' : '');
+      if (clues) {
+        const b = clues.filter(function (c) { return c === 'b'; }).length;
+        const w = clues.filter(function (c) { return c === 'w'; }).length;
+        sq.setAttribute('role', 'img');
+        sq.setAttribute('aria-label', b + ' ' + ARIA_NOIR + ', ' + w + ' ' + ARIA_BLANC);
+      } else {
+        sq.setAttribute('aria-hidden', 'true');
+      }
+      for (let i = 0; i < params().trous; i++) {
+        const c = document.createElement('span');
+        c.className = 'clue' + (clues ? ' ' + clues[i] : '');
+        if (fresh && clues[i] !== 'e') c.style.setProperty('--k', String(i));
+        sq.appendChild(c);
+      }
+      return sq;
+    }
+    // La rangée en cours se joue DANS sa rangée : ses trous sont des boutons.
+    function fillActive(slotsEl) {
+      const had = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('hole')
+        ? document.activeElement.dataset.h : null;
+      slotsEl.innerHTML = '';
+      current.forEach(function (c, i) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hole' + (i === active ? ' active' : '') + (locked[i] ? ' locked' : '');
+        b.dataset.h = String(i);
+        b.setAttribute('aria-label', c === null ? ARIA_TROU : ARIA_RETIRER + ' – ' + NOMS[c]);
+        if (c !== null) b.appendChild(pion(c, i === placed ? 'plant' : ''));
+        b.addEventListener('click', function () { onHole(i); });
+        slotsEl.appendChild(b);
+      });
+      if (had !== null) { const f = slotsEl.querySelector('.hole[data-h="' + had + '"]'); if (f) f.focus(); }
+    }
+    function renderActiveRow() {
+      const s = rowsEl.querySelector('.rrow.active .rslots');
+      if (s) fillActive(s);
+    }
+    // Tout le plateau : rangées numérotées (faites, en cours, vides), rangée 1 en haut.
+    function buildRows(freshRow) {
+      const p = params();
+      const done = history.length;
+      const mx = essaisMax[Math.max(0, Math.min(2, G.level))];
+      const total = mx ? Math.max(mx, done + 1) : Math.max(p.pari + 3, done + 1 + RANGEES_VIDES);
+      rowsEl.innerHTML = '';
+      // Comme le jeu classique : le code est en HAUT, la rangée 1 en BAS (juste au-dessus de la réserve), on monte.
+      for (let r = total - 1; r >= 0; r--) {
+        const isActive = !busy && r === done;
+        const row = document.createElement('div');
+        row.className = 'rrow ' + (r < done ? 'done' : (isActive ? 'active' : 'empty'));
+        row.dataset.r = String(r);
+        const num = document.createElement('span');
+        num.className = 'rnum';
+        num.setAttribute('aria-hidden', 'true');
+        num.textContent = String(r + 1);
+        row.appendChild(num);
+        const slots = document.createElement('div');
+        slots.className = 'rslots';
+        if (isActive) {
+          fillActive(slots);
+        } else {
+          for (let i = 0; i < p.trous; i++) {
+            const sl = document.createElement('span');
+            sl.className = 'slot';
+            if (r < done) sl.appendChild(pion(history[r].guess[i]));
+            slots.appendChild(sl);
+          }
+        }
+        row.appendChild(slots);
+        row.appendChild(clueSquare(r < done ? history[r].clues : null, freshRow && r === done - 1));
+        rowsEl.appendChild(row);
+      }
+      fitRows();
+    }
+    // Hauteur = nombre ENTIER de rangées, défilement calé sur les rangées, rangée en cours toujours visible.
+    // Rangées en ordre inverse dans le DOM : la plus haute en premier, la rangée 1 en dernier (en bas).
+    function fitRows() {
+      rowsEl.style.flex = ''; rowsEl.style.height = ''; rowsEl.style.removeProperty('--rowy');
+      const base = parseFloat(getComputedStyle(stageEl).getPropertyValue('--rowh'));
+      const place = rowsEl.clientHeight;
+      const n = Math.max(1, Math.floor(place / base));
+      // les n rangées se partagent toute la place (jamais de vide en bois sous le code) : elles grandissent de quelques px
+      const rowH = place / n;
+      rowsEl.style.setProperty('--rowy', rowH + 'px');
+      rowsEl.style.flex = '0 0 auto';
+      rowsEl.style.height = place + 'px';
+      const total = rowsEl.children.length;
+      // Fenêtre : la rangée en cours en HAUT de la fenêtre, au-dessous les essais passés les plus récents ;
+      // avant le n-ième essai, rangées 1 à n depuis le bas. Les couvercles (hors défilement) restent visibles.
+      const focus = Math.min(busy ? history.length - 1 : history.length, total - 1);
+      const haut = Math.min(total - 1, Math.max(focus, n - 1));
+      rowsEl.scrollTop = (total - 1 - haut) * rowH;
+    }
+    function buildPalette(K) {
+      palEl.innerHTML = '';
+      trayEl.dataset.k = String(K);
+      for (let i = 0; i < K; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pal';
+        b.dataset.i = String(i);
+        b.setAttribute('aria-label', NOMS[i]);
+        b.appendChild(pion(i));
+        b.addEventListener('click', function () { onPalette(i, b); });
+        palEl.appendChild(b);
+      }
+    }
+    function updatePalette() {
+      const used = usedColors();
+      palEl.querySelectorAll('.pal').forEach(function (b) {
+        const u = used.indexOf(Number(b.dataset.i)) >= 0;
+        b.classList.toggle('used', u);
+        if (u) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+      });
+    }
+    function updateButton() { btnOk.disabled = busy || current.indexOf(null) >= 0; }
+    function refresh() { renderActiveRow(); updatePalette(); updateButton(); }
+
+    // ── Interactions ──
+    function onPalette(i, btn) {
+      if (busy) return false;
+      if (usedColors().indexOf(i) >= 0) { wiggle(btn); return false; }
+      const t = (active >= 0 && current[active] === null) ? active : firstEmpty();
+      if (t < 0) { wiggle(btn); return false; }
+      current[t] = i;
+      active = firstEmpty();
+      placed = t;
+      refresh();
+      placed = -1;
+      return true;
+    }
+    function onHole(i) {
+      if (busy) return false;
+      if (locked[i]) { wiggle(rowEl(i)); return false; }
+      if (current[i] !== null) current[i] = null;
+      active = i;
+      refresh();
+      return true;
+    }
+    function rowEl(i) { return rowsEl.querySelector('.rrow.active .hole[data-h="' + i + '"]'); }
+
+    // L'aide douce pose ET bloque un bon pion ; il reste en place dans les rangées suivantes.
+    function aide() {
+      const i = locked.indexOf(false);
+      if (i < 0) return;
+      locked[i] = true;
+      helpUsed = true;
+    }
+    function ouvrirRangee() {
+      current = secret.map(function (c, i) { return locked[i] ? c : null; });
+      active = firstEmpty();
+    }
+
+    // Compte des parties sans faute (jamais remis à zéro par une partie ratée ou une défaite). Stockage indisponible : journalisé.
+    function lireCompte() {
+      try { return Math.max(0, parseInt(localStorage.getItem(CLE_COMPTE) || '0', 10) || 0); }
+      catch (e) { console.warn('[mj-60] compte illisible', e); return 0; }
+    }
+    function ecrireCompte(n) {
+      try { localStorage.setItem(CLE_COMPTE, String(n)); }
+      catch (e) { console.warn('[mj-60] compte non sauvegardé', e); }
+    }
+
+    // Attend la fin RÉELLE de la voix / du son en cours (SoundPool.quandLibre), puis appelle cb une seule fois.
+    // quandLibre n'appelle pas cb après maxMs : le garde-fou le fait, la suite du jeu ne reste jamais bloquée.
+    function apresVoix(cb, maxMs, delaiMs) {
+      annulerAttente();
+      let fait = false;
+      const une = function () { if (fait) return; fait = true; clearTimeout(garde); clearTimeout(depart); attente = null; cb(); };
+      const garde = setTimeout(une, maxMs);
+      const depart = setTimeout(function () { SoundPool.quandLibre(une, maxMs); }, delaiMs);
+      attente = function () { fait = true; clearTimeout(garde); clearTimeout(depart); };
+    }
+    function annulerAttente() { if (attente) { attente(); attente = null; } }
+
+    function validate() {
+      if (busy || current.indexOf(null) >= 0) return false;
+      attempts++;
+      const guess = current.slice();
+      const clues = cluesOf(secret, guess);
+      history.push({ guess: guess, clues: clues });
+      if (won()) { gagner(); return true; }
+      const mx = essaisMax[Math.max(0, Math.min(2, G.level))];
+      if (mx && attempts >= mx) { perdre(); return true; }
+      let cons = clues.indexOf('w') >= 0 ? CONS_PLACE : CONS_AUTRE;
+      if (attempts >= params().pari + AIDE_APRES) { aide(); cons = CONS_AIDE; }
+      ouvrirRangee();          // la rangée suivante s'ouvre vide (hors pions de l'aide)
+      buildRows(true);
+      updatePalette(); updateButton();
+      shell.setConsigne(cons, testMode ? false : undefined);
+      return true;
+    }
+
+    // Partie « sans faute » = code trouvé en au plus N essais, sans aide : bille verte (1). Trop d'essais : bille orange (2).
+    // Aide utilisée : bille « aidé » (4). L'ÉTOILE ne vient que de la montée : 3 parties sans faute cumulées depuis le dernier
+    // niveau franchi. Les étoiles se déduisent des parties « parfaites » du Tracker (stars.js) : seule la partie qui franchit le
+    // niveau est donc déclarée « 1er coup » à la brique golden (voir terminer()).
+    function gagner() {
+      busy = true;
+      active = -1;
+      current = Array(params().trous).fill(null);   // réserve entière au même état neutre
+      buildRows(true);
+      updatePalette(); updateButton();
+      renderCode(true);
+      sndDing();
+      const sansFaute = attempts <= params().pari && !helpUsed;
+      let compte = lireCompte() + (sansFaute ? 1 : 0);
+      montee = compte >= SANS_FAUTE_POUR_MONTER;
+      if (montee) compte = 0;
+      ecrireCompte(compte);
+      lastNote = helpUsed ? 4 : (sansFaute ? 1 : 2);
+      terminer();
+    }
+    // ── Partie finie sans trouver : les couvercles s'ouvrent sur le code, puis « On recommence » (comme Dinomino) ──
+    // Ni descente de niveau, ni étoile retirée, compte « sans faute » intact (aucun écran de fin golden, rien n'est compté).
+    function perdre() {
+      busy = true; active = -1; perdu = true; montee = false;
+      current = Array(params().trous).fill(null);
+      buildRows(true); updatePalette(); updateButton();
+      renderCode(true);
+      shell.setConsigne(CONS_PERDU, testMode ? false : undefined);
+      if (gel) return;
+      if (testMode) { montrerBouton(); return; }
+      // le code reste ouvert un moment, puis le bouton arrive quand la phrase « plus de place » est finie
+      attente = function () { clearTimeout(minimum); };
+      const minimum = setTimeout(function () { apresVoix(montrerBouton, ATTENTE_PERDU_MS, VOIX_IMMINENTE_MS); }, DELAI_CODE_MS);
+    }
+    function montrerBouton() {
+      trayEl.classList.add('perdu'); btnEncore.hidden = false;
+    }
+    function recommencer() {
+      startRound(false);          // même niveau, nouveau code
+    }
+    function terminer() {
+      // le jeton de la bille part du carré d'indices de la dernière rangée, jamais du code (qui reste dégagé)
+      const carre = (rowsEl.children[history.length - 1] || rowsEl).querySelector('.rclues') || rowsEl;
+      // La brique compte une partie « 1er coup » (bille 1) comme parfaite, donc comme une étoile (Tracker, stars.js, isPerfect).
+      // Ici l'étoile ne vient que de la montée : une partie sans faute qui ne franchit pas le niveau est déclarée « après essai »
+      // à la brique, puis la bille est repeinte en verte (_paintPip : « peint une bille sans compter les stats »).
+      const declaree = (lastNote === 1 && !montee) ? 2 : lastNote;
+      G.notePip(0, declaree, declaree === lastNote ? carre : undefined);
+      if (declaree !== lastNote) {
+        document.getElementById('pip0').classList.remove('v' + declaree, 'done-retry');
+        G._paintPip(0, lastNote);
+      }
+      const dire = function () { shell.setConsigne(CONS_TROUVE, testMode ? false : undefined); };
+      const fin = function () { if (!gel) shell.G.showEnd({ replayUrl: 'mj-60.html' }); };
+      if (testMode) { dire(); const t = setTimeout(fin, 0); attente = function () { clearTimeout(t); }; return; }
+      // ding (son synthétisé) → phrase « Bravo » dite une fois le ding fini → écran de fin une fois la phrase finie
+      apresVoix(function () { dire(); apresVoix(fin, ATTENTE_BRAVO_MS, VOIX_IMMINENTE_MS); }, ATTENTE_DING_MS, 0);
+    }
+
+    function startRound(resetPrev) {
+      annulerAttente();
+      trayEl.classList.remove('perdu'); btnEncore.hidden = true;
+      const p = params();
+      if (resetPrev) prevKey = '';
+      secret = newSecret(p.couleurs, p.trous, prevKey);
+      prevKey = secret.join();
+      locked = Array(p.trous).fill(false);
+      history = [];
+      attempts = 0; helpUsed = false; busy = false; montee = false;
+      perdu = false;
+      current = Array(p.trous).fill(null);
+      active = 0;
+      stageEl.style.setProperty('--n', String(p.trous));
+      stageEl.classList.toggle('cinq', p.trous === 5);
+      stageEl.classList.toggle('reserve-haute', p.couleurs >= 6);
+      buildPalette(p.couleurs);
+      renderCode(false);
+      buildRows();
+      updatePalette(); updateButton();
+      shell.setConsigne(CONS_CHERCHE, testMode ? false : undefined);
+    }
+
+    function applyLevel(l) {
+      G.level = Math.max(0, Math.min(2, l));
+      G.totalQ = G.qsPerLevel[G.level];
+      G._answered = 0; G._pipResults = []; G._firstTry = 0; G.resumed = false;
+      G.buildPips();
+    }
+
+    btnOk.addEventListener('click', validate);
+    btnEncore.addEventListener('click', recommencer);
+    // le plateau grandit quand la réserve laisse la place au bouton « On recommence » : on le suit lui, pas seulement la zone de jeu
+    if (window.ResizeObserver) new ResizeObserver(fitRows).observe(document.querySelector('.board'));
+    window.addEventListener('resize', fitRows);
+
+    // ── Paramètres de test : ?level=N ──
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('level') !== null) {
+      const fl = Math.max(0, Math.min(2, parseInt(qs.get('level'), 10) || 0));
+      if (fl !== G.level) applyLevel(fl);
+    }
+
+    // ── Harnais Playwright ──
+    window.__mjTest = {
+      get state() {
+        const p = params();
+        return {
+          level: G.level, trous: p.trous, couleurs: p.couleurs, pari: p.pari,
+          totalQ: G.totalQ, compte: lireCompte(), montee: montee, attempts: attempts, historyLen: history.length,
+          current: current.slice(), locked: locked.slice(), secret: secret.slice(),
+          busy: busy, helpUsed: helpUsed, lastNote: lastNote, perdu: perdu, essaisMax: essaisMax[Math.max(0, Math.min(2, G.level))],
+          canValidate: !btnOk.disabled
+        };
+      },
+      get secret() { return secret.slice(); },
+      get images() { return PRECHARGE.map(function (im) { return { src: im.getAttribute('src'), w: im.naturalWidth }; }); },
+      setTestMode(on) { testMode = !!on; },
+      setLevel(l) { applyLevel(l); startRound(true); },
+      setSecret(s) { secret = s.slice(); prevKey = secret.join(); renderCode(false); },
+      newRound() { startRound(false); },
+      gelerFin(on) { gel = !!on; },
+      setCompte(n) { ecrireCompte(n); },
+      perfect() { return G.isPerfect(); },
+      setEssaisMax(n) { essaisMax = [n, n, n]; },
+      restaurerEssaisMax() { essaisMax = ESSAIS_MAX.slice(); },
+      annulerSuite() { annulerAttente(); },
+      feedback: cluesOf,
+      place(i) { return onPalette(i, palEl.querySelector('.pal[data-i="' + i + '"]')); },
+      hole(i) { return onHole(i); },
+      validate() { return validate(); }
+    };
+
+    startRound(true);
+  });
+  </script>
+</body>
+</html>

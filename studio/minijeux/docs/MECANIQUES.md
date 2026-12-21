@@ -40,6 +40,7 @@
 | **Manipulation couleur** | mj-18 (water-sort), mj-21 (mélange), mj-32 (coloriage flood-fill) | ✅ moyen | Flood-fill canvas maison dans mj-32 |
 | **Jeu contre IA à paliers** | mj-42 (Shisima) | ✅ moyen | IA : aléatoire → bloque 1/2 → bloque toujours |
 | **Bac à sable** (0 étoile) | mj-32 | ✅ facile | `maxStars:0`, `access:'free'` |
+| **Code caché à déduire** | mj-60 | ✅ facile | carré d'indices noir/blanc à côté de la rangée, code sans doublon |
 
 ## Boucle NID v4 — soin des œufs (méta-jeu transverse, 2026-07-30)
 

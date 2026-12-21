@@ -397,3 +397,17 @@ Demande PY 2026-12-17 : sur iPad, délai avant que les sons des mini-jeux et des
 - **Repli** : un navigateur qui ne connaît pas `fullscreen` retombe de lui-même sur `standalone` (règle de la norme), rien à écrire en plus.
 - **Limite** : ne vaut que pour l'appli installée. Un téléphone déjà équipé reçoit le réglage par la mise à jour automatique de Chrome, pas dans l'instant.
 - **Non prouvé** : l'effet reste à confirmer sur le vrai téléphone.
+
+### D-050 – 2026-12-20 · mj-60 « Le code secret » : la défaite existe, exception voulue à D-002 (zéro pénalité)
+
+- **Décision** (Papa Yann, 2026-12-20) : « Nan mais il fuat perdre comme a dinomino on va commencer a perdre maybe c'est un autre niveau mais saoivr perdre, géerer la frustration et recommancer... on peut expliqué ce qu'il aurai du voir avec une ia ou je sais pas quoi ? » Une partie peut être perdue : bouton « On recommence » avec un nouveau code, comme Dinomino.
+- **Exception** : mj-60 est une exception voulue par PY à D-002 (zéro pénalité), comme Dinomino (défaite tardive, « On recommence », cinquième et sixième amendements).
+- **Explication** : Papa Yann (2026-12-20) : « ok pas de time. t'embete pas pour le fait d'expliquer la défaite y'aura papa ou maman a coté ». Pas d'explication automatique, pas d'IA : un parent est à côté.
+- **Ce qui ne change pas** : la défaite ne retire ni niveau ni étoile. Essais max = rangées du plateau (valeurs à fixer par simulation).
+- **Chrono** : pas de chrono (PY, 2026-12-20).
+
+### D-051 – 2026-12-20 · mj-60 : trous du plateau à 48 px, réserve à 80 px
+
+- **Décision** (orchestrateur, technique, réversible) : les trous de la rangée en cours font au moins 48 px, pas 80. On pose un pion en touchant la réserve (80 px, 64 px sous 360 px de large) ; toucher un trou sert seulement à retirer un pion, une action secondaire, donc soumise au plancher 48 px des boutons (D-015).
+- **Pourquoi** : 5 colonnes et un carré d'indices ne tiennent pas en 320 px à 80 px chacune (5 × 80 = 400 px). Relevé par game-mj-reviewer (CRITIQUE-01) le 2026-12-20.
+- **Montée de niveau** : 3 parties sans faute cumulées depuis le dernier niveau franchi, sans remise à zéro, conformément aux mots de PY « plusieurs sans faute » (le « de suite » venait d'une proposition provisoire, refusé par la relecture : effet de série).

@@ -1714,6 +1714,65 @@ window.MJ_STRINGS = {
   },
   "libelleMur": "Territories"
  },
+ "mj-60": {
+  "titre": "The Secret Code",
+  "regle": {
+   "texte": "Some colors are hidden in the box: find the secret code!",
+   "etapes": [
+    {
+     "t": "I choose colors 👆",
+     "d": "I touch a color: it drops into a hole."
+    },
+    {
+     "t": "I touch the big button ✅",
+     "d": "Little pegs drop into the square next to it."
+    },
+    {
+     "t": "I look at the square 👀",
+     "d": "Black peg: a dino is in the right spot. White peg: a dino must change its place. Empty hole: that dino is not in the code."
+    },
+    {
+     "t": "I open the box 🎉",
+     "d": "When everything is in the right place, the secret code opens!"
+    }
+   ],
+   "etoiles": ""
+  },
+  "ui": {
+   "cherche": "Find the hidden colors!",
+   "place": "A white peg? A dino must change its place!",
+   "autre": "An empty hole? That dino is not in the code!",
+   "trouve": "Well done, you found the code!",
+   "aide": "I'll help you: here is a good color!",
+   "valider": "Let me check!",
+   "rouge": "Red",
+   "jaune": "Yellow",
+   "bleu": "Blue",
+   "vert": "Green",
+   "rose": "Pink",
+   "trou": "Empty hole",
+   "retirer": "Remove the color",
+   "noir": "right spot",
+   "blanc": "other spot",
+   "perdu": "Oh no, no more room! Here is the secret code.",
+   "recommencer": "Let's start again",
+   "orange": "Orange",
+   "marron": "Brown",
+   "violet": "Purple"
+  },
+  "voix": {
+   "regle-mj-60": "Some colors are hidden in the box: find the secret code! I choose colors. I touch a color: it drops into a hole. I touch the big button. Little pegs drop into the square next to it. I look at the square. Black peg: a dino is in the right spot. White peg: a dino must change its place. Empty hole: that dino is not in the code. I open the box. When everything is in the right place, the secret code opens!",
+   "trouve-les-couleurs-cachees": "Find the hidden colors!",
+   "un-pion-blanc-un-dino-doit-changer-de-place": "A white peg? A dino must change its place!",
+   "un-trou-vide-un-dino-n-est-pas-dans-le-code": "An empty hole? That dino is not in the code!",
+   "bravo-tu-as-trouve-le-code": "Well done, you found the code!",
+   "je-t-aide-voila-une-bonne-couleur": "I'll help you: here is a good color!",
+   "je-verifie": "Let me check!",
+   "oh-non-plus-de-place-voila-le-code-secret": "Oh no, no more room! Here is the secret code.",
+   "on-recommence": "Let's start again"
+  },
+  "libelleMur": "The Secret Code"
+ },
  "compte": {
   "regle": {
    "texte": "",

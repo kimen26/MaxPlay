@@ -80,6 +80,8 @@
 - [ ] Zonage des 9 jeux réapparus au Mur (mj-06, 09, 13c, 35, 37, 38, 39, 40, 42) : suivi la catégorie catalogue, en fin de chaîne de zone ; à challenger (ex. mj-42 chez Troudi plutôt que Volta ?).
 - [ ] Vignettes CSS/SVG des 9 jeux : dessinées a minima, non revues à l'œil au-delà d'une capture 360 px.
 - [ ] `check-mj-coherence` vérifie la présence d'une entrée référentiel par jeu, pas la complétude des clés : chantier séparé si voulu.
+- [ ] EP-165 mj-60 « Le code secret » (Mastermind simple, zone Troudi, murOrder 12) : livré 2026-12-21 ; reste l'avis de Papa Yann sur le ressenti, et les voix enregistrées FR/EN à générer (repli voix du navigateur en attendant) ; maquettes A et B grand angle refusées 2026-12-20 ; modèle = la photo. PY 2026-12-20 : « le call a GPT si tu as besoin pour que ce soit pas MOCHE ! » (images ChatGPT autorisées pour ce jeu). Retour PY 2026-12-20 : dinos « jolis », mais plateau difficile à visualiser, voir « en vue du dessus » ou « grand angle » → maquette façon photo (pions-clous, carré d'indices) faite le 2026-12-20, pose dans le jeu en cours ; niveaux 3/5, 4/6, 5/8 et montée de niveau décidés 2026-12-20 ; défaite décidée PY 2026-12-20 (façon Dinomino, parent à côté) ; pas de chrono (PY). PY 2026-12-20 : « on commence en bas de l'image et le truc à découvrir est en haut » (plateau retourné) ; question ouverte sur 6 couleurs et niveaux « 2, 4 et ??? ».
+- [ ] mj-60 parking : la bille verte d'une partie sans faute sans montée est déclarée « après essai » à notePip puis repeinte (contournement, pas de jeton MaxFX, Tracker la note non réussie du premier coup). Propre = option « ne compte pas pour l'étoile » dans notePip de site/js/mj-golden.js, avec non-régression des autres jeux.
 
 ## Lane — Coloriage mj-32 : reste ouvert
 

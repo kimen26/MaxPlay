@@ -330,7 +330,7 @@ body { background:linear-gradient(180deg, #e2b87e 0%, #d3a166 55%, #b98551 100%)
    z-index 45 : au-dessus du meuble (10-40), sous les vantaux ouverts (55+). */
 .manette {
   position:absolute; z-index:45; display:block;
-  bottom:3px; left:50%; width:96px; height:80px; margin-left:-48px;
+  bottom:3px; left:50%; width:96px; height:80px; margin-left:-104px;   /* manette + plaquette (96 + 8 + 104 px) centrées sous le meuble */
   -webkit-tap-highlight-color:transparent; touch-action:manipulation;
 }
 .manette img {
@@ -344,5 +344,37 @@ body { background:linear-gradient(180deg, #e2b87e 0%, #d3a166 55%, #b98551 100%)
 /* Paysage bas : l'armoire est étroite et centrée, le parquet n'a que 33 px sous
    elle. La manette passe à GAUCHE du meuble, sur le parquet nu. */
 @media (orientation:landscape) and (max-height:520px) {
-  .manette { left:calc(50% - var(--cab-w) * .5 - 150px); }
+  .manette { left:calc(50% - var(--cab-w) * .5 - 150px); margin-left:-48px; }
+}
+
+/* ── La plaquette du code secret (mj-60) : posée par terre à DROITE de la manette (PY 2026-12-21) ──
+   Même principe que la manette : cible 100 × 80 sur le parquet, le dessin en BAS de la boîte. Bois et trous viennent
+   des images du jeu ; le carré noir/blanc rappelle les indices ; trois pions-clous posés à côté. La manette (96 × 80,
+   centrée) ne bouge pas : la plaquette commence 8 px après son bord droit ; l'ensemble est centré (la manette garde sa taille et son dessin). */
+.plaquette {
+  position:absolute; z-index:45; display:block;
+  bottom:3px; left:50%; width:104px; height:80px; margin-left:0;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.pq-bois {
+  position:absolute; left:0; bottom:3px; width:62px; height:44px; box-sizing:border-box; padding:4px 3px;
+  display:flex; flex-direction:column; justify-content:space-between; border-radius:6px;
+  background:linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,0) 40%, rgba(0,0,0,.3)), url(../img/mj-60/bois.webp) center / cover, #4a2a1c;
+  border:2px solid #2b100a; box-shadow:0 3px 3px rgba(25, 10, 0, .5), inset 0 0 6px rgba(0,0,0,.5);
+  transition:transform .12s; pointer-events:none;
+}
+.pq-rang { display:flex; align-items:center; justify-content:space-between; height:15px; }
+.pq-t { width:12px; height:12px; background:url(../img/mj-60/trou-petit.webp) center / contain no-repeat; }
+.pq-ind { display:grid; grid-template-columns:repeat(2, 7px); gap:1px; padding:1px; border-radius:3px; background:rgba(0,0,0,.3); }
+.pq-ind i { width:7px; height:7px; background:url(../img/mj-60/trou-petit.webp) center / contain no-repeat; }
+.pq-ind .pq-n { background-image:url(../img/mj-60/indice-noir.webp); }
+.pq-ind .pq-b { background-image:url(../img/mj-60/indice-blanc.webp); }
+.pq-pion { position:absolute; width:26px; height:26px; pointer-events:none; user-select:none; -webkit-user-drag:none; filter:drop-shadow(0 2px 2px rgba(25, 10, 0, .5)); }
+.pq-p1 { left:64px; bottom:22px; }
+.pq-p2 { left:78px; bottom:25px; }
+.pq-p3 { left:70px; bottom:1px; }   /* les trois restent sous 50 px : jamais cachés par le socle du meuble */
+.plaquette:active .pq-bois { transform:scale(.94); }
+.plaquette:focus-visible { outline:3px solid #fff; outline-offset:2px; border-radius:12px; }
+@media (orientation:landscape) and (max-height:520px) {
+  .plaquette { left:calc(50% + var(--cab-w) * .5 + 54px); margin-left:0; }
 }

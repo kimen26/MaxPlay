@@ -857,6 +857,53 @@
       "etoiles": ""
     }
   },
+  "mj-60": {
+    "titre": "Le code secret",
+    "regle": {
+      "texte": "Des couleurs sont cachées dans la boîte : trouve le code secret !",
+      "etapes": [
+        {
+          "t": "Je choisis des couleurs 👆",
+          "d": "Je touche une couleur : elle se pose dans un trou."
+        },
+        {
+          "t": "Je touche le gros bouton ✅",
+          "d": "Des petits pions se posent dans le carré à côté."
+        },
+        {
+          "t": "Je regarde le carré 👀",
+          "d": "Pion noir : un dino est bien placé. Pion blanc : un dino doit changer de place. Trou vide : un dino n’est pas dans le code."
+        },
+        {
+          "t": "J’ouvre la boîte 🎉",
+          "d": "Quand tout est bien placé, le code secret s’ouvre !"
+        }
+      ],
+      "etoiles": ""
+    },
+    "ui": {
+      "cherche": "Trouve les couleurs cachées !",
+      "place": "Un pion blanc ? Un dino doit changer de place !",
+      "autre": "Un trou vide ? Un dino n’est pas dans le code !",
+      "trouve": "Bravo, tu as trouvé le code !",
+      "aide": "Je t’aide : voilà une bonne couleur !",
+      "valider": "Je vérifie !",
+      "rouge": "Rouge",
+      "jaune": "Jaune",
+      "bleu": "Bleu",
+      "vert": "Vert",
+      "rose": "Rose",
+      "trou": "Trou vide",
+      "retirer": "Enlever la couleur",
+      "noir": "bien placé",
+      "blanc": "autre place",
+      "perdu": "Oh non, plus de place ! Voilà le code secret.",
+      "recommencer": "On recommence",
+      "orange": "Orange",
+      "marron": "Marron",
+      "violet": "Violet"
+    }
+  },
   "compte": {
     "regle": {
       "texte": "",

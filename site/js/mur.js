@@ -56,7 +56,7 @@
     'mj-47': ['The Constellations'], 'mj-49': ['Egg Boxes of 10'], 'mj-48': ['Everybody On Board'],
     'mj-53': ['Read and Do'], 'mj-52': ['The Word Box'], 'mj-51': ['Sort the Letters'], 'mj-50': ['Find the Letter'],
     'mj-06': ['Read the Sentence'], 'mj-54': ['Dino Sudoku'], 'mj-55': ['Balance'], 'mj-56': ['The Dino Pens'],
-    'mj-59': ['Territories'], 'mj-13a': ['The First Bus'], 'mj-14': ['Mystery Squares'],
+    'mj-59': ['Territories'], 'mj-60': ['The Secret Code'], 'mj-13a': ['The First Bus'], 'mj-14': ['Mystery Squares'],
     'mj-15': ['The Odd One Out'], 'mj-34': ['The Blocked Depot'], 'mj-39': ['Magic Blocks'], 'mj-19': ['Find the Bus!', 'Find it!'],
     'mj-22': ['Find the Country!', 'Where is the country?'], 'mj-20': ['Count around the world', 'Count with the world']
   };

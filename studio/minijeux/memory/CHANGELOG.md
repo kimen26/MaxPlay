@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- Nouveau jeu « Le code secret » : trouver les dinos cachés sur un plateau en bois comme le vieux Mini Master Mind, avec pions noirs et blancs à côté de chaque essai ; trois niveaux (jusqu'à 5 trous et 8 dinos), on peut perdre et recommencer. Il s'ouvre avec la petite plaquette posée par terre à l'accueil.
 - Sur iPad, les sons partent tout de suite : consignes, bruitages et voix d'encouragement ne laissent plus de blanc avant de démarrer (dès la 2e ouverture d'un jeu). Les fiches dino se préparent pendant qu'on les ouvre. Les volumes prévus sont enfin respectés sur iPad : certains petits bruitages sont plus doux qu'avant.
 - Tous les mini-jeux parlent avec nos voix enregistrées, en français et en anglais : consignes, règles, fins de partie, encouragements, nombres, sons des lettres, noms des lignes de bus et des dinos. La voix robot du navigateur ne sert plus que de secours si un fichier manque.
 - Plus de double son : les petits bruitages (pop, ding, fanfare) attendent la fin de la voix.

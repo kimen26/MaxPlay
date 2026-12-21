@@ -351,3 +351,5 @@ ankylosaurus	trace	3	VALIDE	ARBITRAGE orchestrateur : 4 doigts emousses, large c
 pteranodon	trace	1	REFAIRE	v3 : pes a 5 doigts (relu coordinateur)
 pteranodon	trace	2	REFAIRE	v3 : pes 3-4 doigts etroit, manus en V d'oiseau, pes devant (Sonnet)
 pteranodon	trace	3	REFAIRE	v3 : pes = pied humain nu, manus = V d'oiseau ; non integre, ancien fichier conserve (Sonnet + arbitrage)
+velociraptor	tete	1	OK reserve	gueule entrouverte, dents visibles (demande PY) ; museau un peu haut et droit (Sonnet)
+velociraptor	tete	2	REFAIRE	sur-correction : museau de crocodile deux fois trop long, profil strict ; essai 1 retenu

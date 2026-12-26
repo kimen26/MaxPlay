@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJ-60 Le code secret - maquettes indices ordonnés</title>
+<style>
+:root{ --img:../../../../../site/img/mj-60/; }
+*{box-sizing:border-box}
+body{margin:0;padding:12px 8px 40px;background:#efe6d8;font-family:system-ui,Arial,sans-serif;color:#2a1a10;line-height:1.35}
+h1{font-size:20px;margin:0 0 6px}
+h2{font-size:24px;margin:28px 0 4px;font-weight:900}
+.sub{font-size:15px;margin:0 0 10px;max-width:360px}
+.note{font-size:14px;max-width:360px;margin:0 0 6px}
+.lot{margin-bottom:10px}
+.cap{font-size:13px;font-weight:700;margin:12px 0 4px}
+.frame{width:min(var(--w),100%);}
+.f3{--w:360px}.f5{--w:320px}
+.legend{background:#fff8ea;border:2px dashed #8a6a48;border-radius:10px;padding:6px 8px;margin-bottom:6px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.legend .pions{display:flex;gap:4px}
+.legend .pions i{width:28px;height:28px;display:block;background-size:contain;background-repeat:no-repeat}
+.board{background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 30%,rgba(0,0,0,.28)),url(../../../../../site/img/mj-60/bois.webp) center/cover,#4a2a1c;border-radius:14px;padding:8px 6px;color:#f1d9b0;box-shadow:inset 0 0 0 2px #2a140c}
+.coderow,.colnums,.rrow{display:flex;align-items:center}
+.num{flex:0 0 var(--numw);text-align:center;font-weight:900;font-size:16px;color:#f1d9b0;text-shadow:0 -1px 0 rgba(0,0,0,.85)}
+.cells{display:flex;flex:1 1 0;min-width:0}
+.cell{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.hole{width:100%;aspect-ratio:1;background:url(../../../../../site/img/mj-60/trou-grand.webp) center/100% 100% no-repeat;position:relative}
+.hole .p{position:absolute;inset:0;background-size:100% 100%;transform:translateY(-3%);clip-path:inset(0 0 8% 0)}
+.hole .cv{position:absolute;inset:-4%;background:url(../../../../../site/img/mj-60/cache.webp) center/contain no-repeat}
+.coderow{margin-bottom:4px}
+.rrow{margin-top:5px;padding:3px 2px;border-radius:12px;background:rgba(0,0,0,.16);box-shadow:inset 0 3px 7px rgba(0,0,0,.6),0 1px 0 rgba(255,185,138,.28)}
+.colnums .cells .cell{font-weight:900;font-size:17px;color:#ffe9b8;text-shadow:0 -1px 0 #000}
+.colnums .cn{background:#2a140c;border:2px solid #f1d9b0;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:15px}
+/* indices */
+.k{width:var(--k);height:var(--k);flex:0 0 var(--k);border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--k) * .55);line-height:1}
+.k.e{background:url(../../../../../site/img/mj-60/trou-petit.webp) center/contain no-repeat;color:#e9cf9d;text-shadow:0 -1px 0 #000}
+.k.b{background:radial-gradient(circle at 32% 27%,#777 0 8%,#1b1b1b 35%,#000 85%);box-shadow:0 0 0 2px #f4e8cf,0 2px 3px rgba(0,0,0,.7);color:#fff;width:calc(var(--k) - 4px);height:calc(var(--k) - 4px);flex-basis:calc(var(--k) - 4px);margin:2px}
+.k.w{background:#4a2a1c;border:max(4px,calc(var(--k) * .22)) solid #fff;box-shadow:0 0 0 1.5px #1a0d08,0 2px 3px rgba(0,0,0,.7);color:#fff;width:calc(var(--k) - 2px);height:calc(var(--k) - 2px);flex-basis:calc(var(--k) - 2px);margin:1px}
+.k.w span,.k.b span,.k.e span{position:relative}
+.mini{display:flex;gap:2px;padding:2px;border-radius:10px;background:rgba(0,0,0,.2);box-shadow:inset 0 2px 5px rgba(0,0,0,.65);flex:0 0 auto}
+.mini.l{margin-left:6px}
+.sq{display:grid;gap:2px;padding:2px;border-radius:10px;background:rgba(0,0,0,.2);box-shadow:inset 0 2px 5px rgba(0,0,0,.65);margin-left:6px;flex:0 0 auto;align-self:center}
+/* B : marque sous chaque dino */
+.under{margin-top:2px;display:flex;justify-content:center}
+/* D : sillon */
+.groove{width:5px;height:var(--gh);margin:1px 0;border-radius:3px;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(255,190,140,.3));box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.lane{position:relative}
+.rrow.d{padding:4px 2px 5px}
+</style></head><body>
+<h1>MJ-60 Le code secret : indices dans l'ordre des dinos</h1>
+<p class="note">Regle commune : indice n1 = dino n1, indice n2 = dino n2... Noir plein = bon dino, bonne place. Anneau blanc = dino dans le code mais ailleurs. Trou vide = pas dans le code.</p>
+<div id="root"></div>
+<script>
+var CODE3=['rouge','bleu','vert'];
+var ROWS3=[{p:['rouge','vert','jaune'],m:['b','w','e']},{p:['bleu','rouge','vert'],m:['w','w','b']}];
+var CODE5=['rouge','bleu','vert','jaune','rose'];
+var ROWS5=[{p:['rouge','rose','orange','vert','bleu'],m:['b','w','e','w','w']},{p:['rouge','bleu','vert','jaune','marron'],m:['b','b','b','b','e']}];
+var img=function(c){return 'url(../../../../../site/img/mj-60/pion-'+c+'.webp)';};
+function hole(c){return '<div class="hole">'+(c?'<i class="p" style="background-image:'+img(c)+'"></i>':'')+'</div>';}
+function K(m,txt){return '<i class="k '+m+'"><span>'+(txt||'')+'</span></i>';}
+function cells(arr,wrap){return '<div class="cells">'+arr.map(function(c,i){return '<div class="cell">'+wrap(c,i)+'</div>';}).join('')+'</div>';}
+function legend(code){return '<div class="legend"><span>Code cache<br>(pas pour l\'enfant)</span><span class="pions">'+code.map(function(c){return '<i style="background-image:'+img(c)+'"></i>';}).join('')+'</span></div>';}
+function codeRow(n,numw){return '<div class="coderow"><span class="num" style="--numw:'+numw+'px"></span>'+cells(Array(n).fill(0),function(){return '<div class="hole"><i class="cv"></i></div>';})+'</div>';}
+function colNums(n,numw,extraW){return '<div class="colnums"><span class="num" style="--numw:'+numw+'px"></span>'+cells(Array(n).fill(0),function(_,i){return '<span class="cn">'+(i+1)+'</span>';})+(extraW?'<span style="flex:0 0 '+extraW+'px"></span>':'')+'</div>';}
+function rowsOrder(rows,n){var all=[{p:Array(n).fill(null),m:Array(n).fill('e')}].concat(rows.slice().reverse());return all.map(function(r,i){return {r:r,num:rows.length+1-i,idx:i};});}
+function build(v,n){
+  var is5=n===5,rows=is5?ROWS5:ROWS3,code=is5?CODE5:CODE3,numw=is5?16:20,out='';
+  var k=v==='A'?(is5?20:26):v==='B'?(is5?20:24):v==='C'?(is5?24:30):(is5?24:30);
+  var wrapStyle='--k:'+k+'px;--gh:'+(is5?'5':'8')+'px';
+  var head='',body='';
+  var kk=function(m,i){return K(m);};
+  var clueW=0;
+  if(v==='A'){clueW=n*(k+2)+10;}
+  if(v==='B'){clueW=n*(k-2+2)+10;}
+  var cols=is5?3:2;
+  if(v==='C'){clueW=cols*(k+2)+10;}
+  if(v==='C'||v==='D')head=colNums(n,numw,v==='C'?clueW:0);
+  var cr=codeRow(n,numw)+(v==='C'?'':'');
+  var rr=rowsOrder(rows,n).map(function(o){
+    var r=o.r,s='<div class="rrow'+(v==='D'?' d':'')+'"><span class="num" style="--numw:'+numw+'px">'+o.num+'</span>';
+    if(v==='D'){
+      s+=cells(r.p,function(c,i){return hole(c)+'<i class="groove"></i>'+K(r.m[i],'');});
+    } else if(v==='B'){
+      s+=cells(r.p,function(c,i){return hole(c)+'<div class="under">'+K(r.m[i])+'</div>';});
+      s+='<div class="mini l" style="--k:'+(k-2)+'px;align-self:center">'+r.m.map(function(m){return K(m);}).join('')+'</div>';
+    } else {
+      s+=cells(r.p,function(c){return hole(c);});
+      if(v==='A')s+='<div class="mini l" style="--k:'+k+'px">'+r.m.map(function(m){return K(m);}).join('')+'</div>';
+      if(v==='C')s+='<div class="sq" style="--k:'+k+'px;grid-template-columns:repeat('+cols+',auto)">'+r.m.map(function(m,i){return K(m,i+1);}).join('')+'</div>';
+    }
+    return s+'</div>';
+  }).join('');
+  /* ligne du code (caches) alignee avec les trous */
+  var coderow='<div class="coderow"><span class="num" style="--numw:'+numw+'px"></span>'+cells(Array(n).fill(0),function(){return '<div class="hole"><i class="cv"></i></div>';})+(v==='A'||v==='B'?'<span style="flex:0 0 '+(clueW+0)+'px"></span>':'')+(v==='C'?'<span style="flex:0 0 '+(clueW+6)+'px"></span>':'')+'</div>';
+  return '<div class="frame '+(is5?'f5':'f3')+'" id="m-'+v+'-'+n+'">'+legend(code)+'<div class="board" style="'+wrapStyle+'">'+coderow+(v==='C'||v==='D'?head:'')+rr+'</div></div>';
+}
+var TXT={
+A:['A. Mini-rangee a cote','A droite de chaque rangee, une petite rangee de trous dans le meme ordre que les dinos : 1er petit trou = 1er dino, 2e = 2e, 3e = 3e.'],
+B:['B. Marque sous chaque dino + miroir a cote','Chaque dino porte sa marque juste en dessous, et la meme suite est repetee a droite dans la mini-rangee.'],
+C:['C. Carre garde, numerote','Le carre de la photo est garde, mais chaque case porte le numero de son dino, et les colonnes sont numerotees 1, 2, 3 en haut. On lit de gauche a droite, puis de haut en bas.'],
+D:['D. Sillons : la marque est dans la colonne','Pas de carre : sous chaque dino, un sillon grave descend vers sa marque, plus grosse. Colonnes numerotees en haut. La marque est exactement sous le dino qu\'elle juge.']
+};
+var h='';
+['A','B','C','D'].forEach(function(v){
+  h+='<section class="lot"><h2>'+TXT[v][0]+'</h2><p class="sub">'+TXT[v][1]+'</p><div class="cap">3 trous (360 px) : code rouge, bleu, vert</div>'+build(v,3)+'<div class="cap">5 trous (320 px) : code rouge, bleu, vert, jaune, rose</div>'+build(v,5)+'</section>';
+});
+document.getElementById('root').innerHTML=h;
+</script></body></html>

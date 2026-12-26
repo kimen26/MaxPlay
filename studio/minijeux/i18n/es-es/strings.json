@@ -1431,11 +1431,11 @@
     },
     {
      "t": "Toco el botón grande ✅",
-     "d": "Pequeñas fichas se colocan en el cuadrado de al lado."
+     "d": "Aparecen pequeñas marcas bajo mis dinos y a un lado."
     },
     {
-     "t": "Miro el cuadrado 👀",
-     "d": "Ficha negra: un dino está bien colocado. Ficha blanca: un dino debe cambiar de sitio. Agujero vacío: un dino no está en el código."
+     "t": "Miro bajo cada dino 👀",
+     "d": "Disco negro: este dino está bien colocado. Aro blanco: este dino debe cambiar de sitio. Agujero pequeño vacío: este dino no está en el código."
     },
     {
      "t": "Abro la caja 🎉",
@@ -1464,10 +1464,29 @@
    "recommencer": "Empezamos otra vez",
    "orange": "Naranja",
    "marron": "Marrón",
-   "violet": "Morado"
+   "violet": "Morado",
+   "placeF": "¿Un aro blanco? ¡Ese dino debe cambiar de sitio!",
+   "autreF": "¿Un agujero pequeño vacío? ¡Ese dino no está en el código!",
+   "reglages": "Ajustes",
+   "fermer": "Cerrar",
+   "indices": "Las pistas",
+   "facile": "Fácil",
+   "difficile": "Difícil",
+   "facileAide": "Una señal bajo cada dino y a un lado",
+   "difficileAide": "Un cuadrado de pistas, sin el sitio",
+   "nbTrous": "Número de agujeros",
+   "trousN": "{n} agujeros",
+   "verrouille": "por desbloquear",
+   "raz": "Poner a cero",
+   "razAide": "Mantén 2 segundos (para un adulto)",
+   "razConfirme": "¿Poner a cero todo este juego? Se borrarán las estrellas, los niveles y los ajustes.",
+   "regleD2d": "Pequeñas fichas se colocan en el cuadrado de al lado.",
+   "regleD3t": "Miro el cuadrado 👀",
+   "regleD3d": "Ficha negra: un dino está bien colocado. Ficha blanca: un dino debe cambiar de sitio. Agujero vacío: un dino no está en el código.",
+   "absent": "no está en el código"
   },
   "voix": {
-   "regle-mj-60": "Hay colores escondidos en la caja: encuentra el código secreto. Elijo colores. Toco un color: se pone en un agujero. Toco el botón grande. Pequeñas fichas se colocan en el cuadrado de al lado. Miro el cuadrado. Ficha negra: un dino está bien colocado. Ficha blanca: un dino debe cambiar de sitio. Agujero vacío: un dino no está en el código. Abro la caja. Cuando todo está bien colocado, se abre el código secreto.",
+   "regle-mj-60": "Hay colores escondidos en la caja: encuentra el código secreto. Elijo colores. Toco un color: se pone en un agujero. Toco el botón grande. Aparecen pequeñas marcas bajo mis dinos y a un lado. Miro bajo cada dino. Disco negro: este dino está bien colocado. Aro blanco: este dino debe cambiar de sitio. Agujero pequeño vacío: este dino no está en el código. Abro la caja. Cuando todo está bien colocado, se abre el código secreto.",
    "trouve-les-couleurs-cachees": "¡Encuentra los colores escondidos!",
    "un-pion-blanc-un-dino-doit-changer-de-place": "¿Una ficha blanca? ¡Un dino debe cambiar de sitio!",
    "un-trou-vide-un-dino-n-est-pas-dans-le-code": "¿Un agujero vacío? ¡Un dino no está en el código!",

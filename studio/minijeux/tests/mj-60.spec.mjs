@@ -83,7 +83,7 @@ export async function run({ page, ok }) {
   await page.click('#ri-ok');
   await page.waitForTimeout(200);
   ok('panneau règle fermé via #ri-ok', (await page.locator('#ri-panneau.on').count()) === 0);
-  await page.evaluate(() => { window.__mjTest.setTestMode(true); window.__mjTest.gelerFin(true); window.__mjTest.setCompte(0); });
+  await page.evaluate(() => { window.__mjTest.setTestMode(true); window.__mjTest.gelerFin(true); window.__mjTest.setCompte(0); window.__mjTest.setMode('difficile'); });   // les contrôles historiques portent sur le carré d'indices ; le mode facile a sa section plus bas
 
   // ── Clés i18n : chaque T('clé', …) du HTML existe dans mj-60.ui (en) ──
   const dir = dirname(fileURLToPath(import.meta.url));
@@ -602,4 +602,240 @@ export async function run({ page, ok }) {
   const dFin = Date.now() - t0;
   ok(`victoire : voix qui ne finit jamais → écran de fin tout de même après le garde-fou (${(dFin / 1000).toFixed(1)} s, entre 6 et 11 s)`, dFin >= 6000 && dFin <= 11000, String(dFin));
   await page.evaluate(() => { SoundPool.occupe = window.__occOrig; });
+
+  // ════════════════════════════════════════════════════════════════════════════════════════════
+  // Réglages : mode FACILE / DIFFICILE, nombre de trous débloqués, panneau, remise à zéro (parent)
+  // ════════════════════════════════════════════════════════════════════════════════════════════
+  await page.evaluate(() => { SoundPool.occupe = window.__occOrig; localStorage.clear(); });
+  await rouvrir();
+  const regl = () => page.evaluate(() => JSON.parse(localStorage.getItem('maxplay_reglages_mj-60') || 'null'));
+  const rect = (sel) => page.evaluate((q) => [...document.querySelectorAll(q)].map((e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, l: r.left, r: r.right, t: r.top, b: r.bottom }; }), sel);
+  const d0 = await st();
+  ok('réglages : départ en FACILE, 3 trous, rien de débloqué', d0.mode === 'facile' && d0.trous === 3 && d0.debloque === 0 && (await regl()) === null, JSON.stringify(d0));
+  ok('le panneau ne s\'ouvre pas tout seul (rien entre l\'enfant et le jeu)', (await page.locator('#rg-panneau.on').count()) === 0);
+  ok('facile : pas de carré mélangé, une petite rangée d\'indices à droite de chaque rangée', (await page.locator('.rclues').count()) === 0 && (await page.locator('.rline').count()) > 0 && (await page.locator('.stage.facile').count()) === 1);
+
+  // Bouton réglages et panneau : cibles ≥ 48 px
+  const btnR = (await rect("#btn-reglages"))[0];
+  ok("bouton réglages dans la barre du haut : ≥ 48×48 px", btnR && btnR.w >= 48 && btnR.h >= 48 && btnR.t < 80, JSON.stringify(btnR));
+  await page.click('#btn-reglages');
+  await page.waitForTimeout(450);   // fin de l'animation d'ouverture (0,3 s) avant de mesurer
+  ok('toucher le bouton ouvre le panneau', (await page.locator('#rg-panneau.on').count()) === 1);
+  const cibles = await rect('#rg-panneau button');
+  ok(`panneau : ${cibles.length} boutons, tous ≥ 48×48 px`, cibles.length === 7 && cibles.every((c) => c.w >= 47.5 && c.h >= 47.5), JSON.stringify(cibles));
+  const verr = await page.evaluate(() => [4, 5].map((n) => { const b = document.querySelector(`#rg-panneau .rg-opt[data-n="${n}"]`); return { off: b.disabled, cadenas: !!b.querySelector('svg') }; }));
+  ok('4 et 5 trous verrouillés : cadenas, non cliquables', verr.every((v) => v.off && v.cadenas), JSON.stringify(verr));
+  await page.evaluate(() => { document.querySelector('#rg-panneau .rg-opt[data-n="5"]').click(); window.__mjTest.setTrous(4); });
+  ok('un niveau verrouillé ne se choisit pas (clic et appel direct sans effet)', (await st()).trous === 3 && (await regl()) === null);
+  await page.click('#rg-panneau .rg-opt:has-text("Difficile")');
+  const dd = await st();
+  ok('choisir DIFFICILE relance une partie avec le carré d\'indices, gardé en mémoire', dd.mode === 'difficile' && (await page.locator('.rclues').count()) > 0 && (await regl()).mode === 'difficile' && dd.historyLen === 0, JSON.stringify(dd));
+  await page.click('#rg-fermer');
+  ok('✕ ferme le panneau', (await page.locator('#rg-panneau.on').count()) === 0);
+  await rouvrir();
+  ok('réglage gardé après rechargement (difficile)', (await st()).mode === 'difficile' && (await page.locator('.rclues').count()) > 0);
+  await page.evaluate(() => window.__mjTest.setMode('facile'));
+
+  // Les deux modes comptent pour les parties sans faute ; la 3e franchit le niveau : débloque 4 trous ET bascule dessus
+  await page.evaluate(() => window.__mjTest.setCompte(0));
+  const modesJoues = [];
+  for (const m of ['facile', 'difficile', 'facile']) {
+    await rouvrir();
+    await page.evaluate((x) => window.__mjTest.setMode(x), m);
+    modesJoues.push((await st()).mode);
+    await jouer(await page.evaluate(() => window.__mjTest.secret));
+    await page.waitForSelector('.end-wrap', { timeout: 8000 });
+  }
+  const apres = await st();
+  ok('les deux modes comptent : facile, difficile, facile = 3 parties sans faute → montée', modesJoues.join() === 'facile,difficile,facile' && apres.montee === true && apres.compte === 0, JSON.stringify(apres));
+  ok('la montée bascule une fois sur 4 trous (réglage gardé)', (await regl()).trous === 4, JSON.stringify(await regl()));
+  ok('après la montée, le niveau débloqué est à jour tout de suite (4 trous, sans recharger)', apres.debloque === 1, JSON.stringify(apres));
+  await rouvrir();
+  const d1 = await st();
+  ok('rouvert : 4 trous, mode facile gardé, 4 débloqué', d1.trous === 4 && d1.mode === 'facile' && d1.debloque === 1, JSON.stringify(d1));
+  await page.click('#btn-reglages');
+  const verr2 = await page.evaluate(() => [3, 4, 5].map((n) => { const b = document.querySelector(`#rg-panneau .rg-opt[data-n="${n}"]`); return { n, off: b.disabled, cadenas: !!b.querySelector('svg'), on: b.getAttribute('aria-pressed') }; }));
+  ok('panneau : 3 et 4 libres (4 choisi), 5 encore verrouillé', JSON.stringify(verr2.map((v) => [v.n, v.off, v.cadenas, v.on])) === JSON.stringify([[3, false, false, 'false'], [4, false, false, 'true'], [5, true, true, 'false']]), JSON.stringify(verr2));
+  await page.click('#rg-panneau .rg-opt[data-n="3"]');
+  ok('choisir 3 trous : nouvelle partie à 3 trous / 5 couleurs, gardé', (await st()).trous === 3 && (await st()).couleurs === 5 && (await regl()).trous === 3);
+  const sec3 = await page.evaluate(() => window.__mjTest.secret);
+  await page.click('#rg-fermer');
+  await jouer(sec3);
+  await page.waitForSelector('.end-wrap', { timeout: 8000 });
+  ok('s\'entraîner sur un niveau plus bas que le dernier débloqué ne compte pas pour monter', (await st()).compte === 0 && (await st()).montee === false);
+  await rouvrir();
+  ok('rechargé : le choix de 3 trous est gardé (4 reste débloqué)', (await st()).trous === 3 && (await st()).debloque === 1);
+
+  // Réglages fermés pendant la fin d'une partie gagnée (ding, voix, montée) : un choix relancerait une partie et l'écran de fin ne viendrait jamais
+  await page.evaluate(() => window.__mjTest.gelerFin(true));
+  await jouer(await page.evaluate(() => window.__mjTest.secret));
+  const avantDing = await st();
+  const tente = await page.evaluate(() => ({ m: window.__mjTest.setMode('difficile'), t: window.__mjTest.setTrous(4) }));
+  await page.click('#btn-reglages');
+  await page.waitForTimeout(400);
+  const pendant = await st();
+  ok('réglage tenté pendant le ding de victoire : refusé (mode, trous, panneau, réglages gardés, partie intacte)',
+    avantDing.busy && tente.m === false && tente.t === false && (await page.locator('#rg-panneau.on').count()) === 0 && pendant.mode === avantDing.mode && pendant.trous === avantDing.trous && pendant.busy && pendant.historyLen === avantDing.historyLen && (await regl()).mode !== 'difficile',
+    JSON.stringify({ avantDing, tente, pendant }));
+  await rouvrir();
+
+  // Indices positionnels (facile) : un cas par état — bon, ailleurs, absent — dans les trous du niveau 2
+  await page.click('#btn-reglages'); await page.click('#rg-panneau .rg-opt[data-n="4"]'); await page.click('#rg-fermer');
+  await page.evaluate(() => window.__mjTest.setSecret([0, 1, 2, 3]));
+  await page.click('.pal[data-i="0"]');
+  await page.evaluate(() => window.__mjTest.place(0));   // même dino une 2e fois : refusé (le pion déjà posé est grisé)
+  ok('jamais deux fois le même dino dans une rangée (donc jamais de doublon à indicer)', (await st()).current.filter((c) => c === 0).length === 1);
+  await page.click('.hole[data-h="0"]');
+  for (const c of [0, 2, 4, 5]) await page.click(`.pal[data-i="${c}"]`);
+  await page.click('#btn-ok');   // code 0,1,2,3 · essai 0,2,4,5 : trou 1 bon, trou 2 ailleurs, trous 3 et 4 absents
+  await page.waitForTimeout(800);
+  const marques = await page.evaluate(() => [...document.querySelectorAll('.rrow[data-r="0"] .slot')].map((sl) => (sl.querySelector('.mk') ? sl.querySelector('.mk').className.replace('mk', '').replace('fresh', '').trim() : 'rien')));
+  ok('facile : marque noire sous le bon dino, blanche sous celui qui est ailleurs, petit trou vide sous les absents', marques.join() === 'b,w,e,e', marques.join());
+  await page.evaluate(() => window.__mjTest.setSecret([2, 3, 0, 5]));
+  await jouer([0, 1, 2, 3]);   // 0 et 2 présents mais ailleurs, 3 aussi, 1 absent
+  const marques2 = await page.evaluate(() => [...document.querySelectorAll('.rrow[data-r="1"] .slot')].map((sl) => (sl.querySelector('.mk') ? sl.querySelector('.mk').className.replace('mk', '').replace('fresh', '').trim() : 'rien')));
+  ok('facile : seconde rangée (code 2,3,0,5 ; essai 0,1,2,3) → w,e,w,w', marques2.join() === 'w,e,w,w', marques2.join());
+  const forme = await page.evaluate(() => { const b = getComputedStyle(document.querySelector('.mk.b')), w = getComputedStyle(document.querySelector('.mk.w')); return { b: b.backgroundImage !== 'none' && b.borderTopWidth === '0px', w: parseFloat(w.borderTopWidth) >= 3 && w.backgroundImage === 'none' }; });
+  ok('formes différentes (disque plein / anneau), pas seulement la couleur', forme.b && forme.w, JSON.stringify(forme));
+  const geo = await page.evaluate(() => {
+    const sl = document.querySelector('.rrow[data-r="0"] .slot'), mk = sl.querySelector('.mk').getBoundingClientRect(), s = sl.getBoundingClientRect(), p = sl.querySelector('.pion').getBoundingClientRect();
+    return { mkTop: mk.top, slotBas: s.bottom, pionBas: p.bottom, dansLigne: mk.bottom <= document.querySelector('.rrow[data-r="0"]').getBoundingClientRect().bottom + 0.5, horizontal: mk.left >= s.left - 0.5 && mk.right <= s.right + 0.5 };
+  });
+  ok('la marque est SOUS le trou : ne couvre pas la tête du dino, reste dans sa rangée', geo.mkTop >= geo.slotBas - 1 && geo.dansLigne && geo.horizontal, JSON.stringify(geo));
+  const ctr2 = await page.evaluate(() => {
+    const lum = (c) => { const v = c.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const C = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const cs = getComputedStyle(document.querySelector('.stage'));
+    const hex = (v) => { v = v.trim(); return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+    const bois = [110, 60, 40];
+    return { anneauBlanc: C(hex(cs.getPropertyValue('--peg-blanc')), bois), liseréNoir: C(hex(cs.getPropertyValue('--peg-noir-bord')), bois), noirSurLiseré: C(hex(cs.getPropertyValue('--peg-noir')), hex(cs.getPropertyValue('--peg-noir-bord'))) };
+  });
+  ok('marques : contraste ≥ 3:1 sur le bois (anneau blanc, liseré du disque noir, disque contre son liseré)', Object.values(ctr2).every((v) => v >= 3), JSON.stringify(ctr2));
+  const ariaMk = await page.evaluate(() => [...document.querySelectorAll('.slot .mk')].every((m) => m.getAttribute('role') === 'img' && m.getAttribute('aria-label')));
+  ok('chaque marque a son libellé (aria-label)', ariaMk);
+
+  // Difficile = comportement actuel : carré mélangé noirs, blancs, vides ; aucune marque sous les trous
+  await page.evaluate(() => window.__mjTest.setMode('difficile'));
+  await page.evaluate(() => window.__mjTest.setSecret([0, 1, 2, 3]));
+  await jouer([0, 2, 4, 5]);
+  const cl = await clueClasses(0);
+  ok('difficile : carré mélangé b,w,e,e (jamais la position) et aucune marque sous les trous', cl.join() === 'b,w,e,e' && (await page.locator('.mk').count()) === 0, cl.join());
+
+  // Mise en page : 360 et 320, facile et difficile, 3 / 4 / 5 trous, une rangée validée
+  for (const [w, h] of [[360, 740], [320, 568]]) {
+    for (const m of ['facile', 'difficile']) {
+      for (let lv = 0; lv < 3; lv++) {
+        await page.setViewportSize({ width: w, height: h });
+        await page.evaluate(([mm, l]) => { window.__mjTest.setMode(mm); window.__mjTest.setLevel(l); }, [m, lv]);
+        await jouer(faux(SECS[lv]));
+        await page.waitForTimeout(750);
+        const g = await page.evaluate(() => {
+          const vw = document.documentElement.clientWidth, R = (e) => e.getBoundingClientRect();
+          const holes = [...document.querySelectorAll('.rrow.active .hole')].map(R);
+          const done = document.querySelector('.rrow.done'), slots = R(done.querySelector('.rslots'));
+          const row = R(done), gear = R(document.getElementById('btn-reglages'));
+          return { vw, scrollW: document.documentElement.scrollWidth, holes: holes.length, holeMin: Math.min(...holes.map((x) => Math.min(x.width, x.height))), rowDans: row.left >= -0.5 && row.right <= vw + 0.5, slotsDans: slots.left >= -0.5 && slots.right <= vw + 0.5, gear: Math.min(gear.width, gear.height), clue: !!done.querySelector('.rclues'), mk: done.querySelectorAll('.slot .mk').length, mkMin: Math.min(...[...done.querySelectorAll('.slot .mk')].map((e) => Math.min(R(e).width, R(e).height)), 99), ligne: [...done.querySelectorAll('.rl .mk')].map((e) => e.className.replace('mk', '').replace('fresh', '').trim()).join(), dessous: [...done.querySelectorAll('.slot .mk')].map((e) => e.className.replace('mk', '').replace('fresh', '').trim()).join(), ligneMin: Math.min(...[...done.querySelectorAll('.rl .mk')].map((e) => R(e).width), 99), ligneDans: done.querySelector('.rline') ? (R(done.querySelector('.rl')).right <= row.right + 0.5 && R(done.querySelector('.rl')).left >= slots.right - 0.5) : null, mkDans: [...done.querySelectorAll('.slot .mk')].every((e) => R(e).bottom <= row.bottom + 0.5 && R(e).top >= R(e.parentElement).bottom - 1) };
+        });
+        ok(`${w}px ${m} ${NIVEAUX[lv].trous} trous : aucun débordement, trous ≥ 48 px, bouton réglages ≥ 48 px`,
+          g.scrollW <= g.vw && g.rowDans && g.slotsDans && g.holes === NIVEAUX[lv].trous && g.holeMin >= 47.5 && g.gear >= 48, JSON.stringify(g));
+        if (m === 'facile') ok(`${w}px facile ${NIVEAUX[lv].trous} trous : rangée de droite identique, case par case, aux marques du dessous (${g.ligne}), à droite des trous, sans chevaucher`, g.ligne === g.dessous && g.ligne.split(',').length === NIVEAUX[lv].trous && g.ligneDans === true && g.ligneMin >= 6, JSON.stringify(g));
+        if (m === 'facile') ok(`${w}px facile ${NIVEAUX[lv].trous} trous : marques ≥ 20 px (mesuré ${Math.round(g.mkMin)}), dans la bande sous le trou et dans leur rangée`, g.mkMin >= 20 && g.mkDans, JSON.stringify(g));
+        ok(`${w}px ${m} ${NIVEAUX[lv].trous} trous : ${m === 'facile' ? 'marques sous les trous, pas de carré' : 'carré d\'indices, pas de marques'}`, m === 'facile' ? (g.clue === false && g.mk > 0) : (g.clue === true && g.mk === 0), JSON.stringify(g));
+      }
+    }
+  }
+  // Caches « ? » du code : chacun ENTIER dans la zone visible du plateau, facile comme difficile, au départ et après 2 rangées validées
+  for (const [w, h] of [[360, 740], [360, 640], [320, 568]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const m of ['facile', 'difficile']) {
+      for (let lv = 0; lv < 3; lv++) {
+        await page.evaluate(([mm, l]) => { window.__mjTest.setMode(mm); window.__mjTest.setLevel(l); }, [m, lv]);
+        for (const apres of [0, 2]) {
+          if (apres) { await jouer(faux(SECS[lv])); await jouer(faux(SECS[lv])); }
+          await page.waitForTimeout(apres ? 700 : 150);
+          const c = await page.evaluate(() => {
+            const R = (e) => e.getBoundingClientRect(), bd = R(document.querySelector('.board')), st = document.querySelector('.stage');
+            const cs = [...document.querySelectorAll('#codebox .cache')].map(R);
+            return { n: cs.length, hautDehors: Math.max(...cs.map((x) => bd.top - x.top)), basDehors: Math.max(...cs.map((x) => x.bottom - bd.bottom)), plateauCoupe: bd.top < R(st).top - 0.5, defile: st.scrollTop };
+          });
+          ok(`${w}×${h} ${m} ${NIVEAUX[lv].trous} trous ${apres ? 'après 2 rangées' : 'au départ'} : ${c.n} caches « ? » entiers dans le plateau, plateau non coupé`,
+            c.n === NIVEAUX[lv].trous && c.hautDehors <= 0.5 && c.basDehors <= 0.5 && !c.plateauCoupe && c.defile === 0, JSON.stringify(c));
+        }
+      }
+    }
+  }
+
+  // Panneau de réglages à 320×568 : tout visible sans défiler, ligne « Maintiens 2 secondes » comprise, cibles ≥ 48 px
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.evaluate(() => window.__mjTest.setLevel(2));
+  await page.click('#btn-reglages');
+  await page.waitForTimeout(450);
+  const pan = await page.evaluate(() => {
+    const R = (e) => e.getBoundingClientRect(), box = document.getElementById('rg-panneau'), h = R(document.querySelector('.rg-aide'));
+    const bs = [...box.querySelectorAll('button')].map(R);
+    return { defile: box.scrollHeight > box.clientHeight + 1, aideBas: h.bottom, vh: window.innerHeight, aideHaut: h.top, boxHaut: R(box).top, min: Math.min(...bs.map((b) => Math.min(b.width, b.height))), horiz: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+  });
+  ok('320×568 : le panneau ne défile pas, « Maintiens 2 secondes » visible, cibles ≥ 48 px, pas de débordement', !pan.defile && pan.aideBas <= pan.vh && pan.aideHaut >= pan.boxHaut && pan.min >= 47.5 && !pan.horiz, JSON.stringify(pan));
+  await page.click('#rg-fermer');
+  // Règle (savant fou) : suit le mode — marques sous chaque dino en facile, carré mélangé en difficile
+  await page.setViewportSize({ width: 360, height: 740 });
+  const regleTxt = () => page.evaluate(() => [...document.querySelectorAll('#ri-panneau .etape')].map((e) => e.textContent).join(' | '));
+  await page.evaluate(() => window.__mjTest.setMode('facile'));
+  const rf = await regleTxt();
+  await page.evaluate(() => window.__mjTest.setMode('difficile'));
+  const rd = await regleTxt();
+  await page.evaluate(() => window.__mjTest.setMode('facile'));
+  const rf2 = await regleTxt();
+  ok('règle : facile = ronds sous chaque dino (pas de carré) ; difficile = carré ; retour en facile', /sous chaque dino/.test(rf) && !/carré/.test(rf) && /carré/.test(rd) && !/sous chaque dino/.test(rd) && rf2 === rf, rf + ' // ' + rd);
+  await page.setViewportSize({ width: 360, height: 740 });
+
+  // Remise à zéro : appui long 2 s dans le panneau, puis confirmation ; n'efface que mj-60
+  await rouvrir();
+  await page.evaluate(() => {
+    localStorage.setItem('maxplay_autre_jeu_test', 'garde');
+    localStorage.setItem('golden_stars_mj-99', '2');
+    const d = JSON.parse(localStorage.getItem('maxplay_progress') || '{"version":1,"games":{},"sessions":[]}');
+    d.games['mj-99'] = { plays: 3, history: [{ questions: 4, correct: 4, score: 0, maxScore: 0 }] };
+    d.sessions.push({ gameId: 'mj-99', score: 1, maxScore: 1 });
+    localStorage.setItem('maxplay_progress', JSON.stringify(d));
+    window.__mjTest.setCompte(2);
+  });
+  const avant = await page.evaluate(() => ({ stars: Stars.get('mj-60'), compte: localStorage.getItem('maxplay_sansfaute_mj-60'), reg: localStorage.getItem('maxplay_reglages_mj-60') }));
+  ok('avant la remise à zéro : étoile, compte et réglages de mj-60 présents', avant.stars === 1 && avant.compte === '2' && !!avant.reg, JSON.stringify(avant));
+  await page.click('#btn-reglages');
+  const messages = [];
+  let reponse = 'dismiss';
+  page.on('dialog', (dlg) => { messages.push(dlg.message()); return reponse === 'accept' ? dlg.accept() : dlg.dismiss(); });
+  const maintenir = async (ms) => {
+    const b = (await rect('#rg-raz'))[0];
+    await page.mouse.move(b.l + b.w / 2, b.t + b.h / 2); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up();
+  };
+  await maintenir(500);
+  ok('appui court sur « Remettre à zéro » : rien ne se passe, aucune question', messages.length === 0 && (await page.evaluate(() => Stars.get('mj-60'))) === 1);
+  await maintenir(2300);
+  ok('appui long 2 s : une confirmation en texte est demandée', messages.length === 1 && /zéro/.test(messages[0]), messages.join('|'));
+  ok('confirmation refusée : rien n\'est effacé', (await page.evaluate(() => Stars.get('mj-60'))) === 1 && (await page.evaluate(() => localStorage.getItem('maxplay_sansfaute_mj-60'))) === '2');
+  reponse = 'accept';
+  await maintenir(2300);
+  // la page se recharge (en-tête, piste et étoiles repartent propres) ; la clé « règle déjà vue » est effacée : la règle se remontre toute seule
+  await page.waitForLoadState('load');
+  await page.waitForSelector('#ri-panneau.on', { timeout: 8000 });
+  await page.click('#ri-ok');
+  await page.evaluate(() => window.__mjTest.setTestMode(true));
+  const apres0 = await page.evaluate(() => ({
+    st: window.__mjTest.state, stars: Stars.get('mj-60'),
+    cles: ['maxplay_sansfaute_mj-60', 'maxplay_reglages_mj-60', 'golden_stars_mj-60', 'golden_openlvl_mj-60', 'maxplay_resume_mj-60'].map((k) => localStorage.getItem(k)),
+    autre: localStorage.getItem('maxplay_autre_jeu_test'), autreEtoiles: localStorage.getItem('golden_stars_mj-99'),
+    prog: JSON.parse(localStorage.getItem('maxplay_progress')), pressed: [...document.querySelectorAll('#rg-panneau .rg-opt[aria-pressed="true"]')].map((b) => b.dataset.n || b.textContent.slice(0, 6))
+  }));
+  ok('remise à zéro : repart à 3 trous, facile, 0 étoile, plus rien de débloqué', apres0.st.trous === 3 && apres0.st.mode === 'facile' && apres0.st.debloque === 0 && apres0.stars === 0 && apres0.st.historyLen === 0, JSON.stringify(apres0.st));
+  ok('remise à zéro : compte, réglages, clés golden et progression de mj-60 effacés', apres0.cles.every((v) => v === null) && !('mj-60' in apres0.prog.games) && !apres0.prog.sessions.some((x) => x.gameId === 'mj-60'), JSON.stringify(apres0.cles));
+  ok('remise à zéro : les autres jeux et clés étrangères survivent', apres0.autre === 'garde' && apres0.autreEtoiles === '2' && apres0.prog.games['mj-99'] && apres0.prog.games['mj-99'].plays === 3 && apres0.prog.sessions.some((x) => x.gameId === 'mj-99'), JSON.stringify(apres0.prog));
+  await page.click('#btn-reglages');
+  ok('remise à zéro : le panneau montre 3 trous choisis, 4 et 5 verrouillés', await page.evaluate(() => document.querySelector('#rg-panneau .rg-opt[data-n="3"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#rg-panneau .rg-opt[data-n="4"]').disabled));
+  ok('remise à zéro : étoiles de l\'en-tête vides (3 vides, aucune pleine)', await page.evaluate(() => document.querySelectorAll('#track-stars .off').length === 3));
+  // Fin de spec sur l'écran de fin standard (contrôle du harnais) : une partie gagnée après la remise à zéro
+  await page.click('#rg-fermer');
+  await jouer(await page.evaluate(() => window.__mjTest.secret));
+  await page.waitForSelector('.end-wrap', { timeout: 8000 });
 }

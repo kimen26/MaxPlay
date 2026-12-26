@@ -870,11 +870,11 @@ window.MJ_STRINGS = {
     },
     {
      "t": "Je touche le gros bouton ✅",
-     "d": "Des petits pions se posent dans le carré à côté."
+     "d": "Des petits ronds se posent sous mes dinos, et sur le côté."
     },
     {
-     "t": "Je regarde le carré 👀",
-     "d": "Pion noir : un dino est bien placé. Pion blanc : un dino doit changer de place. Trou vide : un dino n’est pas dans le code."
+     "t": "Je regarde sous chaque dino 👀",
+     "d": "Rond noir : ce dino est bien placé. Rond blanc : ce dino doit changer de place. Petit trou vide : ce dino n’est pas dans le code."
     },
     {
      "t": "J’ouvre la boîte 🎉",
@@ -903,7 +903,26 @@ window.MJ_STRINGS = {
    "recommencer": "On recommence",
    "orange": "Orange",
    "marron": "Marron",
-   "violet": "Violet"
+   "violet": "Violet",
+   "placeF": "Un rond blanc ? Ce dino doit changer de place !",
+   "autreF": "Un petit trou vide ? Ce dino n’est pas dans le code !",
+   "reglages": "Réglages",
+   "fermer": "Fermer",
+   "indices": "Les indices",
+   "facile": "Facile",
+   "difficile": "Difficile",
+   "facileAide": "Un signe sous chaque dino et sur le côté",
+   "difficileAide": "Un carré d’indices, sans la place",
+   "nbTrous": "Nombre de trous",
+   "trousN": "{n} trous",
+   "verrouille": "à débloquer",
+   "raz": "Remettre à zéro",
+   "razAide": "Maintiens 2 secondes (pour un parent)",
+   "razConfirme": "Tout remettre à zéro pour ce jeu ? Les étoiles, les niveaux et les réglages seront effacés.",
+   "regleD2d": "Des petits pions se posent dans le carré à côté.",
+   "regleD3t": "Je regarde le carré 👀",
+   "regleD3d": "Pion noir : un dino est bien placé. Pion blanc : un dino doit changer de place. Trou vide : un dino n’est pas dans le code.",
+   "absent": "pas dans le code"
   }
  },
  "compte": {

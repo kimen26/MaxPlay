@@ -1725,11 +1725,11 @@ window.MJ_STRINGS = {
     },
     {
      "t": "I touch the big button ✅",
-     "d": "Little pegs drop into the square next to it."
+     "d": "Little marks appear under my dinos, and on the side."
     },
     {
-     "t": "I look at the square 👀",
-     "d": "Black peg: a dino is in the right spot. White peg: a dino must change its place. Empty hole: that dino is not in the code."
+     "t": "I look under each dino 👀",
+     "d": "Black dot: this dino is in the right spot. White ring: this dino must change its place. Small empty hole: this dino is not in the code."
     },
     {
      "t": "I open the box 🎉",
@@ -1758,10 +1758,29 @@ window.MJ_STRINGS = {
    "recommencer": "Let's start again",
    "orange": "Orange",
    "marron": "Brown",
-   "violet": "Purple"
+   "violet": "Purple",
+   "placeF": "A white ring? That dino must change its place!",
+   "autreF": "A small empty hole? That dino is not in the code!",
+   "reglages": "Settings",
+   "fermer": "Close",
+   "indices": "The clues",
+   "facile": "Easy",
+   "difficile": "Hard",
+   "facileAide": "A sign under each dino and on the side",
+   "difficileAide": "A square of clues, without the spot",
+   "nbTrous": "Number of holes",
+   "trousN": "{n} holes",
+   "verrouille": "to unlock",
+   "raz": "Back to zero",
+   "razAide": "Hold for 2 seconds (for a parent)",
+   "razConfirme": "Put everything for this game back to zero? Stars, levels and settings will be erased.",
+   "regleD2d": "Little pegs drop into the square next to it.",
+   "regleD3t": "I look at the square 👀",
+   "regleD3d": "Black peg: a dino is in the right spot. White peg: a dino must change its place. Empty hole: that dino is not in the code.",
+   "absent": "not in the code"
   },
   "voix": {
-   "regle-mj-60": "Some colors are hidden in the box: find the secret code! I choose colors. I touch a color: it drops into a hole. I touch the big button. Little pegs drop into the square next to it. I look at the square. Black peg: a dino is in the right spot. White peg: a dino must change its place. Empty hole: that dino is not in the code. I open the box. When everything is in the right place, the secret code opens!",
+   "regle-mj-60": "Some colors are hidden in the box: find the secret code! I choose colors. I touch a color: it drops into a hole. I touch the big button. Little marks appear under my dinos, and on the side. I look under each dino. Black dot: this dino is in the right spot. White ring: this dino must change its place. Small empty hole: this dino is not in the code. I open the box. When everything is in the right place, the secret code opens!",
    "trouve-les-couleurs-cachees": "Find the hidden colors!",
    "un-pion-blanc-un-dino-doit-changer-de-place": "A white peg? A dino must change its place!",
    "un-trou-vide-un-dino-n-est-pas-dans-le-code": "An empty hole? That dino is not in the code!",

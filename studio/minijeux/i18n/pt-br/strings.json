@@ -1431,11 +1431,11 @@
     },
     {
      "t": "Eu toco no botão grande ✅",
-     "d": "Peças pequenas se encaixam no quadradinho ao lado."
+     "d": "Aparecem pequenas marcas embaixo dos meus dinos e ao lado."
     },
     {
-     "t": "Eu olho o quadrado 👀",
-     "d": "Peça preta: um dino está bem colocado. Peça branca: um dino precisa trocar de lugar. Buraco vazio: um dino não está no código."
+     "t": "Eu olho embaixo de cada dino 👀",
+     "d": "Disco preto: este dino está bem colocado. Anel branco: este dino precisa trocar de lugar. Buraquinho vazio: este dino não está no código."
     },
     {
      "t": "Eu abro a caixa 🎉",
@@ -1464,10 +1464,29 @@
    "recommencer": "Vamos recomeçar",
    "orange": "Laranja",
    "marron": "Marrom",
-   "violet": "Roxo"
+   "violet": "Roxo",
+   "placeF": "Um anel branco? Esse dino precisa trocar de lugar!",
+   "autreF": "Um buraquinho vazio? Esse dino não está no código!",
+   "reglages": "Ajustes",
+   "fermer": "Fechar",
+   "indices": "As dicas",
+   "facile": "Fácil",
+   "difficile": "Difícil",
+   "facileAide": "Um sinal embaixo de cada dino e ao lado",
+   "difficileAide": "Um quadradinho de dicas, sem o lugar",
+   "nbTrous": "Número de buracos",
+   "trousN": "{n} buracos",
+   "verrouille": "para desbloquear",
+   "raz": "Zerar",
+   "razAide": "Segure por 2 segundos (para um adulto)",
+   "razConfirme": "Zerar tudo neste jogo? As estrelas, os níveis e os ajustes serão apagados.",
+   "regleD2d": "Peças pequenas se encaixam no quadradinho ao lado.",
+   "regleD3t": "Eu olho o quadrado 👀",
+   "regleD3d": "Peça preta: um dino está bem colocado. Peça branca: um dino precisa trocar de lugar. Buraco vazio: um dino não está no código.",
+   "absent": "não está no código"
   },
   "voix": {
-   "regle-mj-60": "Tem cores escondidas na caixa: descubra o código secreto. Eu escolho cores. Eu toco numa cor: ela entra num buraco. Eu toco no botão grande. Peças pequenas se encaixam no quadradinho ao lado. Eu olho o quadrado. Peça preta: um dino está bem colocado. Peça branca: um dino precisa trocar de lugar. Buraco vazio: um dino não está no código. Eu abro a caixa. Quando tudo estiver bem colocado, o código secreto abre.",
+   "regle-mj-60": "Tem cores escondidas na caixa: descubra o código secreto. Eu escolho cores. Eu toco numa cor: ela entra num buraco. Eu toco no botão grande. Aparecem pequenas marcas embaixo dos meus dinos e ao lado. Eu olho embaixo de cada dino. Disco preto: este dino está bem colocado. Anel branco: este dino precisa trocar de lugar. Buraquinho vazio: este dino não está no código. Eu abro a caixa. Quando tudo estiver bem colocado, o código secreto abre.",
    "trouve-les-couleurs-cachees": "Descubra as cores escondidas!",
    "un-pion-blanc-un-dino-doit-changer-de-place": "Uma peça branca? Um dino precisa trocar de lugar!",
    "un-trou-vide-un-dino-n-est-pas-dans-le-code": "Um buraco vazio? Um dino não está no código!",

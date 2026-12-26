@@ -34,6 +34,7 @@
       flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
       overflow-y:auto; overflow-x:hidden; padding:2px 4px 2px; gap:3px;
     }
+    .stage { --markh:0px; }   /* hauteur de la bande des marques sous les trous (mode facile seulement) */
     .stage > * { flex-shrink:0; }
     /* piste et consigne du gabarit : marges serrées sur cette page pour gagner des rangées */
     #pips { padding:2px 12px 0; }
@@ -52,7 +53,7 @@
 
     /* ── Un seul plateau : rangées numérotées, la rangée 1 en haut, on descend ── */
     .rows {
-      flex:1 1 0; min-height:calc(var(--minrows) * var(--rowh)); overflow-y:auto; overflow-x:hidden;
+      flex:1 1 0; min-height:calc(var(--minrows) * (var(--rowh) + var(--markh))); overflow-y:auto; overflow-x:hidden;
       scroll-snap-type:y mandatory; display:flex; flex-direction:column;
     }
     /* Cartouche d'une rangée (numéro + trous + carré d'indices) */
@@ -69,7 +70,7 @@
       font-family:'Nunito',sans-serif; font-size:16px; font-weight:900; color:#f1d9b0; letter-spacing:-.5px;
       text-shadow:0 -1px 0 rgba(0,0,0,.85), 0 1px 0 rgba(255,190,140,.3);
     }
-    .rslots { display:flex; flex:0 0 auto; width:calc(var(--n) * var(--cellw)); }
+    .rslots { display:flex; flex:0 0 auto; width:calc(var(--n) * var(--cellw)); padding-bottom:var(--markh); }
 
     /* DESSIN DU TROU : une seule règle (trou d'essai, case de rangée, case de réserve), une image gravée dans le bois */
     .hole, .slot, .pal {
@@ -180,6 +181,55 @@
     @media (prefers-reduced-motion: reduce) {
       .wig, .pion.plant, .cache.lift, .rclues.fresh .clue { animation:none !important; }
     }
+
+    /* ── Mode FACILE (maquette B) : une marque SOUS chaque dino (disque noir plein = bon dino, bonne place ; anneau blanc = dino du code,
+       autre place ; petit trou vide = dino absent) ET la même donnée en petite rangée sur une ligne à droite, dans l'ordre des colonnes.
+       En difficile : seulement le carré mélangé à droite (forme volontairement différente : un carré ne se lit pas en colonnes). ── */
+    .stage.facile { --markh:24px; --minrows:2; }   /* bande de 24 px sous chaque trou : marque de 21 px ; 2 rangées minimum (les autres se partagent la place, le défilement existe) */
+    /* le code caché n'a pas de bande de marques : sans cela ses trous perdaient 24 px de haut et les caches « ? » dépassaient du plateau */
+    .codebox .rslots { padding-bottom:0; }
+    .stage.facile:not(.cinq) { --cluew:64px; }   /* 3 et 4 trous : la petite rangée a la place de grandir (trous plateau inchangés : plafonnés à 60 px) */
+    .rline { display:flex; align-items:center; align-self:stretch; width:var(--cluew); flex:0 0 var(--cluew); padding-bottom:var(--markh); }
+    .rl { display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:2px; width:100%; padding:3px; box-sizing:border-box; align-items:center; justify-items:center;
+      border-radius:11px; background:rgba(0,0,0,.17); box-shadow:inset 0 2px 5px rgba(0,0,0,.65), 0 1px 0 rgba(255,185,138,.27); }
+    .rl .mk { position:static; transform:none; width:100%; max-width:14px; height:auto; aspect-ratio:1; }
+    .rl .mk.w { border-width:2px; }
+    .rl .mk.fresh { animation:pegIn .2s ease-out both; animation-delay:calc(var(--k) * 100ms); }
+    .mk { position:absolute; left:50%; bottom:calc(var(--markh) * -1 + 1px); width:calc(var(--markh) - 3px); height:calc(var(--markh) - 3px); transform:translateX(-50%); border-radius:50%; pointer-events:none; }
+    .mk.b { background:radial-gradient(circle at 32% 27%, #bdbdbd 0 10%, #3a3a3a 34%, var(--peg-noir) 80%); box-shadow:0 0 0 1.5px var(--peg-noir-bord), 0 2px 3px rgba(0,0,0,.7); }   /* disque noir plein, fin liseré clair */
+    .mk.e { background:url(img/mj-60/trou-petit.webp) center / contain no-repeat; }   /* petit trou vide : dino absent du code */
+    .mk.w { background:rgba(0,0,0,.3); border:4px solid var(--peg-blanc); box-shadow:0 2px 3px rgba(0,0,0,.7); }   /* anneau blanc épais */
+    .mk.fresh { animation:mkIn .2s ease-out both; animation-delay:calc(var(--k) * 100ms); }
+    @keyframes mkIn { 0% { opacity:0; transform:translateX(-50%) translateY(-8px) scale(1.2); } 100% { opacity:1; transform:translateX(-50%); } }
+
+    /* ── Réglages (parent) : petit bouton dans la barre du haut, panneau seulement au toucher ── */
+    .rg-btn { width:48px; height:48px; border-radius:15px; cursor:pointer; flex-shrink:0; padding:0; font-size:22px; line-height:1;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.2); color:var(--ink); display:flex; align-items:center; justify-content:center; touch-action:manipulation; }
+    .rg-btn:focus-visible, .rg-opt:focus-visible, .rg-close:focus-visible, .rg-raz:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+    .rg-ico { display:inline-block; width:1.05em; height:1.05em; vertical-align:-.14em; margin-right:.3em; }
+    .rg-ico svg { display:block; width:100%; height:100%; }
+    .rg-btn .rg-ico { width:28px; height:28px; margin:0; }
+    .rg-close .rg-ico { width:20px; height:20px; margin:0; }
+    .rg-panneau { overflow-y:auto; max-height:min(92dvh, 560px); padding:8px 12px 10px; gap:6px; font-family:'Nunito',sans-serif; color:var(--ink); }
+    .rg-tete { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .rg-tete h2 { flex:1; font-family:'Fredoka One',sans-serif; font-weight:400; font-size:1.2rem; }
+    .rg-close { display:flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:50%; border:0; cursor:pointer; background:rgba(255,255,255,.12); color:var(--ink); font-size:1.1rem; font-weight:900; flex-shrink:0; }
+    .rg-groupe { display:flex; flex-direction:column; gap:4px; flex-shrink:0; }
+    .rg-groupe h3 { font-size:.88rem; line-height:1.1; font-weight:900; color:var(--ink-2); }
+    .rg-choix { display:flex; gap:6px; }
+    .rg-opt { flex:1 1 0; min-width:0; min-height:48px; padding:4px 6px; border-radius:14px; cursor:pointer; text-align:center; line-height:1.2;
+      font-family:'Fredoka One',sans-serif; font-size:1rem; color:var(--ink); background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.25); touch-action:manipulation; }
+    .rg-opt small { display:block; font-family:'Nunito',sans-serif; font-weight:700; font-size:.74rem; line-height:1.15; color:var(--ink-2); margin-top:1px; }
+    .rg-opt[aria-pressed="true"] { background:var(--accent); color:var(--accent-ink); border-color:#fff; }
+    .rg-opt[aria-pressed="true"] small { color:var(--accent-ink); }
+    .rg-opt:disabled { cursor:default; opacity:1; color:var(--ink-2); background:rgba(0,0,0,.25); border-style:dashed; }
+    .rg-raz { position:relative; min-height:48px; flex-shrink:0; padding:4px 14px; border-radius:14px; cursor:pointer; overflow:hidden; font-family:'Fredoka One',sans-serif; font-size:1rem; color:var(--ink);
+      background:rgba(255,255,255,.06); border:2px solid rgba(255,255,255,.25); touch-action:none; -webkit-touch-callout:none; }
+    .rg-raz::before { content:''; position:absolute; inset:0; width:0; background:rgba(255,120,120,.4); }
+    .rg-raz.tient::before { width:100%; transition:width 2s linear; }
+    .rg-raz > span { position:relative; }
+    .rg-aide { font-size:.8rem; font-weight:700; line-height:1.2; color:var(--ink-2); flex-shrink:0; }
+    @media (prefers-reduced-motion: reduce) { .mk.fresh, .rl .mk.fresh { animation:none !important; } }
   </style>
   <link rel="manifest" href="manifest.json">
   <script src="js/sw-register.js"></script>
@@ -227,8 +277,8 @@
         texte: 'Des couleurs sont cachées dans la boîte : trouve le code secret !',
         etapes: [
           { t: 'Je choisis des couleurs 👆', d: 'Je touche une couleur : elle se pose dans un trou.' },
-          { t: 'Je touche le gros bouton ✅', d: 'Des petits pions se posent dans le carré à côté.' },
-          { t: 'Je regarde le carré 👀', d: 'Pion noir : un dino est bien placé. Pion blanc : un dino doit changer de place. Trou vide : un dino n’est pas dans le code.' },
+          { t: 'Je touche le gros bouton ✅', d: 'Des petits ronds se posent sous mes dinos, et sur le côté.' },
+          { t: 'Je regarde sous chaque dino 👀', d: 'Rond noir : ce dino est bien placé. Rond blanc : ce dino doit changer de place. Petit trou vide : ce dino n’est pas dans le code.' },
           { t: 'J’ouvre la boîte 🎉', d: 'Quand tout est bien placé, le code secret s’ouvre !' }
         ]
       }
@@ -247,8 +297,11 @@
     const ARIA_RETIRER = T('retirer', 'Enlever la couleur');
     const CONS_PERDU = T('perdu', 'Oh non, plus de place ! Voilà le code secret.');
     const LABEL_RECOMMENCER = T('recommencer', 'On recommence');
+    const CONS_PLACE_F = T('placeF', 'Un rond blanc ? Ce dino doit changer de place !');
+    const CONS_AUTRE_F = T('autreF', 'Un petit trou vide ? Ce dino n’est pas dans le code !');
     const ARIA_NOIR = T('noir', 'bien placé');
     const ARIA_BLANC = T('blanc', 'autre place');
+    const ARIA_ABSENT = T('absent', 'pas dans le code');
     // Une couleur = un dino (la forme double la couleur) ; l'index suit l'ordre d'apparition par niveau.
     const NOMS = [T('rouge', 'rouge'), T('jaune', 'jaune'), T('bleu', 'bleu'), T('vert', 'vert'), T('rose', 'rose'), T('orange', 'orange'), T('marron', 'marron'), T('violet', 'violet')];
     const CLES_DINO = ['rouge', 'jaune', 'bleu', 'vert', 'rose', 'orange', 'marron', 'violet'];
@@ -274,6 +327,17 @@
     // Au dernier essai raté : la partie est « finie sans trouver » (le code s'ouvre, puis « On recommence » au même niveau).
     // Jamais de descente de niveau, aucune étoile retirée ; le compte « sans faute » n'est pas touché. null = illimité.
     const ESSAIS_MAX = [8, 10, 12];
+    // Réglages (parent) : mode d'indices + nombre de trous. Le dernier choix est gardé (clé propre à ce jeu).
+    // Facile (défaut) : une marque sous chaque dino. Difficile : le carré d'indices mélangé (sans la place).
+    const CLE_REGLAGES = 'maxplay_reglages_mj-60';
+    const MODES = ['facile', 'difficile'];
+    const TROUS_MIN = NIVEAUX[0].trous;        // 3 trous = niveau 1, toujours débloqué ; 4 et 5 se débloquent par la montée
+    const RAZ_APPUI_MS = 2000;                 // appui long sur « Remettre à zéro » (réservé au parent)
+    // Tout ce que ce jeu stocke et que « Remettre à zéro » efface (jamais rien des autres jeux).
+    // La progression (niveau, étoiles) se déduit de maxplay_progress.games['mj-60'] via stars.js ; golden_* et maxplay_resume_* sont
+    // les clés de la brique golden pour ce jeu.
+    const CLES_A_EFFACER = [CLE_COMPTE, CLE_REGLAGES, 'golden_stars_' + GAME_ID, 'golden_openlvl_' + GAME_ID, 'maxplay_resume_' + GAME_ID, 'mp_regle_vue_' + GAME_ID];   // la dernière clé : la règle se remontre au départ
+    const CLE_PROGRESSION = 'maxplay_progress';
     const AIDE_APRES = 1;      // l'aide douce démarre après N + 1 essais ratés (les 3 dernières rangées sont « avec aide »)
     const DELAI_CODE_MS = 1500;          // le code s'ouvre au moins ce temps avant que le bouton puisse arriver
     const ATTENTE_DING_MS = 1500;        // garde-fou : la phrase « Bravo » part au plus tard après ce délai, ding fini ou non
@@ -305,15 +369,24 @@
     let prevKey = '', lastNote = 0, placed = -1;
     let montee = false, gel = false, essaisMax = ESSAIS_MAX.slice();
     let perdu = false, attente = null;
+    let mode = 'facile';
+    let debloqueBase = Math.min(2, G.stars || 0);   // niveau le plus haut débloqué (0..2), déduit des étoiles à l'ouverture
+    let debloqueTest = 0;                            // forcé par le harnais seulement
+    function debloque() { return Math.max(debloqueBase, debloqueTest); }
 
     function params() { return NIVEAUX[Math.max(0, Math.min(2, G.level))]; }
 
     // ── Logique pure ──
     // Indices d'un essai : noirs (bon dino, bon trou), puis blancs (bon dino, autre trou), puis trous vides
     // (dino absent). Rangés dans cet ordre : jamais de position révélée.
+    // Marque de chaque trou (mode facile) : b = bon dino bonne place, w = dino du code mais ailleurs, e = absent.
+    function positionsOf(sec, guess) {
+      return guess.map(function (c, i) { return c === sec[i] ? 'b' : (sec.indexOf(c) >= 0 ? 'w' : 'e'); });
+    }
     function cluesOf(sec, guess) {
-      let b = 0, w = 0;
-      guess.forEach(function (c, i) { if (c === sec[i]) b++; else if (sec.indexOf(c) >= 0) w++; });
+      const pos = positionsOf(sec, guess);
+      const b = pos.filter(function (m) { return m === 'b'; }).length;
+      const w = pos.filter(function (m) { return m === 'w'; }).length;
       const out = [];
       for (let i = 0; i < guess.length; i++) out.push(i < b ? 'b' : (i < b + w ? 'w' : 'e'));
       return out;
@@ -398,6 +471,28 @@
       }
       return sq;
     }
+    // DESSIN DE LA MARQUE (mode facile) : la SEULE fonction qui dessine une pastille d'indice positionnelle. Disque noir plein,
+    // anneau blanc ou petit trou vide. m = null : rangée pas encore jouée (petit trou vide, sans libellé).
+    function pastille(m, fresh, k) {
+      const el = document.createElement('span');
+      el.className = 'mk ' + (m || 'e') + (fresh ? ' fresh' : '');
+      if (fresh) el.style.setProperty('--k', String(k));
+      return el;
+    }
+    function marque(m, fresh, k) {   // sous le dino : lisible par un lecteur d'écran
+      const el = pastille(m, fresh, k);
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', m === 'b' ? ARIA_NOIR : (m === 'w' ? ARIA_BLANC : ARIA_ABSENT));
+      return el;
+    }
+    // Petite rangée de droite (facile) : MÊMES marques que celles du dessous (une seule donnée : history[r].marks), même ordre.
+    function ligneIndices(marks, fresh) {
+      const out = document.createElement('div'); out.className = 'rline'; out.setAttribute('aria-hidden', 'true');
+      const g = document.createElement('div'); g.className = 'rl';
+      for (let i = 0; i < params().trous; i++) g.appendChild(pastille(marks ? marks[i] : null, !!(fresh && marks), i));
+      out.appendChild(g);
+      return out;
+    }
     // La rangée en cours se joue DANS sa rangée : ses trous sont des boutons.
     function fillActive(slotsEl) {
       const had = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('hole')
@@ -445,12 +540,16 @@
           for (let i = 0; i < p.trous; i++) {
             const sl = document.createElement('span');
             sl.className = 'slot';
-            if (r < done) sl.appendChild(pion(history[r].guess[i]));
+            if (r < done) {
+              sl.appendChild(pion(history[r].guess[i]));
+              if (mode === 'facile') sl.appendChild(marque(history[r].marks[i], freshRow && r === done - 1, i));
+            }
             slots.appendChild(sl);
           }
         }
         row.appendChild(slots);
-        row.appendChild(clueSquare(r < done ? history[r].clues : null, freshRow && r === done - 1));
+        const frais = freshRow && r === done - 1;
+        row.appendChild(mode === 'facile' ? ligneIndices(r < done ? history[r].marks : null, frais) : clueSquare(r < done ? history[r].clues : null, frais));
         rowsEl.appendChild(row);
       }
       fitRows();
@@ -459,7 +558,8 @@
     // Rangées en ordre inverse dans le DOM : la plus haute en premier, la rangée 1 en dernier (en bas).
     function fitRows() {
       rowsEl.style.flex = ''; rowsEl.style.height = ''; rowsEl.style.removeProperty('--rowy');
-      const base = parseFloat(getComputedStyle(stageEl).getPropertyValue('--rowh'));
+      const cs = getComputedStyle(stageEl);
+      const base = parseFloat(cs.getPropertyValue('--rowh')) + (parseFloat(cs.getPropertyValue('--markh')) || 0);
       const place = rowsEl.clientHeight;
       const n = Math.max(1, Math.floor(place / base));
       // les n rangées se partagent toute la place (jamais de vide en bois sous le code) : elles grandissent de quelques px
@@ -561,11 +661,12 @@
       attempts++;
       const guess = current.slice();
       const clues = cluesOf(secret, guess);
-      history.push({ guess: guess, clues: clues });
+      history.push({ guess: guess, clues: clues, marks: positionsOf(secret, guess) });
       if (won()) { gagner(); return true; }
       const mx = essaisMax[Math.max(0, Math.min(2, G.level))];
       if (mx && attempts >= mx) { perdre(); return true; }
-      let cons = clues.indexOf('w') >= 0 ? CONS_PLACE : CONS_AUTRE;
+      const facile = mode === 'facile';
+      let cons = clues.indexOf('w') >= 0 ? (facile ? CONS_PLACE_F : CONS_PLACE) : (facile ? CONS_AUTRE_F : CONS_AUTRE);
       if (attempts >= params().pari + AIDE_APRES) { aide(); cons = CONS_AIDE; }
       ouvrirRangee();          // la rangée suivante s'ouvre vide (hors pions de l'aide)
       buildRows(true);
@@ -587,10 +688,16 @@
       renderCode(true);
       sndDing();
       const sansFaute = attempts <= params().pari && !helpUsed;
-      let compte = lireCompte() + (sansFaute ? 1 : 0);
-      montee = compte >= SANS_FAUTE_POUR_MONTER;
+      // Les deux modes comptent. Seul le niveau le plus haut débloqué fait monter : s'entraîner sur un niveau plus bas ne compte pas.
+      const compteIci = G.level >= debloque();
+      let compte = lireCompte() + (sansFaute && compteIci ? 1 : 0);
+      montee = compteIci && compte >= SANS_FAUTE_POUR_MONTER;
       if (montee) compte = 0;
       ecrireCompte(compte);
+      if (montee && G.level < 2) {   // la montée débloque ET bascule une fois
+        debloqueBase = Math.max(debloqueBase, G.level + 1);
+        ecrireReglages({ trous: TROUS_MIN + G.level + 1 });
+      }
       lastNote = helpUsed ? 4 : (sansFaute ? 1 : 2);
       terminer();
     }
@@ -616,7 +723,8 @@
     }
     function terminer() {
       // le jeton de la bille part du carré d'indices de la dernière rangée, jamais du code (qui reste dégagé)
-      const carre = (rowsEl.children[history.length - 1] || rowsEl).querySelector('.rclues') || rowsEl;
+      const rangee = rowsEl.children[history.length - 1] || rowsEl;
+      const carre = rangee.querySelector('.rclues, .rline') || rangee.querySelector('.rslots') || rowsEl;
       // La brique compte une partie « 1er coup » (bille 1) comme parfaite, donc comme une étoile (Tracker, stars.js, isPerfect).
       // Ici l'étoile ne vient que de la montée : une partie sans faute qui ne franchit pas le niveau est déclarée « après essai »
       // à la brique, puis la bille est repeinte en verte (_paintPip : « peint une bille sans compter les stats »).
@@ -648,6 +756,7 @@
       active = 0;
       stageEl.style.setProperty('--n', String(p.trous));
       stageEl.classList.toggle('cinq', p.trous === 5);
+      stageEl.classList.toggle('facile', mode === 'facile');
       stageEl.classList.toggle('reserve-haute', p.couleurs >= 6);
       buildPalette(p.couleurs);
       renderCode(false);
@@ -663,6 +772,212 @@
       G.buildPips();
     }
 
+    // ── Panneau règle (savant fou) : le texte FACILE est le canon (HTML + strings.json) ; en DIFFICILE les étapes 2 et 3
+    // parlent du carré d'indices (clés ui regleD*) et la voix lit ce que l'écran affiche. Le panneau est construit une fois
+    // par regle-info.js : on réécrit ici les textes des étapes quand le mode change. ──
+    const REGLE_FACILE = [].slice.call(document.querySelectorAll('#ri-panneau .etape')).map(function (e) {
+      return { t: e.querySelector('b').textContent, d: e.querySelector('small') ? e.querySelector('small').textContent : '' };
+    });
+    const REGLE_DIFFICILE = {
+      1: { d: T('regleD2d', 'Des petits pions se posent dans le carré à côté.') },
+      2: { t: T('regleD3t', 'Je regarde le carré 👀'), d: T('regleD3d', 'Pion noir : un dino est bien placé. Pion blanc : un dino doit changer de place. Trou vide : un dino n’est pas dans le code.') }
+    };
+    const EMOJI_RE = /[\p{Extended_Pictographic}\uFE0F\u200D]/gu;
+    function etapesRegle() {
+      return REGLE_FACILE.map(function (e, i) { return Object.assign({}, e, mode === 'difficile' ? (REGLE_DIFFICILE[i] || {}) : {}); });
+    }
+    function majRegle() {
+      const els = document.querySelectorAll('#ri-panneau .etape');
+      etapesRegle().forEach(function (e, i) {
+        if (!els[i]) return;
+        els[i].querySelector('b').textContent = e.t;
+        const sm = els[i].querySelector('small');
+        if (sm) sm.textContent = e.d;
+      });
+    }
+    // Voix de la règle en difficile : capte le bouton 🔊 avant regle-info.js (qui lirait le texte facile).
+    function lireRegleDifficile(ev) {
+      if (mode !== 'difficile') return;
+      ev.stopImmediatePropagation();
+      const texte = document.querySelector('#ri-panneau .ri-text');
+      const phrase = [texte ? texte.textContent : ''].concat(etapesRegle().map(function (e) { return e.t + (e.d ? '. ' + e.d : ''); })).join('. ').replace(EMOJI_RE, '');
+      try { if (window.TTS && TTS.speak) TTS.speak(phrase); } catch (e) { console.warn('[mj-60] voix de la règle', e); }
+    }
+    function brancherRegle() {
+      const son = document.getElementById('ri-btn-son');
+      if (son) son.addEventListener('click', lireRegleDifficile, true);
+      majRegle();
+    }
+
+    // ── Réglages gardés (localStorage, clé propre à ce jeu) ──
+    function lireReglages() {
+      let r = {};
+      try { r = JSON.parse(localStorage.getItem(CLE_REGLAGES) || '{}') || {}; }
+      catch (e) { console.warn('[mj-60] réglages illisibles', e); }
+      const m = MODES.indexOf(r.mode) >= 0 ? r.mode : 'facile';
+      const t = [3, 4, 5].indexOf(r.trous) >= 0 ? r.trous : TROUS_MIN;
+      return { mode: m, trous: t };
+    }
+    function ecrireReglages(patch) {
+      const r = Object.assign(lireReglages(), patch);
+      try { localStorage.setItem(CLE_REGLAGES, JSON.stringify(r)); }
+      catch (e) { console.warn('[mj-60] réglages non sauvegardés', e); }
+      return r;
+    }
+    // Niveau joué = trous choisis, ramené au dernier niveau débloqué (le choix ne peut jamais dépasser).
+    function niveauVoulu() { return Math.min(debloque(), lireReglages().trous - TROUS_MIN); }
+
+    // Nouvelle partie avec le niveau et le mode des réglages.
+    function relancer() {
+      mode = lireReglages().mode;
+      applyLevel(niveauVoulu());
+      startRound(true);
+      majRegle();
+      majPanneau();
+    }
+    // Pendant la fin d'une partie gagnée (ding, voix, montée) les réglages sont fermés : un choix relancerait une partie
+    // et l'écran de fin ne viendrait jamais. Partie perdue : permis (startRound annule l'attente en cours).
+    function reglagesFermes() { return busy && !perdu; }
+    function choisirMode(m) {
+      if (reglagesFermes() || MODES.indexOf(m) < 0) return false;
+      ecrireReglages({ mode: m });
+      relancer();
+      return true;
+    }
+    function choisirTrous(n) {
+      if (reglagesFermes() || [3, 4, 5].indexOf(n) < 0 || n - TROUS_MIN > debloque()) return false;   // un niveau verrouillé ne se choisit pas
+      ecrireReglages({ trous: n });
+      relancer();
+      return true;
+    }
+
+    // ── Remise à zéro (parent) : efface mj-60 seulement ──
+    function purgerProgression() {
+      try {
+        const d = JSON.parse(localStorage.getItem(CLE_PROGRESSION) || 'null');
+        if (!d) return;
+        if (d.games) delete d.games[GAME_ID];
+        if (Array.isArray(d.sessions)) d.sessions = d.sessions.filter(function (x) { return x.gameId !== GAME_ID; });
+        localStorage.setItem(CLE_PROGRESSION, JSON.stringify(d));
+      } catch (e) { console.warn('[mj-60] progression non purgée', e); }
+    }
+    function remettreAZero() {
+      if (reglagesFermes()) return false;
+      if (!window.confirm(T('razConfirme', 'Tout remettre à zéro pour ce jeu ? Les étoiles, les niveaux et les réglages seront effacés.'))) return false;
+      CLES_A_EFFACER.forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) { console.warn('[mj-60] clé non effacée', k, e); }
+      });
+      purgerProgression();
+      location.reload();   // l'en-tête (étoiles), la piste et la règle repartent d'un état propre
+      return true;
+    }
+
+    // ── Panneau de réglages : s'ouvre seulement au toucher du bouton de la barre du haut ──
+    const LIBELLE_REGLAGES = T('reglages', 'Réglages');
+    // Icônes dessinées en SVG (jamais d'emoji graphique) ; le libellé reste porté par l'aria-label du bouton.
+    const SVG_ENGRENAGE = '<path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>';
+    const SVG_CROIX = '<path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
+    const SVG_CADENAS = '<path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="5" y="10" width="14" height="11" rx="2.5"/>';
+    function icone(chemins) {
+      const sp = document.createElement('span');
+      sp.className = 'rg-ico'; sp.setAttribute('aria-hidden', 'true');
+      sp.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" focusable="false">' + chemins + '</svg>';
+      return sp;
+    }
+    const panneau = { voile: null, boite: null, bouton: null, modes: {}, trous: {} };
+    function optionBouton(parent, txt, aide, onClick) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'rg-opt';
+      b.appendChild(document.createTextNode(txt));
+      if (aide) { const sm = document.createElement('small'); sm.textContent = aide; b.appendChild(sm); }
+      b.addEventListener('click', onClick);
+      parent.appendChild(b);
+      return b;
+    }
+    function groupe(titre) {
+      const g = document.createElement('div'); g.className = 'rg-groupe';
+      const h = document.createElement('h3'); h.textContent = titre; g.appendChild(h);
+      const c = document.createElement('div'); c.className = 'rg-choix'; g.appendChild(c);
+      panneau.boite.appendChild(g);
+      return c;
+    }
+    function brancherRaz(btn) {
+      let t = null;
+      const arret = function () { clearTimeout(t); t = null; btn.classList.remove('tient'); };
+      const debut = function () { arret(); btn.classList.add('tient'); t = setTimeout(function () { arret(); remettreAZero(); }, RAZ_APPUI_MS); };
+      btn.addEventListener('pointerdown', debut);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (e) { btn.addEventListener(e, arret); });
+      btn.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat) debut(); });
+      btn.addEventListener('keyup', arret);
+      btn.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+    }
+    function construirePanneau() {
+      const voile = document.createElement('div'); voile.className = 'mp-voile'; voile.id = 'rg-voile';
+      const boite = document.createElement('div');
+      boite.className = 'mp-panneau rg-panneau'; boite.id = 'rg-panneau';
+      boite.setAttribute('role', 'dialog'); boite.setAttribute('aria-modal', 'true'); boite.setAttribute('aria-labelledby', 'rg-titre');
+      panneau.voile = voile; panneau.boite = boite;
+      const tete = document.createElement('div'); tete.className = 'rg-tete';
+      const h = document.createElement('h2'); h.id = 'rg-titre'; h.textContent = LIBELLE_REGLAGES;
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'rg-close'; x.id = 'rg-fermer';
+      x.appendChild(icone(SVG_CROIX)); x.setAttribute('aria-label', T('fermer', 'Fermer'));
+      x.addEventListener('click', fermerPanneau);
+      tete.appendChild(h); tete.appendChild(x); boite.appendChild(tete);
+      const cm = groupe(T('indices', 'Les indices'));
+      panneau.modes.facile = optionBouton(cm, T('facile', 'Facile'), T('facileAide', 'Un signe sous chaque dino et sur le côté'), function () { choisirMode('facile'); });
+      panneau.modes.difficile = optionBouton(cm, T('difficile', 'Difficile'), T('difficileAide', 'Un carré d’indices, sans la place'), function () { choisirMode('difficile'); });
+      const ct = groupe(T('nbTrous', 'Nombre de trous'));
+      [3, 4, 5].forEach(function (n) {
+        const b = optionBouton(ct, '', '', function () { choisirTrous(n); });
+        b.dataset.n = String(n);
+        panneau.trous[n] = b;
+      });
+      const raz = document.createElement('button'); raz.type = 'button'; raz.className = 'rg-raz'; raz.id = 'rg-raz';
+      const rt = document.createElement('span'); rt.textContent = T('raz', 'Remettre à zéro'); raz.appendChild(rt);
+      brancherRaz(raz);
+      const aide = document.createElement('p'); aide.className = 'rg-aide'; aide.textContent = T('razAide', 'Maintiens 2 secondes (pour un parent)');
+      boite.appendChild(raz); boite.appendChild(aide);
+      voile.addEventListener('click', fermerPanneau);
+      document.body.appendChild(voile); document.body.appendChild(boite);
+      boite.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermerPanneau(); });
+    }
+    // État des boutons : choix actuel, niveaux verrouillés (cadenas, non cliquables).
+    function majPanneau() {
+      if (!panneau.boite) return;
+      const r = lireReglages(), niv = niveauVoulu();
+      MODES.forEach(function (m) { panneau.modes[m].setAttribute('aria-pressed', String(m === r.mode)); });
+      [3, 4, 5].forEach(function (n) {
+        const b = panneau.trous[n], ferme = n - TROUS_MIN > debloque();
+        const txt = T('trousN', '{n} trous', { n: n });
+        b.textContent = txt;
+        if (ferme) b.insertBefore(icone(SVG_CADENAS), b.firstChild);
+        b.disabled = ferme;
+        b.setAttribute('aria-pressed', String(n - TROUS_MIN === niv));
+        b.setAttribute('aria-label', ferme ? txt + ' – ' + T('verrouille', 'à débloquer') : txt);
+      });
+    }
+    function ouvrirPanneau() {
+      if (reglagesFermes()) return;
+      majPanneau();
+      panneau.voile.classList.add('on'); panneau.boite.classList.add('on');
+      const f = panneau.boite.querySelector('.rg-opt[aria-pressed="true"]') || panneau.boite.querySelector('.rg-close');
+      if (f) f.focus();
+    }
+    function fermerPanneau() {
+      panneau.voile.classList.remove('on'); panneau.boite.classList.remove('on');
+      if (panneau.bouton) panneau.bouton.focus();
+    }
+    function ajouterBoutonReglages() {
+      const hdr = document.querySelector('.hdr');
+      if (!hdr) { console.warn('[mj-60] pas d’en-tête : bouton réglages absent'); return; }
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'rg-btn'; b.id = 'btn-reglages';
+      b.appendChild(icone(SVG_ENGRENAGE)); b.setAttribute('aria-label', LIBELLE_REGLAGES);
+      b.addEventListener('click', ouvrirPanneau);
+      hdr.appendChild(b);
+      panneau.bouton = b;
+    }
+
     btnOk.addEventListener('click', validate);
     btnEncore.addEventListener('click', recommencer);
     // le plateau grandit quand la réserve laisse la place au bouton « On recommence » : on le suit lui, pas seulement la zone de jeu
@@ -671,10 +986,18 @@
 
     // ── Paramètres de test : ?level=N ──
     const qs = new URLSearchParams(location.search);
+    mode = lireReglages().mode;
     if (qs.get('level') !== null) {
       const fl = Math.max(0, Math.min(2, parseInt(qs.get('level'), 10) || 0));
+      debloqueTest = fl;
       if (fl !== G.level) applyLevel(fl);
+    } else if (niveauVoulu() !== G.level) {
+      applyLevel(niveauVoulu());
     }
+    construirePanneau();
+    ajouterBoutonReglages();
+    brancherRegle();
+    majPanneau();
 
     // ── Harnais Playwright ──
     window.__mjTest = {
@@ -685,13 +1008,16 @@
           totalQ: G.totalQ, compte: lireCompte(), montee: montee, attempts: attempts, historyLen: history.length,
           current: current.slice(), locked: locked.slice(), secret: secret.slice(),
           busy: busy, helpUsed: helpUsed, lastNote: lastNote, perdu: perdu, essaisMax: essaisMax[Math.max(0, Math.min(2, G.level))],
-          canValidate: !btnOk.disabled
+          canValidate: !btnOk.disabled,
+          mode: mode, debloque: debloque(), reglages: lireReglages()
         };
       },
       get secret() { return secret.slice(); },
       get images() { return PRECHARGE.map(function (im) { return { src: im.getAttribute('src'), w: im.naturalWidth }; }); },
       setTestMode(on) { testMode = !!on; },
-      setLevel(l) { applyLevel(l); startRound(true); },
+      setLevel(l) { debloqueTest = l; applyLevel(l); startRound(true); majPanneau(); },
+      setMode(m) { return choisirMode(m); },
+      setTrous(n) { return choisirTrous(n); },
       setSecret(s) { secret = s.slice(); prevKey = secret.join(); renderCode(false); },
       newRound() { startRound(false); },
       gelerFin(on) { gel = !!on; },

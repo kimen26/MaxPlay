@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- La fiche du T-Rex dit enfin le mot « tyran », à l'oral et à l'écrit, en français, anglais, espagnol et portugais.
 - Les tailles se disent comme on parle : « 1 mètre 80 », « 90 centimètres », et plus jamais « 1 virgule 8 mètre » (35 fiches, et le jeu « Range-les par taille »). Le Diplodocus et ses voisins en « -us » ne sont plus dits « -ouss ».
 - Quand un bébé sort d'un œuf du nid (gagné dans un mini-jeu), son image apparaît en tête des images de sa fiche, avec « Ton bébé ! ». Les bébés pas encore gagnés restent cachés.
 - Une centaine d'images de dinos redessinées et vérifiées une à une (héros, repas, mondes, coloriages, combats, portraits, bébés, 6 ombres chinoises).

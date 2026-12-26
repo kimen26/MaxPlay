@@ -9,7 +9,7 @@
 
 ### BLOC A — Presentación
 
-**NARRATEUR H** [excited] : Ti… ra… no… saurio Rex. [curious] ¿Sabes qué significa «tyrannos»? [pauses] El señor que manda solo, [serious] al que nadie se atreve a decirle que no.
+**NARRATEUR H** [excited] : Ti… ra… no… saurio Rex. [curious] ¿Sabes qué significa «tyrannos»? [pauses] Tirano: el señor que manda solo, [serious] al que nadie se atreve a decirle que no.
 **WEX** [gasps] : ¿Nadie? [nervous] ¿Ni siquiera su mamá?
 **NARRATEUR H** [chuckles] : Su mamá sí, cuando era pequeño. [warmly] Pero de mayor, el rey era él. Vivía en Norteamérica, [amazed] hace 66 millones de años.
 **WEX** [curious] : ¿Y a quién mandaba ese rey?

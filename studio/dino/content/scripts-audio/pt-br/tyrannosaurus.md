@@ -9,7 +9,7 @@
 
 ### BLOC A — Apresentação
 
-**NARRATEUR H** [excited] : Ti… ra… no… ssauro Rex. [curious] Você sabe o que "tyrannos" quer dizer? [pauses] O chefe que manda sozinho, [serious] aquele que ninguém ousa dizer não.
+**NARRATEUR H** [excited] : Ti… ra… no… ssauro Rex. [curious] Você sabe o que "tyrannos" quer dizer? [pauses] Tirano: o chefe que manda sozinho, [serious] aquele que ninguém ousa dizer não.
 **WEX** [gasps] : Ninguém? [nervous] Nem a mamãe dele?
 **NARRATEUR H** [chuckles] : A mamãe dele, sim, quando ele era pequeno. [warmly] Mas quando cresceu, o rei era ele. Ele vivia na América do Norte, [amazed] há 66 milhões de anos.
 **WEX** [curious] : E ele mandava em quem, esse rei?

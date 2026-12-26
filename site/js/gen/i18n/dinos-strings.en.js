@@ -10,7 +10,7 @@ window.DINO_STRINGS = {
    "comp_taille": "as long as a school bus!",
    "comp_hauteur": "as tall as a double-decker bus!",
    "comp_poids": "as heavy as 4 rhinos!",
-   "nom_etym": "\"Tyrannosaurus Rex\" splits into three parts! Tyranno, in Greek, is a ruler who answers to no one — nobody can tell him no. Saurus, or \"saur,\" is Greek for lizard. And Rex, in Latin, means king. All together: the tyrant lizard king!",
+   "nom_etym": "\"Tyrannosaurus Rex\" splits into three parts! Tyranno, in Greek, is a tyrant: a ruler who answers to no one — nobody can tell him no. Saurus, or \"saur,\" is Greek for lizard. And Rex, in Latin, means king. All together: the tyrant lizard king!",
    "regime": "🥩 Carnivore",
    "superpower": "The strongest bite of any dinosaur that walked on land!",
    "chasseurs": "Nobody dared attack it... it was the king!",

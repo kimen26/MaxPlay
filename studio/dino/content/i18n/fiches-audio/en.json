@@ -1,13 +1,13 @@
 {
   "tyrannosaurus-nom": {
-    "empreinte": "954dd004c2a0",
+    "empreinte": "78f2fef645b3",
     "repliques": 5,
-    "duree_s": 45.4,
+    "duree_s": 46.9,
     "pipeline": "sts-v2-dialogue",
     "voix_source": "Liam",
     "voice_id_source": "TX3LPaxmHKxFdv7VOQHJ",
     "language_code": "en",
-    "date": "2026-11-03T22:12:43.903Z"
+    "date": "2026-12-26T19:25:12.442Z"
   },
   "tyrannosaurus-taille": {
     "empreinte": "ac20bcd10cc8",

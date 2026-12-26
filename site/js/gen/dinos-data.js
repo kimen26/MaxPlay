@@ -389,7 +389,7 @@ const DINOS = [
     comp_taille: _compLong(13),
     comp_hauteur: _compHaut(4),
     comp_poids: _compPoids(8),
-    nom_etym: '« Tyrannosaurus Rex » se découpe en trois ! Tyranno, en grec, c\'est le maître qui commande tout seul — personne ne peut lui dire non. Saurus, on dit aussi « saure », c\'est le mot grec pour lézard. Et Rex, en latin, ça veut dire le roi. En entier : le lézard-roi, le maître de tous !',
+    nom_etym: '« Tyrannosaurus Rex » se découpe en trois ! Tyranno, en grec, c\'est le tyran : le maître qui commande tout seul, et personne ne peut lui dire non. Saurus, on dit aussi « saure », c\'est le mot grec pour lézard. Et Rex, en latin, ça veut dire le roi. En entier : le lézard-roi, le maître de tous !',
     regime: '🥩 Carnivore',
     superpower: 'La morsure la plus puissante de tous les dinos terrestres !',
     chasseurs: 'Personne n\'osait l\'attaquer... il était le roi !',

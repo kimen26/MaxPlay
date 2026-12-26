@@ -293,3 +293,8 @@ Règle : couleur et motif (rayures, taches, teintes) sont libres, sauf couleur p
 - **Symptôme** : après la correction du Diplodocus, Papa Yann demande des garde-fous « là-dessus et dans les chansons ». La première mesure complète trouve encore 11 clips du dico et des fiches faux ou douteux (« Compsognathouss », « ikhtouss »…), jamais signalés.
 - **Cause** : rien ne mesurait le son. Les contrôles lisaient le texte ou une transcription, et les deux écrivent « -us » dans tous les cas.
 - **Règle** : `studio/referentiel/prononciation/` fait foi. `verif-voix.mjs --check` est dans `npm run check` : un MP3 français qui dit un nom en « -us » et qui est neuf ou modifié bloque l'envoi tant qu'il n'est pas mesuré « u ». `refaire.mjs <slug>` fait 3 prises et garde la meilleure. Une chanson publiée exige une écoute notée de Papa Yann, car la mesure n'est pas fiable sur une voix chantée. Limite : seuls les « -us » et les décimaux sont couverts, pas les autres erreurs (un « ch » dit « k », une syllabe avalée).
+
+## L-D-106 — Le mot « tyran » avait disparu de la fiche du Tyrannosaure (2026-12-26)
+- **Symptôme** : Papa Yann trouve étonnant que la fiche dise « le roi qui commande tout seul » sans jamais dire « tyran ». L'anglais, l'espagnol et le portugais avaient le même manque.
+- **Cause** : la réécriture V3 a remplacé le mot jugé difficile par sa définition, et les traductions ont suivi. Les sources (`_ETYMO-RACINES-50.md`) disaient bien « tyran ».
+- **Règle** : quand le nom d'un dino contient un vrai mot français, on dit ce mot, puis on l'explique (« c'est le tyran : un roi qui commande tout seul »). On ne remplace pas le mot par sa définition.

@@ -10,10 +10,10 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Ty… ran… no… saurus rex. [curious] Three pieces in that name. [pauses] "Tyranno" is Greek — it means a ruler who answers to no one.
+**NARRATEUR H** [excited] : Ty… ran… no… saurus rex. [curious] Three pieces in that name. [pauses] "Tyranno" is Greek — it means tyrant, a ruler who answers to no one.
 **WEX** [gasps] : No one? [nervous] Not even his mom?
 **NARRATEUR H** [chuckles] : His mom, yes, back when he was little. [warmly] But once he was grown, he was the king. [curious] Then "saurus" — also Greek — means lizard. And "rex", in Latin, [proud] means king.
-**WEX** [amazed] : The lizard-king who answers to no one.
+**WEX** [amazed] : The tyrant lizard-king.
 **NARRATEUR H** [happily] : That's him, put together. He lived in North America, [amazed] sixty-six million years ago, [pauses] and around him lived Triceratops, Edmontosaurus, and Ankylosaurus.
 
 ### BLOC B — Taille

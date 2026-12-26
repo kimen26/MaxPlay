@@ -594,15 +594,15 @@
   ]
  },
  "site/audio/dinos/fr/tyrannosaurus-nom.mp3": {
-  "sha": "9002b38bebcdbc41",
+  "sha": "a0225af53bb7e558",
   "verdict": "DOUTEUX",
   "mots": [
    {
     "mot": "sauruce",
-    "score": 3
+    "score": 0.5
    }
   ],
-  "dette": "« saurus » : mesure faible (+3), second indice favorable (F2 2070 Hz) ; 6 nouvelles prises moins bonnes, 2026-12-26"
+  "ecoute": "Papa Yann 2026-12-26 : « c'est très bien le t-rex » (passage « saurus » de cette prise conservé tel quel ; seules les répliques « tyran » ont été remplacées après son écoute)"
  },
  "site/sounds/music/chansons/ceratopsiens-contre-theropodes.mp3": {
   "sha": "91aa11dbdf8aa0d5",
@@ -614,7 +614,7 @@
  },
  "site/sounds/music/chansons/la-grande-bataille-des-dinosaures.mp3": {
   "sha": "3b4016f88dde6c74",
-  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+  "dette": "Papa Yann 2026-12-26 : « Giganotosaurus » chanté sans le s final à 1 min 39, « Spinosaurus » bien prononcé. Correction proposée : studio/chansons/essais/04, à valider"
  },
  "site/sounds/music/chansons/les-dinos-dansent-la-samba.mp3": {
   "sha": "dce5d39c96342baa",

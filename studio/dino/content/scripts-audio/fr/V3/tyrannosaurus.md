@@ -13,10 +13,10 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Ty-ran-no-saure Rex. [curious] Il y a trois morceaux dans ce nom. [pauses] « Tyrannos », en grec, c'est le roi qui commande tout seul, à qui personne ne dit non.
+**NARRATEUR H** [excited] : Ty-ran-no-saure Rex. [curious] Il y a trois morceaux dans ce nom. [pauses] « Tyrannos », en grec, c'est le tyran : un roi qui commande tout seul, à qui personne ne dit non.
 **WEX** [gasps] : Personne ? [nervous] Même pas sa maman ?
 **NARRATEUR H** [chuckles] : Sa maman, si, quand il était petit. [warmly] Mais une fois grand, c'était lui le roi. [curious] Ensuite « saure », on dit aussi « sauruce » : en grec, c'est le lézard. Et « rex », en latin, [proud] c'est le roi.
-**WEX** [amazed] : Le lézard-roi qui commande tout seul.
+**WEX** [amazed] : Le lézard-roi tyran.
 **NARRATEUR H** [happily] : En entier, oui : le lézard-roi, le maître de tous. Il vivait en Amérique du Nord, [amazed] il y a 66 millions d'années, [pauses] et autour de lui vivaient le Tricératops, l'Edmontosaure et l'Ankylosaure.
 
 ### BLOC B — Taille

@@ -3,7 +3,6 @@ paths:
   - "studio/dino/**"
   - "site/dev-dinos.html"
   - "site/js/gen/dinos-data.js"
-  - "site/js/dinos-images-local.js"
   - "site/js/dinos-images-grok.js"
   - "site/js/dinos-racines.js"
   - "site/audio/dinos/**"

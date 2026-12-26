@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
 // lui) ; il est projeté en arrière et rentre en courant. Plusieurs dinos peuvent traverser en même temps (un par chemin,
 // un de plus en réserve) : traversee.js. On le prend au doigt et on le pose devant un chemin, ou on le touche puis on
 // touche un chemin : glisser.js. Compteur GLOBAL d'erreurs : seul le volcan s'énerve (5 étapes peintes, à 0, 2, 4, 6 et 8
-// erreurs) et le terrain s'affaiblit (fissures à 3, éclats à 6, jamais de trous). À 8 erreurs : éruption, chemins coupés,
+// erreurs) et le terrain s'affaiblit (fissures à 3 et 6). À 8 erreurs : éruption, le chemin touché casse sous la météorite,
 // partie perdue (bouton « On recommence » : même troupe, nouveau secret). Les images d'étape (volcan, chemins) sont
 // posées sur le décor avec un masque à bord adouci. Deux refus du même dino : le bon chemin brille. Sinon aucune pénalité.
 var TROUPE_DEMO = 6;   // taille de la troupe tirée au hasard quand l'adresse n'en donne pas
@@ -63,7 +63,7 @@ var FEET_SAY = { nus: 'aux pieds nus', rollers: 'en rollers', ressorts: 'à ress
 var BRIDGES = ['haut', 'bas'], MAX_ERR = 8, SHAKE_T = 0.3, FADE = 0.6, FEATHER = 40;   // MAX_ERR : erreurs au total avant la casse ; FADE : fondu entre deux étapes (s)
 var VOL_AT = [0, 2, 4, 6, 8], CHEM_AT = [3, 6];   // erreurs qui font passer à l'étape suivante du volcan (e1..e5) et du terrain (u1, u2)
 var list = null, dinos = [], parcs = null, rule = null, cur = null, won = 0, talked = false;
-var total = 0, lost = false, shakeE = 9, fx = null;
+var total = 0, lost = false, shakeE = 9, fx = null, brise = null;   // brise : le chemin cassé à la 8e erreur { b, e }
 var G = null, decor = 0, bg = null, st = null, view = null;
 // ?plan=N : le plan dessiné n° N (référence envoyée à ChatGPT) au lieu des peintures
 var PLAN = +(new URLSearchParams(location.search).get('plan') || 0), IMGS = [];
@@ -110,7 +110,7 @@ function showAgain(on, lostMsg) {
   var b = document.getElementById('b-again'); b.hidden = !on; b.classList.toggle('wide', !!lostMsg);
   b.textContent = lostMsg ? '↻ On recommence' : '↻'; b.setAttribute('aria-label', lostMsg ? 'On recommence, avec un nouveau secret' : 'Encore, avec un nouveau secret');
 }
-// Les étapes à afficher selon le total d'erreurs : volcan 0..4 (e1..e5), terrain -1 (intact), 0 (u1), 1 (u2), 2 (u4 coupé)
+// Les étapes à afficher selon le total d'erreurs : volcan 0..4 (e1..e5), terrain -1 (intact), 0 (u1), 1 (u2)
 function stageOf(arr, n) { var k = -1; arr.forEach(function (v, i) { if (n >= v) k = i; }); return k; }
 function setFx(k, i) { var f = fx[k]; if (f.i === i) return; f.from = f.i; f.i = i; f.e = 0; }
 // ----- Dessin -----
@@ -138,19 +138,19 @@ function drawSign(c, liked, r) {
 }
 // ----- Images d'étape (volcan, terrain) posées sur le décor, bord adouci, fondu entre deux étapes -----
 // Chaque image est un rectangle du décor repeint (box = x, y, l, h) : un masque à bord flou cache le raccord (grain différent).
-function feathered(im) {
+function feathered(im, bord) {
   var w = im.width, h = im.height, cv = document.createElement('canvas'), m = document.createElement('canvas'), c, mc;
   cv.width = m.width = w; cv.height = m.height = h; c = cv.getContext('2d'); mc = m.getContext('2d');
   c.drawImage(im, 0, 0);
-  mc.shadowColor = '#000'; mc.shadowBlur = FEATHER; mc.shadowOffsetX = w + 300; mc.fillRect(-w - 300 + FEATHER, FEATHER, w - 2 * FEATHER, h - 2 * FEATHER);   // l'ombre floue du rectangle sert de masque
+  mc.shadowColor = '#000'; mc.shadowBlur = bord; mc.shadowOffsetX = w + 300; mc.fillRect(-w - 300 + bord, bord, w - 2 * bord, h - 2 * bord);   // l'ombre floue du rectangle sert de masque
   c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0);
   return cv;
 }
 function buildLayers(P) {
   var E = P.etapes;
-  return Promise.all(E.volcan.imgs.concat(E.chemins.imgs, [E.meteore]).map(loadImg)).then(function (r) {
-    var nv = E.volcan.imgs.length;
-    P.layers = { vol: { box: E.volcan.box, cv: r.slice(0, nv).map(feathered) }, chem: { box: E.chemins.box, cv: r.slice(nv, r.length - 1).map(feathered) }, meteore: r[r.length - 1] };
+  return Promise.all(E.volcan.imgs.concat(E.chemins.imgs, [E.casse.haut.img, E.casse.bas.img, E.meteore]).map(loadImg)).then(function (r) {
+    var nv = E.volcan.imgs.length, doux = function (im) { return feathered(im, FEATHER); };
+    P.layers = { vol: { box: E.volcan.box, cv: r.slice(0, nv).map(doux) }, chem: { box: E.chemins.box, cv: r.slice(nv, r.length - 3).map(doux) }, casse: { haut: feathered(r[r.length - 3], 12), bas: feathered(r[r.length - 2], 12) }, meteore: r[r.length - 1] };
   });
 }
 function drawLayers(c) {
@@ -160,11 +160,12 @@ function drawLayers(c) {
     if (a < 1 && f.from >= 0) c.drawImage(cvs[f.from], box[0] + sh, box[1]);
     if (f.i >= 0) { c.globalAlpha = a; c.drawImage(cvs[f.i], box[0] + sh, box[1]); c.globalAlpha = 1; }
   });
+  if (brise) { var B = PEINTS[decor].etapes.casse[brise.b].box; c.globalAlpha = Math.min(1, brise.e / 0.2); c.drawImage(L.casse[brise.b], B[0], B[1]); c.globalAlpha = 1; }   // caché par l'explosion pendant qu'il apparaît
 }
 function depth(y) { return 0.8 + 0.2 * y / G.H; }
 function update(dt) {
   gt += dt; runTimers(); stepDinos(dt); holdUpdate(dt); tickLost();
-  shakeE += dt; fx.vol.e += dt; fx.chem.e += dt;
+  shakeE += dt; fx.vol.e += dt; fx.chem.e += dt; if (brise) brise.e += dt;
   stepEffets(dt);
   parcs.haut.update(dt, G.W); parcs.bas.update(dt, G.W);
 }
@@ -285,7 +286,7 @@ Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return
       return { H: H, f: G.f, s: view.s, n: ws.length, mean: ws.reduce(function (a, b) { return a + b; }, 0) / ws.length, min: Math.min.apply(null, ws), max: Math.max.apply(null, ws) };
     },
     pickRule: pickRule, randomTroupe: randomTroupe, traitIndex: traitIndex, setDecor: setDecor, get cur() { return cur; }, get lost() { return lost; }, get total() { return total; }, get meteors() { return meteors; }, get impacts() { return impacts; },
-    get geste() { return geste && { id: geste.id, drag: geste.drag, over: geste.over }; }, zones: zones, toScreen: toScreen, tremble: tremble, get effets() { return effets.map(function (f) { return f.k; }); },
+    get geste() { return geste && { id: geste.id, drag: geste.drag, over: geste.over }; }, zones: zones, toScreen: toScreen, tremble: tremble, get casse() { return PEINTS[decor].casse; }, get brise() { return brise && brise.b; }, get effets() { return effets.map(function (f) { return f.k; }); },
     step: update, pause: function (on) { paused = !!on; }, ready: true };
 });
 })();

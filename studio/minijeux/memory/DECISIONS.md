@@ -433,3 +433,9 @@ Amendement du même jour (PY : « fais l'explosion éruption avec ChatGPT, c'est
 éruption et explosion ne sont plus dessinées au canvas. Trois planches peintes par ChatGPT (`arcade/decors/effets/`, 6
 images chacune, recalées par `decoupe.py`), jouées en fondu par `arcade/effets.js`. À la 8e erreur, l'éruption repart en
 grand et en continu jusqu'à la partie suivante. Cadrage remonté (`cy` 395 au lieu de 430) pour laisser le ciel à l'éruption.
+
+Second amendement, 2026-12-27 (PY : « le pont un peu plus court, plus de place gauche et droite ; là où la météorite tombe
+c'est là où ça casse à la fin, pas à côté ») : décor repeint par ChatGPT avec des ponts un quart plus courts (550 et 630 px
+au lieu de 700 et 840), le reste au pixel près. Chaque météorite tombe au milieu de la brèche peinte (`casse` dans `PEINTS`) :
+l'horloge du dino part donc un peu avant le pont, dans l'herbe (`departX`), où se trouve aussi le halo. À la 8e erreur, **seul
+le chemin touché casse** (avant : les deux). Minutage : fumée 0,33 s, crachat 0,58 s, impact 1,2 s, marche à 0,22.

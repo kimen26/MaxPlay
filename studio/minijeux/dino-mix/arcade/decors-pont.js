@@ -307,16 +307,18 @@ var PEINTS = [
   // grande prairie à gauche (slot : grille de 4 colonnes x 5 rangées = 20 places). Arrivée : prairie à droite, moitié
   // haute pour ceux du haut, moitié basse pour ceux du bas (15 à 20 dinos par zone : zones de 300 x 150 environ).
   { nom: 'Le volcan et ses deux chemins', img: '/*IMG:decors/pont-volcan.webp*/', plan: 1, defaut: true, cy: 395, dinoScale: 0.75, cratere: { x: 1040, y: 157 },   // cratere : bouche du volcan (monde) ; cy : recadrage remonté pour voir le cône du volcan ; dinoScale : dinos à 75 % dans ce décor
-    // étapes peintes sur le décor (rectangles repeints, box = x, y, largeur, hauteur) : volcan e1..e5, terrain u1, u2, u4 (jamais u3, les trous)
+    // étapes peintes sur le décor (rectangles repeints, box = x, y, largeur, hauteur) : volcan e1..e5, terrain u1, u2 ; casse : la brèche de chaque chemin (u4)
     etapes: {
       volcan: { box: [740, 16, 600, 290], imgs: ['/*IMG:decors/volcan-etapes/rec/v1.webp*/', '/*IMG:decors/volcan-etapes/rec/v2.webp*/', '/*IMG:decors/volcan-etapes/rec/v3.webp*/', '/*IMG:decors/volcan-etapes/rec/v4.webp*/', '/*IMG:decors/volcan-etapes/rec/v5.webp*/'] },
-      chemins: { box: [300, 370, 960, 380], imgs: ['/*IMG:decors/volcan-etapes/rec/c1.webp*/', '/*IMG:decors/volcan-etapes/rec/c2.webp*/', '/*IMG:decors/volcan-etapes/rec/c4.webp*/'] },
+      chemins: { box: [350, 330, 820, 380], imgs: ['/*IMG:decors/volcan-etapes/rec/c1.webp*/', '/*IMG:decors/volcan-etapes/rec/c2.webp*/'] },
+      casse: { haut: { box: [765, 380, 215, 185], img: '/*IMG:decors/volcan-etapes/rec/casse-haut.webp*/' }, bas: { box: [760, 572, 215, 218], img: '/*IMG:decors/volcan-etapes/rec/casse-bas.webp*/' } },
       meteore: '/*IMG:decors/volcan-etapes/rec/meteore.webp*/' },
-    bridge: { haut: { x0: 410, x1: 1110, y: 424 }, bas: { x0: 350, x1: 1190, y: 608 } },
+    bridge: { haut: { x0: 490, x1: 1040, y: 428 }, bas: { x0: 440, x1: 1070, y: 618 } },
+    casse: { haut: 871, bas: 867 },   // milieu de la brèche peinte : c'est là que tombe chaque météorite
     // Prairies d'arrivée : TOUTE la hauteur de l'herbe à droite, coupée en deux entre les deux chemins (haut et bas restent
     // séparés). Prairie de départ (depart) : toute l'herbe à gauche ; les dinos y sont rangés en quinconce (slot : l'ancienne
     // grille, gardée pour les autres décors).
-    zone: { haut: { x0: 1150, x1: 1510, y0: 340, y1: 505 }, bas: { x0: 1150, x1: 1510, y0: 545, y1: 748 } },
-    depart: { x0: 50, x1: 330, y0: 400, y1: 745 },
+    zone: { haut: { x0: 1085, x1: 1510, y0: 340, y1: 505 }, bas: { x0: 1120, x1: 1510, y0: 545, y1: 748 } },
+    depart: { x0: 50, x1: 345, y0: 400, y1: 745 },
     slot: { x: 50, y: 430, dx: 68, dy: 56, cols: 5 } }
 ];

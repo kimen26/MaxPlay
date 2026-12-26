@@ -6,7 +6,7 @@
 // trottinant. Sans déplacement c'est un toucher, comme avant : dino = nom + il devient `cur`, chemin = envoie `cur`.
 // Un seul doigt compte (pointerId actif) ; pointercancel et perte de capture = le dino rentre. Un `resize` en plein
 // geste ne change rien : le doigt est gardé en pixels d'écran et reconverti en coordonnées du monde à chaque image.
-var DRAG_PX = 12, GRAB_PX = 40, LIFT_PX = 20, HOLD_K = 1.6, STICKY_PX = 12, REACH = 70, SKY = 1.6, BELOW = 1.2;
+var DRAG_PX = 12, GRAB_PX = 40, LIFT_PX = 20, HOLD_K = 1.6, STICKY_PX = 12, REACH = 45, SKY = 1.6, BELOW = 1.2;
 var geste = null;   // le geste en cours : { id, m (dino pris ou null), hit (a touché un dino), sx, sy, lx, ly (pixels locaux), drag, over }
 
 function toWorld(lx, ly) { return { x: (lx - view.ox) / view.s, y: (ly - view.oy) / view.s }; }
@@ -18,13 +18,13 @@ function toScreen(x, y) {
   while (e && e !== document.body) { ox += e.offsetLeft; oy += e.offsetTop; e = e.offsetParent; }
   return { x: ly + oy, y: window.innerHeight - ox - lx };
 }
-// Les deux zones de dépôt (monde) : moitié haute ou basse, du début du chemin - 70 jusqu'au bord ; ni le ciel ni la
+// Les deux zones de dépôt (monde) : moitié haute ou basse, de 45 avant le point de départ (departX) jusqu'au bord ; ni le ciel ni la
 // prairie de départ ne captent. (cx, cy) : le centre du halo, où le dino s'aimante.
 function zones() {
   var mid = (G.y.haut + G.y.bas) / 2;
   return BRIDGES.map(function (b) {
     var r = G.bridge(b);
-    return { b: b, x0: r.x0 - REACH, x1: G.W, y0: b === 'haut' ? r.y - G.base * SKY : mid, y1: b === 'haut' ? mid : r.y + G.base * BELOW, cx: r.x0 - 10, cy: r.y };
+    return { b: b, x0: departX(b) - REACH, x1: G.W, y0: b === 'haut' ? r.y - G.base * SKY : mid, y1: b === 'haut' ? mid : r.y + G.base * BELOW, cx: departX(b), cy: r.y };
   });
 }
 // La zone sous les pieds (fx, fy) ; celle où il est déjà garde 12 px de marge (pas de clignotement au bord).

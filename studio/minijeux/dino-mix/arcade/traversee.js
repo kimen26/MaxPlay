@@ -6,15 +6,22 @@
 // la même chose.
 //   attend -> porte (au doigt) -> approche (marche jusqu'à l'entrée) | reserve (le chemin est pris : il trépigne)
 //   approche -> traverse -> arrive (bon chemin) | projete -> rentre -> attend (mauvais chemin)
-// Un seul dino sans réponse par chemin (lane) et un de plus en réserve ; le chemin se libère à la réponse : à 0,35 s
+// Un seul dino sans réponse par chemin (lane) et un de plus en réserve ; le chemin se libère à la réponse : à 0,33 s
 // si bon, à l'impact si mauvais. Au-delà, un dino de plus saute sur place et reste.
-var PATH_SPEED = 0.24;                    // sur le chemin : largeurs de scène par seconde (la prairie va à SPEED)
-var T_SMOKE = 0.35, T_SPIT = 0.65, T_HIT = 1.35;   // horloge du dino (s) : fumée gonfle / crachat / impact. Multipliée par m.k sur un pont court
+var PATH_SPEED = 0.22;                    // sur le chemin : largeurs de scène par seconde (la prairie va à SPEED)
+var T_SMOKE = 0.33, T_SPIT = 0.58, T_HIT = 1.2;   // horloge du dino (s) : fumée gonfle / crachat / impact. Multipliée par m.k sur un pont court
 var PROJ_T = 0.3, ANTE = 0.9, MAX_AT = 0.75, HIT_MIN = 0.3;   // arc en arrière (s) ; impact à 0,9 × base devant le dino ; au plus à 75 % du pont ; durée minimale avant l'impact
 var gt = 100, paused = false, timers = [], meteors = [], impacts = [], lostShown = false;   // gt part de 100 : un dino neuf (hop = 0) ne saute pas au premier appel
 var lane = { haut: null, bas: null }, reserve = { haut: null, bas: null };
 
+// L'horloge d'un dino part à cet endroit. Décor avec un point de cassure (PEINTS : casse) : assez tôt dans l'herbe pour que
+// la météorite tombe EXACTEMENT sur ce point, là où le chemin est peint cassé (PY 2026-12-27). Sinon : l'entrée du chemin.
+function departX(b) {
+  var P = !PLAN && PEINTS[decor];
+  return P && P.casse ? P.casse[b] - ANTE * G.base - PATH_SPEED * G.W * T_HIT : G.bridge(b).x0;
+}
 function resetTraversee() {
+  brise = null;
   timers = []; meteors = []; impacts = []; effets = []; lostShown = false;
   lane = { haut: null, bas: null }; reserve = { haut: null, bas: null };
 }
@@ -69,30 +76,30 @@ function stepAttend(m, dt) {
   if (goTo(m, s.x, s.y, dt, 1) >= 0) { m.back = false; m.mv = false; m.dir = 1; }
 }
 function stepApproche(m, dt) {
-  var r = G.bridge(m.bridge), left = goTo(m, r.x0, r.y, dt, 1);
+  var r = G.bridge(m.bridge), left = goTo(m, departX(m.bridge), r.y, dt, 1);
   if (left < 0) return;
   startTraverse(m); stepTraverse(m, left);   // le temps qui reste de l'image sert déjà à la traversée : jamais d'image perdue
 }
 function stepReserve(m, dt) {
   var r = G.bridge(m.bridge);
-  if (goTo(m, r.x0 - G.base * 0.9, r.y, dt, 1) < 0) return;
+  if (goTo(m, departX(m.bridge) - G.base * 0.9, r.y, dt, 1) < 0) return;
   m.mv = false; m.dir = 1; m.wait -= dt;
   if (m.wait <= 0) { m.hop = gt; m.wait = 0.6; }   // il trépigne en attendant son tour
 }
-// L'horloge d'un dino qui traverse part à l'ENTRÉE du chemin. Le point d'impact se déduit de la vitesse constante : là où
+// L'horloge d'un dino qui traverse part à departX. Le point d'impact se déduit de la vitesse constante : là où
 // il sera à l'instant de l'impact, plus 0,9 × base devant lui. Sur un pont court l'impact vient au plus tard à 75 % du pont.
 function startTraverse(m) {
-  var r = G.bridge(m.bridge), v = PATH_SPEED * G.W, xi = Math.min(v * T_HIT, MAX_AT * (r.x1 - r.x0));
+  var r = G.bridge(m.bridge), v = PATH_SPEED * G.W, x0 = departX(m.bridge), xi = Math.min(v * T_HIT, r.x0 - x0 + MAX_AT * (r.x1 - r.x0));
   m.state = 'traverse'; m.clock = 0; m.said = false; m.tHit = Math.max(HIT_MIN, xi / v); m.k = m.tHit / T_HIT;
   auCratere('fumee');
   if (m.good) return;
-  m.mt = { m: m, x: r.x0 + v * m.tHit + ANTE * G.base, y: r.y, big: total + meteors.length + 1 >= MAX_ERR };
+  m.mt = { m: m, x: x0 + v * m.tHit + ANTE * G.base, y: r.y, big: total + meteors.length + 1 >= MAX_ERR };
   meteors.push(m.mt);
 }
 function stepTraverse(m, dt) {
   var r = G.bridge(m.bridge);
   m.clock += dt; m.ph += dt * 1.6; m.mv = true; m.dir = 1;
-  m.x = r.x0 + PATH_SPEED * G.W * m.clock; m.y = r.y;   // avance à CHAQUE image : la position vient de l'horloge, rien ne la retient
+  m.x = departX(m.bridge) + PATH_SPEED * G.W * m.clock; m.y = r.y;   // avance à CHAQUE image : la position vient de l'horloge, rien ne la retient
   if (!m.said && m.clock >= T_SMOKE * m.k) {
     m.said = true;
     if (m.good) { m.hop = gt; blip(880, 0.15); free(m.bridge, m); }   // c'est lui qui dit oui : il sautille en marchant
@@ -115,12 +122,12 @@ function victory() {
 function impact(m) {
   var mt = m.mt, b = m.bridge;
   meteors.splice(meteors.indexOf(mt), 1); m.mt = null;
-  impacts.push({ b: b, dx: mt.x - m.x, base: G.base });
+  impacts.push({ b: b, x: mt.x, dx: mt.x - m.x, base: G.base });
   m.fails++; m.state = 'projete'; m.pt = 0; m.px = m.x; m.mv = false;
   total++; shakeE = 0; joue('explosion', mt.x, mt.y + G.base * 0.12, mt.big ? 1.5 : 1);
   blip(70, 0.35); after(0.09, function () { blip(95, 0.2); });
   lost = total >= MAX_ERR;
-  setFx('vol', stageOf(VOL_AT, total)); setFx('chem', lost ? 2 : stageOf(CHEM_AT, total));
+  setFx('vol', stageOf(VOL_AT, total)); setFx('chem', stageOf(CHEM_AT, total)); if (lost) brise = { b: b, e: 0 };   // seul le chemin touché casse, sous la météorite
   if (lost) { say('Oh non, le chemin est cassé !'); grandeEruption(); abandon(); return; }
   free(b, m);
   if (total <= 2) say('Le volcan ne veut pas ! Essaie l’autre chemin.');   // ensuite les sons seuls : la voix ne radote pas
@@ -181,7 +188,7 @@ function drawWalkers(c, t) {
 
 // ----- Les météorites : l'ombre au sol d'abord (sous les dinos), la roche ensuite (DEVANT tous les dinos) -----
 // Une météorite du chemin du bas traverse le ciel du haut : dessinée devant, elle ne semble pas frapper le dino du haut,
-// et son ombre reste sur le chemin visé. Sa position vient de l'horloge du dino : montée (0,35 à 0,65 s), puis chute.
+// et son ombre reste sur le chemin visé. Sa position vient de l'horloge du dino : montée (0,33 à 0,58 s), puis chute.
 function fallOf(mt) { var a = T_SPIT * mt.m.k; return Math.max(0, Math.min(1, (mt.m.clock - a) / (mt.m.tHit - a))); }
 function riseOf(mt) { var a = T_SMOKE * mt.m.k; return (mt.m.clock - a) / ((T_SPIT - T_SMOKE) * mt.m.k); }
 function rockBox(mt, f) { var h = G.base * 1.9 * (mt.big ? 1.6 : 1) * (0.65 + 0.35 * f); return { h: h, w: h * 138 / 256 }; }

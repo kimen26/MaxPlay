@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- Dinomino, le pont : les ponts sont plus courts, les prairies plus grandes, et le chemin casse exactement là où la météorite tombe.
 - Dinomino, le pont : la fumée du volcan, l'éruption et l'explosion de la météorite sont maintenant de vraies peintures animées ; quand la partie est perdue, le volcan explose en grand.
 - Dinomino, le pont : on prend un dino au doigt et on le pose devant un chemin, l'entrée s'éclaire. Le dino ne s'arrête plus : le volcan fume, crache ou pas, et la météorite tombe dans sa course. Deux dinos peuvent traverser en même temps.
 - « Le code secret » a un mode facile : une marque sous chaque dino, répétée sur le côté dans le même ordre, dit lequel est bon ; en difficile, seul le carré sur le côté reste. Un engrenage permet de choisir facile ou difficile, 3, 4 ou 5 trous une fois débloqués, et de remettre le jeu à zéro (parent, appui long).

@@ -77,7 +77,7 @@ async function glisse(page, cdp, from, to, pas = 6, id = 0) {
 }
 const etat = (page, idx) => page.evaluate((i) => { const m = window.__pont.dinos[i]; return m && { state: m.state, bridge: m.bridge, back: m.back }; }, idx);
 
-// 1. Traversée : x croît à chaque pas, bon et mauvais chemin, haut et bas ; impact devant lui ; fumée identique avant 0,35 s
+// 1. Traversée : x croît à chaque pas, bon et mauvais chemin, haut et bas ; impact devant lui ; fumée identique avant 0,33 s
 await scenario('traversée continue', async () => {
   const { page, ctx } = await open(780, 360, { n: 15 });
   for (const [b, good] of [['haut', false], ['bas', false], ['haut', true], ['bas', true]]) {
@@ -91,7 +91,7 @@ await scenario('traversée continue', async () => {
       check(r.imp && r.imp.dx > 0 && r.imp.dx <= 1.2 * r.imp.base, `${nom} : impact devant lui (${r.imp && (r.imp.dx / r.imp.base).toFixed(2)} base)`);
     }
   }
-  // fumée seule, sans tremblement, avant 0,35 s que le chemin soit bon ou mauvais
+  // fumée seule, sans tremblement, avant 0,33 s que le chemin soit bon ou mauvais
   const f = await page.evaluate(() => {
     const p = window.__pont, out = [];
     for (const [b, good] of [['haut', true], ['haut', false]]) {
@@ -101,8 +101,22 @@ await scenario('traversée continue', async () => {
     }
     return out;
   });
-  check(f.length === 2 && f.every((o) => o.f === 'fumee' && o.tr === 0), `fumée avant 0,35 s : ${JSON.stringify(f)}`);
+  check(f.length === 2 && f.every((o) => o.f === 'fumee' && o.tr === 0), `fumée avant 0,33 s : ${JSON.stringify(f)}`);
   await ctx.close();
+});
+
+// 1 bis. La météorite tombe au milieu de la brèche peinte, et à la 8e erreur c'est le chemin touché qui casse
+await scenario('la cassure est sous la météorite', async () => {
+  for (const [w, h] of [[780, 360], [640, 300], [1024, 768]]) for (const b of ['haut', 'bas']) {
+    const { page, ctx } = await open(w, h, { n: 15 });
+    const r = await page.evaluate((b) => {
+      const p = window.__pont; let g = 0;
+      while (!p.lost && g++ < 30000) { const m = p.dinos.find((d) => d.state === 'attend' && !p.accepts(b, d.d)); if (m && !p.meteors.length) p.send(b, m); p.step(1 / 60); }
+      return { n: p.impacts.length, ecart: Math.max(...p.impacts.map((i) => Math.abs(i.x - p.casse[b]))), brise: p.brise };
+    }, b);
+    check(r.n === 8 && r.ecart < 1 && r.brise === b, `${w}x${h} ${b} : impact sur la brèche ${JSON.stringify(r)}`);
+    await ctx.close();
+  }
 });
 
 // 2. Plusieurs dinos : un par chemin, la réserve, le refus du 3e, le double envoi
@@ -121,7 +135,7 @@ await scenario('plusieurs dinos', async () => {
     const br = p.dinos.filter((m) => p.accepts('haut', m.d)).length >= 3 ? 'haut' : 'bas';
     const A = T.pick(br, true), B = T.pick(br, true, [A]), C = T.pick(br, true, [A, B]);
     o.a = p.send(br, A); o.b = p.send(br, B); o.bEtat = B.state; o.c = p.send(br, C); o.cEtat = C.state;
-    T.until(() => B.state === 'approche'); o.bPart = B.state === 'approche' && A.clock >= 0.35 * A.k - 0.02;
+    T.until(() => B.state === 'approche'); o.bPart = B.state === 'approche' && A.clock >= 0.33 * A.k - 0.02;
     o.c2 = p.send(br, C); o.c2Etat = C.state;
     T.settle(); o.tous = [A, B, C].every((m) => p.parcs[br].dinos.some((q) => q.d === m.d));
     return o;

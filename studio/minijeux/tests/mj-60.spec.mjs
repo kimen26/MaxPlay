@@ -726,7 +726,7 @@ export async function run({ page, ok }) {
     for (const m of ['facile', 'difficile']) {
       for (let lv = 0; lv < 3; lv++) {
         await page.setViewportSize({ width: w, height: h });
-        await page.evaluate(([mm, l]) => { window.__mjTest.setMode(mm); window.__mjTest.setLevel(l); }, [m, lv]);
+        await page.evaluate(([mm, l, sec]) => { window.__mjTest.setMode(mm); window.__mjTest.setLevel(l); window.__mjTest.setSecret(sec); }, [m, lv, SECS[lv]]);   // code connu : l'essai « décalé » ne peut jamais gagner par hasard
         await jouer(faux(SECS[lv]));
         await page.waitForTimeout(750);
         const g = await page.evaluate(() => {
@@ -749,7 +749,7 @@ export async function run({ page, ok }) {
     await page.setViewportSize({ width: w, height: h });
     for (const m of ['facile', 'difficile']) {
       for (let lv = 0; lv < 3; lv++) {
-        await page.evaluate(([mm, l]) => { window.__mjTest.setMode(mm); window.__mjTest.setLevel(l); }, [m, lv]);
+        await page.evaluate(([mm, l, sec]) => { window.__mjTest.setMode(mm); window.__mjTest.setLevel(l); window.__mjTest.setSecret(sec); }, [m, lv, SECS[lv]]);   // code connu : l'essai « décalé » ne peut jamais gagner par hasard
         for (const apres of [0, 2]) {
           if (apres) { await jouer(faux(SECS[lv])); await jouer(faux(SECS[lv])); }
           await page.waitForTimeout(apres ? 700 : 150);
@@ -764,6 +764,40 @@ export async function run({ page, ok }) {
       }
     }
   }
+
+  // Consigne qui passe de 1 à 2 lignes pendant un vrai essai, SANS redimensionner ni recharger : la zone de jeu rétrécit, le plateau
+  // doit suivre (bas du bouton dans l'écran, rien ne déborde). Le contrôle « aucun défilement » d'avant ne voyait pas ce cas : il
+  // mesurait après un redimensionnement ou un rechargement, et en navigateur de bureau la barre de défilement qui apparaît change
+  // la largeur du plateau et relance le calcul à elle seule — sur téléphone (barre superposée) rien ne le relançait. Ici on coupe
+  // donc l'observation du plateau (comme sur téléphone) : seule l'observation de la zone de jeu peut corriger.
+  await page.addInitScript(() => {
+    const O = window.ResizeObserver;
+    window.ResizeObserver = class extends O {
+      observe(t, o) { if (sessionStorage.getItem('mj60SansPlateau') && t.classList && t.classList.contains('board')) return; super.observe(t, o); }
+    };
+  });
+  await page.evaluate(() => sessionStorage.setItem('mj60SansPlateau', '1'));
+  const mesureZone = () => page.evaluate(() => {
+    const R = (e) => e.getBoundingClientRect(), st = document.querySelector('.stage');
+    return { consigne: Math.round(R(document.getElementById('instruction').closest('.mp-consigne') || document.getElementById('instruction')).height), deborde: st.scrollHeight - st.clientHeight, btnBas: Math.round(R(document.getElementById('btn-ok')).bottom), traiBas: Math.round(R(document.querySelector('.tray')).bottom), vh: window.innerHeight, scroll: st.scrollTop };
+  });
+  for (const [w, h] of [[360, 740], [360, 640], [320, 568]]) {
+    for (const m of ['facile', 'difficile']) {
+      await page.setViewportSize({ width: w, height: h });
+      await page.evaluate((mm) => window.__mjTest.setMode(mm), m);
+      await rouvrir();                       // rechargement AVANT le cas, pour partir d'un état propre ; le cas lui-même ne recharge ni ne redimensionne
+      await page.evaluate((mm) => window.__mjTest.setMode(mm), m);
+      await page.evaluate(() => window.__mjTest.setLevel(0));
+      const av = await mesureZone();
+      await jouer(faux(await page.evaluate(() => window.__mjTest.secret)));          // vrai essai : « Un pion blanc ? / Un rond blanc ? Un dino doit changer de place ! » = 2 lignes
+      await page.waitForTimeout(700);
+      const ap = await mesureZone();
+      ok(`${w}×${h} ${m} : vrai essai, consigne ${av.consigne} → ${ap.consigne} px (1 → 2 lignes), sans redimensionner : zone de jeu sans débordement (${ap.deborde} px), bas du bouton ${ap.btnBas} ≤ ${ap.vh}`,
+        ap.consigne > av.consigne && ap.deborde <= 1 && ap.btnBas <= ap.vh && ap.traiBas <= ap.vh && ap.scroll === 0, JSON.stringify({ av, ap }));
+    }
+  }
+  await page.evaluate(() => sessionStorage.removeItem('mj60SansPlateau'));
+  await page.setViewportSize({ width: 360, height: 740 });
 
   // Panneau de réglages à 320×568 : tout visible sans défiler, ligne « Maintiens 2 secondes » comprise, cibles ≥ 48 px
   await page.setViewportSize({ width: 320, height: 568 });

@@ -556,7 +556,9 @@
     }
     // Hauteur = nombre ENTIER de rangées, défilement calé sur les rangées, rangée en cours toujours visible.
     // Rangées en ordre inverse dans le DOM : la plus haute en premier, la rangée 1 en dernier (en bas).
-    function fitRows() {
+    // garder = true (appel d'un observateur, pas d'une nouvelle rangée) : si la place n'a pas changé, le défilement du doigt reste où il est.
+    function fitRows(garder) {
+      const scrollAvant = rowsEl.scrollTop, placeAvant = parseFloat(rowsEl.style.height) || 0;
       rowsEl.style.flex = ''; rowsEl.style.height = ''; rowsEl.style.removeProperty('--rowy');
       const cs = getComputedStyle(stageEl);
       const base = parseFloat(cs.getPropertyValue('--rowh')) + (parseFloat(cs.getPropertyValue('--markh')) || 0);
@@ -572,7 +574,15 @@
       // avant le n-ième essai, rangées 1 à n depuis le bas. Les couvercles (hors défilement) restent visibles.
       const focus = Math.min(busy ? history.length - 1 : history.length, total - 1);
       const haut = Math.min(total - 1, Math.max(focus, n - 1));
-      rowsEl.scrollTop = (total - 1 - haut) * rowH;
+      rowsEl.scrollTop = (garder === true && Math.abs(place - placeAvant) < 0.5) ? scrollAvant : (total - 1 - haut) * rowH;
+    }
+    // Le plateau suit la zone de jeu ET lui-même : quand la consigne passe de une à deux lignes la zone rétrécit alors que le
+    // plateau (hauteur figée en px) ne peut plus changer de lui-même ; sur téléphone aucune barre de défilement ne change sa largeur.
+    // Un seul recalcul par image (requestAnimationFrame) : pas de boucle « ResizeObserver loop ».
+    let imageFit = 0;
+    function suivreTaille() {
+      cancelAnimationFrame(imageFit);
+      imageFit = requestAnimationFrame(function () { fitRows(true); });
     }
     function buildPalette(K) {
       palEl.innerHTML = '';
@@ -981,8 +991,12 @@
     btnOk.addEventListener('click', validate);
     btnEncore.addEventListener('click', recommencer);
     // le plateau grandit quand la réserve laisse la place au bouton « On recommence » : on le suit lui, pas seulement la zone de jeu
-    if (window.ResizeObserver) new ResizeObserver(fitRows).observe(document.querySelector('.board'));
-    window.addEventListener('resize', fitRows);
+    if (window.ResizeObserver) {
+      const suiveur = new ResizeObserver(suivreTaille);
+      suiveur.observe(document.querySelector('.board'));
+      suiveur.observe(stageEl);
+    }
+    window.addEventListener('resize', function () { fitRows(true); });
 
     // ── Paramètres de test : ?level=N ──
     const qs = new URLSearchParams(location.search);

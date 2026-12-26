@@ -12,7 +12,7 @@
 | Racines dico (généré, onglet Le dico) | [`../site/js/dinos-racines.js`](../../site/js/dinos-racines.js) |
 | Audio (récits + menus + spéciaux + fiches dino) | [`../site/audio/dinos/`](../../site/audio/dinos/) |
 | Images dino | [`../site/img/dinos/`](../../site/img/dinos/) |
-| Galeries images (local + grok) | [`../site/js/dinos-images-local.js`](../../site/js/) · `dinos-images-grok.js` |
+| Galeries images | `DINO_EXTRAS` dans [`../site/js/gen/dinos-ui.js`](../../site/js/gen/dinos-ui.js) + combats + bébé gagné (nos images seulement) |
 | 🎒 Images Lunii (emblèmes familles + couverture, fond noir natif) | [`content/lunii/`](content/lunii/INDEX.md) → assemblées par [`../lunii/`](../lunii/CLAUDE.md) |
 
 ## 🗂️ Gouvernance (memory/ — quintette)

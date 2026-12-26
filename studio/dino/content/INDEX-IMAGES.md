@@ -11,11 +11,10 @@
 | Besoin | Collection | Chemin |
 |---|---|---|
 | **Sprite transparent ingame** (perso de jeu, carte, HUD) | sprites | `site/img/dinos/sprites/<Nom>_sprite.png` (entier profil) · `<Nom>_tete.png` (buste) |
-| **Empreinte de pas** (jeu de piste « à qui est cette trace ? ») | traces | `site/img/dinos/traces/<Nom>_trace.png` (pictogramme plat transparent, top 15) |
+| **Empreinte de pas** (jeu de piste « à qui est cette trace ? ») | traces | `site/img/dinos/traces/<Nom>_trace.png` (empreinte fossile réaliste, seulement les bêtes à trace vérifiée) |
 | **Grande scène réaliste** (hero fiche, fond, illustration) | paleoart | `site/img/dinos/paleoart/<Nom>.jpg` (hero) + 5 scènes (voir nommage) |
 | **Coloriage à imprimer** | paleoart | `site/img/dinos/paleoart/<Nom>_coloriage.webp` |
 | **Silhouette / ombre chinoise** (vignette, quiz "qui est-ce ?") | ombres | `site/img/dinos/ombres/<Nom>_ombre.png` (noir sur transparent) |
-| **Galerie variée d'un dino** (poses, angles) | grok + wiki | via `site/js/dinos-images-grok.js` / `dinos-images-local.js` (générés) |
 | **Emblème famille / images conteuse** (fond noir, 16 gris) | lunii | `studio/dino/content/lunii/` (familles/ · voyage/ · `_sources-hd/`) |
 | **Idées / matière brute** | staging | `site/img/dinos/_new-xxl/` (local) — tout ce qui a été généré, y compris non retenu |
 
@@ -41,10 +40,10 @@
 - **Consommé par** : rien encore — réserve pour mini-jeux dino.
 - **Régénérer** : générer sur **fond gris uni** (prompts sprite dans les scripts de scratch/skill) → détourer : `python studio/dino/content/scripts/images-grok/detoure_sprite.py <in> <out.png> [tol=45]` (flood-fill bords + color-key global + anti-alias). Museau/pelage très clair → baisser tol à ~26. Toujours valider sur damier.
 
-### traces/ — empreintes pictogramme (2026-07-18)
-- **Contenu** : top 15 dinos, `<Nom>_trace.png` = empreinte de pas stylisée (icône plate 1 couleur, transparente). Pied typé (théropode griffu / raptor 2 doigts / sauropode rond / sabot / félin / nageoire mosasaure).
+### traces/ — empreintes fossiles (refaites 2026-12-17)
+- **Contenu** : `<Nom>_trace.png` = empreinte fossile réaliste dans une dalle, vue de dessus, dessin original d'après les faits sourcés de `content/sources/_audit-images-2026-12/empreintes-fossiles.md`. Seulement les bêtes dont une trace est vérifiée : pas de fichier pour une bête sans trace (pictogrammes inventés retirés le 2026-12-26).
 - **Consommé par** : rien encore — réserve pour un jeu « à qui est cette trace ? ».
-- **Régénérer** : Grok fond uni (prompt pied par type) → `detoure_sprite.py` → optimiser (64c). Remplace l'ancien `paws/` (photos scrapées, purgé).
+- **Régénérer** : `.claude/skills/dino-images-lunii/scripts/batch-dino-trace.mjs <id>` (refuse un id sans trace vérifiée), puis 800 px, PNG 256 couleurs.
 
 ### bebes/ — bébé dans sa coquille (2026-09-25)
 - **Contenu** : `<Nom>_bebe.webp`, le bébé de l'espèce qui vient d'éclore, chibi mais réaliste, signature juvénile reconnaissable (collerette + cornes naissantes du Tricératops…). Détouré, côté max 512 px.
@@ -58,9 +57,8 @@
 - **Consommé par** : galerie de la fiche (`dev-dinos.html`) via le manifeste généré `site/js/gen/dinos-combats.js` (`gen-dinos-combats.mjs`, dans `npm run build`) — seules les scènes rangées y entrent.
 - **Régénérer** : `node .claude/skills/dino-images-lunii/scripts/batch-dino-combat.mjs <id> <ennemi|proie|rival> [--fix "…"] [--try n]` (projet ChatGPT Dinosaure) → brut dans `_new-combats/` → vérification visuelle 8 critères (espèces, rapport de taille mesuré, décor d'époque, chaque animal ≤ 40 % du cadre, livrées, zéro sang/texte, zéro artefact) → `python .claude/skills/dino-images-lunii/scripts/range-combat.py <png> <Nom> <type>` → `npm run build`.
 
-### grok/ + wiki/ — galeries fiche
-- **Contenu** : grok/ = images IA filtrées (revue agents) · wiki/ = Wikimedia CC (crédits conservés).
-- **Consommé par** : `dinos-images-grok.js` / `dinos-images-local.js` (**générés** par `content/scripts/export/`, ne jamais éditer à la main).
+### grok/ + wiki/ — retirés
+- grok/ n'existe plus. wiki/ (photos Wikimedia Commons) supprimé le 2026-12-26 avec `site/js/dinos-images-local.js` : la galerie d'une fiche ne montre que nos images (Papa Yann : « on supprime tout ce qui n'était pas à nous »).
 - **Statut** : gelées — on n'ajoute plus, le paleoart a pris le relais.
 
 ---

@@ -36,9 +36,6 @@ la fois, `<script> <lang>`) : à relancer à la main après toute traduction tou
 
 ## Cas particuliers restés hors de ce dossier
 
-- `site/js/dinos-images-local.js` porte un en-tête historique « généré » mais **aucun
-  générateur n'a été retrouvé** (audit HO-R08, 2026-09-12) : il reste dans `site/js/`,
-  entretenu à la main, marqueur retiré.
 - `site/js/dinos-i18n.js` et `site/js/mj-i18n.js` sont des surcouches écrites à la main — elles
   ne sont PAS elles-mêmes générées, mais elles chargent les bundles `i18n/*.js` ci-dessus.
 - `site/lecture-data.js` reste à la racine de `site/` : narration hors périmètre de cette

@@ -1583,9 +1583,7 @@ function regimelabel(regime) {
 
 /* ── Badges d'images et audio ── */
 function hasDinoImages(dinoId) {
-  const hasLocal = DINO_EXTRAS && DINO_EXTRAS[dinoId] && DINO_EXTRAS[dinoId].length > 0;
-  const hasWiki = typeof DINO_WIKIMEDIA !== 'undefined' && DINO_WIKIMEDIA[dinoId] && DINO_WIKIMEDIA[dinoId].length > 0;
-  return hasLocal || hasWiki;
+  return !!(DINO_EXTRAS && DINO_EXTRAS[dinoId] && DINO_EXTRAS[dinoId].length > 0);
 }
 function hasDinoAudio(dinoId) {
   return !!(DINO_AUDIO[dinoId] && Object.keys(DINO_AUDIO[dinoId]).length > 0);
@@ -1695,7 +1693,7 @@ function buildFiche(d) {
   const cat = DINO_CATEGORIES.find(c => c.id === d.cat);
   const scroll = document.getElementById('fiche-scroll');
 
-  // Fusion images locales + Wikimedia
+  // Images de la galerie : uniquement les nôtres (photos Wikimedia retirées, Papa Yann 2026-12-26).
   const localExtras = (DINO_EXTRAS[d.id] || []).map(e => {
     const cle = e.label && extraLabelCle(e.label);
     return {
@@ -1704,11 +1702,6 @@ function buildFiche(d) {
       type: e.folder
     };
   });
-  const wikiExtras = (typeof DINO_WIKIMEDIA !== 'undefined' ? (DINO_WIKIMEDIA[d.id] || []) : []).map(e => ({
-    src: e.url,
-    label: e.label || d.name,
-    type: e.type || 'wikimedia'
-  }));
   const grokExtras = (typeof DINO_GROK !== 'undefined' ? (DINO_GROK[d.id] || []) : []).map(e => ({
     src: e.url,
     label: e.label || d.name,
@@ -1723,7 +1716,7 @@ function buildFiche(d) {
     type: 'paleoart'
   }));
   // Bébé éclos dans le nid : son image n'entre dans la galerie qu'une fois gagné (Papa Yann 2026-12-17).
-  const extras = [...bebeGagne(d.id), ...grokExtras, ...localExtras, ...combatExtras, ...wikiExtras];
+  const extras = [...bebeGagne(d.id), ...grokExtras, ...localExtras, ...combatExtras];
 
   const regEmoji = regimeIcon(d.cat);
   const perLabel = (DINO_PERIODES.find(p => p.id === d.periode) || {}).label || '';
@@ -2033,7 +2026,6 @@ buildMenu();
   } catch (e) {}
 })();
 </script>
-<script src="js/dinos-images-local.js"></script>
 <script src="js/gen/dinos-images-grok.js"></script>
 </body>
 </html>

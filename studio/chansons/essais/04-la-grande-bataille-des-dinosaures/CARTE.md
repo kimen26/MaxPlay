@@ -4,7 +4,7 @@ Chanson en ligne : `site/sounds/music/chansons/la-grande-bataille-des-dinosaures
 
 | N° | Fichier | Quoi | Verdict |
 |---|---|---|---|
-| e01 | `e01-2026-12-26-s-final-giganotosaurus.mp3` | S final ajouté à « Giganotosaurus », 1 min 40 | à écouter par Papa Yann |
+| e01 | `e01-2026-12-26-s-final-giganotosaurus.mp3` | S final ajouté à « Giganotosaurus », 1 min 40 | validé par Papa Yann le 2026-12-26 (« super bien la chanson, ouais tu peux changer »), en ligne |
 
 ## Méthode e01 : greffer un S, sans payer de nouvelle chanson
 

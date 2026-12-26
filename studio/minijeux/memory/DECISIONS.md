@@ -411,3 +411,20 @@ Demande PY 2026-12-17 : sur iPad, délai avant que les sons des mini-jeux et des
 - **Décision** (orchestrateur, technique, réversible) : les trous de la rangée en cours font au moins 48 px, pas 80. On pose un pion en touchant la réserve (80 px, 64 px sous 360 px de large) ; toucher un trou sert seulement à retirer un pion, une action secondaire, donc soumise au plancher 48 px des boutons (D-015).
 - **Pourquoi** : 5 colonnes et un carré d'indices ne tiennent pas en 320 px à 80 px chacune (5 × 80 = 400 px). Relevé par game-mj-reviewer (CRITIQUE-01) le 2026-12-20.
 - **Montée de niveau** : 3 parties sans faute cumulées depuis le dernier niveau franchi, sans remise à zéro, conformément aux mots de PY « plusieurs sans faute » (le « de suite » venait d'une proposition provisoire, refusé par la relecture : effet de série).
+
+
+### D-052 – 2026-12-26 · Dinomino, le pont fluide : rien ne s'arrête, et on pose le dino au doigt
+
+Demande PY 2026-12-26 : le dino avance toujours, on voit si le volcan crache ou pas, le météore arrive dans sa course,
+« y'a pas on attend ou on passe » ; glisser-déposer avec une zone surlignée. Conception challengée par Opus (jeu) et
+Sonnet (technique) : `dino-mix/arcade/CONCEPTION-PONT-FLUIDE.md`. Remplace le déroulé du refus de D-045 (secret, 8
+erreurs, étapes du volcan et météorite verticale inchangés).
+- **Une horloge par dino, qui part à l'entrée du chemin** : nuage blanc identique que le chemin soit bon ou mauvais
+  (0,35 s), puis nuage noir et boule crachée, impact à 1,35 s juste devant le dino, qui marche toujours. Le chemin se
+  parcourt à 0,24 largeur/s au lieu de 0,32 : à 0,32 la météorite arrivait après lui (calculé).
+- **Le « oui » vient du dino** (il sautille en marchant), pas du volcan : à deux dinos on ne saurait pas à qui il répond.
+- **Un dino sans réponse par chemin, plus un en réserve** : tout le monde bouge, mais 8 erreurs en rafale sont impossibles.
+- **Glisser en plus du toucher**, jamais à la place. Halo identique aux deux entrées (rien ne trahit la réponse), sauf
+  l'indice après deux refus ; éteint quand le chemin est complet, donc un halo allumé dit toujours vrai.
+- Test : `tests/pont-fluide.mjs`. Connu : avec les boutons de décor (`?decors=1`, réservés à la maquette), changer de
+  décor en pleine traversée fait tomber la météorite à côté.

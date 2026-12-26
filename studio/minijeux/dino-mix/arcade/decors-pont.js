@@ -306,7 +306,7 @@ var PEINTS = [
   // Le volcan (ChatGPT, 2026-12-18) : deux chemins de terre empilés, haut = le secret, bas = tous les autres. Départ :
   // grande prairie à gauche (slot : grille de 4 colonnes x 5 rangées = 20 places). Arrivée : prairie à droite, moitié
   // haute pour ceux du haut, moitié basse pour ceux du bas (15 à 20 dinos par zone : zones de 300 x 150 environ).
-  { nom: 'Le volcan et ses deux chemins', img: '/*IMG:decors/pont-volcan.webp*/', plan: 1, defaut: true, cy: 430, dinoScale: 0.75,   // cy : recadrage remonté pour voir le cône du volcan ; dinoScale : dinos à 75 % dans ce décor
+  { nom: 'Le volcan et ses deux chemins', img: '/*IMG:decors/pont-volcan.webp*/', plan: 1, defaut: true, cy: 430, dinoScale: 0.75, cratere: { x: 1040, y: 157 },   // cratere : bouche du volcan (monde) ; cy : recadrage remonté pour voir le cône du volcan ; dinoScale : dinos à 75 % dans ce décor
     // étapes peintes sur le décor (rectangles repeints, box = x, y, largeur, hauteur) : volcan e1..e5, terrain u1, u2, u4 (jamais u3, les trous)
     etapes: {
       volcan: { box: [740, 16, 600, 290], imgs: ['/*IMG:decors/volcan-etapes/rec/v1.webp*/', '/*IMG:decors/volcan-etapes/rec/v2.webp*/', '/*IMG:decors/volcan-etapes/rec/v3.webp*/', '/*IMG:decors/volcan-etapes/rec/v4.webp*/', '/*IMG:decors/volcan-etapes/rec/v5.webp*/'] },

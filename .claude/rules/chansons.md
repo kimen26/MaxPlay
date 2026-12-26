@@ -3,7 +3,6 @@ paths:
   - "studio/chansons/**"
   - "site/sounds/music/chansons/**"
   - "site/musique.html"
-  - ".claude/skills/ecrire-chanson/**"
 ---
 
 # Chansons : prononciation (règle auto-chargée)

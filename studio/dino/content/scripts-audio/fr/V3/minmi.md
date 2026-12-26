@@ -19,7 +19,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 3 mètres de long — [amazed] comme trois enfants de 4 ans allongés. Debout, 0 virgule 9 mètre de haut — [curious] aussi grand qu'un enfant de 4 ans. Et 300 kilos — [proud] aussi lourd que 2 ânes.
+**NARRATEUR H** [excited] : 3 mètres de long — [amazed] comme trois enfants de 4 ans allongés. Debout, 90 centimètres de haut — [curious] aussi grand qu'un enfant de 4 ans. Et 300 kilos — [proud] aussi lourd que 2 ânes.
 **WEX** [gasps] : 2 ânes, pour un si petit dino ?
 **NARRATEUR H** [confident] : Oui, [pauses] tout son poids venait de son armure. [amazed] Mais il avait des pattes plus longues que ses cousins blindés.
 

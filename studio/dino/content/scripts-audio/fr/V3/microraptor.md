@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 0 virgule 77 mètre de long — [quickly] comme un gros chat allongé ! Debout, il ne faisait que 0 virgule 3 mètre de haut — il t'arrivait aux genoux ! Et il pesait à peine 1 kilo — [gently] léger comme un petit oiseau.
+**NARRATEUR H** [excited] : Il mesurait 77 centimètres de long — [quickly] comme un gros chat allongé ! Debout, il ne faisait que 30 centimètres de haut — il t'arrivait aux genoux ! Et il pesait à peine 1 kilo — [gently] léger comme un petit oiseau.
 **WEX** [curious] : Tout petit comme ça, et carnivore quand même ?
 **NARRATEUR H** [playful] : Oui. [proud] Petit mais mangeur de tout — des lézards, des poissons, de petits animaux.
 

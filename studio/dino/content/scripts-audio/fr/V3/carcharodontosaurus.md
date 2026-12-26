@@ -20,7 +20,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 13 mètres de long — aussi long qu'un bus RATP ! [quickly] Debout, il faisait 3 virgule 8 mètres de haut — comme deux Papas l'un sur l'autre ! Et il pesait 7 mille kilos — [amazed] aussi lourd qu'un éléphant et un rhinocéros ensemble !
+**NARRATEUR H** [excited] : Il mesurait 13 mètres de long — aussi long qu'un bus RATP ! [quickly] Debout, il faisait 3 mètres 80 de haut — comme deux Papas l'un sur l'autre ! Et il pesait 7 mille kilos — [amazed] aussi lourd qu'un éléphant et un rhinocéros ensemble !
 **WEX** [amazed] : Il me dépasserait de beaucoup ?
 **NARRATEUR H** [serious] : Énormément. [amazed] C'est l'un des plus grands carnivores de toute l'histoire.
 

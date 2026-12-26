@@ -18,7 +18,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 1 virgule 2 mètre de long — [amazed] comme un grand chien — un labrador. Debout, 0 virgule 4 mètre de haut — [curious] il t'arrivait aux genoux. Et 4 kilos — [proud] aussi lourd qu'un gros chat.
+**NARRATEUR H** [excited] : 1 mètre 20 de long — [amazed] comme un grand chien — un labrador. Debout, 40 centimètres de haut — [curious] il t'arrivait aux genoux. Et 4 kilos — [proud] aussi lourd qu'un gros chat.
 **WEX** [gasps] : Tout petit, alors.
 **NARRATEUR H** [confident] : Minuscule, oui. [amazed] Mais il courait déjà sur ses deux pattes arrière.
 

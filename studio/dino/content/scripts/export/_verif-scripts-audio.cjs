@@ -19,6 +19,7 @@
 //     doit en plus citer un numéro de spécimen.
 //   Les KO déjà présents le jour où ces deux règles sont branchées vivent dans LEGACY_ETYMO / LEGACY_FACTCHECK
 //   (avertissement, jamais erreur) — à vider par EP-D22, n'y ajoute jamais un id neuf.
+//   - FR : aucune mesure dite avec « virgule » ni écrite en décimal dans une réplique (PY 2026-12-26)
 // Avertissements (n'arrêtent pas) : CAPS sur mot < 4 lettres · réplique Narrateur sans tag · « -sau-rus » syllabé latin · bloc > 700 car.
 const fs = require('fs');
 const path = require('path');
@@ -162,6 +163,9 @@ function checkFile(file) {
     if (/\b(max|doudou|peluche|nounours)\b/i.test(plain)) errs.push(`bloc ${L} : mot interdit (max/doudou/peluche/nounours)`);
     if (/\bregard/i.test(plain)) errs.push(`bloc ${L} : « regarde » (audio = écouter)`);
     if (L !== 'B' && /\bbus\b/i.test(plain)) errs.push(`bloc ${L} : « bus » hors échelle du bloc B`);
+    // PY 2026-12-26 : une mesure se dit comme on parle (« 1 mètre 80 », « 90 centimètres », « 2200 kilos »),
+    // jamais « 1 virgule 8 mètre », ni un décimal en chiffres que la voix lirait « virgule ».
+    if (LANG === 'fr' && /\d\s*virgule\s*\d|\d[.,]\d|\b0 mètre/i.test(plain)) errs.push(`bloc ${L} : mesure décimale (« virgule ») — dire « 1 mètre 80 », « 90 centimètres », « 2200 kilos »`);
     if (/elvis|ferrari|jurassic park|vroum/i.test(plain)) errs.push(`bloc ${L} : référence adulte interdite`);
   }
   // Retour PY 2026-09-05 : le dino de la fiche est le centre. Tritri (le Tricératops de Wex) = 1 mention max par fiche
@@ -181,7 +185,8 @@ function checkFile(file) {
     const nums = [['taille', d.taille_m], ['hauteur', d.hauteur_m], ['poids', d.poids_t >= 1 ? d.poids_t : Math.round(d.poids_t * 1000)]];
     for (const [k, v] of nums) {
       if (v == null) continue;
-      const forms = [String(v), frNum(v), frNum(v).replace(',', ' virgule '), String(v).replace('.', ' virgule ')];
+      const forms = [String(v), frNum(v)];
+      if (k !== 'poids' && v < 1) forms.push(`${Math.round(v * 100)} centimètres`);
       if (!Number.isInteger(v)) { const [i, dec] = String(v).split('.'); const u = k === 'poids' ? 'tonnes' : 'mètres'; forms.push(`${i} ${u} ${dec}`, `${i} ${u} ${dec}0`, `${i} ${u.replace(/s$/, '')} ${dec}`); if (dec === '5') forms.push(`${i} ${u} et demi`, `${i} ${u.replace(/s$/, '')} et demi`); }
       if (k === 'poids' && d.poids_t >= 1) forms.push(String(Math.round(d.poids_t * 1000)), String(Math.round(d.poids_t * 1000)).replace(/(\d)(\d{3})$/, '$1 $2'), `${frNum(d.poids_t)} tonne`);
       if (!forms.some(f => B.includes(f.toLowerCase()))) errs.push(`bloc B : chiffre ${k} (${v}) introuvable`);

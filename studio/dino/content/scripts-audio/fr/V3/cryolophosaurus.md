@@ -20,7 +20,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 6 virgule 5 mètres de long — aussi long qu'une rue à deux voies est large — il barrait la route ! [quickly] Debout, il faisait 2 virgule 5 mètres de haut — aussi haut qu'un but de foot ! Et il pesait 400 kilos — [amazed] aussi lourd que 2 lions !
+**NARRATEUR H** [excited] : Il mesurait 6 mètres 50 de long — aussi long qu'une rue à deux voies est large — il barrait la route ! [quickly] Debout, il faisait 2 mètres 50 de haut — aussi haut qu'un but de foot ! Et il pesait 400 kilos — [amazed] aussi lourd que 2 lions !
 **WEX** [amazed] : Un carnivore tout seul, si loin de tout ?
 **NARRATEUR H** [confident] : Oui. [proud] Le roi du bout du monde, sans aucun concurrent connu à sa taille.
 

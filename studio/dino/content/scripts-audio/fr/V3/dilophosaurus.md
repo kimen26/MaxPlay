@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 7 mètres de long — comme deux voitures l'une derrière l'autre ! [quickly] Debout, il faisait 2 virgule 4 mètres de haut — aussi haut qu'un but de foot ! Et il pesait 350 kilos — [amazed] aussi lourd que 2 ânes ! [serious] Et il pouvait courir à 25 kilomètres à l'heure — aussi vite qu'un vélo qui roule bien.
+**NARRATEUR H** [excited] : Il mesurait 7 mètres de long — comme deux voitures l'une derrière l'autre ! [quickly] Debout, il faisait 2 mètres 40 de haut — aussi haut qu'un but de foot ! Et il pesait 350 kilos — [amazed] aussi lourd que 2 ânes ! [serious] Et il pouvait courir à 25 kilomètres à l'heure — aussi vite qu'un vélo qui roule bien.
 **WEX** [curious] : Il courait vite pour chasser ?
 **NARRATEUR H** [confident] : Assez vite, oui. [quickly] Des longues pattes fines, faites pour la course.
 

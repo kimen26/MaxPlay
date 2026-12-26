@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 13 mètres de long — aussi long qu'un bus RATP ! [quickly] Debout, il faisait 3 virgule 3 mètres de haut — comme deux Papas l'un sur l'autre ! Et il pesait 7 mille kilos — [amazed] aussi lourd qu'un éléphant et un rhinocéros ensemble ! [serious] Les savants pensent qu'il pouvait atteindre 50 kilomètres à l'heure, mais seulement sur de courtes distances — aussi vite qu'une voiture en ville.
+**NARRATEUR H** [excited] : Il mesurait 13 mètres de long — aussi long qu'un bus RATP ! [quickly] Debout, il faisait 3 mètres 30 de haut — comme deux Papas l'un sur l'autre ! Et il pesait 7 mille kilos — [amazed] aussi lourd qu'un éléphant et un rhinocéros ensemble ! [serious] Les savants pensent qu'il pouvait atteindre 50 kilomètres à l'heure, mais seulement sur de courtes distances — aussi vite qu'une voiture en ville.
 **WEX** [gasps] : Aussi vite qu'une voiture ?
 **NARRATEUR H** [confident] : Oui. [warmly] Mais seulement par petits élans, [serious] il ne tenait pas la course longtemps.
 

@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 2 mètres de long — [quickly] aussi long qu'une moto ! Debout, il ne faisait que 0 virgule 5 mètre de haut — [playful] il t'arrivait aux fesses ! Et il pesait 15 kilos — aussi lourd qu'un enfant de 4 ans.
+**NARRATEUR H** [excited] : Il mesurait 2 mètres de long — [quickly] aussi long qu'une moto ! Debout, il ne faisait que 50 centimètres de haut — [playful] il t'arrivait aux fesses ! Et il pesait 15 kilos — aussi lourd qu'un enfant de 4 ans.
 **WEX** [gasps] : Si petit que ça ?
 **NARRATEUR H** [confident] : Oui. [amazed] Dans les films on le montre énorme et sans plumes, mais le vrai Vélociraptor était couvert de plumes, [proud] à peine plus grand qu'un gros chien.
 

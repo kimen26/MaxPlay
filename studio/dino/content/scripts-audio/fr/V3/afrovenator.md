@@ -18,7 +18,7 @@
 **NARRATEUR H** [happily] : En entier, oui. [confident] Il vivait au Niger, il y a 165 millions d'années, [pauses] au Jurassique.
 
 ### BLOC B — Taille
-**NARRATEUR H** [excited] : 7 mètres de long — comme deux voitures l'une derrière l'autre. [quickly] 1 virgule 9 mètre de haut — aussi haut qu'une porte. Et 700 kilos — [amazed] aussi lourd qu'une vache.
+**NARRATEUR H** [excited] : 7 mètres de long — comme deux voitures l'une derrière l'autre. [quickly] 1 mètre 90 de haut — aussi haut qu'une porte. Et 700 kilos — [amazed] aussi lourd qu'une vache.
 **WEX** [curious] : Si peu lourd, pour un chasseur ?
 **NARRATEUR H** [confident] : Oui, il était mince. [proud] Un chasseur léger, avec de longues pattes.
 

@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Ses ailes ouvertes faisaient 6 mètres d'un bout de l'aile à l'autre — larges comme une voiture et demie ! Mises bout à bout, ça fait [quickly] aussi long qu'une rue à deux voies est large — il barrait la route ! Debout, il faisait 1 virgule 8 mètre de haut — [proud] aussi grand que Papa debout ! Et il pesait 25 kilos — aussi lourd qu'un chien. [amazed] Et en vol, les savants pensent qu'il pouvait filer à 32 kilomètres à l'heure — aussi vite qu'un cheval au petit galop.
+**NARRATEUR H** [excited] : Ses ailes ouvertes faisaient 6 mètres d'un bout de l'aile à l'autre — larges comme une voiture et demie ! Mises bout à bout, ça fait [quickly] aussi long qu'une rue à deux voies est large — il barrait la route ! Debout, il faisait 1 mètre 80 de haut — [proud] aussi grand que Papa debout ! Et il pesait 25 kilos — aussi lourd qu'un chien. [amazed] Et en vol, les savants pensent qu'il pouvait filer à 32 kilomètres à l'heure — aussi vite qu'un cheval au petit galop.
 **WEX** [curious] : Et sa drôle de crête, [gasps] derrière la tête ?
 **NARRATEUR H** [confident] : Elle l'aidait peut-être à guider son vol, [slowly] comme un gouvernail.
 

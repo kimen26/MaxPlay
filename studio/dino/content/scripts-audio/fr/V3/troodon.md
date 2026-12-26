@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 2 virgule 2 mètres de long — [quickly] aussi long qu'une moto ! Debout, il faisait 0 virgule 9 mètre de haut — aussi grand qu'un enfant de 4 ans ! Et il pesait 50 kilos — [proud] aussi lourd qu'un loup. [amazed] Et les savants pensent qu'il pouvait courir à 50 kilomètres à l'heure — aussi vite qu'une voiture en ville.
+**NARRATEUR H** [excited] : Il mesurait 2 mètres 20 de long — [quickly] aussi long qu'une moto ! Debout, il faisait 90 centimètres de haut — aussi grand qu'un enfant de 4 ans ! Et il pesait 50 kilos — [proud] aussi lourd qu'un loup. [amazed] Et les savants pensent qu'il pouvait courir à 50 kilomètres à l'heure — aussi vite qu'une voiture en ville.
 **WEX** [gasps] : Aussi vite qu'une voiture ?
 **NARRATEUR H** [confident] : Oui, avec de longues jambes fines, [proud] faites pour courir.
 

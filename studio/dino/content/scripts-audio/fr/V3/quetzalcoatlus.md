@@ -6,14 +6,14 @@
 > Étymologie conforme à `_ETYMO-RACINES-50.md` + `nom_etym` : nom aztèque *Quetzalcoatl* (dieu serpent à plumes) + suffixe latin *-us* → « le Quetzalcoatl » (nom donné au plus grand animal volant connu).
 > Fact-check Grokipedia + Wikipedia (2026-09-05) : Quetzalcoatlus northropi, formation Javelina (Texas, Amérique du Nord), Crétacé final (~68-66 Ma) — **contemporain du Tricératops** (même région, même fin de Crétacé, Amérique du Nord). Un des plus grands animaux volants jamais connus, envergure ~10-11 m. Marchait aussi bien qu'il volait (quadrupède au sol, membres antérieurs robustes) — chassait probablement de petits animaux au sol plutôt qu'en pêchant, contrairement au Ptéranodon.
 > Tritri : **AUTORISÉ ici** (seul de ce lot) — Amérique du Nord, Crétacé final, contemporain plausible du Tricératops. Touche légère en bloc C/D, running gag Wex, jamais de familiarité déplacée.
-> Prononciation : « Quetzalcoatlus » respellé **Kèt-zal-ko-atluss** (mot aztèque, dur, lexique §2, déjà gravé).
+> Prononciation : « Quetzalcoatlus » respellé **Kèt-zal-ko-atluce** (mot aztèque, dur, lexique §2, déjà gravé).
 > Grep-interdits OK. Wex FR standard, aucun tic écrit, jamais de `!` final.
 
 ## Quetzalcoatlus — Quetzalcoatlus northropi
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Kèt-zal-ko-atluss. Ce nom vient d'un dieu ! [serious] Quetzalcoatl, c'est le grand serpent à plumes des Aztèques, un peuple ancien du Mexique. [curious] Un sacré nom pour un sacré animal, non ?
+**NARRATEUR H** [excited] : Kèt-zal-ko-atluce. Ce nom vient d'un dieu ! [serious] Quetzalcoatl, c'est le grand serpent à plumes des Aztèques, un peuple ancien du Mexique. [curious] Un sacré nom pour un sacré animal, non ?
 **WEX** [amazed] : Le dinosaure du dieu serpent à plumes.
 **NARRATEUR H** [serious] : Attention, [gently] ce n'est justement pas un dinosaure — c'est un reptile volant, un ptérosaure. [proud] Il vivait en Amérique du Nord, il y a 68 millions d'années.
 **WEX** [gasps] : C'était l'époque de Tritri, ça ?

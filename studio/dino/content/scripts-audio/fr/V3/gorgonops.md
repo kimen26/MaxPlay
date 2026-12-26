@@ -19,7 +19,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 1 mètre 80 de long — comme un grand Papa allongé par terre ! [amazed] Debout, il faisait 0 virgule 8 mètre de haut — il t'arrivait au nombril ! Et il pesait 100 kilos — [serious] aussi lourd qu'un cochon !
+**NARRATEUR H** [excited] : Il mesurait 1 mètre 80 de long — comme un grand Papa allongé par terre ! [amazed] Debout, il faisait 80 centimètres de haut — il t'arrivait au nombril ! Et il pesait 100 kilos — [serious] aussi lourd qu'un cochon !
 **WEX** [curious] : Pas très grand, alors ?
 **NARRATEUR H** [confident] : Pas très grand — mais dans sa région, [serious] à son époque, personne n'était plus fort que lui.
 

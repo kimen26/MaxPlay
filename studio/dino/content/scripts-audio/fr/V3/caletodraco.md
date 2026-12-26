@@ -20,7 +20,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Passons à sa taille. Environ 6 mètres de long — aussi long qu'une rue à deux voies est large — il barrait la route ! [quickly] Environ 1 virgule 9 mètre de haut — aussi haut qu'une porte ! Et environ 700 kilos — [amazed] aussi lourd qu'une vache !
+**NARRATEUR H** [excited] : Passons à sa taille. Environ 6 mètres de long — aussi long qu'une rue à deux voies est large — il barrait la route ! [quickly] Environ 1 mètre 90 de haut — aussi haut qu'une porte ! Et environ 700 kilos — [amazed] aussi lourd qu'une vache !
 **WEX** [gasps] : Il bloquait toute la rue ?
 **NARRATEUR H** [serious] : Presque, oui. Mais ce sont des estimations : [confident] on n'a retrouvé que les os de ses hanches, le bassin, et un os de sa queue. [curious] Le reste, on le devine d'après son cousin, le Carnotaure.
 

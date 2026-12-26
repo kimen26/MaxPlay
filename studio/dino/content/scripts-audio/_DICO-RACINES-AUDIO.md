@@ -96,7 +96,7 @@ wex: [happily] Eu-o-plo-**céphale** et Pa-chy-**céphalo**-saure — tous les d
 **`-mime`** | grec | `dico-mime`
 
 narrateur_h: *-mi-me* ou *-mi-mus*, en grec ça veut dire qui imite — c'est pareil !
-wex: [excited] Gal-li-**mimus** imitait la poule, Su-cho-**mimus** imitait le crocodile — des champions !
+wex: [excited] Ga-li-**mimuce** imitait la poule, Su-ko-**mimuce** imitait le crocodile — des champions !
 
 ---
 

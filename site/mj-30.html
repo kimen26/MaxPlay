@@ -171,7 +171,7 @@
 
     const shuffle = MJKit.shuffle;
     // Mesures affichées (« 9,5 m ») ET dites (PY 2026-12-10) : une phrase par VALEUR
-    // (« 9,5 mètres ! »), partagée par tous les dinos qui ont la même mesure, dite juste après
+    // (« 9 mètres 50 ! »), partagée par tous les dinos qui ont la même mesure, dite juste après
     // le nom. La liste des MP3 se tire de ce code (MJ30_MESURES_DITES, plus bas) : une donnée
     // qui change dans l'encyclopédie suit toute seule. Virgule décimale à l'écran. L'EN parle en pieds et en livres (charte i18n dino,
     // chiffres ronds) ; toute autre langue reste en métrique — les données taille_m / poids_t ne bougent pas.
@@ -189,29 +189,44 @@
     }
 
     // Mesure DITE : mêmes valeurs que l'étiquette, unité en toutes lettres et accordée
-    // (FR : singulier sous 2, « 1,5 mètre » ; EN : singulier pour 1 seul, « 1 foot »).
+    // (FR : singulier sous 2 ; EN : singulier pour 1 seul, « 1 foot »).
+    // En français on ne dit JAMAIS « virgule » (PY 2026-12-26) : « 9 mètres 50 »,
+    // « 50 centimètres », « 1200 kilos », comme on parle.
     function unite(cle, valeur) {
       const un = IMPERIAL ? valeur === 1 : valeur < 2;
       return MJi18n.t('mj-30', 'unite.' + cle + (un ? 'Un' : ''), {
         metres: 'mètres', metresUn: 'mètre', tonnes: 'tonnes', tonnesUn: 'tonne', kilos: 'kilos', kilosUn: 'kilo',
+        centimetres: 'centimètres', centimetresUn: 'centimètre',
       }[cle + (un ? 'Un' : '')]);
+    }
+    // 9.5 → « 9 mètres 50 » · 0.5 → « 50 centimètres » · 7 → « 7 mètres »
+    function metresParles(m) {
+      const cm = Math.round(m * 100), entier = Math.floor(cm / 100), reste = cm % 100;
+      if (!entier) return reste + ' ' + unite('centimetres', reste);
+      return entier + ' ' + unite('metres', entier) + (reste ? ' ' + reste : '');
+    }
+    // 1.2 → « 1200 kilos » (« 1 tonne 2 » s'entend « une tonne d'œufs ») · 7 → « 7 tonnes »
+    function tonnesParlees(t) {
+      if (Number.isInteger(t)) return t + ' ' + unite('tonnes', t);
+      const kilos = Math.round(t * 1000);
+      return kilos + ' ' + unite('kilos', kilos);
     }
     const POINT = IMPERIAL ? '!' : ' !'; // espace insécable avant « ! » en français seulement
     function mesureDite(d, mesure) {
       if (mesure === 'poids_t') {
         if (d.poids_t >= 1) {
           const t = Math.round(d.poids_t * (IMPERIAL ? 1.1 : 1) * 10) / 10;
-          return nombre(t) + ' ' + unite('tonnes', t) + POINT;
+          return (IMPERIAL ? nombre(t) + ' ' + unite('tonnes', t) : tonnesParlees(t)) + POINT;
         }
         const kg = d.poids_t * 1000;
         const v = IMPERIAL ? Math.max(1, Math.round(kg * 2.205)) : Math.round(kg);
         return v + ' ' + unite('kilos', v) + POINT;
       }
       const m = IMPERIAL ? Math.round(d.taille_m * 3.281) : Math.round(d.taille_m * 10) / 10;
-      return nombre(m) + ' ' + unite('metres', m) + POINT;
+      return (IMPERIAL ? nombre(m) + ' ' + unite('metres', m) : metresParles(m)) + POINT;
     }
     // Slug du MP3 = la mesure dite, slugifiée dans la langue jouée (les valeurs EN, en pieds,
-    // ne sont pas celles du FR) : sounds/voix/phrases/mesure-9-5-metres.mp3,
+    // ne sont pas celles du FR) : sounds/voix/phrases/mesure-9-metres-50.mp3,
     // sounds/voix/en/phrases/mesure-31-feet.mp3.
     function slugMesure(texte) {
       return 'mesure-' + texte.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')

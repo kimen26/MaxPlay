@@ -16,7 +16,7 @@
 | `y` (grec) | son « i » | **i** — Pach**i**, Bar**i**onix |
 | `x` final | son « ks » | **ks** / **x** clair — Baryon**ix**, Arkéopté-r**ix** |
 | `ae` / `oe` | son « é » | **é** — Ark**é**optéryx, C**é**lophysis |
-| `-us` final (latin) | S souvent **avalé** | écrire **« -saure »** (forme FR) ; si pas de forme FR → **« -uss »** (Gallimi-**muss**) |
+| `-us` final (latin) | S souvent **avalé** | écrire **« -saure »** (forme FR) ; si pas de forme FR → **« -uce »** (Gallimi-**muce**, comme « puce »). ❌ Plus de « -uss » ni de nom latin brut : dits « -ouss » (PY 2026-12-26, L-D-104) |
 | `Th-` en tête | lu « Zé » (anglais) | **« Thé- »** ou **« T- »** |
 | `ps-` en tête | « ps » | garder mais **syllaber** : P-si-ta-co |
 | `sh` | son « ch » | OK en FR, mais on peut écrire **« ch »** par sécurité |
@@ -43,19 +43,19 @@
 | Parasaurolophus | **Pa-ra-sau-ro-lofe** | ph→f, -us |
 | Corythosaure | **Co-ri-to-saure** | y→i, th→t |
 | Coelophysis | **Sé-lo-fi-zis** | oe→é, ph→f, y→i |
-| Compsognathus | **Komp-so-gna-tuss** | th→t, -us |
-| Gallimimus | **Ga-li-mi-muss** | -us |
-| Deinonychus | **Daï-no-ni-kuss** | ch→k, y→i, -us |
-| Suchomimus | **Su-ko-mi-muss** | ch→k, -us |
+| Compsognathus | **Komp-so-gna-tuce** | th→t, -us |
+| Gallimimus | **Ga-li-mi-muce** | -us |
+| Deinonychus | **Daï-no-ni-cuce** | ch→k, y→i, -us |
+| Suchomimus | **Su-ko-mi-muce** | ch→k, -us |
 | Baryonyx | **Ba-ri-o-nix** | y→i, x→ks |
 | Archaeoptéryx | **Ar-ké-op-té-rix** | ae→é, ch→k, y→i, x |
 | Hatzegopteryx | **Hat-zé-gop-té-rix** | Hațeg roumain, y→i, x → validée Papa Yann 2026-07-20 |
-| Quetzalcoatlus | **Kèt-zal-ko-atluss** | aztèque, dur |
+| Quetzalcoatlus | **Kèt-zal-ko-atluce** | aztèque, dur |
 | Ptéranodon | **Pté-ra-no-don** | Pt initial |
 | Psittacosaure | **P-si-ta-co-saure** | ps initial |
 | Styracosaure | **Sti-ra-co-saure** | y→i |
 | Pachyrhinosaure | **Pa-ki-ri-no-saure** | ch→k, y→i, rh→r |
-| Diplodocus | **Di-plo-do-kuss** | -us (sinon « -kus » ok) |
+| Diplodocus | **Di-plo-do-cuce** | -us : brut, dit « docouss » 4 prises sur 4 ; « cuce », dit « cus » 4 sur 4 (mesuré 2026-12-26) |
 | Iguanodon | **I-goua-no-don** | gua |
 | Troodon | **Tro-o-don** | double o |
 | Shonisaure | **Cho-ni-saure** | sh→ch |
@@ -66,7 +66,7 @@
 | Moschops | **Mos-kops** | ch→k (khi grec de *moschos*, même règle que Brachiosaure) — ajouté 2026-07-25 |
 | Édaphosaure | **É-da-fo-saure** | ph→f — ajouté 2026-07-25 |
 | Lystrosaure | **Lis-tro-saure** | y→i — ajouté 2026-07-25 |
-| Saurolophe | **So-ro-lo-fuss** | ph→f, -us. ⚠️ Piège de confusion : à ne PAS confondre à l'oral avec Parasaurolophus (« Pa-ra-sau-ro-lofe ») — Saurolophus n'a pas le préfixe « para- », graphie différente pour éviter que les deux se ressemblent en bouche — ajouté 2026-07-27 |
+| Saurolophe | **So-ro-lo-fuce** | ph→f, -us. ⚠️ Piège de confusion : à ne PAS confondre à l'oral avec Parasaurolophus (« Pa-ra-sau-ro-lofe ») — Saurolophus n'a pas le préfixe « para- », graphie différente pour éviter que les deux se ressemblent en bouche — ajouté 2026-07-27 |
 | Edmontonia | **Ed-mon-to-ni-a** | pas de forme FR en « -saure » (contrairement à Edmontosaure) ; `-ia` final se dit tel quel, PAS de S à avaler — ajouté 2026-07-28 (complétion couverture C6a) |
 | Glyptodon | **Gli-pto-don** | y→i (règle §1) — **✅ VALIDÉ Papa Yann à l'oreille 2026-07-28** (preview groupé), régénéré en production (`glyptodon-nom.mp3`) |
 | Aenocyon | **É-no-si-on** | ae→é, y→i — **✅ VALIDÉ Papa Yann à l'oreille 2026-07-28** (preview groupé), régénéré en production (`aenocyon-nom.mp3`) |

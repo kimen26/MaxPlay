@@ -19,7 +19,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 2 mètres de long — aussi long qu'une moto ! [amazed] Debout, il faisait 0 virgule 5 mètre de haut — il t'arrivait aux fesses ! Et il pesait 150 kilos — [serious] aussi lourd qu'un âne !
+**NARRATEUR H** [excited] : Il mesurait 2 mètres de long — aussi long qu'une moto ! [amazed] Debout, il faisait 50 centimètres de haut — il t'arrivait aux fesses ! Et il pesait 150 kilos — [serious] aussi lourd qu'un âne !
 **WEX** [playful] : Aussi lourd qu'un âne, mais avec des nageoires ?
 **NARRATEUR H** [chuckles] : Avec des nageoires, oui — [confident] faites de doigts, comme une grande main plate.
 

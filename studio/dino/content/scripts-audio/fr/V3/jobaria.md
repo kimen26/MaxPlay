@@ -20,13 +20,13 @@
 **NARRATEUR H** [happily] : Exactement. [confident] Il vivait au Niger, il y a 165 millions d'années, [pauses] au Jurassique.
 
 ### BLOC B — Taille
-**NARRATEUR H** [excited] : 17 mètres de long — aussi long qu'un bus accordéon. [quickly] 4 virgule 5 mètres de haut — aussi haut qu'un bus anglais à deux étages. Et 16 mille kilos — [amazed] aussi lourd que 8 rhinocéros.
+**NARRATEUR H** [excited] : 17 mètres de long — aussi long qu'un bus accordéon. [quickly] 4 mètres 50 de haut — aussi haut qu'un bus anglais à deux étages. Et 16 mille kilos — [amazed] aussi lourd que 8 rhinocéros.
 **WEX** [amazed] : Huit rhinocéros, et tout ça sur quatre pattes.
 **NARRATEUR H** [confident] : Oui. [proud] Des pattes solides comme des piliers.
 
 ### BLOC C — Comment il vivait
 **NARRATEUR H** [serious] : Herbivore. Il coupait feuilles et branches avec ses dents en forme de cuillère. [confident] On a trouvé des grands et des petits Jobaria ensemble, [curious] alors il vivait peut-être en troupeau.
-**WEX** [curious] : Il avait un cou aussi long que le Diplodocus ?
+**WEX** [curious] : Il avait un cou aussi long que le Diplodocuce ?
 **NARRATEUR H** [confident] : Un peu plus court. [softly] Mais assez long pour brouter bien au-dessus du sol. [nervous] Et un chasseur rôdait par là, l'Afrovénator : [serious] les adultes étaient sans doute trop gros pour lui, mais les petits devaient se méfier.
 
 ### BLOC D — Le truc fou

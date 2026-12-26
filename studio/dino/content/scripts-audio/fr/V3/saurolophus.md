@@ -5,7 +5,7 @@
 > Étymologie conforme à `_ETYMO-RACINES-50.md` (sauro- = lézard, -lophus = crête) → « lézard à crête ».
 > Fact-check (sourcé 2026-11-03) : Grokipedia https://grokipedia.com/page/Saurolophus — « Late Cretaceous period, approximately 74 to 70 million years ago » (70 Ma) ; « Saurolophus osborni was notably shorter, estimated at around 9–10 meters in length » (9 m) ; « potential biogeographic connections across Beringia » (pont de terre) ; « Herding in Saurolophus likely served as a key strategy for predation avoidance in the predator-rich Nemegt Formation, where theropods such as Tarbosaurus bataar coexisted » (Tarbosaure confirmé, troupeau = « probable ») ; Wikipédia EN https://en.wikipedia.org/wiki/Saurolophus : « S. osborni [...] has been estimated to have weighed around 3 tonnes », « at least 21 Saurolophus individuals can be currently found » (Dragon's Tomb) et « the exact conditions and cause surrounding the group death can not be determined » ; Albertosaure : Wikipédia EN https://en.wikipedia.org/wiki/Albertosaurus — faune de la Horseshoe Canyon Formation, « hadrosaurs [...] Edmontosaurus, Saurolophus, and Hypacrosaurus » (cohabitation confirmée). **Corrigé le 2026-11-03** : poids 3,5 t → **3 t** (Wikipédia EN) → « aussi lourd qu'un hippopotame » ; « plus de cent Saurolophes » → **« plus de vingt »** (Grokipedia dit « over 100 carcasses », Wikipédia EN dit « at least 21 » : seul « plus de vingt » est vrai dans les deux) ; « surpris par une crue » → **cause retirée** (Wikipédia EN : cause indéterminée) ; « très grand troupeau » → « troupeau » / « groupe ». **Non sourcé → « peut-être »** : la hauteur de 3 m (ni Grokipedia ni Wikipédia EN ne la donnent). Crête pleine, éperon vers l'arrière, signal visuel : déjà dit comme hypothèse.
 > ⚠️ Vérité critique tenue : la crête est un ÉPERON D'OS PLEIN, droit, pointant vers l'arrière-haut — jamais décrite comme creuse ni comme faisant de la musique (ça, c'est le Parasaurolophus, cité en contraste). Hypothèse du signal visuel formulée comme hypothèse (« on pense que »), jamais comme un fait. Aucune couleur mentionnée. 2 espèces seulement citées en creux (Amérique + Mongolie), jamais « 3 espèces ». Découverte des 100+ Saurolophes en Mongolie dite vraie (crue, groupe surpris) sans aucun détail de souffrance.
-> Prononciation « So-ro-lo-fuss » à graver dans `i18n/lexiques-prononciation/fr.md` (phase 4).
+> Prononciation « So-ro-lo-fuce » à graver dans `i18n/lexiques-prononciation/fr.md` (phase 4).
 > Grep-interdits OK. Wex FR standard, aucun tic écrit, jamais de `!` final.
 > Tritri : PAS de touche — Saurolophe (70 Ma) et Tricératops (66 Ma) ne sont pas strictement contemporains à l'échelle du récit ; pas de rapprochement forcé.
 > **Tags enrichis 2026-09-05 (HO-011)** : texte inchangé (validé), densité de tags remontée (Narrateur 2-5, Wex 1-3), sans toucher au fond. Bloc B vérifié conforme à la porte (3 500 kilos = poids_t 3.5, comparaison exacte « aussi lourd qu'un hippopotame et un cheval ensemble ! » en tête de fichier — le corps du bloc B disait « deux rhinocéros » : **corrigé ici** pour matcher l'exécution réelle de `_compPoids(3.5)`).
@@ -14,7 +14,7 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : So-ro-lo-fuss. [curious] En grec ancien, « sauro », c'est le lézard. Et « lophus », c'est la crête. [pauses] Le lézard à crête.
+**NARRATEUR H** [excited] : So-ro-lo-fuce. [curious] En grec ancien, « sauro », c'est le lézard. Et « lophus », c'est la crête. [pauses] Le lézard à crête.
 **WEX** [curious] : Une crête, comme un chapeau pointu ?
 **NARRATEUR H** [happily] : Presque. Un long éperon d'os plein, tout droit, [curious] qui pointe vers l'arrière et vers le haut. [warmly] Il vivait il y a 70 millions d'années.
 **WEX** [gasps] : Et il vivait où, lui ?
@@ -50,7 +50,7 @@
 - [x] Aucune couleur mentionnée (inconnue).
 - [x] Pas de « 3 espèces » — seulement Amérique + Asie évoquées.
 - [x] Découverte des 100+ Saurolophes en Mongolie : vraie, sans détail de souffrance (crue dite simplement).
-- [x] Prononciation « So-ro-lo-fuss » cohérente avec le respelling -saurus → -saure adapté ici en -lo-fuss (lophus).
+- [x] Prononciation « So-ro-lo-fuce » cohérente avec le respelling -saurus → -saure adapté ici en -lo-fuce (lophus).
 - [x] Terme savant expliqué : « herbivore », « bec de canard » restent clairs pour 4 ans.
 - [x] Grep interdits (`max|doudou|peluche|nounours|\bbus\b`) : 0 match, cf. commande dans la réponse.
 - [x] Wex ne finit jamais par `!` ni par un écho de la phrase du Narrateur.

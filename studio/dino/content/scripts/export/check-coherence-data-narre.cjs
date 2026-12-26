@@ -65,13 +65,15 @@ function spellOutCardinals(text) {
 //   "13 mètres de long"        -> entier
 //   "1 mètre 70 de long"       -> mètres + centimètres accolés (style "1m70")
 //   "9 virgule 5 mètres..."    -> décimal en toutes lettres
+//   "90 centimètres de haut"   -> sous le mètre
 //   "2 mètres et demi de..."   -> "et demi(e)" = + 0,5
 function buildDistanceRegex(suffix) {
   return new RegExp(
     '(?:(\\d+)\\s+virgule\\s+(\\d+)\\s*mètres?\\s+' + suffix + ')' +
     '|(?:(\\d+)\\s*mètres?\\s+et\\s+demie?\\s+' + suffix + ')' +
     '|(?:(\\d+)\\s*mètres?\\s+(\\d{1,2})\\s+' + suffix + ')' +
-    '|(?:(\\d+)\\s*mètres?\\s+' + suffix + ')'
+    '|(?:(\\d+)\\s*mètres?\\s+' + suffix + ')' +
+    '|(?:(\\d+)\\s*centimètres?\\s+' + suffix + ')'
   );
 }
 
@@ -81,9 +83,11 @@ function parseDistance(match) {
   const demiInt = match[3];
   const cmInt = match[4], cmDec = match[5];
   const entierInt = match[6];
+  const centimetres = match[7];
   if (virguleInt !== undefined) return Number(virguleInt + '.' + virguleDec);
   if (demiInt !== undefined) return Number(demiInt) + 0.5;
   if (cmInt !== undefined) return Number(cmInt + '.' + cmDec);
+  if (centimetres !== undefined) return Number(centimetres) / 100;
   return Number(entierInt);
 }
 

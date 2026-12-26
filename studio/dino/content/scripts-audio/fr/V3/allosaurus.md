@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 9 virgule 5 mètres de long — aussi long qu'un camion ! [quickly] Debout, il faisait 4 mètres de haut — aussi haut qu'un bus anglais à deux étages ! Et il pesait 2 mille kilos — [amazed] aussi lourd qu'un rhinocéros ! [serious] Et les savants pensent qu'il pouvait courir à 34 kilomètres à l'heure — aussi vite qu'un chien qui court.
+**NARRATEUR H** [excited] : Il mesurait 9 mètres 50 de long — aussi long qu'un camion ! [quickly] Debout, il faisait 4 mètres de haut — aussi haut qu'un bus anglais à deux étages ! Et il pesait 2 mille kilos — [amazed] aussi lourd qu'un rhinocéros ! [serious] Et les savants pensent qu'il pouvait courir à 34 kilomètres à l'heure — aussi vite qu'un chien qui court.
 **WEX** [amazed] : Moins gros que le T-Rex, alors ?
 **NARRATEUR H** [serious] : Oui, mais rapide et malin. [confident] Et il vivait 90 millions d'années [amazed] avant lui.
 

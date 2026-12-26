@@ -19,7 +19,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 4 virgule 5 mètres de long — [amazed] aussi long qu'un grand 4×4. Debout, 1 virgule 8 mètres de haut — [curious] aussi grand que Papa debout. Et 1 virgule 1 tonne — [proud] aussi lourd qu'une petite voiture. [calm] Il marchait tranquille : 7 kilomètres à l'heure, [pauses] comme Papa qui marche vite.
+**NARRATEUR H** [excited] : 4 mètres 50 de long — [amazed] aussi long qu'un grand 4×4. Debout, 1 mètre 80 de haut — [curious] aussi grand que Papa debout. Et 1100 kilos — [proud] aussi lourd qu'une petite voiture. [calm] Il marchait tranquille : 7 kilomètres à l'heure, [pauses] comme Papa qui marche vite.
 **WEX** [gasps] : Aussi grand que Papa.
 **NARRATEUR H** [confident] : Oui — [playful] mais bien plus piquant que lui.
 

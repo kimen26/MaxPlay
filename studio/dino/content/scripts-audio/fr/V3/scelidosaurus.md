@@ -19,7 +19,7 @@
 **NARRATEUR H** [serious] : En Angleterre, au bord de la mer, il y a 193 millions d'années. [curious] Et déjà, [pauses] de petits chasseurs à deux pattes rôdaient peut-être dans la région.
 
 ### BLOC B — Taille
-**NARRATEUR H** [excited] : 4 mètres de long — [amazed] comme une petite voiture. Debout, 1 virgule 2 mètre de haut — [curious] aussi grand qu'un enfant de 4 ans. Et 270 kilos — [proud] aussi lourd qu'un tigre. [calm] Il marchait sans se presser : environ 15 kilomètres à l'heure, [pauses] comme un vélo qui roule tranquille.
+**NARRATEUR H** [excited] : 4 mètres de long — [amazed] comme une petite voiture. Debout, 1 mètre 20 de haut — [curious] aussi grand qu'un enfant de 4 ans. Et 270 kilos — [proud] aussi lourd qu'un tigre. [calm] Il marchait sans se presser : environ 15 kilomètres à l'heure, [pauses] comme un vélo qui roule tranquille.
 **WEX** [curious] : Aussi lourd qu'un tigre, pour un mangeur de plantes ?
 **NARRATEUR H** [confident] : Oui. [whispers] Ce poids, c'était sans doute son armure d'os — et ses grosses pattes la portaient sans problème.
 

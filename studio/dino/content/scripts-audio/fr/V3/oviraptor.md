@@ -23,7 +23,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 2 mètres de long — [quickly] aussi long qu'une moto ! Debout, il faisait 0 virgule 9 mètre de haut — aussi grand qu'un enfant de 4 ans ! Et il pesait 35 kilos — [proud] aussi lourd qu'un grand enfant de 10 ans.
+**NARRATEUR H** [excited] : Il mesurait 2 mètres de long — [quickly] aussi long qu'une moto ! Debout, il faisait 90 centimètres de haut — aussi grand qu'un enfant de 4 ans ! Et il pesait 35 kilos — [proud] aussi lourd qu'un grand enfant de 10 ans.
 **WEX** [curious] : Et sa crête, elle servait à quoi ?
 **NARRATEUR H** [confident] : Sûrement à se faire beau, [playful] un peu comme la queue d'un paon.
 

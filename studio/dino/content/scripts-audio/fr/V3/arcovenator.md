@@ -20,7 +20,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Passons à sa taille. Environ 5 mètres de long — aussi long qu'un grand 4×4 ! [quickly] Environ 1 virgule 6 mètre de haut — aussi haut qu'une voiture — il fallait lever la tête ! Et environ 400 kilos — [amazed] aussi lourd que 2 lions !
+**NARRATEUR H** [excited] : Passons à sa taille. Environ 5 mètres de long — aussi long qu'un grand 4×4 ! [quickly] Environ 1 mètre 60 de haut — aussi haut qu'une voiture — il fallait lever la tête ! Et environ 400 kilos — [amazed] aussi lourd que 2 lions !
 **WEX** [curious] : Pourquoi tu dis « environ » ?
 **NARRATEUR H** [serious] : Parce qu'on n'a retrouvé qu'un morceau de sa tête [curious] et quelques os de patte et de queue. [confident] Le reste, on le devine d'après son cousin, le Carnotaure.
 

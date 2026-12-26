@@ -20,7 +20,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Environ 3 virgule 5 mètres de long — comme une petite voiture ! [quickly] Environ 1 virgule 5 mètre de haut — aussi haut qu'une voiture — il fallait lever la tête ! Et environ 250 kilos — [amazed] aussi lourd qu'un tigre !
+**NARRATEUR H** [excited] : Environ 3 mètres 50 de long — comme une petite voiture ! [quickly] Environ 1 mètre 50 de haut — aussi haut qu'une voiture — il fallait lever la tête ! Et environ 250 kilos — [amazed] aussi lourd qu'un tigre !
 **WEX** [curious] : Pourquoi « environ » ? On ne peut pas le mesurer ?
 **NARRATEUR H** [serious] : Parce qu'on n'a retrouvé qu'un seul morceau de son crâne. [confident] Le reste, on le devine d'après ses cousins, les mégaraptors, [curious] une famille de chasseurs à deux pattes.
 

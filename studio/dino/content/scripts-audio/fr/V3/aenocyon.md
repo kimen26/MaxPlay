@@ -22,7 +22,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 1 mètre 70 de long — comme un grand Papa allongé par terre ! Debout, il faisait 0 mètre 85 de haut — [amazed] aussi grand qu'un enfant de 4 ans ! Et il pesait 70 kilos — [proud] aussi lourd qu'un kangourou !
+**NARRATEUR H** [excited] : Il mesurait 1 mètre 70 de long — comme un grand Papa allongé par terre ! Debout, il faisait 85 centimètres de haut — [amazed] aussi grand qu'un enfant de 4 ans ! Et il pesait 70 kilos — [proud] aussi lourd qu'un kangourou !
 **WEX** [curious] : Plus grand qu'un loup d'aujourd'hui ?
 **NARRATEUR H** [confident] : Plus costaud, surtout. [proud] Une tête plus grosse, des dents plus fortes que le loup gris.
 

@@ -19,7 +19,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 9 mètres de long — [amazed] aussi long qu'un camion. Debout, 2 virgule 8 mètres de haut — [curious] aussi haut qu'un panier de basket. Et 4 mille kilos — [proud] aussi lourd que 2 rhinocéros.
+**NARRATEUR H** [excited] : 9 mètres de long — [amazed] aussi long qu'un camion. Debout, 2 mètres 80 de haut — [curious] aussi haut qu'un panier de basket. Et 4 mille kilos — [proud] aussi lourd que 2 rhinocéros.
 **WEX** [gasps] : Deux rhinocéros dans un seul dino.
 **NARRATEUR H** [confident] : Oui. [proud] Et bien plus long qu'eux.
 

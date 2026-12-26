@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 9 mètres de long — aussi long qu'un camion ! [quickly] Debout, il faisait 2 virgule 5 mètres de haut — aussi haut qu'un but de foot ! Et il pesait 1700 kilos — [amazed] aussi lourd qu'une petite voiture et une vache ensemble ! [serious] Et il pouvait nager à 22 kilomètres à l'heure — aussi vite que Papa qui court.
+**NARRATEUR H** [excited] : Il mesurait 9 mètres de long — aussi long qu'un camion ! [quickly] Debout, il faisait 2 mètres 50 de haut — aussi haut qu'un but de foot ! Et il pesait 1700 kilos — [amazed] aussi lourd qu'une petite voiture et une vache ensemble ! [serious] Et il pouvait nager à 22 kilomètres à l'heure — aussi vite que Papa qui court.
 **WEX** [gasps] : Il avait une gueule longue comme un crocodile ?
 **NARRATEUR H** [confident] : Oui. [serious] Un museau étroit plein de dents pointues, parfait pour attraper des poissons glissants.
 

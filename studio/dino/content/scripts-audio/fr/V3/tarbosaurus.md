@@ -21,7 +21,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 12 mètres de long — aussi long qu'un bus RATP ! [quickly] Debout, il faisait 4 virgule 5 mètres de haut — aussi haut qu'un bus anglais à deux étages ! [serious] Et il pesait 5 mille kilos — [amazed] aussi lourd qu'un éléphant !
+**NARRATEUR H** [excited] : Il mesurait 12 mètres de long — aussi long qu'un bus RATP ! [quickly] Debout, il faisait 4 mètres 50 de haut — aussi haut qu'un bus anglais à deux étages ! [serious] Et il pesait 5 mille kilos — [amazed] aussi lourd qu'un éléphant !
 **WEX** [amazed] : Un peu moins lourd que le T-Rex ?
 **NARRATEUR H** [confident] : Un peu moins. [proud] Mais bien assez pour être le roi du désert de Gobi.
 

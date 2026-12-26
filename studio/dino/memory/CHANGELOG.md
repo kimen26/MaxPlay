@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- Les tailles se disent comme on parle : « 1 mètre 80 », « 90 centimètres », et plus jamais « 1 virgule 8 mètre » (35 fiches, et le jeu « Range-les par taille »). Le Diplodocus et ses voisins en « -us » ne sont plus dits « -ouss ».
 - Quand un bébé sort d'un œuf du nid (gagné dans un mini-jeu), son image apparaît en tête des images de sa fiche, avec « Ton bébé ! ». Les bébés pas encore gagnés restent cachés.
 - Une centaine d'images de dinos redessinées et vérifiées une à une (héros, repas, mondes, coloriages, combats, portraits, bébés, 6 ombres chinoises).
 - Les images d'une fiche ne montrent plus que nos propres dessins : les 40 photos venues de Wikimedia sont retirées. Le portrait du Vélociraptor montre ses dents.

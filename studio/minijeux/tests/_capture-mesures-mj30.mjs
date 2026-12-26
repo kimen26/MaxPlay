@@ -1,5 +1,5 @@
 // _capture-mesures-mj30.mjs — liste les mesures que mj-30 (Range-les par taille) DIT,
-// en FR et en EN : une phrase par valeur (« 9,5 mètres ! »), tirée du code du jeu
+// en FR et en EN : une phrase par valeur (« 9 mètres 50 ! »), tirée du code du jeu
 // lui-même (window.MJ30_MESURES_DITES), pour que la liste des MP3 suive les données
 // de l'encyclopédie sans copie à la main.
 //

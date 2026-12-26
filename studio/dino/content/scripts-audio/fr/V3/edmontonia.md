@@ -18,7 +18,7 @@
 **NARRATEUR H** [confident] : Un cousin, oui. [curious] Mais avec une grande différence, tu vas voir.
 
 ### BLOC B — Taille
-**NARRATEUR H** [excited] : 6 virgule 6 mètres de long — [amazed] aussi long qu'une rue à deux voies est large — il barrait la route. Debout, deux mètres de haut — [curious] aussi haut qu'une porte. Et trois mille kilos — [proud] aussi lourd qu'un hippopotame.
+**NARRATEUR H** [excited] : 6 mètres 60 de long — [amazed] aussi long qu'une rue à deux voies est large — il barrait la route. Debout, deux mètres de haut — [curious] aussi haut qu'une porte. Et trois mille kilos — [proud] aussi lourd qu'un hippopotame.
 **WEX** [gasps] : Un hippopotame.
 **NARRATEUR H** [confident] : Oui. [whispers] Une vraie forteresse sur pattes, mais bien à plat sur le sol.
 

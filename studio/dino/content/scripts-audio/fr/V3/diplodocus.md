@@ -2,7 +2,7 @@
 
 > Sauropode (famille `cou_long`), Jurassique · 150 millions d'années · Amérique du Nord.
 > Chiffres data (`studio/dino/content/dinos/diplodocus.json`) : 26 m long · 4.5 m haut · 12 t. Comparaisons = sortie EXACTE de _compLong(26) / _compHaut(4.5) / _compPoids(12), régénérées 2026-09-12 : `comme deux bus l'un derrière l'autre !` / `aussi haut qu'un bus anglais à deux étages !` / `aussi lourd que 4 hippopotames !`.
-> Étymologie (`_ETYMO-RACINES-50.md`) : *diplo-* (grec *diploos*) = double + *-docus/dokos* (grec) = poutre → « la double poutre » (forme des os de la queue). Respelling lexique : « Di-plo-do-kuss ».
+> Étymologie (`_ETYMO-RACINES-50.md`) : *diplo-* (grec *diploos*) = double + *-docus/dokos* (grec) = poutre → « la double poutre » (forme des os de la queue). Respelling lexique : « Di-plo-do-cuce ».
 > Fact-check Grokipedia (agent dino-conseiller, 2026-09-05) : le claquement de queue « supersonique » vient d'une **modélisation** (Myhrvold & Currie 1997, maquette métallique) contestée depuis (étude 2022 avec position de queue réaliste ne retrouve pas la vitesse supersonique). → Formulé en HYPOTHÈSE, jamais comme un fait établi : « disent les scientifiques ».
 > Prédateurs contemporains Formation Morrison : Allosaure, Ceratosaure (surtout les jeunes isolés, le troupeau protégeait les adultes).
 > Grep-interdits OK. Wex FR standard, aucun tic écrit, jamais de `!` final.
@@ -11,7 +11,7 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Di-plo-do-kuss. En grec, « diplo », ça veut dire [curious] double. Et « dokos », une poutre — [pauses] une grosse barre de bois.
+**NARRATEUR H** [excited] : Di-plo-do-cuce. En grec, « diplo », ça veut dire [curious] double. Et « dokos », une poutre — [pauses] une grosse barre de bois.
 **WEX** [curious] : La double poutre ?
 **NARRATEUR H** [happily] : Oui — à cause de la [amazed] forme des os de sa queue. Il vivait en Amérique du Nord, il y a 150 millions d'années.
 **WEX** [hesitant] : Il se défendait comment, avec un si long cou ?

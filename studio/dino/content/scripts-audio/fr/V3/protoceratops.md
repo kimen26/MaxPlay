@@ -22,7 +22,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 2 mètres 20 de long — aussi long qu'une moto ! 0 virgule 75 mètre de haut — [gently] il t'arrivait au nombril ! Et 80 kilos — aussi lourd que Papa ! [amazed] Les savants pensent qu'il pouvait courir à 25 kilomètres à l'heure — aussi vite qu'un vélo qui roule bien.
+**NARRATEUR H** [excited] : 2 mètres 20 de long — aussi long qu'une moto ! 75 centimètres de haut — [gently] il t'arrivait au nombril ! Et 80 kilos — aussi lourd que Papa ! [amazed] Les savants pensent qu'il pouvait courir à 25 kilomètres à l'heure — aussi vite qu'un vélo qui roule bien.
 **WEX** [curious] : Petit, mais lourd comme Papa ?
 **NARRATEUR H** [confident] : Compact et costaud. Un petit dinosaure très musclé.
 

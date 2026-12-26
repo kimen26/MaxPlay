@@ -19,7 +19,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 0 virgule 7 mètre de long — comme un gros chat allongé ! [amazed] Debout, il faisait 0 virgule 35 mètre de haut — il t'arrivait aux genoux ! Et il pesait 17 kilos — [serious] aussi lourd qu'un enfant de 4 ans ! [curious] Les savants pensent qu'il pouvait avancer à 5 kilomètres à l'heure — aussi vite que toi quand tu marches.
+**NARRATEUR H** [excited] : Il mesurait 70 centimètres de long — comme un gros chat allongé ! [amazed] Debout, il faisait 35 centimètres de haut — il t'arrivait aux genoux ! Et il pesait 17 kilos — [serious] aussi lourd qu'un enfant de 4 ans ! [curious] Les savants pensent qu'il pouvait avancer à 5 kilomètres à l'heure — aussi vite que toi quand tu marches.
 **WEX** [playful] : Petit, mais costaud ?
 **NARRATEUR H** [chuckles] : Petit, mais costaud, oui — [proud] et surtout, incroyablement résistant.
 

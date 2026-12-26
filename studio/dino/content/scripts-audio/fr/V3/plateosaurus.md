@@ -18,7 +18,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 8 mètres de long — [amazed] comme deux voitures l'une derrière l'autre. Debout, 2 virgule 8 mètres de haut — [curious] aussi haut qu'un panier de basket. Et 2 mille kilos — [proud] aussi lourd qu'un rhinocéros.
+**NARRATEUR H** [excited] : 8 mètres de long — [amazed] comme deux voitures l'une derrière l'autre. Debout, 2 mètres 80 de haut — [curious] aussi haut qu'un panier de basket. Et 2 mille kilos — [proud] aussi lourd qu'un rhinocéros.
 **WEX** [gasps] : Un rhinocéros, pour un des tout premiers.
 **NARRATEUR H** [confident] : Oui — [whispers] déjà un vrai géant pour son époque.
 

@@ -23,7 +23,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : Il mesurait 9 virgule 5 mètres de long — aussi long qu'un camion ! [quickly] Debout, il faisait 3 mètres de haut — aussi haut qu'un panier de basket ! Et il pesait 2 mille kilos — aussi lourd qu'un rhinocéros ! [amazed] Et les savants pensent qu'il pouvait courir à 30 kilomètres à l'heure — aussi vite qu'un cheval au petit galop.
+**NARRATEUR H** [excited] : Il mesurait 9 mètres 50 de long — aussi long qu'un camion ! [quickly] Debout, il faisait 3 mètres de haut — aussi haut qu'un panier de basket ! Et il pesait 2 mille kilos — aussi lourd qu'un rhinocéros ! [amazed] Et les savants pensent qu'il pouvait courir à 30 kilomètres à l'heure — aussi vite qu'un cheval au petit galop.
 **WEX** [curious] : Et ses bras ? [playful] Tout petits, comme le T-Rex ?
 **NARRATEUR H** [confident] : Oui, tout pareil : minuscules, [amazed] avec seulement DEUX doigts à chaque patte.
 

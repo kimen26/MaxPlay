@@ -5,7 +5,7 @@
 > Vitesse : `vitesse_kmh: 50` en data (⚠️ **ré-audité HO-009/010 : 50 km/h, le « 70 » parfois cité ailleurs était un mythe** — conforme au point signalé dans la consigne). `_compVitesse(50)` exécutée node : `aussi vite qu'une voiture en ville !`. Ajoutée en fin de bloc B, formulée en estimation.
 > Étymologie conforme à `_ETYMO-RACINES-50.md` + `nom_etym` : latin *gallus* = coq/poule + grec *mimos* (« qui imite ») → « qui imite la poule ».
 > Fact-check Grokipedia + Wikipedia (2026-09-05) : Gallimimus bullatus, désert de Gobi (formation Nemegt), Mongolie. Ornithomimidé — cousin des raptors dans l'app par simplification, mais famille scientifique distincte (« autruche-mimes », sans dents, bec corné). Vitesse estimée : études biomécaniques situent Gallimimus autour de 40-50 km/h, PAS les 70+ km/h parfois cités dans la culture populaire (mythe fondé sur des extrapolations dépassées) — conforme au chiffre data révisé 2026-09-05.
-> Prononciation : « Gallimimus » respellé **Ga-li-mi-muss** (-us → -uss, lexique §2, déjà gravé).
+> Prononciation : « Gallimimus » respellé **Ga-li-mi-muce** (-us → -uce, lexique §2, déjà gravé).
 > Grep-interdits OK (« vroum » absent, référence Ferrari bannie conforme figées). Wex FR standard, aucun tic écrit, jamais de `!` final.
 > Tritri : aucune touche — Asie, pas de croisement plausible avec le Tricératops (Amérique du Nord).
 
@@ -13,7 +13,7 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Ga-li-mi-muss. « Galli », en latin, [serious] c'est le coq, la poule. Et « mimus », c'est celui qui imite. [curious] Alors, ça donne quoi ?
+**NARRATEUR H** [excited] : Ga-li-mi-muce. « Galli », en latin, [serious] c'est le coq, la poule. Et « mimus », c'est celui qui imite. [curious] Alors, ça donne quoi ?
 **WEX** [confident] : Celui qui imite la poule.
 **NARRATEUR H** [chuckles] : Voilà, sauf qu'il était bien plus grand qu'une poule. [proud] Il vivait en Asie, dans le désert de Mongolie, il y a 70 millions d'années.
 **WEX** [curious] : C'est un cousin des raptors, [gasps] comme le Vélociraptor ?
@@ -46,7 +46,7 @@
 - [x] Étymologie conforme : gallus = coq/poule + mimos = qui imite. Wex devine.
 - [x] Chiffres = sortie exacte `_compLong(6)` / `_compHaut(2)` / `_compPoids(0.44)` — exécutées node 2026-09-05.
 - [x] Vitesse 50 km/h (pas 70, mythe corrigé) — `_compVitesse(50)` exécutée, présente en bloc B, formulée en estimation.
-- [x] Respelling Ga-li-mi-muss appliqué.
+- [x] Respelling Ga-li-mi-muce appliqué.
 - [x] Aucune référence Ferrari/vroum (conforme figées, motif déjà corrigé historiquement).
 - [x] Wex : réactions variées, aucun `!` final.
 - [x] Grep interdits OK.

@@ -283,3 +283,8 @@ Règle : couleur et motif (rayures, taches, teintes) sont libres, sauf couleur p
 - **Symptôme** : prompts d'empreintes écrits « pour un jeu d'enfant de 4 ans », en pictogramme plat. Papa Yann : « arrête de lui écrire pour un jeu de 4 ans, je veux des vraies empreintes crédibles, réelles ».
 - **Cause** : le public de l'encyclopédie a été recopié dans le prompt, ce qui pousse ChatGPT vers le dessin simplifié.
 - **Règle** : une image qui montre une chose réelle (empreinte, fossile, plante) se demande comme un document scientifique réaliste. L'âge de l'enfant n'entre jamais dans le prompt ; la simplicité se règle à l'affichage, pas en déformant l'objet.
+
+## L-D-104 — « 1 virgule 8 mètre » et « Diplodocouss » : la voix lit ce qu'on lui écrit (2026-12-26)
+- **Symptôme** : Papa Yann entend « un virgule huit mètre » dans les tailles, et « diplodocouss » au lieu de « diplodocus » dans plusieurs fiches.
+- **Cause** : (1) le bloc Taille recopiait le chiffre de la fiche avec « virgule » (34 fiches), et la porte `_verif-scripts-audio.cjs` acceptait cette forme. (2) eleven_v3 dit « ouss » les finales latines « -us » : écrit tel quel, « Diplodocus » sort faux 4 fois sur 4. Notre graphie « -kuss » (allemand *Kuss*) n'est pas fiable non plus. L'audit du 2026-12-10 ne l'a pas vu, car la transcription rend l'orthographe savante quel que soit le son.
+- **Règle** : une mesure se dit comme on parle : « 1 mètre 80 », « 90 centimètres », « 2200 kilos ». La porte refuse désormais tout « virgule » et tout décimal dans une réplique. Une finale « -us » s'écrit « -uce » (« Di-plo-do-cuce »), en 3 prises, et on garde celle dont la voyelle mesurée est un « u » (énergie 1600-2600 Hz supérieure à 500-1200 Hz). Une transcription ne prouve jamais un « u » contre un « ou ».

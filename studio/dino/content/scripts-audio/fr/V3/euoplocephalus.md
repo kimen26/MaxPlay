@@ -18,7 +18,7 @@
 
 ### BLOC B — Taille
 
-**NARRATEUR H** [excited] : 6 mètres de long — [amazed] aussi long qu'une rue à deux voies est large — il barrait la route. Debout, 1 mètre et demi de haut — [curious] aussi haut qu'une voiture — il fallait lever la tête. Et 2 virgule 2 tonnes — [proud] aussi lourd qu'un rhinocéros. [calm] Et lentement : environ 7 kilomètres à l'heure, comme Papa qui marche vite.
+**NARRATEUR H** [excited] : 6 mètres de long — [amazed] aussi long qu'une rue à deux voies est large — il barrait la route. Debout, 1 mètre et demi de haut — [curious] aussi haut qu'une voiture — il fallait lever la tête. Et 2200 kilos — [proud] aussi lourd qu'un rhinocéros. [calm] Et lentement : environ 7 kilomètres à l'heure, comme Papa qui marche vite.
 **WEX** [gasps] : Ses paupières, elles aussi, avaient une ARMURE ?
 **NARRATEUR H** [confident] : Oui, [pauses] même les yeux étaient protégés. [proud] Le dinosaure le mieux blindé de toute l'histoire.
 

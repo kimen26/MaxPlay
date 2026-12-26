@@ -1,0 +1,635 @@
+{
+ "site/audio/dinos/fr/aenocyon-nom.mp3": {
+  "sha": "76c4745cb5440ba6",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "dirus",
+    "score": 11.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/albertosaurus-funfact.mp3": {
+  "sha": "83b42f00f0c493c4",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Albertosaurus",
+    "score": 12.6
+   },
+   {
+    "mot": "sarcophagus",
+    "score": 20.1
+   },
+   {
+    "mot": "Albertosaurus",
+    "score": 12.7
+   },
+   {
+    "mot": "Sar-ko-fa-guss",
+    "score": 21.2
+   }
+  ]
+ },
+ "site/audio/dinos/fr/carnotaurus-nom.mp3": {
+  "sha": "f31deb0c41a08ccd",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "taurus",
+    "score": 5.3
+   },
+   {
+    "mot": "taurus",
+    "score": 5.9
+   }
+  ]
+ },
+ "site/audio/dinos/fr/deinocheirus-nom.mp3": {
+  "sha": "a483eaccf56aa689",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Dé-i-no-ké-i-ruce",
+    "score": 14.8
+   },
+   {
+    "mot": "mirificus",
+    "score": 20.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/deinonychus-nom.mp3": {
+  "sha": "74e2752d804cd264",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Daï-no-ni-cuce",
+    "score": 28.3
+   }
+  ]
+ },
+ "site/audio/dinos/fr/deinonychus-regime.mp3": {
+  "sha": "81af8a7570ac78b1",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Deinonychus",
+    "score": 20.7
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-centro.mp3": {
+  "sha": "bc520cdaf21592df",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Centrosauruce",
+    "score": 18.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-cheirus.mp3": {
+  "sha": "cfb5efc49191f04b",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "cheirus",
+    "score": 12.6
+   },
+   {
+    "mot": "Deinocheirus",
+    "score": 11.1
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-compso.mp3": {
+  "sha": "266708a5312d74a2",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Compso-gnatuce",
+    "score": 19.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-deino.mp3": {
+  "sha": "7e0e1dcf76a38bc1",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Deino-nychus",
+    "score": 12.7
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-diplo.mp3": {
+  "sha": "5f5eb30be191d293",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Diplo-docus",
+    "score": 17
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-docus.mp3": {
+  "sha": "1c6b374b69f9302d",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "do-cus",
+    "score": 21.8
+   },
+   {
+    "mot": "Di-plo-docus",
+    "score": 13.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-galli.mp3": {
+  "sha": "3b18263b8079cc39",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "mimus",
+    "score": 12
+   },
+   {
+    "mot": "Galli-mimus",
+    "score": 9
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-gnathus.mp3": {
+  "sha": "b617d75980df1541",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "gna-thus",
+    "score": 21.4
+   },
+   {
+    "mot": "Comp-so-gnathus",
+    "score": 11.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-invicti.mp3": {
+  "sha": "238fccedc2f3ce42",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "invictus",
+    "score": 16.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-lophe.mp3": {
+  "sha": "d53c2dc1f2c1c944",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "lo-phus",
+    "score": 23.6
+   },
+   {
+    "mot": "Para-sau-ro-lophus",
+    "score": 7.9
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-mime.mp3": {
+  "sha": "6a635d94e46ca3e7",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "mi-mus",
+    "score": 8.7
+   },
+   {
+    "mot": "Ga-li-mimuce",
+    "score": 12.7
+   },
+   {
+    "mot": "Su-ko-mimuce",
+    "score": 10.3
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-mirificus.mp3": {
+  "sha": "b27d55b6b796ef80",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "mirificus",
+    "score": 21.3
+   },
+   {
+    "mot": "Dé-i-no-ké-i-ruce",
+    "score": 7.6
+   },
+   {
+    "mot": "mirificuce",
+    "score": 15.2
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-onyx.mp3": {
+  "sha": "66656976742edfb1",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "ni-cuce",
+    "score": 17.3
+   },
+   {
+    "mot": "Daï-no-nicuce",
+    "score": 16.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-para.mp3": {
+  "sha": "a7e3a8cc71742c86",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Para-saurolophus",
+    "score": 15.8
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-quetzalcoatl.mp3": {
+  "sha": "7b3a90fb17c42db3",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Kèt-zal-ko-a-tluce",
+    "score": 6.1
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-saure.mp3": {
+  "sha": "ffdb71d22fa46616",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "sau-ruce",
+    "score": 11.8
+   },
+   {
+    "mot": "Ty-ran-no-sauruce",
+    "score": 10.9
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-spino.mp3": {
+  "sha": "195bfa2b4e1e9654",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "saurus",
+    "score": 12.7
+   },
+   {
+    "mot": "Spino-saurus",
+    "score": 8.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-sucho.mp3": {
+  "sha": "8c850b8085b4c102",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Suko-mimuce",
+    "score": 10.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-taurus.mp3": {
+  "sha": "4fef6303fe3947be",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "tau-ruce",
+    "score": 5.9
+   },
+   {
+    "mot": "Carno-taurusse",
+    "score": 12.1
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-toro.mp3": {
+  "sha": "22de3c381e93bf65",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Torosauruce",
+    "score": 11.3
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-tsintao.mp3": {
+  "sha": "7009965724aeeae4",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Tsintaosaurus",
+    "score": 8.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/dico-us.mp3": {
+  "sha": "76d2817ea2d638d4",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Quetzalcoatl-us",
+    "score": 10.7
+   },
+   {
+    "mot": "Diplodoc-us",
+    "score": 7.9
+   },
+   {
+    "mot": "Tyrannosaurus",
+    "score": 5.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/diplodocus-nom.mp3": {
+  "sha": "09486616b946b1e9",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Di-plo-do-cuce",
+    "score": 26.2
+   }
+  ]
+ },
+ "site/audio/dinos/fr/gallimimus-nom.mp3": {
+  "sha": "2f4b35b038e35840",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Ga-li-mi-muce",
+    "score": 16.5
+   },
+   {
+    "mot": "mimus",
+    "score": 11.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/gallimimus-regime.mp3": {
+  "sha": "7722adc3882c3d0b",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Gallimimus",
+    "score": 9.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/glyptodon-funfact.mp3": {
+  "sha": "70b9c5be3fc82836",
+  "verdict": "DOUTEUX",
+  "mots": [
+   {
+    "mot": "Doedicurus",
+    "score": null
+   }
+  ],
+  "dette": "le MP3 est plus ancien que le texte, « Doedicurus » n'y est pas dit"
+ },
+ "site/audio/dinos/fr/hatzegopteryx-taille.mp3": {
+  "sha": "ebf58136bb5542a1",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Quetzalcoatlus",
+    "score": 11.8
+   }
+  ]
+ },
+ "site/audio/dinos/fr/ichthyosaurus-nom.mp3": {
+  "sha": "9c84955b6ce0f1b1",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Ik-tuce",
+    "score": 15.8
+   }
+  ]
+ },
+ "site/audio/dinos/fr/jobaria-regime.mp3": {
+  "sha": "86b413c4721d0544",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Diplodocuce",
+    "score": 13.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/kosmoceratops-regime.mp3": {
+  "sha": "d445b8f5ba7aeb49",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Té-ra-to-fo-né-us",
+    "score": 21.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/noms/deinocheirus.mp3": {
+  "sha": "f8efceedb88b1af0",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Dé-i-no-ké-i-rus",
+    "score": 12.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/noms/deinonychus.mp3": {
+  "sha": "d7f74d7d4dc66351",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Daï-no-ni-cuce",
+    "score": 17.9
+   }
+  ]
+ },
+ "site/audio/dinos/fr/noms/diplodocus.mp3": {
+  "sha": "d8b077a4edbf65f3",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Di-plo-do-cuce",
+    "score": 26.9
+   }
+  ]
+ },
+ "site/audio/dinos/fr/noms/gallimimus.mp3": {
+  "sha": "e2403a364c3cad8a",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Ga-li-mi-muce",
+    "score": 15.2
+   }
+  ]
+ },
+ "site/audio/dinos/fr/noms/quetzalcoatlus.mp3": {
+  "sha": "cb2a109f9f3fef70",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Kèt-zal-ko-atluce",
+    "score": 22.3
+   }
+  ]
+ },
+ "site/audio/dinos/fr/noms/saurolophus.mp3": {
+  "sha": "7d2441560875d8f6",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "So-ro-lo-fuce",
+    "score": 22.1
+   }
+  ]
+ },
+ "site/audio/dinos/fr/parasaurolophus-nom.mp3": {
+  "sha": "b5a725fb1bbbec14",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "lophus",
+    "score": 15.4
+   }
+  ]
+ },
+ "site/audio/dinos/fr/plateosaurus-nom.mp3": {
+  "sha": "741787ec9e83d297",
+  "verdict": "DOUTEUX",
+  "mots": [
+   {
+    "mot": "platus",
+    "score": null
+   }
+  ],
+  "dette": "le MP3 est plus ancien que le texte, « platus » y est dit autrement"
+ },
+ "site/audio/dinos/fr/quetzalcoatlus-nom.mp3": {
+  "sha": "65273fd41885e639",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Kèt-zal-ko-atluce",
+    "score": 18.5
+   },
+   {
+    "mot": "Quetzalcoatlus",
+    "score": 14.5
+   }
+  ]
+ },
+ "site/audio/dinos/fr/recit-jurassique.mp3": {
+  "sha": "20ab8a5232b67f50",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Diplodocus",
+    "score": 13.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/saurolophus-nom.mp3": {
+  "sha": "4f8f44ec19cf19d0",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "So-ro-lo-fuce",
+    "score": 25.4
+   },
+   {
+    "mot": "lophus",
+    "score": 17.6
+   }
+  ]
+ },
+ "site/audio/dinos/fr/saurolophus-regime.mp3": {
+  "sha": "c670aef3ab1f9eba",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Parasaurolophus",
+    "score": 17.7
+   }
+  ]
+ },
+ "site/audio/dinos/fr/tsintaosaurus-nom.mp3": {
+  "sha": "22aab14c3720bfd3",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "spi-no-ri-nus",
+    "score": 12.8
+   }
+  ]
+ },
+ "site/audio/dinos/fr/tsintaosaurus-regime.mp3": {
+  "sha": "7c703ea01ccea3f1",
+  "verdict": "OK",
+  "mots": [
+   {
+    "mot": "Zhuchengtyrannus",
+    "score": 13.3
+   }
+  ]
+ },
+ "site/audio/dinos/fr/tyrannosaurus-nom.mp3": {
+  "sha": "9002b38bebcdbc41",
+  "verdict": "DOUTEUX",
+  "mots": [
+   {
+    "mot": "sauruce",
+    "score": 3
+   }
+  ],
+  "dette": "« saurus » : mesure faible (+3), second indice favorable (F2 2070 Hz) ; 6 nouvelles prises moins bonnes, 2026-12-26"
+ },
+ "site/sounds/music/chansons/ceratopsiens-contre-theropodes.mp3": {
+  "sha": "91aa11dbdf8aa0d5",
+  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+ },
+ "site/sounds/music/chansons/dino-dinosaures.mp3": {
+  "sha": "15cea01a81f5ba35",
+  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+ },
+ "site/sounds/music/chansons/la-grande-bataille-des-dinosaures.mp3": {
+  "sha": "3b4016f88dde6c74",
+  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+ },
+ "site/sounds/music/chansons/les-dinos-dansent-la-samba.mp3": {
+  "sha": "dce5d39c96342baa",
+  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+ },
+ "site/sounds/music/chansons/les-dinos-dansent-le-funk.mp3": {
+  "sha": "b7e244cd3c95853d",
+  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+ },
+ "site/sounds/music/chansons/les-familles-en-rang.mp3": {
+  "sha": "435fe58b4373f715",
+  "ecoute": "Papa Yann 2026-12-12 : « de très loin e19 », noms mal prononcés acceptés (CARTE.md)"
+ },
+ "site/sounds/music/chansons/the-dinos-dance-the-samba.mp3": {
+  "sha": "af60140bf3b28b13",
+  "dette": "chanson publiée avant ce garde-fou, noms jamais contrôlés à l'oreille"
+ }
+}

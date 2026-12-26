@@ -79,4 +79,5 @@ for (const t of travaux) {
   } catch (e) { echecs.push(t.slug); console.log(`KO   ${t.slug} — ${e.message}`); }
 }
 console.log(`\n=== fr : OK=${ok} KO=${echecs.length} ===`);
+console.log('Prononciation : node studio/referentiel/prononciation/verif-voix.mjs --mesurer (obligatoire, bloque l\'envoi sinon)');
 process.exit(echecs.length ? 1 : 0);

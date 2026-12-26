@@ -53,8 +53,8 @@ Chaque clip est une ligne `narrateur_h:` suivie d'une ligne `wex:`.
 
 **`-saure`** | grec | `dico-saure`
 
-narrateur_h: *-saure* ou *-sau-rus*, en grec ça veut dire lézard — c'est pareil !
-wex: [excited] Comme le Bra-chio-**saure** et le Ty-ran-no-**saurus** — même mot, deux façons de l'écrire !
+narrateur_h: *-saure* ou *-sau-ruce*, en grec ça veut dire lézard — c'est pareil !
+wex: [excited] Comme le Bra-chio-**saure** et le Ty-ran-no-**sauruce** — même mot, deux façons de l'écrire !
 
 ---
 
@@ -102,8 +102,8 @@ wex: [excited] Ga-li-**mimuce** imitait la poule, Su-ko-**mimuce** imitait le cr
 
 **`-onyx`** | grec | `dico-onyx`
 
-narrateur_h: *-o-nyx* ou *-ny-chus*, en grec ça veut dire griffe — c'est pareil !
-wex: [excited] Ba-ryo-**nyx** et Dei-no-**nychus** — deux dinos nommés pour leur griffe redoutable !
+narrateur_h: *-o-nyx* ou *-ni-cuce*, en grec ça veut dire griffe — c'est pareil !
+wex: [excited] Ba-ryo-**nyx** et Daï-no-**nicuce** — deux dinos nommés pour leur griffe redoutable !
 
 ---
 
@@ -172,8 +172,8 @@ wex: [happily] Ar-chaeo-**ptéryx** — la vieille aile, un des tout premiers an
 
 **`-taurus`** | latin | `dico-taurus`
 
-narrateur_h: *-tau-rus*, en latin ça veut dire taureau.
-wex: [excited] Car-no-**taurus** — une tête de taureau sur un corps de chasseur, en latin !
+narrateur_h: *-tau-ruce*, en latin ça veut dire taureau.
+wex: [excited] Carno-**taurusse** — une tête de taureau sur un corps de chasseur, en latin !
 
 ---
 
@@ -264,7 +264,7 @@ wex: [excited] **Coelo**-physis — ses os étaient creux et légers, comme les 
 **`compso-`** | grec | `dico-compso`
 
 narrateur_h: *comp-so-*, en grec ça veut dire élégant, joli, délicat.
-wex: [happily] **Compso**-gnathus — un tout petit dino à la mâchoire fine et élégante !
+wex: [happily] **Compso**-gnatuce — un tout petit dino à la mâchoire fine et élégante !
 
 ---
 
@@ -432,7 +432,7 @@ wex: [excited] **Styraco**-saure — sa fraise était couverte de longues piques
 **`sucho-`** | grec | `dico-sucho`
 
 narrateur_h: *su-cho-*, en grec ça veut dire crocodile.
-wex: [happily] **Sucho**-mimus — il imitait le crocodile avec son long museau pour attraper les poissons !
+wex: [happily] **Suko**-mimuce — il imitait le crocodile avec son long museau pour attraper les poissons !
 
 ---
 
@@ -521,7 +521,7 @@ wex: [happily] **Mosa**-saure — le lézard de la Meuse, trouvé près de cette
 **`Quetzalcoatl-`** | `dico-quetzalcoatl`
 
 narrateur_h: *Quet-zal-coa-tl-*, c'est Quetzalcoatl — le dieu serpent à plumes des Aztèques, un peuple d'Amérique.
-wex: [excited] **Quetzalcoatl**-us — un reptile volant grand comme un avion ! Nommé comme un dieu aztèque !
+wex: [excited] **Kèt-zal-ko-a-tluce** — un reptile volant grand comme un avion ! Nommé comme un dieu aztèque !
 
 ---
 

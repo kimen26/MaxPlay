@@ -2,6 +2,7 @@
 // Usage : node studio/chansons/scripts/composer-plan.mjs <plan.json> <sortie.mp3> [model_id]
 // Coûte des crédits : GO de Papa Yann d'abord. Le plan vient de construire-plan-calque.mjs.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { exigerPrononciation } from '../../referentiel/prononciation/regles.mjs';
 
 const API_URL = 'https://api.elevenlabs.io/v1/music';
 const MODELES = ['music_v2', 'music_v2_5'];
@@ -22,6 +23,7 @@ const modele = modeleArg || MODELE_DEFAUT;
 if (!MODELES.includes(modele)) arreter(`modèle inconnu : ${modele}`);
 
 const plan = JSON.parse(readFileSync(fichierPlan, 'utf8'));
+try { exigerPrononciation(JSON.stringify(plan)); } catch (e) { arreter(e.message); }
 const reponse = await fetch(API_URL, {
   method: 'POST',
   headers: { 'xi-api-key': cle, 'Content-Type': 'application/json' },

@@ -61,7 +61,7 @@ paths:
 - 🔒 **Échelle honnête** : aucune comparaison qui ment > 10 %. **Bus interdit dans les récits narrés** (OK en échelle de taille des fiches).
 - 🔒 **5 onglets** : Familles (défaut, titres = noms scientifiques) · Ce qu'il mange (régimes alimentaires) · Le voyage (récits d'époque, avancement reset session) · **Les époques** (tri par période + la FLORE de l'époque, `DINO_PLANTES`) · **Le dico** (racines grec/latin, source `js/dinos-racines.js` généré). Liste faisant foi : `studio/dino/figees/encyclopedie.md` § 5 onglets.
 - 🔒 **Audio** : « écoute » jamais « regarde » · Wex FR standard sans tic écrit · accroche menu 2-7 s · narrateur_h (menus) / narrateur_f (voyage) · eleven_v3 stability 0,4 · loudnorm.
-- 🔒 **Mesures et finales « -us » (PY 2026-12-26, L-D-104)** : dire « 1 mètre 80 », « 90 centimètres », « 2200 kilos », jamais « virgule » (porte `_verif-scripts-audio.cjs`). Finale latine « -us » écrite « -uce » pour la voix (« Di-plo-do-cuce »), jamais brute ni « -uss ».
+- 🔒 **Mesures et finales « -us » (PY 2026-12-26, L-D-104)** : dire « 1 mètre 80 », « 90 centimètres », « 2200 kilos », jamais « virgule » (porte `_verif-scripts-audio.cjs`). Finale latine « -us » écrite « -uce » pour la voix (« Di-plo-do-cuce »), jamais brute ni « -uss ». Porte `verif-voix.mjs --check` (L-D-105, `studio/referentiel/prononciation/README.md`) : tout MP3 en « -us » neuf doit être mesuré, sinon l'envoi est bloqué.
 - 🔒 **AVANT toute génération audio** : `grep -niE "max|doudou|peluche|bus" <texte>` → match (hors échelle) = STOP.
 
 ## Toujours

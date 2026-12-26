@@ -63,7 +63,7 @@
 ### dico-centro
 
 **NARRATEUR H** [confident] : *centro-* ou *kentron*, en grec, ça veut dire pointe, piquant.
-**WEX** [excited] : Centrosaurus, le lézard à pointes. Sa collerette était bordée de petites pointes.
+**WEX** [excited] : Centrosauruce, le lézard à pointes. Sa collerette était bordée de petites pointes.
 
 ---
 
@@ -91,7 +91,7 @@
 ### dico-mirificus
 
 **NARRATEUR H** [confident] : *mirificus*, en latin, ça veut dire extraordinaire, merveilleux.
-**WEX** [happily] : Deinocheirus mirificus. La main terrible, l'extraordinaire.
+**WEX** [happily] : Dé-i-no-ké-i-ruce mirificuce. La main terrible, l'extraordinaire.
 
 ---
 
@@ -126,7 +126,7 @@
 ### dico-toro
 
 **NARRATEUR H** [confident] : *toro-* ou *toros*, en grec, ça veut dire percé, troué. Et non, pas « taureau » !
-**WEX** [curious] : Torosaurus, le lézard à la collerette percée. Elle avait de grands trous, comme des fenêtres.
+**WEX** [curious] : Torosauruce, le lézard à la collerette percée. Elle avait de grands trous, comme des fenêtres.
 
 ---
 

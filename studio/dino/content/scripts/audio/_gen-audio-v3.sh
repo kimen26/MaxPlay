@@ -49,3 +49,6 @@ done
 if [ "$VERIF_KO" -gt 0 ]; then
   echo "=== verif-mp3 : $VERIF_KO dino(s) avec au moins un bloc hors bornes ==="
 fi
+# Porte prononciation (L-D-105) : mesure les clips « -us » neufs, puis dit ceux à refaire.
+node studio/referentiel/prononciation/verif-voix.mjs --mesurer
+node studio/referentiel/prononciation/verif-voix.mjs --check

@@ -64,12 +64,12 @@
     "date": "2026-12-10T19:53:21.628Z"
   },
   "dico-centro": {
-    "empreinte": "6a94fdb07c9f",
+    "empreinte": "8872bba7149d",
     "repliques": 2,
-    "duree_s": 10.9,
+    "duree_s": 11,
     "pipeline": "text-to-dialogue-v3",
     "language_code": "fr",
-    "date": "2026-12-10T19:53:26.611Z"
+    "date": "2026-12-26T18:11:13.547Z"
   },
   "dico-invicti": {
     "empreinte": "c588b982df4f",
@@ -96,12 +96,12 @@
     "date": "2026-12-10T19:53:42.481Z"
   },
   "dico-mirificus": {
-    "empreinte": "b9d46a6fedc8",
+    "empreinte": "2bdcbaa16f2b",
     "repliques": 2,
-    "duree_s": 10.4,
+    "duree_s": 12.3,
     "pipeline": "text-to-dialogue-v3",
     "language_code": "fr",
-    "date": "2026-12-10T19:53:47.178Z"
+    "date": "2026-12-26T18:11:13.580Z"
   },
   "dico-penta": {
     "empreinte": "9ccc1998d45e",
@@ -136,12 +136,12 @@
     "date": "2026-12-10T19:54:06.081Z"
   },
   "dico-toro": {
-    "empreinte": "20b9c79ae4fe",
+    "empreinte": "5340216ef260",
     "repliques": 2,
-    "duree_s": 12.9,
+    "duree_s": 12.5,
     "pipeline": "text-to-dialogue-v3",
     "language_code": "fr",
-    "date": "2026-12-10T19:54:12.461Z"
+    "date": "2026-12-26T18:11:13.626Z"
   },
   "dico-tsintao": {
     "empreinte": "3e9f48d4e407",

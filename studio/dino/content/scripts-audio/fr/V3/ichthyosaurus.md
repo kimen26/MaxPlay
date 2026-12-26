@@ -11,7 +11,7 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [curious] : Ik-ti-o-saure. « Ikhthus », en grec, ça veut dire poisson. [serious] Et « saure », le lézard.
+**NARRATEUR H** [curious] : Ik-ti-o-saure. « Ik-tuce », en grec, ça veut dire poisson. [serious] Et « saure », le lézard.
 **WEX** [confident] : Le lézard-poisson ?
 **NARRATEUR H** [happily] : Voilà. Il vivait il y a 190 millions d'années, [amazed] dans les mers peu profondes d'Europe.
 **WEX** [curious] : Un lézard qui ressemble à un poisson, ça existe vraiment ?

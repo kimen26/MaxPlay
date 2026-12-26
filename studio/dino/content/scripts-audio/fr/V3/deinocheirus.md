@@ -10,7 +10,7 @@
 
 ### BLOC A — Présentation
 
-**NARRATEUR H** [excited] : Dé-i-no-ké-i-rus. [curious] Deux mots grecs : « deino », terrible, [whispers] et « cheir », la main.
+**NARRATEUR H** [excited] : Dé-i-no-ké-i-ruce. [curious] Deux mots grecs : « deino », terrible, [whispers] et « cheir », la main.
 **WEX** [curious] : La terrible main ?
 **NARRATEUR H** [happily] : Exactement. [proud] Et son deuxième nom, « mirificus », veut dire extraordinaire. [amazed] Il vivait en Mongolie, dans ce qui est aujourd'hui le désert de Gobi, il y a 70 millions d'années.
 

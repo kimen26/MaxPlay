@@ -38,6 +38,7 @@ button:focus-visible{outline:3px solid #2a6df4;outline-offset:2px}
 /*INCLUDE:troupe.js*/
 /*INCLUDE:paysage.js*/
 /*INCLUDE:decors-pont.js*/
+/*INCLUDE:effets.js*/
 /*INCLUDE:traversee.js*/
 /*INCLUDE:glisser.js*/
 
@@ -62,7 +63,7 @@ var FEET_SAY = { nus: 'aux pieds nus', rollers: 'en rollers', ressorts: 'à ress
 var BRIDGES = ['haut', 'bas'], MAX_ERR = 8, SHAKE_T = 0.3, FADE = 0.6, FEATHER = 40;   // MAX_ERR : erreurs au total avant la casse ; FADE : fondu entre deux étapes (s)
 var VOL_AT = [0, 2, 4, 6, 8], CHEM_AT = [3, 6];   // erreurs qui font passer à l'étape suivante du volcan (e1..e5) et du terrain (u1, u2)
 var list = null, dinos = [], parcs = null, rule = null, cur = null, won = 0, talked = false;
-var total = 0, lost = false, parts = [], shakeE = 9, fx = null;
+var total = 0, lost = false, shakeE = 9, fx = null;
 var G = null, decor = 0, bg = null, st = null, view = null;
 // ?plan=N : le plan dessiné n° N (référence envoyée à ChatGPT) au lieu des peintures
 var PLAN = +(new URLSearchParams(location.search).get('plan') || 0), IMGS = [];
@@ -99,7 +100,7 @@ function newParcs() {
 }
 function start(avoid) {
   rule = pickRule(list, avoid); won = 0; parcs = newParcs(); resetTraversee(); geste = null;
-  total = 0; lost = false; parts = []; shakeE = 9; fx = { vol: { i: 0, from: 0, e: 9 }, chem: { i: -1, from: -1, e: 9 } };
+  total = 0; lost = false; shakeE = 9; fx = { vol: { i: 0, from: 0, e: 9 }, chem: { i: -1, from: -1, e: 9 } };
   dinos = list.map(function (d, i) { var s = G.slot(i); return { d: d, x: s.x, y: s.y, dir: 1, hop: 0, ph: 0, fails: 0, slot: i, state: 'attend', mv: false, back: false, fast: 0, lift: 0, clock: 0 }; });
   cur = dinos[0]; showAgain(false);
 }
@@ -152,28 +153,19 @@ function buildLayers(P) {
     P.layers = { vol: { box: E.volcan.box, cv: r.slice(0, nv).map(feathered) }, chem: { box: E.chemins.box, cv: r.slice(nv, r.length - 1).map(feathered) }, meteore: r[r.length - 1] };
   });
 }
-function drawLayers(c, vol) {
+function drawLayers(c) {
   var L = !PLAN && PEINTS[decor].layers; if (!L || !fx) return;
   ['vol', 'chem'].forEach(function (k) {
-    var f = fx[k], a = Math.min(1, f.e / FADE), box = L[k].box, cvs = L[k].cv, sh = k === 'vol' ? vol.tremble * 3 * Math.sin(gt * 80) / view.s : 0;   // le cône tremble : calque décalé de 3 px d'écran au plus
+    var f = fx[k], a = Math.min(1, f.e / FADE), box = L[k].box, cvs = L[k].cv, sh = k === 'vol' ? tremble() * 3 * Math.sin(gt * 80) / view.s : 0;   // le cône tremble : calque décalé de 3 px d'écran au plus
     if (a < 1 && f.from >= 0) c.drawImage(cvs[f.from], box[0] + sh, box[1]);
     if (f.i >= 0) { c.globalAlpha = a; c.drawImage(cvs[f.i], box[0] + sh, box[1]); c.globalAlpha = 1; }
-  });
-}
-function drawParts(c) {
-  parts.forEach(function (p) {
-    var f = p.e / p.life;
-    if (p.k === 'dust') { c.fillStyle = 'rgba(190,165,125,' + 0.55 * (1 - f) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r * (1 + 1.6 * f), 0, 7); c.fill(); }
-    else if (p.k === 'chip') { c.fillStyle = 'rgba(110,90,70,' + (1 - f * 0.6) + ')'; c.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
-    else if (p.k === 'flash') { c.fillStyle = 'rgba(255,238,170,' + 0.9 * (1 - f) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r * (0.6 + f), 0, 7); c.fill(); }
-    else { c.fillStyle = 'rgba(255,' + Math.round(170 - 90 * f) + ',40,' + 0.7 * (1 - f) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r * (1 - f * 0.5), 0, 7); c.fill(); }   // flammes de l'impact
   });
 }
 function depth(y) { return 0.8 + 0.2 * y / G.H; }
 function update(dt) {
   gt += dt; runTimers(); stepDinos(dt); holdUpdate(dt); tickLost();
   shakeE += dt; fx.vol.e += dt; fx.chem.e += dt;
-  parts = parts.filter(function (p) { p.e += dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.k === 'chip') p.vy += 520 * dt; return p.e < p.life; });
+  stepEffets(dt);
   parcs.haut.update(dt, G.W); parcs.bas.update(dt, G.W);
 }
 function draw(c, t) {
@@ -182,8 +174,7 @@ function draw(c, t) {
   c.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * (view.ox + sk), dpr * (view.oy + sk * 0.6));   // on dessine dans le monde 1536 × 1024
   c.drawImage(bg, 0, 0, G.W, G.H);
   if (PLAN) { animWater(c, G, t); DECORS[decor].anim(c, G, t); }
-  var vol = volcan();
-  drawLayers(c, vol); drawSmoke(c, vol);
+  drawLayers(c); drawEffets(c, 'volcan');
   BRIDGES.forEach(function (b) { drawBridge(c, b, t); });
   drawHalos(c, t); drawShadows(c);
   if (cur && cur.state === 'attend' && !cur.back && !(geste && geste.drag)) {                         // le dino en tête : un anneau jaune à ses pieds
@@ -192,7 +183,7 @@ function draw(c, t) {
   parcs.haut.draw(c, t);
   drawWalkers(c, t);
   parcs.bas.draw(c, t);
-  drawRocks(c); drawParts(c); drawHeld(c, t);
+  drawRocks(c); drawEffets(c, 'sol'); drawHeld(c, t);
   if (won) {                                             // des étoiles qui montent
     var e = t - won; c.fillStyle = '#f5c518';
     for (var i = 0; i < 14; i++) disc(c, (i * 97 % 100) / 100 * G.W, G.H - ((e * 120 + i * 53) % G.H), 5);
@@ -262,7 +253,7 @@ document.getElementById('b-back').onclick = function () { location.href = '__LIE
 function loadImg(src) {
   return new Promise(function (ok, ko) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ko(new Error('décor illisible : ' + src.slice(0, 40))); }; im.src = src; });
 }
-Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return loadImg(P.img).then(function (im) { return P.etapes ? buildLayers(P).then(function () { return im; }) : im; }); }))]).then(function (r) {   // images d'étape préchargées : pas de clignotement au premier fondu
+Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return loadImg(P.img).then(function (im) { return P.etapes ? buildLayers(P).then(function () { return im; }) : im; }); })), loadFx()]).then(function (r) {   // images d'étape préchargées : pas de clignotement au premier fondu
   IMGS = r[1]; list = choix || randomTroupe(TROUPE_DEMO);
   var dd = new URLSearchParams(location.search).get('d'), def = PEINTS.findIndex(function (P) { return P.defaut; });   // décor par défaut : le volcan
   var d = PLAN ? PLAN - 1 : dd ? +dd - 1 : Math.max(0, def);
@@ -294,7 +285,7 @@ Promise.all([loadKit(), Promise.all(PLAN ? [] : PEINTS.map(function (P) { return
       return { H: H, f: G.f, s: view.s, n: ws.length, mean: ws.reduce(function (a, b) { return a + b; }, 0) / ws.length, min: Math.min.apply(null, ws), max: Math.max.apply(null, ws) };
     },
     pickRule: pickRule, randomTroupe: randomTroupe, traitIndex: traitIndex, setDecor: setDecor, get cur() { return cur; }, get lost() { return lost; }, get total() { return total; }, get meteors() { return meteors; }, get impacts() { return impacts; },
-    get geste() { return geste && { id: geste.id, drag: geste.drag, over: geste.over }; }, zones: zones, toScreen: toScreen, volcan: volcan,
+    get geste() { return geste && { id: geste.id, drag: geste.drag, over: geste.over }; }, zones: zones, toScreen: toScreen, tremble: tremble, get effets() { return effets.map(function (f) { return f.k; }); },
     step: update, pause: function (on) { paused = !!on; }, ready: true };
 });
 })();

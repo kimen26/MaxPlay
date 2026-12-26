@@ -15,7 +15,7 @@ var gt = 100, paused = false, timers = [], meteors = [], impacts = [], lostShown
 var lane = { haut: null, bas: null }, reserve = { haut: null, bas: null };
 
 function resetTraversee() {
-  timers = []; meteors = []; impacts = []; lostShown = false;
+  timers = []; meteors = []; impacts = []; effets = []; lostShown = false;
   lane = { haut: null, bas: null }; reserve = { haut: null, bas: null };
 }
 // Minuterie en temps de jeu : annulée d'un coup par resetTraversee() quand une partie recommence.
@@ -84,6 +84,7 @@ function stepReserve(m, dt) {
 function startTraverse(m) {
   var r = G.bridge(m.bridge), v = PATH_SPEED * G.W, xi = Math.min(v * T_HIT, MAX_AT * (r.x1 - r.x0));
   m.state = 'traverse'; m.clock = 0; m.said = false; m.tHit = Math.max(HIT_MIN, xi / v); m.k = m.tHit / T_HIT;
+  auCratere('fumee');
   if (m.good) return;
   m.mt = { m: m, x: r.x0 + v * m.tHit + ANTE * G.base, y: r.y, big: total + meteors.length + 1 >= MAX_ERR };
   meteors.push(m.mt);
@@ -95,7 +96,7 @@ function stepTraverse(m, dt) {
   if (!m.said && m.clock >= T_SMOKE * m.k) {
     m.said = true;
     if (m.good) { m.hop = gt; blip(880, 0.15); free(m.bridge, m); }   // c'est lui qui dit oui : il sautille en marchant
-    else blip(m.mt.big ? 90 : 130, 0.4);                              // le volcan crache
+    else { auCratere('eruption'); blip(m.mt.big ? 90 : 130, 0.4); }   // le volcan crache
   }
   if (m.good) { if (m.x >= r.x1 + G.W * 0.02) arrive(m); }
   else if (m.clock >= m.tHit) impact(m);   // l'impact projette le dino dans la même image
@@ -116,11 +117,11 @@ function impact(m) {
   meteors.splice(meteors.indexOf(mt), 1); m.mt = null;
   impacts.push({ b: b, dx: mt.x - m.x, base: G.base });
   m.fails++; m.state = 'projete'; m.pt = 0; m.px = m.x; m.mv = false;
-  total++; shakeE = 0; burst(mt.x, mt.y);
+  total++; shakeE = 0; joue('explosion', mt.x, mt.y + G.base * 0.12, mt.big ? 1.5 : 1);
   blip(70, 0.35); after(0.09, function () { blip(95, 0.2); });
   lost = total >= MAX_ERR;
   setFx('vol', stageOf(VOL_AT, total)); setFx('chem', lost ? 2 : stageOf(CHEM_AT, total));
-  if (lost) { say('Oh non, le chemin est cassé !'); abandon(); return; }
+  if (lost) { say('Oh non, le chemin est cassé !'); grandeEruption(); abandon(); return; }
   free(b, m);
   if (total <= 2) say('Le volcan ne veut pas ! Essaie l’autre chemin.');   // ensuite les sons seuls : la voix ne radote pas
 }
@@ -156,38 +157,18 @@ function tickLost() {
   lostShown = true; after(0.9, function () { showAgain(true, true); });
 }
 
-// Éclair, flammes, poussière et éclats à l'impact (peu de particules : vieilles tablettes)
-function burst(x, y) {
-  var i, a;
-  parts.push({ k: 'flash', x: x, y: y - G.base * 0.25, vx: 0, vy: 0, e: 0, life: 0.28, r: G.base * 0.55 });
-  for (i = 0; i < 6; i++) { a = -Math.PI * (0.1 + 0.8 * i / 5); parts.push({ k: 'flame', x: x, y: y - G.base * 0.15, vx: Math.cos(a) * 120, vy: Math.sin(a) * 110, e: 0, life: 0.5, r: G.base * 0.16 }); }
-  for (i = 0; i < 7; i++) parts.push({ k: 'dust', x: x + (i - 3) * G.base * 0.06, y: y, vx: (i - 3) * 14, vy: -22 - (i % 3) * 8, e: 0, life: 0.9, r: G.base * 0.1 });
-  for (i = 0; i < 9; i++) { a = -Math.PI * (0.15 + 0.7 * i / 8); parts.push({ k: 'chip', x: x, y: y - 6, vx: Math.cos(a) * 150, vy: Math.sin(a) * 190, e: 0, life: 0.8, r: G.base * (0.025 + 0.02 * (i % 3)) }); }
-}
-
-// ----- Le volcan : fumée et tremblement lus sur l'horloge de chaque dino qui traverse -----
-// Avant 0,35 s la fumée gonfle pareil que le chemin soit bon ou mauvais (c'est le suspense). Ensuite : bon = elle retombe ;
-// mauvais = elle reste, le cône tremble et la boule part (jusqu'à 0,65 s), puis elle retombe.
-function volcan() {
-  var s = 0, tr = 0, noire = false;
-  dinos.forEach(function (m) {
-    if (m.state !== 'traverse') return;
-    var a = T_SMOKE * m.k, b = T_SPIT * m.k, c = m.clock, f = c < a ? c / a : m.good ? 1 - (c - a) / 0.4 : c < b ? 1 : 1 - (c - b) / 0.5;
-    if (f > s) { s = f; noire = !m.good && c >= a; }
-    if (!m.good && c >= a && c < b) tr = 1;
-  });
-  return { fumee: Math.max(0, s), tremble: tr, noire: noire };
-}
-function drawSmoke(c, v) {
+// ----- Le volcan : fumée et éruption peintes (effets.js) -----
+// À l'entrée d'un dino sur le chemin la fumée gonfle, pareil que le chemin soit bon ou mauvais (c'est le suspense). Ensuite :
+// bon = elle se disperse ; mauvais = l'éruption jaillit, le cône tremble et la boule part.
+function auCratere(k, s) {
   var cr = !PLAN && PEINTS[decor].cratere;   // les autres décors n'ont pas de volcan : rien à faire
-  if (!cr || v.fumee < 0.03) return;
-  // Un nuage en cinq boules qui gonfle au-dessus du cratère, en deux passes : un bord foncé puis le remplissage. Sans ce
-  // bord, le blanc se perdait dans le ciel et les nuages peints.
-  var B = [[0, 0.05, 0.24], [-0.3, 0.3, 0.27], [0.28, 0.34, 0.29], [-0.05, 0.6, 0.34], [0.42, 0.68, 0.24]], k = 0.35 + 0.65 * v.fumee, a = Math.min(1, v.fumee * 2.5);
-  [[4, v.noire ? 'rgba(45,32,40,' : 'rgba(112,104,128,'], [0, v.noire ? 'rgba(104,84,92,' : 'rgba(250,248,252,']].forEach(function (pass) {
-    c.fillStyle = pass[1] + a + ')';
-    B.forEach(function (b, i) { disc(c, cr.x + b[0] * G.base * k + Math.sin(gt * 5 + i) * 1.5, cr.y - b[1] * G.base * k, b[2] * G.base * k + pass[0]); });
-  });
+  if (cr) joue(k, cr.x, cr.y + G.base * 0.08, s);
+}
+// Partie perdue : la grande éruption, qui recommence jusqu'à la partie suivante (resetTraversee annule la minuterie).
+function grandeEruption() { auCratere('eruption', 1.6); after(0.8, grandeEruption); }
+function tremble() {
+  if (lost) return 1;
+  return dinos.some(function (m) { return m.state === 'traverse' && !m.good && m.clock >= T_SMOKE * m.k && m.clock < T_SPIT * m.k; }) ? 1 : 0;
 }
 
 // ----- Les dinos qui marchent -----

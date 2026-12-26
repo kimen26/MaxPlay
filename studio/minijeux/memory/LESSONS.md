@@ -389,3 +389,9 @@ jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoomb
 - **Symptôme** : sur l'iPad, le tap sur le bonhomme ouvre un panneau vert à moitié caché derrière les portes de l'armoire.
 - **Cause** : `.armoire` ne crée pas de contexte d'empilement, donc ses vantaux (z-index 55-60) se battent avec tout le reste de la page ; le menu était à 50.
 - **Règle** : un menu ou une bulle posé sur l'armoire est en `position:fixed` avec un z-index au-dessus de 60 (sous les modales à 100), et se vérifie avec `elementFromPoint` sur chaque bouton, pas seulement à l'œil sur desktop.
+
+## L-186 — L'explosion en ronds de couleur (2026-12-26)
+**Symptôme** : fumée et explosion du volcan faites de cercles dessinés en code ; PY : « c'est terrible ». **Cause** : L-177
+lue comme une règle sur les décors seulement ; un effet animé m'a paru relever du code. **Règle** : tout ce qui se VOIT à
+côté d'une peinture est peint aussi, effets compris (fumée, feu, poussière, éclat). Demander à ChatGPT une planche de 6
+images sur fond transparent, avec le décor en référence de style, puis la jouer en fondu. Le code anime, il ne dessine pas.

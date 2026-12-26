@@ -91,17 +91,17 @@ await scenario('traversée continue', async () => {
       check(r.imp && r.imp.dx > 0 && r.imp.dx <= 1.2 * r.imp.base, `${nom} : impact devant lui (${r.imp && (r.imp.dx / r.imp.base).toFixed(2)} base)`);
     }
   }
-  // fumée : même courbe avant 0,35 s que le chemin soit bon ou mauvais
+  // fumée seule, sans tremblement, avant 0,35 s que le chemin soit bon ou mauvais
   const f = await page.evaluate(() => {
     const p = window.__pont, out = [];
     for (const [b, good] of [['haut', true], ['haut', false]]) {
       const m = window.T.pick(b, good); if (!m) continue;
       p.send(b, m); window.T.until(() => m.state === 'traverse' && m.clock >= 0.2);
-      out.push({ c: m.clock, f: p.volcan().fumee, tr: p.volcan().tremble }); window.T.settle();
+      out.push({ c: m.clock, f: p.effets.join(), tr: p.tremble() }); window.T.settle();
     }
     return out;
   });
-  check(f.length === 2 && f.every((o) => Math.abs(o.f - o.c / 0.35) < 1e-6 && o.tr === 0), `fumée avant 0,35 s : ${JSON.stringify(f)}`);
+  check(f.length === 2 && f.every((o) => o.f === 'fumee' && o.tr === 0), `fumée avant 0,35 s : ${JSON.stringify(f)}`);
   await ctx.close();
 });
 

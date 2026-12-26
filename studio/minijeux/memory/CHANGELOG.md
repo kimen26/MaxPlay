@@ -4,6 +4,7 @@
 
 ## 2026-12
 
+- Dinomino, le pont : la fumée du volcan, l'éruption et l'explosion de la météorite sont maintenant de vraies peintures animées ; quand la partie est perdue, le volcan explose en grand.
 - Dinomino, le pont : on prend un dino au doigt et on le pose devant un chemin, l'entrée s'éclaire. Le dino ne s'arrête plus : le volcan fume, crache ou pas, et la météorite tombe dans sa course. Deux dinos peuvent traverser en même temps.
 - « Le code secret » a un mode facile : une marque sous chaque dino, répétée sur le côté dans le même ordre, dit lequel est bon ; en difficile, seul le carré sur le côté reste. Un engrenage permet de choisir facile ou difficile, 3, 4 ou 5 trous une fois débloqués, et de remettre le jeu à zéro (parent, appui long).
 - Nouveau jeu « Le code secret » : trouver les dinos cachés sur un plateau en bois comme le vieux Mini Master Mind, avec pions noirs et blancs à côté de chaque essai ; trois niveaux (jusqu'à 5 trous et 8 dinos), on peut perdre et recommencer. Il s'ouvre avec la petite plaquette posée par terre à l'accueil.

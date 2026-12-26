@@ -428,3 +428,8 @@ erreurs, étapes du volcan et météorite verticale inchangés).
   l'indice après deux refus ; éteint quand le chemin est complet, donc un halo allumé dit toujours vrai.
 - Test : `tests/pont-fluide.mjs`. Connu : avec les boutons de décor (`?decors=1`, réservés à la maquette), changer de
   décor en pleine traversée fait tomber la météorite à côté.
+
+Amendement du même jour (PY : « fais l'explosion éruption avec ChatGPT, c'est terrible ce que tu m'as fait là ») : fumée,
+éruption et explosion ne sont plus dessinées au canvas. Trois planches peintes par ChatGPT (`arcade/decors/effets/`, 6
+images chacune, recalées par `decoupe.py`), jouées en fondu par `arcade/effets.js`. À la 8e erreur, l'éruption repart en
+grand et en continu jusqu'à la partie suivante. Cadrage remonté (`cy` 395 au lieu de 430) pour laisser le ciel à l'éruption.

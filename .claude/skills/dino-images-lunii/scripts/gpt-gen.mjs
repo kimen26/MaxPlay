@@ -53,7 +53,10 @@ let page = TAB ? null : ctx.pages().find(p => p.url().includes('chatgpt.com'));
 const shutdown = async () => { if (TAB && page) await page.close().catch(() => {}); await browser.close().catch(() => {}); };
 if (TAB) {
   page = await ctx.newPage();
-  await page.goto('https://chatgpt.com/');
+  // 2026-12-26 : réseau lent, l'événement « load » n'arrivait jamais en 30 s alors que la page servait déjà.
+  // On attend le champ de saisie, pas la fin de tous les téléchargements.
+  await page.goto('https://chatgpt.com/', { waitUntil: 'commit', timeout: 120000 }).catch(async e => { console.error('✗', e.message); await shutdown(); process.exit(1); });
+  await page.locator('#prompt-textarea:visible, div[contenteditable="true"]:visible').first().waitFor({ timeout: 120000 }).catch(async e => { console.error('✗ champ de saisie absent :', e.message); await shutdown(); process.exit(1); });
   process.on('uncaughtException', async e => { console.error('✗', e.message); await shutdown(); process.exit(1); });
   process.on('unhandledRejection', async e => { console.error('✗', e?.message ?? e); await shutdown(); process.exit(1); });
 } else if (!page) { page = await ctx.newPage(); await page.goto('https://chatgpt.com/'); }
@@ -152,11 +155,11 @@ if (!GRAB) {
   }
   if (TAB) {
     // l'URL de MON onglet doit passer à /c/<id> : c'est ma conversation, la seule où l'on cherche l'image
-    for (let t = 0; t < 60 && !CONV; t++) {
+    for (let t = 0; t < 180 && !CONV; t++) {
       const m = page.url().match(/\/c\/([0-9a-f-]{20,})/);
       if (m) CONV = m[1]; else await page.waitForTimeout(1000);
     }
-    if (!CONV) { console.log('✗ --tab : pas de conversation /c/<id> après 60 s'); await shutdown(); process.exit(5); }
+    if (!CONV) { console.log('✗ --tab : pas de conversation /c/<id> après 180 s'); await page.screenshot({ path: OUT.replace(/\.png$/, "-envoi.png") }).catch(() => {}); await shutdown(); process.exit(5); }
     console.log('✓ conversation de cet onglet :', CONV);
     for (const u of await genSrcs()) before.add(u);
   }

@@ -96,3 +96,9 @@ Porte : `npm run check > fichier 2>&1; echo EXIT=$?` avant tout commit.
 Quoi : Saurolophe, « plus de cent » corrigé en « plus de vingt » dans la ligne du narrateur, mais la réplique suivante disait encore « Cent, au même endroit ? » (FR, EN, PT-BR). Les portes texte n'ont rien vu ; le MP3 FR a été généré avec l'erreur. C'est la transcription du MP3 anglais qui l'a montrée.
 Comment appliquer : quand un chiffre change dans une fiche, chercher le même chiffre dans tout le bloc (les échos de Wex), pas seulement dans la phrase corrigée ; après génération, transcrire chaque bloc et relire les KO.
 Porte : transcription STT de chaque bloc généré (script de vérif, seuil 90 % des mots), lancée avant le commit des MP3.
+
+## L-028 — Images générées dans un style neuf au lieu de partir de nos personnages (2026-12-28)
+
+- **Symptôme** : première pochette de chanson, un Stégosaure en plastique brillant sans lien avec le site. Papa Yann : « reprendre a minima un peu de notre style, soit les mascottes soit les bébés qui sortent des œufs, qu'on reconnaisse la marque ».
+- **Cause** : l'objet voisin (la radio de l'armoire) a servi de référence, sans chercher quels personnages le site avait déjà.
+- **Règle** : avant toute génération d'image, regarder `site/img/avatars/` (mascottes) et `site/img/dinos/bebes/` (bébés dans l'œuf), et joindre la vraie image du personnage à la demande.

@@ -40,3 +40,5 @@ Refonte GED (2026-09-12, HO-R00 à HO-R99) — ce que le parent et Max voient de
 - Chaque dino a une **fiche canon** unique (`studio/dino/content/dinos/<id>.json`) dont tout le reste dérive ; un contrôle signale les chiffres du texte narré qui divergent.
 - Packs Lunii reconstruits par un seul moteur ; mémoire des pôles jeu et dino remise à plat (leçons archivées, rien de perdu).
 
+
+- (2026-12-28) La radio de l'armoire devient un **vrai lecteur** : barre d'avancement, mélanger, répéter, « Ma liste » avec les cœurs, paroles des 7 chansons qui suivent la voix, et une pochette avec un bébé dino dans son œuf pour chaque chanson.

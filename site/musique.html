@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MaxPlay — Musique</title>
+  <!-- La radio de l'armoire (EP-156), refaite en poste à jouer le 2026-12-28.
+       Pas d'étoile, pas de score : c'est un coin d'écoute.
+       Chansons, paroles et minutes : js/gen/musique-data.js (généré). -->
   <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/musique.css">
   <script src="js/lang.js"></script>
   <script src="js/mj-i18n.js"></script>
   <script>
@@ -12,169 +18,84 @@
       document.write('<scr' + 'ipt src="js/gen/i18n/mj-strings.' + Lang.current() + '.js"></scr' + 'ipt>');
     }
   </script>
-  <style>
-    /* La case Musique de l'armoire (EP-156, PY 2026-10-28) : les chansons
-       créées sur ElevenLabs. Un toucher lance, un second met en pause, la
-       chanson suivante s'enchaîne toute seule. Rien d'autre : pas d'étoile,
-       pas de score, c'est un coin d'écoute. */
-    :root {
-      --fond: #1b1030;
-      --fond-2: #2a1748;
-      --carte: #33205a;
-      --carte-active: #ffd166;
-      --texte: #fff8ec;
-      --texte-doux: #e6dcf5;
-      --texte-sur-actif: #2a1748;
-      --accent: #ff8fab;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { min-height: 100%; }
-    body {
-      font-family: 'Nunito', system-ui, sans-serif;
-      background: radial-gradient(ellipse 120% 70% at 50% -10%, var(--fond-2), var(--fond) 70%) fixed;
-      background-color: var(--fond);
-      color: var(--texte);
-      padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
-    }
-    header {
-      display: flex; align-items: center; gap: 12px;
-      max-width: 560px; margin: 0 auto 16px;
-    }
-    .retour {
-      flex: none; width: 56px; height: 56px; border-radius: 50%;
-      border: none; background: rgba(255,255,255,.12); color: var(--texte);
-      font-size: 1.6rem; font-weight: 800; cursor: pointer;
-    }
-    .retour:focus-visible, .chanson:focus-visible { outline: 3px solid var(--carte-active); outline-offset: 3px; }
-    h1 { font-size: clamp(1.5rem, 7vw, 2rem); font-weight: 900; letter-spacing: .5px; }
-    h1 .note { display: inline-block; margin-left: 6px; }
-    ol { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 560px; margin: 0 auto; }
-    .chanson {
-      width: 100%; min-height: 88px; padding: 14px 16px;
-      display: flex; align-items: center; gap: 14px;
-      border: none; border-radius: 22px; cursor: pointer; text-align: left;
-      background: var(--carte); color: var(--texte); font-family: inherit;
-      transition: transform .12s, background .2s;
-    }
-    .chanson:active { transform: scale(.98); }
-    .rond {
-      flex: none; width: 60px; height: 60px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: var(--accent); color: var(--texte-sur-actif);
-    }
-    .rond svg { width: 28px; height: 28px; fill: currentColor; }
-    .rond .pause { display: none; }
-    .texte { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .titre { font-size: 1.15rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
-    .duree { font-size: .95rem; font-weight: 700; color: var(--texte-doux); }
-    .chanson.joue { background: var(--carte-active); color: var(--texte-sur-actif); }
-    .chanson.joue .duree { color: var(--texte-sur-actif); }
-    .chanson.joue .rond { background: var(--texte-sur-actif); color: var(--carte-active); }
-    .chanson.joue:not(.pause) .rond .lecture { display: none; }
-    .chanson.joue:not(.pause) .rond .pause { display: block; }
-    .barres { display: none; margin-left: auto; flex: none; gap: 4px; align-items: flex-end; height: 28px; }
-    .chanson.joue .barres { display: flex; }
-    .barres i { width: 6px; height: 40%; border-radius: 3px; background: currentColor; }
-    .chanson.joue:not(.pause) .barres i { animation: danse 0.9s ease-in-out infinite alternate; }
-    .barres i:nth-child(2) { animation-delay: .3s; }
-    .barres i:nth-child(3) { animation-delay: .6s; }
-    @keyframes danse { from { height: 25%; } to { height: 100%; } }
-    @media (prefers-reduced-motion: reduce) {
-      .chanson.joue:not(.pause) .barres i { animation: none; height: 80%; }
-    }
-  </style>
   <script src="js/sw-register.js"></script>
   <script src="js/audio-fast.js"></script>
 </head>
 <body>
-  <header>
-    <button type="button" class="retour" id="retour" aria-label="Retour au menu">←</button>
-    <h1><span id="t-title">Musique</span><span class="note" aria-hidden="true">🎵</span></h1>
-  </header>
-  <ol id="liste"></ol>
-  <audio id="lecteur" preload="none"></audio>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M11 4 3 12l8 8 2.3-2.3-4-4H21v-3.4H9.300l4-4z"/></symbol>
+  <symbol id="i-jouer" viewBox="0 0 24 24"><path d="M7 4.800c0-1.200 1.300-2 2.400-1.300l11 7.200c1 .600 1 2 0 2.600l-11 7.200C8.300 21.200 7 20.400 7 19.200z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></symbol>
+  <symbol id="i-suiv" viewBox="0 0 24 24"><path d="M4 6c0-1.100 1.200-1.700 2.100-1.100l8.500 6c.800.600.800 1.600 0 2.200l-8.500 6C5.200 19.700 4 19.100 4 18z"/><rect x="16.500" y="4.500" width="4" height="15" rx="1.800"/></symbol>
+  <symbol id="i-prec" viewBox="0 0 24 24"><path d="M20 6c0-1.100-1.200-1.700-2.100-1.100l-8.500 6c-.800.600-.800 1.600 0 2.200l8.500 6c.900.600 2.100 0 2.100-1.100z"/><rect x="3.500" y="4.500" width="4" height="15" rx="1.800"/></symbol>
+  <symbol id="i-melanger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M3 7h3c5 0 7 10 12 10h3M3 17h3c5 0 7-10 12-10h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-repeter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12V11a4 4 0 0 1 4-4h11M16 4l3 3-3 3M20 12v1a4 4 0 0 1-4 4H5M8 14l-3 3 3 3"/></symbol>
+  <symbol id="i-paroles" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/></symbol>
+  <symbol id="i-chansons" viewBox="0 0 24 24"><path d="M9 4.500 20 2v13.500a3.500 3.200 0 1 1-2.200-3V7L11.200 8.500v9.500a3.500 3.200 0 1 1-2.200-3z"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="8.500" y="2" width="7" height="12" rx="3.500"/><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v3.500M8 22h8"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-coeur" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20.500C6 16.500 3 13 3 9.200A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 2.200c0 3.800-3 7.300-9 11.300z"/></symbol>
+</svg>
 
-  <script>
-  (function () {
-    'use strict';
+<main class="page">
+  <div class="haut">
+    <button class="retour" id="retour" type="button" aria-label="Retour au menu" data-t-aria="btnBack"><svg width="26" height="26"><use href="#i-retour"/></svg></button>
+    <span class="poignee" aria-hidden="true"></span>
+    <span class="antenne" aria-hidden="true"></span>
+  </div>
+  <div class="coque">
+    <div class="facade">
+      <div class="cadre">
+        <div class="ecran">
+          <div class="scene" id="scene">
+            <img class="pochette" id="image" alt="">
+            <h1 class="titre" id="titre"></h1>
+          </div>
+          <ol class="paroles" id="paroles" aria-label="Paroles" data-t-aria="paroles" hidden></ol>
+          <div class="ecoute" id="ecoute" hidden>
+            <img class="pochette" id="image2" alt="">
+            <p data-t="ecoute">Écoute bien !</p>
+          </div>
+        </div>
+      </div>
 
-    // Chansons composées sur ElevenLabs (Music v1 et v2.5), réencodées en
-    // MP3 128 kbps. Source : studio/minijeux/inbox/musique-elevenlabs/.
-    // Ordre : les plus récentes d'abord, comme dans l'historique ElevenLabs.
-    var CHANSONS = [
-      { titre: 'Les familles en rang', fichier: 'les-familles-en-rang.mp3', duree: '4:21' },
-      { titre: 'The Dinos Dance the Samba', fichier: 'the-dinos-dance-the-samba.mp3', duree: '4:00' },
-      { titre: 'Les dinos dansent le funk', fichier: 'les-dinos-dansent-le-funk.mp3', duree: '4:00' },
-      { titre: 'Les dinos dansent la samba', fichier: 'les-dinos-dansent-la-samba.mp3', duree: '4:00' },
-      { titre: 'Cératopsiens contre théropodes', fichier: 'ceratopsiens-contre-theropodes.mp3', duree: '2:00' },
-      { titre: 'La grande bataille des dinosaures', fichier: 'la-grande-bataille-des-dinosaures.mp3', duree: '3:15' },
-      { titre: 'Dino-Dinosaures !', fichier: 'dino-dinosaures.mp3', duree: '2:30' }
-    ];
-    var DOSSIER = 'sounds/music/chansons/';
+      <div class="cadran">
+        <input class="piste" id="piste" type="range" min="0" max="100" step="0.1" value="0" aria-label="Avancement de la chanson" data-t-aria="avancement">
+        <div class="temps"><span id="ecoule">0:00</span><span id="total">0:00</span></div>
+      </div>
 
-    function T(key, fr) { return (window.MJi18n) ? MJi18n.t('musique', key, fr) : fr; }
-    document.title = T('pageTitle', document.title);
-    document.getElementById('t-title').textContent = T('title', 'Musique');
-    var retour = document.getElementById('retour');
-    retour.setAttribute('aria-label', T('btnBack', 'Retour au menu'));
-    retour.addEventListener('click', function () { location.href = './index.html'; });
+      <div class="transport">
+        <button class="rond saut" type="button" id="prec" aria-label="Chanson précédente" data-t-aria="precedente"><svg width="30" height="30"><use href="#i-prec"/></svg></button>
+        <button class="rond lecture" type="button" id="lecture" aria-label="Lecture"><svg width="44" height="44"><use id="icone-lecture" href="#i-jouer"/></svg></button>
+        <button class="rond saut" type="button" id="suiv" aria-label="Chanson suivante" data-t-aria="suivante"><svg width="30" height="30"><use href="#i-suiv"/></svg></button>
+      </div>
 
-    var lecteur = document.getElementById('lecteur');
-    var liste = document.getElementById('liste');
-    var enCours = -1;
+      <div class="touches">
+        <button class="touche" type="button" id="b-melanger" aria-label="Mélanger les chansons" data-t-aria="melangerAide" aria-pressed="false"><span class="voyant"></span><svg width="26" height="26"><use href="#i-melanger"/></svg><span data-t="melanger">Mélanger</span></button>
+        <button class="touche" type="button" id="b-repeter" aria-label="Répéter cette chanson" data-t-aria="repeterAide" aria-pressed="false"><span class="voyant"></span><svg width="26" height="26"><use href="#i-repeter"/></svg><span data-t="repeter">Répéter</span></button>
+        <button class="touche" type="button" id="b-paroles" aria-label="Voir les paroles" data-t-aria="parolesAide" aria-pressed="false"><span class="voyant"></span><svg width="26" height="26"><use href="#i-paroles"/></svg><span data-t="paroles">Paroles</span></button>
+      </div>
 
-    var SVG_LECTURE = '<svg class="lecture" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-    var SVG_PAUSE = '<svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+      <button class="bac" type="button" id="b-chansons" aria-label="Voir les chansons" data-t-aria="chansonsAide" aria-expanded="false"><span class="eventail" id="eventail" aria-hidden="true"></span><span data-t="chansons">Chansons</span></button>
 
-    var boutons = CHANSONS.map(function (c, i) {
-      var li = document.createElement('li');
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chanson';
-      b.setAttribute('aria-label', c.titre);
-      b.innerHTML = '<span class="rond">' + SVG_LECTURE + SVG_PAUSE + '</span>' +
-        '<span class="texte"><span class="titre"></span><span class="duree"></span></span>' +
-        '<span class="barres" aria-hidden="true"><i></i><i></i><i></i></span>';
-      b.querySelector('.titre').textContent = c.titre;
-      b.querySelector('.duree').textContent = c.duree;
-      b.addEventListener('click', function () { toucher(i); });
-      li.appendChild(b);
-      liste.appendChild(li);
-      return b;
-    });
+      <section class="panneau" id="panneau" aria-label="Les chansons" data-t-aria="chansonsTitre" hidden>
+        <div class="entete">
+          <button class="onglet" type="button" id="o-toutes" aria-pressed="true" data-t="toutes">Toutes</button>
+          <button class="onglet" type="button" id="o-maliste" aria-pressed="false" data-t="maListe">Ma liste</button>
+          <button class="fermer" type="button" id="fermer" aria-label="Fermer la liste" data-t-aria="fermer"><svg width="24" height="24"><use href="#i-croix"/></svg></button>
+        </div>
+        <ul class="liste" id="liste"></ul>
+        <div class="barre">
+          <p id="titre2"></p>
+          <button class="rond lecture" type="button" id="lecture2" aria-label="Lecture"><svg width="30" height="30"><use id="icone-lecture2" href="#i-jouer"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
 
-    function peindre() {
-      boutons.forEach(function (b, i) {
-        b.classList.toggle('joue', i === enCours);
-        b.classList.toggle('pause', i === enCours && lecteur.paused);
-        b.setAttribute('aria-pressed', i === enCours && !lecteur.paused ? 'true' : 'false');
-      });
-    }
-
-    function jouer(i) {
-      enCours = i;
-      lecteur.src = DOSSIER + CHANSONS[i].fichier;
-      lecteur.play().catch(function (e) { console.warn('musique : lecture refusée', e); peindre(); });
-      peindre();
-    }
-
-    function toucher(i) {
-      if (i !== enCours) { jouer(i); return; }
-      if (lecteur.paused) lecteur.play().catch(function (e) { console.warn('musique : lecture refusée', e); });
-      else lecteur.pause();
-    }
-
-    lecteur.addEventListener('play', peindre);
-    lecteur.addEventListener('pause', peindre);
-    lecteur.addEventListener('ended', function () { jouer((enCours + 1) % CHANSONS.length); });
-    lecteur.addEventListener('error', function () {
-      console.warn('musique : fichier illisible', lecteur.src);
-      enCours = -1;
-      peindre();
-    });
-
-    window.__musique = { chansons: CHANSONS, lecteur: lecteur };
-  })();
-  </script>
+<script src="js/gen/musique-data.js"></script>
+<script src="js/musique-moteur.js"></script>
+<script src="js/musique-vue.js"></script>
 </body>
 </html>

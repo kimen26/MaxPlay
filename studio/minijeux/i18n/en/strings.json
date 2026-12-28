@@ -2018,7 +2018,31 @@
     "ui": {
       "pageTitle": "MaxPlay — Music",
       "title": "Music",
-      "btnBack": "Back to menu"
+      "btnBack": "Back to menu",
+      "refrain": "Chorus",
+      "ecouter": "Listen",
+      "retirer": "Remove from my list",
+      "ajouter": "Add to my list",
+      "choisir": "Choose songs with the heart",
+      "listeVide": "Tap the heart on a song to put it here.",
+      "pause": "Pause",
+      "lecture": "Play",
+      "melanger": "Shuffle",
+      "repeter": "Repeat",
+      "chansons": "Songs",
+      "ecoute": "Listen closely!",
+      "toutes": "All",
+      "maListe": "My list",
+      "paroles": "Lyrics",
+      "avancement": "Song progress",
+      "precedente": "Previous song",
+      "suivante": "Next song",
+      "melangerAide": "Shuffle the songs",
+      "repeterAide": "Repeat this song",
+      "parolesAide": "Show the lyrics",
+      "chansonsAide": "Show the songs",
+      "chansonsTitre": "The songs",
+      "fermer": "Close the list"
     }
   },
   "dinos": {

@@ -1151,7 +1151,31 @@
     "ui": {
       "pageTitle": "MaxPlay — Musique",
       "title": "Musique",
-      "btnBack": "Retour au menu"
+      "btnBack": "Retour au menu",
+      "refrain": "Refrain",
+      "ecouter": "Écouter",
+      "retirer": "Retirer de ma liste",
+      "ajouter": "Ajouter à ma liste",
+      "choisir": "Choisir des chansons avec le cœur",
+      "listeVide": "Touche le cœur d’une chanson pour la mettre ici.",
+      "pause": "Pause",
+      "lecture": "Lecture",
+      "melanger": "Mélanger",
+      "repeter": "Répéter",
+      "chansons": "Chansons",
+      "ecoute": "Écoute bien !",
+      "toutes": "Toutes",
+      "maListe": "Ma liste",
+      "paroles": "Paroles",
+      "avancement": "Avancement de la chanson",
+      "precedente": "Chanson précédente",
+      "suivante": "Chanson suivante",
+      "melangerAide": "Mélanger les chansons",
+      "repeterAide": "Répéter cette chanson",
+      "parolesAide": "Voir les paroles",
+      "chansonsAide": "Voir les chansons",
+      "chansonsTitre": "Les chansons",
+      "fermer": "Fermer la liste"
     }
   }
 }

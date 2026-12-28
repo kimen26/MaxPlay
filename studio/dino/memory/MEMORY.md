@@ -33,6 +33,8 @@ Complétude par dino : voir `memory/_ETAT-DINOS.md` (généré). Compte dinos/fa
 
 ## Journal (3 dernières sessions substantielles)
 
+- **2026-12-26, maquettes du lecteur de musique (pôle chansons)** : aucun fichier dino modifié ; les maquettes `studio/chansons/maquettes-lecteur/` lisent seulement 7 têtes et sprites de `site/img/dinos/sprites/` comme pochettes. Suivi : `memory/TODO.md`, LECTEUR-MUSIQUE.
+
 - **2026-12-13, refonte sprites et têtes (suite)** : lot 3 fini ; 36 sprites et têtes de plus validés un par un par un sous-agent puis intégrés. `nettoyer_fond.py` retire aussi les poches fermées de fond blanc (mammouth). Morpho corrigée à la source : Glyptodon sans massue, Edmontonia épines pointe vers la tête. Reste : 16 reprises (dont sprite et tête du Maxakalisaure), puis les autres scènes de `a-refaire.tsv`.
 
 - **2026-12-10 (suite) — Noms courts : 70 créés, 5 FAUX corrigés, silences de fin coupés** : Afrovenator, Arcovenator, Caletodraco, Deinocheirus, Invictibellatrix, Jobaria, Tsintaosaurus dans les 10 langues manquantes (entrées de lexique avec sources Wikipédia), manifeste régénéré ; 462 MP3 débarrassés de leur silence final (> 300 ms, 490 s -> 139 s) ; Scelidosaurus EN : le lexique était juste (IPA Wikipedia « s »), c'est la voix qui disait « sk ». Reste FAUX : Torosaurus ru, Mammuthus hi. Rapport : `docs/handoffs/rapports/2026-12-10-audit-prononciation-noms.md`.

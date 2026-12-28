@@ -6,8 +6,7 @@
 //   - Dessin ouvre toujours le coloriage, Musique la page musique, Histoires la lecture ;
 //   - le tour par tour : sur une case de N jeux, N touchers ouvrent N jeux
 //     différents (tous passent avant qu'un revienne) ;
-//   - la page Musique liste les 5 chansons, leurs fichiers existent, et un
-//     toucher lance la lecture.
+//   - la page Musique lance une chanson et ramène à l'accueil (détail : musique.spec.mjs).
 //
 // Usage : node studio/minijeux/tests/armoire-cases.spec.mjs
 import { chromium } from 'playwright';
@@ -89,23 +88,12 @@ try {
 
   await page.unroute(/\/(mj-[^/]+|lecture|musique)\.html$/);
   await page.goto(MUSIQUE, { waitUntil: 'networkidle' });
-  const chansons = await page.evaluate(() => window.__musique.chansons.map((c) => c.fichier));
-  ok('Musique : 5 chansons listées', chansons.length === 5 && (await page.$$('.chanson')).length === 5);
-  const manquants = chansons.filter((f) => !existsSync(resolve(SITE, 'sounds', 'music', 'chansons', f)));
-  ok('Musique : tous les fichiers existent', manquants.length === 0, manquants.join(', '));
-  await page.click('.chanson >> nth=0');
+  await page.click('#lecture');
   await page.waitForTimeout(1200);
-  const lecture = await page.evaluate(() => {
-    const a = window.__musique.lecteur;
-    return { joue: !a.paused, t: a.currentTime, marque: document.querySelectorAll('.chanson.joue').length };
-  });
-  ok('Musique : un toucher lance la chanson', lecture.joue && lecture.t > 0 && lecture.marque === 1, JSON.stringify(lecture));
-  await page.click('.chanson >> nth=0');
-  ok('Musique : un 2e toucher met en pause', await page.evaluate(() => window.__musique.lecteur.paused));
-  const cibles = await page.$$eval('.chanson, .retour', (bs) => bs.every((b) => { const r = b.getBoundingClientRect(); return r.width >= 48 && r.height >= 48; }));
-  ok('Musique : boutons ≥ 48 × 48', cibles);
-  const deborde = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  ok('Musique : pas de défilement horizontal à 360 px', !deborde);
+  ok('Musique : un toucher lance la chanson', await page.evaluate(() => Lecteur.etat().joue && Lecteur.temps() > 0));
+  await page.click('#retour');
+  await page.waitForURL(/index\.html$/);
+  ok('Musique : la flèche ramène à l\'accueil', true);
 
   ok('aucune erreur JS', errors.length === 0, errors.join(' | '));
 } finally {

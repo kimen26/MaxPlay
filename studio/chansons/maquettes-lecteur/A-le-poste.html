@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brun:#4a2410; --ecran:#35190d; --creme:#fff3da; --creme-2:#f6dfb2;
+  --corail:#e9512c; --corail-clair:#ff7a4d; --corail-fonce:#b32f14; --jaune:#ffc81f;
+  --titre:'Fredoka One','Fredoka','Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:#cd9a62}
+body{
+  min-height:100vh;min-height:100dvh;color:var(--brun);
+  font:800 1rem/1.25 'Nunito',system-ui,sans-serif;
+  background:
+    radial-gradient(120% 70% at 50% 20%,#f6d59c 0%,rgba(246,213,156,0) 70%),
+    linear-gradient(#e6bc80,#c8935b);
+  display:flex;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+svg{display:block;fill:currentColor;flex:none}
+:focus-visible{outline:4px solid #0b4f8a;outline-offset:2px;box-shadow:0 0 0 7px #fff}
+
+.page{width:100%;max-width:440px;display:flex;flex-direction:column;justify-content:center;padding:8px 6px 14px}
+
+/* --- haut : retour, poignée, antenne --- */
+.haut{position:relative;height:56px;flex:none}
+.retour{
+  position:absolute;left:4px;top:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fffdf6,var(--creme-2));
+  box-shadow:0 4px 0 #a86b38,0 7px 12px rgba(74,36,16,.3);
+}
+.poignee{
+  position:absolute;left:50%;bottom:-6px;width:44%;height:40px;transform:translateX(-50%);
+  border:13px solid var(--corail);border-bottom:0;border-radius:26px 26px 0 0;
+  box-shadow:inset 0 4px 4px rgba(255,255,255,.35),0 -2px 0 rgba(255,190,160,.8),0 4px 8px rgba(74,36,16,.2);
+}
+.poignee::before,.poignee::after{content:'';position:absolute;bottom:0;width:21px;height:10px;border-radius:5px;background:linear-gradient(#ffe169,#e8a400)}
+.poignee::before{left:-17px}.poignee::after{right:-17px}
+.antenne{position:absolute;right:13%;bottom:-6px;width:7px;height:50px;border-radius:4px;transform-origin:bottom;transform:rotate(20deg);
+  background:linear-gradient(90deg,#77787c,#f4f4f6 45%,#85868a)}
+.antenne::after{content:'';position:absolute;left:50%;top:-13px;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffb39a,var(--corail) 45%,var(--corail-fonce))}
+
+/* --- coque et façade --- */
+.coque{
+  position:relative;z-index:1;flex:1;display:flex;max-height:780px;padding:9px;border-radius:38px;
+  background:linear-gradient(160deg,var(--corail-clair),var(--corail) 35%,#d5401d 75%,var(--corail-fonce));
+  box-shadow:inset 0 5px 6px rgba(255,255,255,.45),inset 0 -8px 10px rgba(110,20,0,.45),0 16px 26px rgba(74,36,16,.42);
+}
+.coque::before,.coque::after{content:'';position:absolute;bottom:-8px;width:52px;height:12px;border-radius:0 0 14px 14px;background:linear-gradient(#8d2a12,#5c1808);z-index:-1}
+.coque::before{left:36px}.coque::after{right:36px}
+.facade{
+  position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;padding:10px 8px 14px;border-radius:30px;
+  background:linear-gradient(#fff8e8,#fbe9c3);
+  box-shadow:0 0 0 2px #ffd9a8,inset 0 3px 5px rgba(255,255,255,.9),inset 0 -5px 10px rgba(168,107,56,.28);
+}
+
+/* --- écran --- */
+.cadre{flex:1 1 auto;display:flex;min-height:230px;padding:7px;border-radius:26px;
+  background:linear-gradient(#b8742f,#e0a352);box-shadow:inset 0 3px 5px rgba(74,36,16,.45),0 2px 0 #fff}
+.ecran{
+  position:relative;flex:1;min-width:0;display:flex;border-radius:20px;color:var(--creme);
+  background:
+    repeating-linear-gradient(transparent 0 11px,rgba(0,0,0,.34) 11px 17px,rgba(255,200,140,.09) 17px 18px),
+    var(--ecran);
+  box-shadow:inset 0 6px 14px rgba(0,0,0,.6);
+}
+.ecran::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(80% 65% at 50% 40%,rgba(255,186,66,.55),rgba(255,140,40,.14) 60%,transparent 85%)}
+.joue .ecran::before{opacity:1}
+.scene{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 8px}
+.medaillon{
+  position:relative;flex:none;width:min(62%,200px,calc(22vh - 6rem + 96px));aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%,#fff 0%,var(--teinte,#ffd166) 75%);
+  border:5px solid var(--creme);box-shadow:0 8px 16px rgba(0,0,0,.45);
+  filter:brightness(.86) saturate(.85);transition:filter .4s;
+}
+.joue .medaillon{filter:none}
+.medaillon img{position:absolute;inset:0;margin:auto;width:72%;height:auto;
+  -webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.joue .scene .medaillon img{animation:danse 1.2s ease-in-out infinite alternate}
+@keyframes danse{from{transform:rotate(-4deg) scale(1.02)}to{transform:rotate(4deg) scale(1.02)}}
+.titre{
+  font:400 1.45rem/1.2 var(--titre);text-align:center;text-wrap:balance;overflow-wrap:anywhere;
+  padding:4px 12px;border-radius:14px;background:rgba(40,16,6,.82);
+}
+
+/* paroles : posées par-dessus la scène, qui garde sa taille */
+.paroles{position:absolute;inset:6px;overflow-y:auto;overscroll-behavior:contain;border-radius:16px;
+  background:rgba(40,17,7,.95);padding:4px;list-style:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(transparent,#000 44px,#000 calc(100% - 44px),transparent);scrollbar-width:thin;scrollbar-color:#a8744a transparent}
+.vers{display:block;width:100%;min-height:48px;margin-bottom:2px;padding:6px 10px;border-radius:14px;text-align:center;
+  font-weight:800;font-size:1.0625rem;color:#f0d9b5}
+.vers.refrain{color:#ffdd75}
+.vers svg{display:inline-block;width:1.1em;height:1.1em;margin-right:6px;vertical-align:-.18em}
+.vers[aria-current="true"]{font:400 1.4rem/1.25 var(--titre);color:var(--brun);background:linear-gradient(#ffe06a,var(--jaune));box-shadow:0 3px 10px rgba(255,190,40,.45)}
+.ecoute{position:absolute;inset:6px;border-radius:16px;background:rgba(40,17,7,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.ecoute p{font:400 1.7rem/1.2 var(--titre);color:#ffdd75;text-align:center}
+
+/* --- cadran = avancement --- */
+.cadran{flex:none;padding:0 10px 4px;border-radius:18px;background:linear-gradient(#f3d49a,#ffeec4 45%,#f7dca6);
+  border:3px solid #c98a45;box-shadow:inset 0 4px 8px rgba(120,70,20,.3)}
+.piste{
+  --p:0%;display:block;width:100%;height:48px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:none;border-radius:10px;
+}
+.piste::-webkit-slider-runnable-track{
+  height:48px;
+  background:
+    linear-gradient(90deg,var(--corail) var(--p),#cfa36c var(--p)) 0 36px/100% 6px no-repeat,
+    repeating-linear-gradient(90deg,var(--brun) 0 3px,transparent 3px 10%) 0 12px/calc(100% + 1px) 18px no-repeat,
+    repeating-linear-gradient(90deg,#94653a 0 2px,transparent 2px 2.5%) 0 18px/100% 12px no-repeat;
+}
+.piste::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:46px;margin-top:1px;border-radius:8px;border:3px solid #fff;
+  background:linear-gradient(90deg,var(--corail-clair),var(--corail-fonce));box-shadow:0 3px 7px rgba(74,36,16,.55)}
+.piste::-moz-range-track{height:6px;background:#cfa36c;border-radius:3px}
+.piste::-moz-range-thumb{width:10px;height:40px;border-radius:8px;border:3px solid #fff;background:var(--corail)}
+.temps{display:flex;justify-content:space-between;font-weight:900;font-variant-numeric:tabular-nums}
+
+/* --- commandes --- */
+.transport{flex:none;display:flex;align-items:center;justify-content:center;gap:24px}
+.rond{display:grid;place-items:center;border-radius:50%;flex:none;transition:transform .08s,box-shadow .08s}
+.saut{width:64px;height:64px;color:#fff;background:radial-gradient(circle at 35% 28%,#ff9a72,var(--corail) 55%,var(--corail-fonce));
+  box-shadow:0 5px 0 #8d2a12,0 9px 12px rgba(74,36,16,.3)}
+.lecture{width:92px;height:92px;background:radial-gradient(circle at 36% 28%,#fff3a6,var(--jaune) 50%,#eb9d00);
+  box-shadow:0 0 0 6px #fff7e2,0 0 0 9px #e2b26c,0 9px 0 6px rgba(160,100,30,.35)}
+.rond:active{transform:translateY(4px);box-shadow:0 1px 0 #8d2a12}
+
+.touches{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6rem,1fr));gap:8px;padding:8px 3px 10px;border-radius:18px;
+  background:linear-gradient(#7a3f1d,#5b2b12);box-shadow:inset 0 4px 7px rgba(0,0,0,.45);margin:0 -4px}
+.touche{
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-height:74px;padding:6px 0;border-radius:10px 10px 14px 14px;
+  font-weight:900;letter-spacing:-.045em;
+  background:linear-gradient(#fffdf5,#f4dfb4);box-shadow:0 5px 0 #c59a5e,0 7px 6px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,background .15s;
+}
+.voyant{width:22px;height:8px;border-radius:4px;background:#a89274;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.touche[aria-pressed="true"]{transform:translateY(4px);background:linear-gradient(#e6b66c,#ffd98d);box-shadow:0 1px 0 #c59a5e,inset 0 4px 7px rgba(90,45,10,.45)}
+.touche[aria-pressed="true"] .voyant{background:#35d04a;box-shadow:0 0 0 2px #145a20,0 0 9px 3px rgba(70,230,90,.8)}
+
+/* --- la touche des chansons, à part des bascules --- */
+.bac{flex:none;display:flex;align-items:center;justify-content:center;gap:18px;min-height:64px;padding:6px 12px;border-radius:22px;
+  color:#fff;background:linear-gradient(#168577,#0d665b);font:400 1.5rem/1.2 var(--titre);
+  box-shadow:inset 0 3px 3px rgba(255,255,255,.28),0 5px 0 #084339,0 8px 10px rgba(74,36,16,.3)}
+.bac:active{transform:translateY(3px);box-shadow:0 2px 0 #084339}
+.eventail{display:flex;flex:none;padding:0 4px}
+.eventail span{width:48px;height:48px;margin:0 -7px;border-radius:50%;border:3px solid var(--creme);display:grid;place-items:center;
+  background:var(--teinte);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.eventail span:nth-child(1){transform:rotate(-14deg) translateY(3px)}
+.eventail span:nth-child(2){position:relative;z-index:1;transform:translateY(-2px)}
+.eventail span:nth-child(3){transform:rotate(14deg) translateY(3px)}
+.eventail img{width:78%;height:auto}
+
+/* --- panneau des chansons --- */
+.panneau{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:10px;padding:10px 8px;border-radius:30px;
+  background:linear-gradient(#fff8e8,#fbe9c3)}
+.entete{display:flex;gap:8px;flex:none}
+.onglet{flex:1;min-width:0;min-height:48px;border-radius:14px;font:400 1.05rem/1.15 var(--titre);background:#f0d5a2;box-shadow:inset 0 -3px 0 #c59a5e}
+.onglet[aria-pressed="true"]{background:var(--brun);color:var(--creme);box-shadow:inset 0 -5px 0 var(--jaune)}
+.fermer{width:48px;min-height:48px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--corail-fonce);box-shadow:0 3px 0 #6f1c09}
+.liste{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;display:flex;flex-direction:column;gap:8px;padding:5px}
+.rang{display:flex;gap:8px;align-items:center;flex:none;padding:4px;border-radius:18px;background:#fffdf6;box-shadow:0 3px 0 #dcbc86}
+.rang.courant{background:#ffe693;box-shadow:0 0 0 3px var(--corail)}
+.choix{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:14px}
+.choix .medaillon{width:56px;flex:none;border-width:2px;box-shadow:none;filter:none}
+.choix span.nom{display:block;font-weight:900;font-size:1.0625rem;overflow-wrap:break-word;min-width:0}
+.choix span.duree{display:block;color:#6d3f20}
+.coeur{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:#f8e7c4;color:var(--corail-fonce)}
+.coeur svg{fill:none;stroke:currentColor;stroke-width:2.4}
+.coeur[aria-pressed="true"]{background:var(--corail-fonce);color:#fff}
+.coeur[aria-pressed="true"] svg{fill:currentColor}
+.barre{flex:none;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:22px;background:var(--ecran);color:var(--creme);box-shadow:inset 0 3px 8px rgba(0,0,0,.5)}
+.barre p{flex:1;min-width:0;font:400 1.1rem/1.25 var(--titre);overflow-wrap:break-word}
+.barre .lecture{width:60px;height:60px;color:var(--brun);box-shadow:0 0 0 3px #fff7e2}
+.vide{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:36px 12px;font-size:1.125rem}
+.vide .coeur{width:88px;height:88px;box-shadow:0 5px 0 #c59a5e}
+
+.touche span:last-child{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:349px){
+  .page{padding-left:4px;padding-right:4px}
+  .transport{gap:16px}
+  .onglet{font-size:1rem}
+  .choix{gap:8px}.choix .medaillon{width:48px}
+  .liste{padding:4px}.panneau{padding:10px 6px}
+}
+@media (max-height:700px){
+  .page{padding-top:4px;padding-bottom:10px}
+  .haut{height:50px}
+  .coque{padding:7px}
+  .facade{gap:7px;padding-top:7px;padding-bottom:9px}
+  .cadre{min-height:150px;padding:5px}
+  .scene{gap:4px;padding:4px}
+  .medaillon{width:min(36%,calc(15vh - 3rem + 48px));border-width:3px}
+  .titre{font-size:1.1rem;padding:2px 10px}
+  .lecture{width:68px;height:68px}.saut{width:52px;height:52px}
+  .touches{padding-top:6px;padding-bottom:8px}
+  .touche{min-height:56px;gap:1px;padding:4px 0}
+  .touche svg{width:20px;height:20px}
+  .bac{min-height:54px;padding:2px 12px}
+  .eventail span{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="M11 4 3 12l8 8 2.3-2.3-4-4H21v-3.4H9.300l4-4z"/></symbol>
+  <symbol id="i-jouer" viewBox="0 0 24 24"><path d="M7 4.800c0-1.200 1.300-2 2.400-1.300l11 7.200c1 .600 1 2 0 2.600l-11 7.200C8.300 21.200 7 20.400 7 19.200z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></symbol>
+  <symbol id="i-suiv" viewBox="0 0 24 24"><path d="M4 6c0-1.100 1.200-1.700 2.100-1.100l8.500 6c.800.600.800 1.600 0 2.200l-8.500 6C5.200 19.700 4 19.100 4 18z"/><rect x="16.500" y="4.500" width="4" height="15" rx="1.800"/></symbol>
+  <symbol id="i-prec" viewBox="0 0 24 24"><path d="M20 6c0-1.100-1.200-1.700-2.100-1.100l-8.500 6c-.800.600-.800 1.600 0 2.200l8.500 6c.900.600 2.100 0 2.100-1.100z"/><rect x="3.500" y="4.500" width="4" height="15" rx="1.800"/></symbol>
+  <symbol id="i-melanger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M3 7h3c5 0 7 10 12 10h3M3 17h3c5 0 7-10 12-10h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-repeter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4 12V11a4 4 0 0 1 4-4h11M16 4l3 3-3 3M20 12v1a4 4 0 0 1-4 4H5M8 14l-3 3 3 3"/></symbol>
+  <symbol id="i-paroles" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8M8 12.500h5"/></symbol>
+  <symbol id="i-chansons" viewBox="0 0 24 24"><path d="M9 4.500 20 2v13.500a3.500 3.200 0 1 1-2.200-3V7L11.200 8.500v9.500a3.500 3.200 0 1 1-2.200-3z"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><rect x="8.500" y="2" width="7" height="12" rx="3.500"/><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" d="M5 11a7 7 0 0 0 14 0M12 18v3.500M8 22h8"/></symbol>
+  <symbol id="i-croix" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-coeur" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20.500C6 16.500 3 13 3 9.200A4.700 4.700 0 0 1 12 7a4.700 4.700 0 0 1 9 2.200c0 3.800-3 7.300-9 11.300z"/></symbol>
+</svg>
+
+<main class="page">
+  <div class="haut">
+    <button class="retour" type="button" aria-label="Retour"><svg width="26" height="26"><use href="#i-retour"/></svg></button>
+    <span class="poignee" aria-hidden="true"></span>
+    <span class="antenne" aria-hidden="true"></span>
+  </div>
+  <div class="coque">
+    <div class="facade">
+      <div class="cadre">
+        <div class="ecran">
+          <div class="scene" id="scene">
+            <div class="medaillon" id="medaillon"><img id="tete" alt=""></div>
+            <h1 class="titre" id="titre"></h1>
+          </div>
+          <ol class="paroles" id="paroles" aria-label="Paroles" hidden></ol>
+          <div class="ecoute" id="ecoute" hidden>
+            <div class="medaillon" id="medaillon2"><img id="tete2" alt=""></div>
+            <p>Écoute bien !</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cadran">
+        <input class="piste" id="piste" type="range" min="0" max="100" step="0.1" value="0" aria-label="Avancement de la chanson">
+        <div class="temps"><span id="ecoule">0:00</span><span id="total">0:00</span></div>
+      </div>
+
+      <div class="transport">
+        <button class="rond saut" type="button" id="prec" aria-label="Chanson précédente"><svg width="30" height="30"><use href="#i-prec"/></svg></button>
+        <button class="rond lecture" type="button" id="lecture" aria-label="Lecture"><svg width="44" height="44"><use id="icone-lecture" href="#i-jouer"/></svg></button>
+        <button class="rond saut" type="button" id="suiv" aria-label="Chanson suivante"><svg width="30" height="30"><use href="#i-suiv"/></svg></button>
+      </div>
+
+      <div class="touches">
+        <button class="touche" type="button" id="b-melanger" aria-label="Mélanger les chansons" aria-pressed="false"><span class="voyant"></span><svg width="26" height="26"><use href="#i-melanger"/></svg><span>Mélanger</span></button>
+        <button class="touche" type="button" id="b-repeter" aria-label="Répéter cette chanson" aria-pressed="false"><span class="voyant"></span><svg width="26" height="26"><use href="#i-repeter"/></svg><span>Répéter</span></button>
+        <button class="touche" type="button" id="b-paroles" aria-label="Voir les paroles" aria-pressed="false"><span class="voyant"></span><svg width="26" height="26"><use href="#i-paroles"/></svg><span>Paroles</span></button>
+      </div>
+
+      <button class="bac" type="button" id="b-chansons" aria-label="Voir les chansons" aria-expanded="false"><span class="eventail" id="eventail" aria-hidden="true"></span><span>Chansons</span></button>
+
+      <section class="panneau" id="panneau" aria-label="Les chansons" hidden>
+        <div class="entete">
+          <button class="onglet" type="button" id="o-toutes" aria-pressed="true">Toutes</button>
+          <button class="onglet" type="button" id="o-maliste" aria-pressed="false">Ma liste</button>
+          <button class="fermer" type="button" id="fermer" aria-label="Fermer la liste"><svg width="24" height="24"><use href="#i-croix"/></svg></button>
+        </div>
+        <ul class="liste" id="liste"></ul>
+        <div class="barre">
+          <p id="titre2"></p>
+          <button class="rond lecture" type="button" id="lecture2" aria-label="Lecture"><svg width="30" height="30"><use id="icone-lecture2" href="#i-jouer"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="donnees.js"></script>
+<script src="moteur.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const L = window.Lecteur;
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const couverts = [...document.querySelectorAll('.facade > :not(.panneau), .haut')];
+  let vue = { paroles: false, liste: false, onglet: 'toutes' };
+  let glisse = false;
+  let chansonAffichee = null;
+  let versAffiche = -2;
+
+  function creer(balise, classe, texte) {
+    const n = document.createElement(balise);
+    if (classe) n.className = classe;
+    if (texte !== undefined) n.textContent = texte;
+    return n;
+  }
+  /* espace insécable avant ! et ?, à l'affichage seulement */
+  const typo = texte => texte.replace(/ ([!?])/g, '\u00a0$1');
+  function icone(nom, taille) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const use = document.createElementNS(ns, 'use');
+    svg.setAttribute('width', taille); svg.setAttribute('height', taille); svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', '#i-' + nom);
+    svg.append(use);
+    return svg;
+  }
+
+  /* --- écran --- */
+  function montrerChanson(c) {
+    if (c.id === chansonAffichee) return;
+    chansonAffichee = c.id;
+    versAffiche = -2;
+    $('titre').textContent = $('titre2').textContent = typo(c.titre);
+    $('tete').src = $('tete2').src = c.tete;
+    $('medaillon').style.setProperty('--teinte', c.couleur);
+    $('medaillon2').style.setProperty('--teinte', c.couleur);
+    $('paroles').replaceChildren(...c.paroles.map(vers => {
+      const li = creer('li');
+      const b = creer('button', 'vers' + (vers.refrain ? ' refrain' : ''), typo(vers.texte));
+      b.type = 'button';
+      if (vers.refrain) { b.prepend(icone('micro', 20)); b.setAttribute('aria-label', 'Refrain : ' + vers.texte); }
+      b.addEventListener('click', () => { L.aller(vers.t); if (!L.etat().joue) L.basculer(); });
+      li.append(b);
+      return li;
+    }));
+    $('paroles').scrollTop = 0;
+  }
+  function montrerEcran(c) {
+    const aDesParoles = c.paroles.length > 0;
+    $('paroles').hidden = !(vue.paroles && aDesParoles);
+    $('ecoute').hidden = !(vue.paroles && !aDesParoles);
+    $('scene').style.visibility = vue.paroles ? 'hidden' : '';
+    $('b-paroles').setAttribute('aria-pressed', String(vue.paroles));
+  }
+  function suivreParoles() {
+    if ($('paroles').hidden) return;
+    const i = L.ligneCourante();
+    if (i === versAffiche) return;
+    versAffiche = i;
+    const boite = $('paroles');
+    boite.querySelectorAll('.vers').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    const li = boite.children[Math.max(0, i)];
+    if (li) boite.scrollTo({ top: li.offsetTop - boite.offsetTop - (boite.clientHeight - li.offsetHeight) / 2, behavior: calme.matches ? 'auto' : 'smooth' });
+  }
+
+  /* --- cadran --- */
+  function montrerTemps(t) {
+    const d = L.duree();
+    const piste = $('piste');
+    piste.max = d;
+    piste.value = t;
+    piste.style.setProperty('--p', (d ? Math.min(100, t / d * 100) : 0) + '%');
+    piste.setAttribute('aria-valuetext', L.mmss(t) + ' sur ' + L.mmss(d));
+    $('ecoule').textContent = L.mmss(t);
+    $('total').textContent = L.mmss(d);
+  }
+
+  /* --- liste --- */
+  function rangDe(c, etat) {
+    const courant = c.id === etat.chanson.id;
+    const aime = etat.maListe.includes(c.id);
+    const li = creer('li', 'rang' + (courant ? ' courant' : ''));
+    const choix = creer('button', 'choix');
+    choix.type = 'button';
+    choix.setAttribute('aria-label', 'Écouter ' + c.titre);
+    if (courant) choix.setAttribute('aria-current', 'true');
+    const rond = creer('span', 'medaillon');
+    rond.style.setProperty('--teinte', c.couleur);
+    const img = creer('img'); img.src = c.tete; img.alt = '';
+    rond.append(img);
+    const texte = creer('span', 'nom', typo(c.titre));
+    texte.append(creer('span', 'duree', L.mmss(c.duree)));
+    choix.append(rond, texte);
+    choix.addEventListener('click', () => {
+      L.jouer(c.id, vue.onglet);
+      vue = { ...vue, paroles: false };
+      ouvrirListe(false);
+    });
+    const coeur = creer('button', 'coeur');
+    coeur.type = 'button';
+    coeur.dataset.id = c.id;
+    coeur.setAttribute('aria-pressed', String(aime));
+    coeur.setAttribute('aria-label', (aime ? 'Retirer de ma liste : ' : 'Ajouter à ma liste : ') + c.titre);
+    coeur.append(icone('coeur', 28));
+    coeur.addEventListener('click', () => {
+      L.basculerDansMaListe(c.id);
+      const meme = $('liste').querySelector('.coeur[data-id="' + c.id + '"]');
+      (meme || $('o-maliste')).focus({ preventScroll: true });
+    });
+    li.append(choix, coeur);
+    return li;
+  }
+  function listeVide() {
+    const li = creer('li', 'vide');
+    const coeur = creer('button', 'coeur');
+    coeur.type = 'button';
+    coeur.setAttribute('aria-label', 'Choisir des chansons avec le cœur');
+    coeur.append(icone('coeur', 48));
+    coeur.addEventListener('click', () => choisirOnglet('toutes'));
+    li.append(coeur, creer('p', '', 'Touche le cœur d’une chanson pour la mettre ici.'));
+    return li;
+  }
+  function montrerListe(etat) {
+    $('o-toutes').setAttribute('aria-pressed', String(vue.onglet === 'toutes'));
+    $('o-maliste').setAttribute('aria-pressed', String(vue.onglet === 'maliste'));
+    if (!vue.liste) return;
+    const boite = $('liste');
+    const position = boite.scrollTop;
+    const choisies = vue.onglet === 'maliste' ? L.chansons.filter(c => etat.maListe.includes(c.id)) : L.chansons;
+    boite.replaceChildren(...(choisies.length ? choisies.map(c => rangDe(c, etat)) : [listeVide()]));
+    boite.scrollTop = position;
+  }
+  function choisirOnglet(onglet) {
+    vue = { ...vue, onglet };
+    $('liste').scrollTop = 0;
+    montrerListe(L.etat());
+  }
+  function ouvrirListe(ouvrir) {
+    vue = { ...vue, liste: ouvrir, onglet: ouvrir ? L.etat().source : vue.onglet };
+    $('panneau').hidden = !ouvrir;
+    couverts.forEach(n => { n.inert = ouvrir; });
+    $('b-chansons').setAttribute('aria-expanded', String(ouvrir));
+    dessiner(L.etat());
+    (ouvrir ? $('fermer') : $('b-chansons')).focus({ preventScroll: true });
+  }
+
+  /* --- ensemble --- */
+  let derniereListe = '';
+  function dessiner(etat) {
+    document.body.classList.toggle('joue', etat.joue);
+    montrerChanson(etat.chanson);
+    montrerEcran(etat.chanson);
+    $('icone-lecture').setAttribute('href', etat.joue ? '#i-pause' : '#i-jouer');
+    $('icone-lecture2').setAttribute('href', etat.joue ? '#i-pause' : '#i-jouer');
+    ['lecture', 'lecture2'].forEach(id => $(id).setAttribute('aria-label', etat.joue ? 'Pause' : 'Lecture'));
+    $('b-melanger').setAttribute('aria-pressed', String(etat.aleatoire));
+    $('b-repeter').setAttribute('aria-pressed', String(etat.repeter));
+    /* la liste n'est reconstruite que si son contenu change, pour ne pas perdre le doigt ou le focus */
+    const signature = [vue.liste, vue.onglet, etat.chanson.id, etat.maListe.join()].join('|');
+    if (signature !== derniereListe) { derniereListe = signature; montrerListe(etat); }
+  }
+
+  $('lecture').addEventListener('click', L.basculer);
+  $('lecture2').addEventListener('click', L.basculer);
+  $('eventail').replaceChildren(...[L.chansons[0], L.chansons[3], L.chansons[5]].map(c => {
+    const rond = creer('span');
+    rond.style.setProperty('--teinte', c.couleur);
+    const img = creer('img'); img.src = c.tete; img.alt = '';
+    rond.append(img);
+    return rond;
+  }));
+  $('prec').addEventListener('click', L.precedente);
+  $('suiv').addEventListener('click', L.suivante);
+  $('b-melanger').addEventListener('click', L.basculerAleatoire);
+  $('b-repeter').addEventListener('click', L.basculerRepeter);
+  $('b-paroles').addEventListener('click', () => {
+    vue = { ...vue, paroles: !vue.paroles };
+    versAffiche = -2;
+    montrerEcran(L.etat().chanson);
+    suivreParoles();
+  });
+  $('b-chansons').addEventListener('click', () => ouvrirListe(true));
+  $('fermer').addEventListener('click', () => ouvrirListe(false));
+  $('o-toutes').addEventListener('click', () => choisirOnglet('toutes'));
+  $('o-maliste').addEventListener('click', () => choisirOnglet('maliste'));
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && vue.liste) ouvrirListe(false); });
+
+  const piste = $('piste');
+  const lacher = () => { if (glisse) { glisse = false; L.aller(Number(piste.value)); } };
+  piste.addEventListener('pointerdown', () => { glisse = true; });
+  piste.addEventListener('input', () => {
+    const t = Number(piste.value);
+    $('ecoule').textContent = L.mmss(t);
+    piste.style.setProperty('--p', (t / L.duree() * 100) + '%');
+  });
+  piste.addEventListener('change', () => { glisse = false; L.aller(Number(piste.value)); });
+  piste.addEventListener('pointerup', lacher);
+  piste.addEventListener('pointercancel', () => { glisse = false; montrerTemps(L.temps()); });
+
+  L.surChangement(dessiner);
+  L.surTemps(() => { if (!glisse) montrerTemps(L.temps()); suivreParoles(); });
+})();
+</script>
+</body>
+</html>

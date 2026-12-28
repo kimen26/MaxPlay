@@ -140,3 +140,12 @@ Lunii, sans PMO ni agents, source versionnée (paroles + prompt) dans `studio/ch
 servi dans `site/sounds/music/chansons/` (dossier déjà lu par `site/musique.html`). Promotion en pôle
 complet au-delà d'environ 10 chansons avec un process propre. Les 5 chansons déjà en ligne n'ont ni
 paroles ni prompt versionnés.
+
+### D-020 — La radio de l'armoire est un poste à jouer, avec nos bébés sur les pochettes (2026-12-28)
+
+Trois maquettes jouables (`studio/chansons/maquettes-lecteur/`) : A le poste, B le tourne-disque, C la scène.
+Claude et une relecture indépendante recommandaient B (l'enfant choisit à l'image) ; Papa Yann a choisi **A**.
+Pochettes faites par ChatGPT, une par chanson. Premier essai en jouet neutre arrêté par Papa Yann : « qu'on
+reconnaisse un peu la marque ». Modèle retenu : les bébés dans leur œuf (`site/img/dinos/bebes/`), joints à
+chaque demande. La coquille mouchetée est la signature de la série.
+La liste tourne toujours en boucle ; « Répéter » ne concerne que la chanson en cours (deux états, pas trois).

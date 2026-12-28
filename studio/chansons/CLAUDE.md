@@ -12,7 +12,10 @@
 | Une chanson = un fichier (paroles + prompt exact + coût) | `paroles/<slug>.md` (modèle : `paroles/_modele.md`) |
 | Le tableau de toutes les chansons (statut, crédits, publiée) | [`README.md`](README.md) |
 | Le MP3 servi | `site/sounds/music/chansons/<slug>.mp3` (même slug que la source) |
-| La liste jouée sur le site | `site/musique.html`, tableau `CHANSONS` (case Musique de l'armoire) |
+| La page du site | `site/musique.html` (case Musique de l'armoire) : `js/musique-moteur.js` (règles), `js/musique-vue.js` (affichage), `css/musique.css`. Test : `node studio/minijeux/tests/musique.spec.mjs` |
+| La liste jouée, les paroles et leurs minutes | `scripts/gen-musique-data.mjs` (tableau `CHANSONS`) écrit `site/js/gen/musique-data.js` |
+| Les mots entendus et leur minute | `transcriptions/<slug>.json`, par `scripts/transcrire.mjs` |
+| Les pochettes | `pochettes/<slug>.png` (ChatGPT, `scripts/pochettes-gpt.mjs`), réduites vers `site/img/chansons/` par `scripts/publier-pochettes.py`. Toujours un bébé dans son œuf du site (D-020) |
 
 Pas d'ambiance ici : la musique de fond (narration AUDIO-002, dino EP-D18, `site/sounds/music/*.mp3`)
 reste dans son pôle. Ici, seulement des chansons avec des paroles.
@@ -40,8 +43,10 @@ reste dans son pôle. Ici, seulement des chansons avec des paroles.
    `check_subscription` après → coût réel noté dans le README.
 5. **Vérif** : skill `audio-verif` (transcription des paroles chantées, loudness, silence de tête 250 ms).
 6. **Écoute de Papa Yann** → statut `validée`.
-7. **Publication** : MP3 dans `site/sounds/music/chansons/`, ligne dans `CHANSONS` de `site/musique.html`,
-   commit puis `npm run gate`, puis push.
+7. **Publication** : MP3 dans `site/sounds/music/chansons/`, puis dans l'ordre : `transcrire.mjs <slug>`, pochette
+   (sujet à ajouter dans `pochettes-gpt.mjs`, puis `publier-pochettes.py`), ligne dans `CHANSONS` de
+   `gen-musique-data.mjs`, lancer ce script, `musique.spec.mjs`. Commit, `npm run gate`, push.
+   MP3 retouché : retranscrire et régénérer, sinon les paroles se décalent.
 
 ## Pièges connus
 

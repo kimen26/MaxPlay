@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le tourne-disque</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#3b1f08; --creme:#fff4da; --creme2:#f3dfb4; --miel:#d8943f; --miel-clair:#eeb766; --miel-fonce:#9c5d20;
+  --corail:#e8502f; --corail-fonce:#a82c14; --jaune:#ffcf2e; --jaune-fonce:#c98a00;
+  --titre:'Fredoka One','Nunito',ui-rounded,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#d9a668}
+body{font-family:'Nunito',system-ui,sans-serif;font-weight:800;color:var(--encre);min-height:100vh;
+  background:radial-gradient(130% 60% at 50% 0,#fbe3b4 0,#e9bf82 45%,#d6a062 100%) fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #12408f;outline-offset:3px}
+svg{display:block}
+main{max-width:460px;margin:0 auto;padding:8px 0 16px}
+.lecteur{padding:0 12px;display:flex;flex-direction:column}
+
+/* bois */
+.bois{background:
+  repeating-linear-gradient(92deg,rgba(120,60,10,0) 0 13px,rgba(120,60,10,.13) 13px 15px,rgba(120,60,10,0) 15px 31px,rgba(255,225,170,.16) 31px 34px),
+  linear-gradient(180deg,var(--miel-clair),var(--miel) 70%,#c27c2e)}
+
+/* scène : platine ou feuille de paroles, même place */
+.scene{position:relative;container-type:inline-size}
+.platine{position:relative;aspect-ratio:344/216;border-radius:28px;
+  box-shadow:inset 0 3px 0 rgba(255,235,195,.75),inset 0 -5px 8px rgba(100,50,5,.35),0 7px 0 var(--miel-fonce),0 14px 18px rgba(80,40,5,.35)}
+.plateau{position:absolute;left:16.9%;top:3.7%;width:58.1%;aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(145deg,#fffaf0,#e9d3a5 55%,#b9945c);
+  box-shadow:0 8px 14px rgba(80,35,0,.45),inset 0 2px 2px #fff}
+.disque{position:absolute;inset:3.4%;border-radius:50%;display:block}
+.tourne{position:absolute;inset:0;border-radius:50%;animation:tour 5s linear infinite;animation-play-state:paused;
+  background:
+   radial-gradient(circle at 50% 8%,#ffe9a8 0 3.2%,transparent 3.6%),
+   radial-gradient(circle at 14% 71%,#ffe9a8 0 2.4%,transparent 2.8%),
+   radial-gradient(circle at 86% 71%,#ffe9a8 0 2.4%,transparent 2.8%),
+   repeating-radial-gradient(circle,transparent 0 6px,rgba(110,20,0,.2) 6px 8px,rgba(255,190,160,.18) 8px 9px),
+   radial-gradient(circle,#f4694a 40%,#e24726 66%,#b9301a 100%)}
+.joue .tourne{animation-play-state:running}
+@keyframes tour{to{transform:rotate(360deg)}}
+.reflet{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 20deg,transparent 0 12deg,rgba(255,255,255,.34) 36deg,transparent 68deg 188deg,rgba(255,255,255,.2) 214deg,transparent 244deg);
+  box-shadow:inset 0 5px 5px rgba(255,215,195,.7),inset 0 -8px 10px rgba(90,10,0,.45)}
+.etiquette{position:absolute;inset:22%;border-radius:50%;background:var(--c);border:5px solid var(--creme);
+  box-shadow:0 3px 7px rgba(90,15,0,.5),inset 0 4px 8px rgba(255,255,255,.55),inset 0 -6px 10px rgba(0,0,0,.18)}
+.etiquette img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(60,20,0,.4))}
+.bras{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.bras .levier{transform-origin:300px 42px;transform:rotate(-2deg);transition:transform .6s cubic-bezier(.4,1.3,.5,1)}
+.joue .bras .levier{transform:rotate(36deg)}
+
+.retour{position:absolute;left:6px;top:6px;width:52px;height:52px;z-index:3;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#fff,var(--creme) 45%,#e6c98f);box-shadow:0 4px 0 #a9762f,0 6px 8px rgba(70,35,0,.35)}
+
+.feuille{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;z-index:2;
+  background:linear-gradient(180deg,#fffaea,var(--creme));border:6px solid var(--miel);
+  box-shadow:0 7px 0 var(--miel-fonce),0 14px 18px rgba(80,40,5,.35)}
+.feuille h2{font:400 1.25rem var(--titre);text-align:center;padding:13px 60px 8px}
+.vers{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;list-style:none;padding:8px}
+.vers button{width:100%;min-height:48px;margin-bottom:8px;padding:6px 12px;border-radius:16px;font-size:1.125rem;line-height:1.3;text-align:center}
+.vers button.refrain{font-weight:900;color:#8a2408}
+.vers button[aria-current]{font:400 1.375rem/1.3 var(--titre);color:var(--encre);background:var(--jaune);box-shadow:0 4px 0 var(--jaune-fonce)}
+.ecoute{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px}
+.ecoute p{font:400 1.875rem var(--titre);text-align:center}
+.ecoute img{flex:1 1 0;min-height:96px;width:92%;object-fit:contain}
+
+h1{margin-top:12px;font:400 1.375rem/1.15 var(--titre);text-align:center;overflow-wrap:break-word}
+
+/* avancement */
+.avance{padding:0 4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;cursor:pointer;touch-action:none;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:18px;border-radius:9px;border:3px solid var(--creme);
+  background:linear-gradient(90deg,var(--corail) var(--p,0%),#8a5320 var(--p,0%));box-shadow:0 2px 3px rgba(70,35,0,.4)}
+input[type=range]::-moz-range-track{height:18px;border-radius:9px;border:3px solid var(--creme);box-sizing:border-box;
+  background:linear-gradient(90deg,var(--corail) var(--p,0%),#8a5320 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;border:3px solid #fff8e4;
+  background:radial-gradient(circle at 35% 30%,#fff2a8,var(--jaune) 45%,#e79e00);box-shadow:0 3px 5px rgba(70,35,0,.5)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #fff8e4;background:var(--jaune)}
+.temps{display:flex;justify-content:space-between;font-size:1rem;margin-top:-8px;font-variant-numeric:tabular-nums}
+
+/* commandes */
+.commandes{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:2px}
+.rond{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;
+  background:radial-gradient(circle at 36% 26%,#fff 0 8%,var(--creme) 42%,#ead09a);
+  box-shadow:0 5px 0 #a9762f,0 8px 9px rgba(70,35,0,.35),inset 0 -3px 5px rgba(150,90,20,.25)}
+.saut{width:56px;height:72px;display:grid;place-items:center;border-radius:50%}
+.jouer{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 36% 26%,#fffbe0 0 7%,#ffe066 26%,var(--jaune) 55%,#f0a500);
+  box-shadow:0 6px 0 var(--jaune-fonce),0 10px 12px rgba(70,35,0,.4),inset 0 -4px 7px rgba(160,90,0,.3)}
+.saut:active .rond{transform:translateY(3px);box-shadow:0 2px 0 #a9762f}
+.touches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.touche{position:relative;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:6px 2px 4px;border-radius:16px;font-size:1rem;font-weight:900;line-height:1.2;
+  background:linear-gradient(#fffdf4,#f3dcaa);box-shadow:0 5px 0 #a9762f,0 7px 8px rgba(70,35,0,.3)}
+.touche svg{width:26px;height:26px}
+.voyant{position:absolute;top:7px;right:7px;width:11px;height:11px;border-radius:50%;background:#a98a5c;box-shadow:inset 0 2px 2px rgba(60,30,0,.5)}
+.touche[aria-pressed=true]{transform:translateY(4px);background:linear-gradient(#b8361a,#c94023);color:#fff;
+  box-shadow:0 1px 0 var(--corail-fonce),inset 0 5px 9px rgba(70,5,0,.55)}
+.touche[aria-pressed=true] .voyant{background:#d8ff5c;box-shadow:0 0 0 2px #35680a,0 0 8px 3px #e9ff8a}
+#bp[aria-pressed=true]{background:linear-gradient(#ffcb20,#ffd93d);color:var(--encre);box-shadow:0 1px 0 var(--jaune-fonce),inset 0 4px 7px rgba(120,70,0,.35)}
+
+/* étagère */
+.etagere{margin-top:8px;padding-top:6px;min-width:0}
+.onglets{display:flex;gap:8px;padding:0 12px}
+.onglets button{flex:1;min-height:48px;border-radius:18px 18px 0 0;font:400 1.125rem var(--titre);background:#80491a;color:#fff4da;
+  box-shadow:inset 0 -6px 8px rgba(80,35,0,.28),inset 0 2px 0 rgba(255,225,170,.5);display:flex;align-items:center;justify-content:center;gap:6px}
+.onglets button[aria-pressed=true]{background:var(--creme);color:var(--encre);box-shadow:inset 0 5px 0 var(--corail)}
+.meuble{border-top:6px solid var(--creme);border-bottom:14px solid var(--miel-fonce);box-shadow:0 10px 14px rgba(80,40,5,.3),inset 0 14px 16px -8px rgba(80,35,0,.5)}
+.rayon{display:flex;gap:10px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;padding:16px 12px 14px;align-items:stretch;position:relative;scroll-padding:0 12px}
+.disco{position:relative;flex:none;width:7.625rem;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 6px 6px;border-radius:14px;
+  background:linear-gradient(#fffaea,#f8e8c4);box-shadow:0 5px 0 rgba(90,45,5,.55),0 8px 10px rgba(70,30,0,.35)}
+.lance{align-self:stretch;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:1rem;line-height:1.15;border-radius:10px}
+.pochette{position:relative;width:96px;height:96px;border-radius:12px;background:var(--c);display:grid;place-items:center;
+  box-shadow:inset 0 4px 7px rgba(255,255,255,.55),inset 0 -8px 12px rgba(0,0,0,.16)}
+.pochette::before{content:"";position:absolute;width:84px;height:84px;border-radius:50%;background:rgba(255,248,228,.55)}
+.pochette img{position:relative;width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(60,20,0,.35))}
+.nom{overflow-wrap:break-word;hyphens:manual}
+.encours{position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;border-radius:50%;background:var(--corail);border:3px solid #fff;display:none;place-items:center}
+.pied{align-self:stretch;text-align:center;font-size:1rem;border-top:2px dashed #d9b676;padding-top:6px}
+.coeur{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 #c79a55}
+.disco .coeur{position:absolute;z-index:1;top:6px;right:6px;box-shadow:0 3px 5px rgba(60,20,0,.45)}
+.coeur path{fill:#fff;stroke:var(--corail-fonce);stroke-width:2.4;stroke-linejoin:round}
+.coeur[aria-pressed=true]{background:var(--corail);box-shadow:inset 0 3px 6px rgba(90,10,0,.45);transform:translateY(2px)}
+.coeur[aria-pressed=true] path{fill:#fff;stroke:#fff}
+.disco.actif{transform:translateY(-6px);background:var(--jaune);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--corail),0 12px 14px rgba(70,30,0,.45)}
+.disco.actif .encours{display:grid}
+.vide{display:flex;flex-direction:column;align-items:center;gap:12px;margin:14px 12px;padding:16px;border-radius:18px;background:var(--creme);text-align:center;font-size:1.125rem;line-height:1.35}
+.vide .coeur{width:64px;height:64px;box-shadow:0 4px 0 #c79a55,0 0 0 4px var(--jaune)}
+
+@media (min-width:640px){
+  main{max-width:520px}
+  .meuble,.onglets{border-radius:14px}
+}
+/* paroles ouvertes sur téléphone : la feuille prend aussi la place de l'étagère */
+@media (max-width:859px){
+  body.paroles main{padding-bottom:12px}
+  body.paroles .lecteur{height:calc(100vh - 20px);height:calc(100dvh - 20px);min-height:560px}
+  body.paroles .scene{flex:1 1 0;min-height:216px}
+  body.paroles .etagere{display:none}
+}
+@media (min-width:860px){
+  main{max-width:900px;display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:start;padding-top:16px}
+  .lecteur{width:100%;max-width:420px}
+  .etagere{margin:0;padding:0 12px 0 0;min-width:0}
+  .meuble{border-radius:0 0 18px 18px}
+  .rayon{flex-wrap:wrap;justify-content:center;row-gap:20px}
+}
+@media (max-width:339px){
+  h1{margin-top:10px;font-size:1.25rem}
+  .touches{margin-top:8px}
+}
+@media (max-height:700px) and (max-width:859px){
+  body:not(.paroles) .scene{width:100%;max-width:272px;margin:0 auto}
+  .etagere{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="lecteur" aria-label="Lecteur">
+    <div class="scene" id="scene">
+      <div class="platine bois" id="platine">
+        <div class="plateau">
+          <button type="button" class="disque" id="disque" aria-label="Lecture">
+            <span class="tourne"></span>
+            <span class="etiquette"><img id="tete" alt=""></span>
+            <span class="reflet"></span>
+          </button>
+        </div>
+        <svg class="bras" viewBox="0 0 344 216" aria-hidden="true">
+          <defs>
+            <radialGradient id="g-rouge" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffb29c"/><stop offset=".4" stop-color="#ec5231"/><stop offset="1" stop-color="#9f250f"/></radialGradient>
+            <radialGradient id="g-creme" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f6e2b6"/><stop offset="1" stop-color="#bd935a"/></radialGradient>
+          </defs>
+          <circle cx="300" cy="46" r="25" fill="rgba(90,45,5,.35)"/>
+          <circle cx="300" cy="42" r="24" fill="url(#g-creme)"/>
+          <g class="levier">
+            <path d="M300 42 V132" stroke="#7d7468" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M298 42 V130" stroke="#f4efe6" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <rect x="288" y="124" width="24" height="36" rx="10" fill="#ffcf2e" stroke="#a56f00" stroke-width="3"/>
+            <path d="M295 132 v18" stroke="#fff3b0" stroke-width="5" stroke-linecap="round"/>
+            <rect x="292" y="18" width="16" height="16" rx="6" fill="#8f877a"/>
+          </g>
+          <circle cx="300" cy="42" r="14" fill="url(#g-rouge)"/>
+          <g fill="#8d5418"><circle cx="322" cy="196" r="5"/><circle cx="22" cy="196" r="5"/></g>
+        </svg>
+      </div>
+      <div class="feuille" id="feuille" hidden>
+        <h2>Paroles</h2>
+        <ol class="vers" id="vers"></ol>
+        <div class="ecoute" id="ecoute" hidden><p>Écoute bien !</p><img id="corps" alt=""></div>
+      </div>
+      <button type="button" class="retour" aria-label="Retour">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M13 5 4 14l9 9M5 14h19" fill="none" stroke="#3b1f08" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <h1 id="titre"></h1>
+
+    <div class="avance">
+      <input type="range" id="barre" min="0" max="100" step="1" value="0" aria-label="Avancement de la chanson">
+      <div class="temps"><span id="t-ecoule">0:00</span><span id="t-duree">0:00</span></div>
+    </div>
+
+    <div class="commandes">
+      <button type="button" class="saut" id="prec" aria-label="Chanson précédente">
+        <span class="rond"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M23 6v16L10 14z" fill="#3b1f08" stroke="#3b1f08" stroke-width="3" stroke-linejoin="round"/><rect x="4" y="5" width="4.5" height="18" rx="2" fill="#3b1f08"/></svg></span>
+      </button>
+      <button type="button" class="jouer" id="play" aria-label="Lecture">
+        <svg id="ic-lecture" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8 32 20 13 32z" fill="#3b1f08" stroke="#3b1f08" stroke-width="5" stroke-linejoin="round"/></svg>
+        <svg id="ic-pause" width="40" height="40" viewBox="0 0 40 40" hidden aria-hidden="true"><rect x="8" y="7" width="9" height="26" rx="4" fill="#3b1f08"/><rect x="23" y="7" width="9" height="26" rx="4" fill="#3b1f08"/></svg>
+      </button>
+      <button type="button" class="saut" id="suiv" aria-label="Chanson suivante">
+        <span class="rond"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6v16l13-8z" fill="#3b1f08" stroke="#3b1f08" stroke-width="3" stroke-linejoin="round"/><rect x="19.500" y="5" width="4.5" height="18" rx="2" fill="#3b1f08"/></svg></span>
+      </button>
+    </div>
+
+    <div class="touches">
+      <button type="button" class="touche" id="alea" aria-label="Mélanger les chansons" aria-pressed="false">
+        <span class="voyant"></span>
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 9h4c7 0 7 13 14 13h3M4 22h4c7 0 7-13 14-13h3M22 5l4 4-4 4M22 18l4 4-4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Mélanger</span>
+      </button>
+      <button type="button" class="touche" id="rep" aria-label="Répéter cette chanson" aria-pressed="false">
+        <span class="voyant"></span>
+          <svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15v-1a6 6 0 0 1 6-6h13M20 4l4 4-4 4M25 15v1a6 6 0 0 1-6 6H6M10 18l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Répéter</span>
+      </button>
+      <button type="button" class="touche" id="bp" aria-pressed="false" aria-label="Voir les paroles">
+        <svg id="ic-paroles" width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="3" width="20" height="22" rx="4" fill="#fff" stroke="#3b1f08" stroke-width="2.6"/><path d="M9 9.5h10M9 14h10M9 18.5h6" stroke="#e8502f" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <svg id="ic-disque" width="26" height="26" viewBox="0 0 28 28" hidden aria-hidden="true"><circle cx="14" cy="14" r="12" fill="#e8502f" stroke="#3b1f08" stroke-width="2.4"/><circle cx="14" cy="14" r="5" fill="#fff4da"/><circle cx="14" cy="14" r="1.8" fill="#3b1f08"/></svg>
+        <span id="bp-mot">Paroles</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="etagere" aria-label="Les disques">
+    <div class="onglets">
+      <button type="button" id="o-toutes" aria-pressed="true">Toutes</button>
+      <button type="button" id="o-maliste" aria-pressed="false">Ma liste</button>
+    </div>
+    <div class="meuble bois">
+      <ul class="rayon" id="rayon"></ul>
+      <div class="vide" id="vide" hidden>
+        <button type="button" class="coeur" id="vide-coeur" aria-label="Choisir des chansons dans Toutes">
+          <svg width="34" height="34" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 24C-6 11 7-2 14 8c7-10 20 3 0 16z"/></svg>
+        </button>
+        <p>Touche un cœur pour mettre une chanson ici.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="donnees.js"></script>
+<script src="moteur.js"></script>
+<script>
+(function () {
+  'use strict';
+  const L = window.Lecteur;
+  const $ = id => document.getElementById(id);
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const barre = $('barre'), rayon = $('rayon'), vers = $('vers');
+  let onglet = 'toutes', parolesOuvertes = false, glisse = false;
+  let chansonAffichee = null, versAffiche = -1;
+
+  const el = (balise, classe, texte) => {
+    const n = document.createElement(balise);
+    if (classe) n.className = classe;
+    if (texte !== undefined) n.textContent = texte;
+    return n;
+  };
+  const icone = (vue, taille, chemin) => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('viewBox', vue); s.setAttribute('width', taille); s.setAttribute('height', taille); s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', chemin); s.append(p);
+    return s;
+  };
+
+  function creerDisque(c) {
+    const li = el('li', 'disco');
+    li.style.setProperty('--c', c.couleur);
+    const lance = el('button', 'lance');
+    lance.type = 'button';
+    lance.setAttribute('aria-label', 'Écouter ' + c.titre);
+    const pochette = el('span', 'pochette'), img = el('img'), encours = el('span', 'encours');
+    img.src = c.tete; img.alt = '';
+    const note = icone('0 0 24 24', 18, 'M9 18a3 3 0 1 1-2-2.800V5l12-2v12a3 3 0 1 1-2-2.800V7L9 8.300z');
+    note.firstChild.setAttribute('fill', '#fff');
+    encours.append(note);
+    pochette.append(img, encours);
+    lance.append(pochette, el('span', 'nom', c.titre));
+    lance.addEventListener('click', () => L.jouer(c.id, onglet));
+    const pied = el('div', 'pied');
+    const coeur = el('button', 'coeur');
+    coeur.type = 'button';
+    coeur.append(icone('0 0 28 28', 28, 'M14 24C-6 11 7-2 14 8c7-10 20 3 0 16z'));
+    coeur.addEventListener('click', () => L.basculerDansMaListe(c.id));
+    pied.textContent = L.mmss(c.duree);
+    li.append(lance, coeur, pied);
+    rayon.append(li);
+    return { c, li, lance, coeur };
+  }
+  const disques = L.chansons.map(creerDisque);
+
+  function dessinerParoles(c) {
+    vers.replaceChildren(...c.paroles.map(v => {
+      const li = el('li'), b = el('button', v.refrain ? 'refrain' : '', v.texte);
+      b.type = 'button';
+      b.addEventListener('click', () => { L.aller(v.t); if (!L.etat().joue) L.basculer(); });
+      li.append(b);
+      return li;
+    }));
+    vers.hidden = !c.paroles.length;
+    $('ecoute').hidden = !!c.paroles.length;
+    $('corps').src = c.corps;
+    vers.scrollTop = 0;
+    versAffiche = -1;
+  }
+
+  function suivreParoles(force) {
+    const i = L.ligneCourante();
+    if (i === versAffiche && !force) return;
+    vers.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    versAffiche = i;
+    const b = vers.children[i]?.firstChild;
+    if (!b) return;
+    b.setAttribute('aria-current', 'true');
+    if (!parolesOuvertes) return;
+    const li = b.parentElement;
+    vers.scrollTo({ top: li.offsetTop - (vers.clientHeight - li.offsetHeight) / 2, behavior: calme.matches || force ? 'auto' : 'smooth' });
+  }
+
+  function montrerDisque(id) {
+    const d = disques.find(x => x.c.id === id);
+    if (!d || d.li.hidden) return;
+    rayon.scrollTo({ left: d.li.offsetLeft - (rayon.clientWidth - d.li.offsetWidth) / 2, behavior: calme.matches ? 'auto' : 'smooth' });
+  }
+
+  function dessinerRayon(e) {
+    disques.forEach(d => {
+      const aime = e.maListe.includes(d.c.id);
+      d.li.hidden = onglet === 'maliste' && !aime;
+      d.li.style.order = onglet === 'maliste' ? e.maListe.indexOf(d.c.id) : 0;
+      d.li.classList.toggle('actif', d.c.id === e.chanson.id);
+      if (d.c.id === e.chanson.id) d.lance.setAttribute('aria-current', 'true'); else d.lance.removeAttribute('aria-current');
+      d.coeur.setAttribute('aria-pressed', aime);
+      d.coeur.setAttribute('aria-label', (aime ? 'Retirer de ma liste : ' : 'Ajouter à ma liste : ') + d.c.titre);
+    });
+    const vide = onglet === 'maliste' && !e.maListe.length;
+    $('vide').hidden = !vide;
+    rayon.hidden = vide;
+    $('o-toutes').setAttribute('aria-pressed', onglet === 'toutes');
+    $('o-maliste').setAttribute('aria-pressed', onglet === 'maliste');
+  }
+
+  function dessiner(e) {
+    const c = e.chanson, nouvelle = c.id !== chansonAffichee;
+    document.body.classList.toggle('joue', e.joue);
+    $('ic-lecture').toggleAttribute('hidden', e.joue);
+    $('ic-pause').toggleAttribute('hidden', !e.joue);
+    $('play').setAttribute('aria-label', e.joue ? 'Pause' : 'Lecture');
+    $('disque').setAttribute('aria-label', (e.joue ? 'Pause : ' : 'Lecture : ') + c.titre);
+    $('alea').setAttribute('aria-pressed', e.aleatoire);
+    $('rep').setAttribute('aria-pressed', e.repeter);
+    dessinerRayon(e);
+    if (!nouvelle) return;
+    chansonAffichee = c.id;
+    $('titre').textContent = c.titre;
+    $('tete').src = c.tete;
+    $('disque').style.setProperty('--c', c.couleur);
+    dessinerParoles(c);
+    montrerDisque(c.id);
+  }
+
+  function peindreBarre(t, d) {
+    barre.style.setProperty('--p', (d ? t / d * 100 : 0) + '%');
+    $('t-ecoule').textContent = L.mmss(t);
+    $('t-duree').textContent = L.mmss(d);
+    barre.setAttribute('aria-valuetext', L.mmss(t) + ' sur ' + L.mmss(d));
+  }
+  function avancer() {
+    const t = L.temps(), d = L.duree();
+    if (!glisse) {
+      barre.max = Math.round(d);
+      barre.value = Math.round(t);
+      peindreBarre(t, d);
+    }
+    suivreParoles(false);
+  }
+
+  barre.addEventListener('input', () => { glisse = true; peindreBarre(+barre.value, L.duree()); });
+  barre.addEventListener('change', () => { glisse = false; L.aller(+barre.value); });
+  barre.addEventListener('pointercancel', () => { glisse = false; avancer(); });
+  $('play').addEventListener('click', L.basculer);
+  $('disque').addEventListener('click', L.basculer);
+  $('prec').addEventListener('click', L.precedente);
+  $('suiv').addEventListener('click', L.suivante);
+  $('alea').addEventListener('click', L.basculerAleatoire);
+  $('rep').addEventListener('click', L.basculerRepeter);
+  $('bp').addEventListener('click', () => {
+    parolesOuvertes = !parolesOuvertes;
+    document.body.classList.toggle('paroles', parolesOuvertes);
+    $('feuille').hidden = !parolesOuvertes;
+    if (parolesOuvertes) scrollTo(0, 0);
+    $('platine').style.visibility = parolesOuvertes ? 'hidden' : '';
+    $('bp').setAttribute('aria-pressed', parolesOuvertes);
+    $('bp').setAttribute('aria-label', parolesOuvertes ? 'Revenir au disque' : 'Voir les paroles');
+    $('bp-mot').textContent = parolesOuvertes ? 'Disque' : 'Paroles';
+    $('ic-paroles').toggleAttribute('hidden', parolesOuvertes);
+    $('ic-disque').toggleAttribute('hidden', !parolesOuvertes);
+    if (parolesOuvertes) suivreParoles(true);
+  });
+  const choisirOnglet = nom => { onglet = nom; dessinerRayon(L.etat()); rayon.scrollLeft = 0; montrerDisque(L.etat().chanson.id); };
+  $('o-toutes').addEventListener('click', () => choisirOnglet('toutes'));
+  $('o-maliste').addEventListener('click', () => choisirOnglet('maliste'));
+  $('vide-coeur').addEventListener('click', () => choisirOnglet('toutes'));
+
+  L.surChangement(dessiner);
+  L.surTemps(avancer);
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@ Chanson en ligne : `site/sounds/music/chansons/les-dinos-dansent-la-samba.mp3` (
 
 | N° | Fichier | Quoi | Verdict |
 |---|---|---|---|
-| e01 | `e01-2026-12-26-dates-et-s-sans-credit.mp3` | dates des refrains 3 et 4 réparées, quatre S en trop après « dinos » adoucis | à écouter par Papa Yann |
+| e01 | `e01-2026-12-26-dates-et-s-sans-credit.mp3` | dates des refrains 3 et 4 réparées, quatre S en trop après « dinos » adoucis | **refusé** par Papa Yann le 2026-12-28 : prononciation meilleure, mais coupures avant et après les dates, « ça saccade, pas fluide ». À faire rechanter. |
 
 ## Fautes trouvées (retour de Papa Yann, 2026-12-26)
 

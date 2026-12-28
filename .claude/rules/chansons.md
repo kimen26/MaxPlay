@@ -14,3 +14,5 @@ paths:
 - 🔒 Avant de publier : Papa Yann écoute les noms de dinos de la chanson. Son avis se note avec `--ecoute`. Sans lui, `npm run check` bloque.
   Ne jamais noter une écoute qu'il n'a pas faite.
 - La mesure automatique ne vaut rien sur une voix chantée : lui donner la liste des noms avec leur minute.
+- Réparer sans payer : seulement une consonne (S ajouté ou baissé). Recoller des mots entiers pris ailleurs dans la chanson déplace aussi la musique :
+  ça saccade, et la transcription automatique ne le voit pas (samba, 2026-12-28). Une phrase fausse se fait rechanter.

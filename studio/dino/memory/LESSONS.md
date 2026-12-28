@@ -298,3 +298,8 @@ Règle : couleur et motif (rayures, taches, teintes) sont libres, sauf couleur p
 - **Symptôme** : Papa Yann trouve étonnant que la fiche dise « le roi qui commande tout seul » sans jamais dire « tyran ». L'anglais, l'espagnol et le portugais avaient le même manque.
 - **Cause** : la réécriture V3 a remplacé le mot jugé difficile par sa définition, et les traductions ont suivi. Les sources (`_ETYMO-RACINES-50.md`) disaient bien « tyran ».
 - **Règle** : quand le nom d'un dino contient un vrai mot français, on dit ce mot, puis on l'explique (« c'est le tyran : un roi qui commande tout seul »). On ne remplace pas le mot par sa définition.
+
+## L-D-107 — La fiche qu'on vient d'ouvrir se tait et la voix robot parle (2026-12-28)
+- **Symptôme** : dans `dev-dinos.html`, toucher deux sons très vite peut couper le second et lancer la voix du navigateur.
+- **Cause** : le premier son, coupé avant d'avoir démarré, rejette `play()` en `AbortError` ; le `.catch` le prenait pour un MP3 manquant et arrêtait le son en cours, devenu le second. Lu dans le code ; le même mécanisme est mesuré dans les mini-jeux (L-188 du pôle JEU).
+- **Règle** : dans l'encyclopédie, chaque `play().catch(...)` ignore `AbortError` avant tout arrêt ou repli.

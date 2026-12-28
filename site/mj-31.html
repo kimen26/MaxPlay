@@ -196,7 +196,7 @@
         echec();
       };
       a.onerror = fb;
-      a.play().catch(fb);
+      a.play().catch((e) => { if (e && e.name === 'AbortError') return; fb(); }); // coupé ≠ absent
     }
     // Chemin MP3 d'une phrase fixe selon la langue (meme convention que SoundPool.phrase).
     function phraseSrc(slug){

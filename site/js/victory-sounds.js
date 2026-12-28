@@ -319,7 +319,7 @@ function _voixHorsFr(ton, volume) {
     a.volume = volume;
     _commencerVoix(a);
     const fin = _suivre(a);
-    a.play().catch(() => { fin(); _ttsReaction(texte); });
+    a.play().catch((e) => { fin(); if (e && e.name === 'AbortError') return; _ttsReaction(texte); }); // coupé ≠ absent
     return a;
   } catch (e) { _ttsReaction(texte); return null; }
 }
@@ -441,8 +441,9 @@ const SoundPool = {
       a.volume = volume;
       _commencerVoix(a);
       const fin = _suivre(a);
-      a.play().catch(() => {
+      a.play().catch((e) => {
         fin();
+        if (e && e.name === 'AbortError') return; // coupé par une autre voix : pas de voix robot
         if (fallbackText && window.TTS) TTS.speak(fallbackText, { pitch: 1.05, priority: true });
       });
       return a;
@@ -461,8 +462,9 @@ const SoundPool = {
       a.volume = volume;
       _commencerVoix(a);
       const fin = _suivre(a);
-      a.play().catch(() => {
+      a.play().catch((e) => {
         fin();
+        if (e && e.name === 'AbortError') return; // coupé par une autre voix : pas de voix robot
         if (fallbackText && window.TTS) TTS.speak(fallbackText, { pitch: 1.05, priority: true });
       });
       return a;

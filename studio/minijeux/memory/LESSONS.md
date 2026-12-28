@@ -400,3 +400,8 @@ images sur fond transparent, avec le décor en référence de style, puis la jou
 - **Symptôme** : `i18n-hors-fr` et `mj-49-nid` rouges à chaque passage planifié depuis le 14/12, alors que `npm run gate` était vert.
 - **Cause** : le chantier voix du 10/12 a changé deux comportements partagés (l'anglais a ses MP3 ; le panneau de règle attend la fin de la voix) sans rejouer les specs autonomes, que le gate ne lance pas. Le panneau ouvert par surprise a révélé un vrai défaut : ✕ de 28 px et « J'ai compris » de 42 px dans tous les jeux, jamais mesurés parce que les specs le ferment avant la mesure.
 - **Règle** : après toute modification d'un fichier partagé (`mj-shell`, `regle-info`, `victory-sounds`, `say-nombres`, `mj-kit`, `mp-theme.css`), lancer aussi `node studio/minijeux/tests/run-autonomes.mjs`. Dans une spec, attendre l'état (panneau ouvert, bouton actif), jamais un délai fixe ni un `count()` pris une seule fois.
+
+## L-188 — La voix robot se rallume quand l'enfant tape vite (2026-12-28)
+- **Symptôme** : deux voix à moins de ~300 ms d'écart (premier chargement d'un son) : le navigateur dit les deux phrases en voix robot à la place des enregistrements. Dans l'encyclopédie dino, la fiche qu'on vient d'ouvrir était même coupée.
+- **Cause** : `play()` rejette aussi (`AbortError`) quand le son est mis en pause avant d'avoir démarré ; le `.catch` le prenait pour un fichier manquant. La voix robot coupait alors la bonne voix, qui rejetait à son tour.
+- **Règle** : tout `play().catch(...)` qui déclenche un repli commence par `if (e && e.name === 'AbortError') return;`. Preuve : section 5 de `i18n-hors-fr.spec.mjs`.

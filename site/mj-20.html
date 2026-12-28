@@ -667,7 +667,7 @@
       SoundPool.startVoice(a); // coupe la voix en cours, jamais deux voix ensemble
       a.addEventListener('ended', fin, { once: true });
       a.addEventListener('error', tts, { once: true }); // MP3 absent -> voix du navigateur
-      a.play().catch(tts);
+      a.play().catch((e) => { if (e && e.name === 'AbortError') return; tts(); }); // coupé ≠ absent
     }
     function direAsync(n, l) { return new Promise(res => dire(n, l, res)); }
 

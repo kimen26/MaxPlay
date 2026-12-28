@@ -45,13 +45,13 @@ async function ouvrir(jeu, lang, { sansMp3 = false } = {}) {
 }
 const laisserPartir = p => p.waitForTimeout(600); // les requêtes média partent après le retour de evaluate
 // Appelle chaque étape [méthode, ...arguments] de `objet` en laissant chaque voix démarrer
-// avant la suivante, puis rend les textes TTS émis pendant la série.
-async function enchainer(page, objet, etapes) {
+// avant la suivante (ecart = 0 : rafale, chaque voix coupe la précédente), puis rend les textes TTS émis pendant la série.
+async function enchainer(page, objet, etapes, ecart = 350) {
   await page.evaluate(() => { TTS.cancel(); window.__tts.length = 0; });
-  await page.evaluate(async ([nom, liste]) => {
+  await page.evaluate(async ([nom, liste, ms]) => {
     const o = nom === 'SoundPool' ? SoundPool : window[nom];
-    for (const [m, ...args] of liste) { o[m](...args); await new Promise(r => setTimeout(r, 350)); }
-  }, [objet, etapes]);
+    for (const [m, ...args] of liste) { o[m](...args); await new Promise(r => setTimeout(r, ms)); }
+  }, [objet, etapes, ecart]);
   await laisserPartir(page);
   return page.evaluate(() => window.__tts.slice());
 }
@@ -151,6 +151,20 @@ for (const jeu of ['mj-14', 'mj-48', 'mj-55']) {
   ok(`EN ${jeu} au chargement : aucun MP3 de voix FR`, frVus(en.reqs).length === 0, frVus(en.reqs).join(' | '));
   ok(`EN ${jeu} : aucune erreur JS`, en.erreurs.length === 0, en.erreurs.join(' | '));
   await en.page.close();
+}
+
+// ── 5. Voix COUPÉE avant d'avoir démarré (enfant qui tape vite) : play() rejette en
+// AbortError, ce n'est PAS un fichier manquant → la voix robot ne doit pas se rallumer.
+// Le repli sur MP3 vraiment absent est prouvé plus haut (sansMp3).
+for (const [jeu, objet, etapes] of [
+  ['mj-49', 'SayNombres', [['say', 7], ['say', 8], ['manque', 3]]],
+  ['mj-49', 'SoundPool', [['phrase', 'compte-encore', 'Compte encore !'], ['voice', 'doux'], ['voiceLine', 'etoile-gagnee', 'Étoile !'], ['phrase', 'cherche-bien', 'Cherche bien !']]],
+  ['mj-50', 'MJKit', [['sayPhoneme', 'm'], ['sayPhoneme', 'f'], ['sayPhoneme', 's']]],
+]) for (const lang of ['fr', 'en']) {
+  const { page, reqs } = await ouvrir(jeu, lang);
+  const tts = await enchainer(page, objet, etapes, 0);
+  ok(`${lang.toUpperCase()} voix coupées (${objet}) : la voix robot se tait`, tts.length === 0 && reqs.length > 0, JSON.stringify(tts));
+  await page.close();
 }
 
 await browser.close();

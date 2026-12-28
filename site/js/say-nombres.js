@@ -52,7 +52,9 @@
       // SoundPool.occupe()/quandLibre() l'attendent (sans couper la voix en cours).
       if (global.SoundPool && SoundPool.registerVoice) SoundPool.registerVoice(a);
       a.onerror = function () { ttsFallback(fallbackText); };
-      a.play().catch(function () { ttsFallback(fallbackText); });
+      // AbortError = coupé par une autre voix avant d'avoir démarré : ce n'est pas un fichier
+      // manquant, la voix robot ne doit pas parler par-dessus la nouvelle (2026-12-28).
+      a.play().catch(function (e) { if (e && e.name === 'AbortError') return; ttsFallback(fallbackText); });
       current = a;
       return a;
     } catch (e) { ttsFallback(fallbackText); return null; }

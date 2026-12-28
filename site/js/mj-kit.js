@@ -230,7 +230,7 @@
         const a = new Audio(dossier + slug + '.mp3');
         a.volume = 0.9;
         a.onerror = () => ttsPhoneme(letter, opts);
-        a.play().catch(() => ttsPhoneme(letter, opts));
+        a.play().catch((e) => { if (e && e.name === 'AbortError') return; ttsPhoneme(letter, opts); }); // coupé ≠ absent
         phonemeAudio = a;
         try { if (global.SoundPool && SoundPool.registerVoice) SoundPool.registerVoice(a); } catch (e) { /* voix non suivie */ }
         return a;

@@ -709,7 +709,7 @@ function _playMenuSrc(src, fallbackTxt) {
   _menuAudio = new Audio(src);
   _menuAudio.onended = _stopMenuAudio;
   _menuAudio.onerror = () => { _stopMenuAudio(); if (fallbackTxt) speakText(fallbackTxt); };
-  _menuAudio.play().catch(() => { _stopMenuAudio(); if (fallbackTxt) speakText(fallbackTxt); });
+  _menuAudio.play().catch((e) => { if (e && e.name === 'AbortError') return; _stopMenuAudio(); if (fallbackTxt) speakText(fallbackTxt); });
 }
 function playMenuVoice(key, fallbackTxt) { _playMenuSrc(MENU_VOICE[key], fallbackTxt); }
 
@@ -1143,7 +1143,7 @@ function playRecit(id, btnEl) {
   if (_dinoAudioBtn) _dinoAudioBtn.classList.add('playing');
   _dinoAudio.onended = () => { _stopDinoAudio(); _markRecitDone(id); };
   _dinoAudio.onerror = _stopDinoAudio;
-  _dinoAudio.play().catch(_stopDinoAudio);
+  _dinoAudio.play().catch((e) => { if (e && e.name === 'AbortError') return; _stopDinoAudio(); });
 }
 
 function buildPangeeBloc() {
@@ -1939,7 +1939,7 @@ function playBloc(dinoId, bloc, fallbackTxt, btnEl) {
   if (_dinoAudioBtn) _dinoAudioBtn.classList.add('playing');
   _dinoAudio.onended = _stopDinoAudio;
   _dinoAudio.onerror = () => { _stopDinoAudio(); if (fallbackTxt) speakText(fallbackTxt); };
-  _dinoAudio.play().catch(() => { _stopDinoAudio(); if (fallbackTxt) speakText(fallbackTxt); });
+  _dinoAudio.play().catch((e) => { if (e && e.name === 'AbortError') return; _stopDinoAudio(); if (fallbackTxt) speakText(fallbackTxt); });
 }
 function playDinoStory(id) {
   const btn = document.getElementById('dino-story-btn');
@@ -1981,7 +1981,7 @@ function playSpecial(which, btnEl) {
   if (_dinoAudioBtn) _dinoAudioBtn.classList.add('playing');
   _dinoAudio.onended = _stopDinoAudio;
   _dinoAudio.onerror = _stopDinoAudio;
-  _dinoAudio.play().catch(_stopDinoAudio);
+  _dinoAudio.play().catch((e) => { if (e && e.name === 'AbortError') return; _stopDinoAudio(); });
 }
 
 /* Carte dino tapée : on lance le préchargement dès le pointerdown (avant le click + 350 ms d'animation). */

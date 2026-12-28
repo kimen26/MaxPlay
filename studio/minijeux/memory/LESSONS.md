@@ -395,3 +395,8 @@ jamais la mécanique d'un jeu existant recopiée (la falaise allergique de Zoomb
 lue comme une règle sur les décors seulement ; un effet animé m'a paru relever du code. **Règle** : tout ce qui se VOIT à
 côté d'une peinture est peint aussi, effets compris (fumée, feu, poussière, éclat). Demander à ChatGPT une planche de 6
 images sur fond transparent, avec le décor en référence de style, puis la jouer en fondu. Le code anime, il ne dessine pas.
+
+## L-187 — Trois semaines de vérification hebdomadaire rouge, personne ne l'a vue (2026-12-28)
+- **Symptôme** : `i18n-hors-fr` et `mj-49-nid` rouges à chaque passage planifié depuis le 14/12, alors que `npm run gate` était vert.
+- **Cause** : le chantier voix du 10/12 a changé deux comportements partagés (l'anglais a ses MP3 ; le panneau de règle attend la fin de la voix) sans rejouer les specs autonomes, que le gate ne lance pas. Le panneau ouvert par surprise a révélé un vrai défaut : ✕ de 28 px et « J'ai compris » de 42 px dans tous les jeux, jamais mesurés parce que les specs le ferment avant la mesure.
+- **Règle** : après toute modification d'un fichier partagé (`mj-shell`, `regle-info`, `victory-sounds`, `say-nombres`, `mj-kit`, `mp-theme.css`), lancer aussi `node studio/minijeux/tests/run-autonomes.mjs`. Dans une spec, attendre l'état (panneau ouvert, bouton actif), jamais un délai fixe ni un `count()` pris une seule fois.

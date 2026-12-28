@@ -31,15 +31,36 @@ export async function run({ page, ok }) {
   ok('Collection.js présent et configuré (collection-dinos.js n\'est pas sorti en silence)', skinConfigure);
 
   // ── joue une partie complète, sans-faute (chemin gagnant scripté) ──────
-  const panneau = page.locator('#ri-panneau.on');
-  if (await panneau.count()) { await page.click('#ri-ok'); await page.waitForTimeout(200); }
+  // Le panneau de règle attend la fin du titre et de la consigne dits (regle-info.js, audit
+  // 2026-12) : jusqu'à ~5 s. Le regarder une seule fois au chargement le ratait, il s'ouvrait
+  // ensuite PAR-DESSUS le jeu et bloquait tous les clics (rouge CI du 14 au 28/12/2026).
+  // localStorage vient d'être vidé : il DOIT s'ouvrir, on l'attend.
+  await page.waitForSelector('#ri-panneau.on', { timeout: 10000 });
+  // Chaque commande du panneau (deux onglets) ≥ 48×48 : run.mjs ne mesure qu'en fin de
+  // partie, panneau fermé, et laissait passer un ✕ de 28 px dans tous les jeux.
+  const petites = await page.evaluate(() => {
+    const trop = [];
+    const mesurer = () => document.querySelectorAll('#ri-panneau button, #ri-panneau .p-tab, #ri-panneau .lire-tout').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.width < 48 || r.height < 48)) trop.push(`${el.id} ${Math.round(r.width)}x${Math.round(r.height)}`);
+    });
+    document.getElementById('ri-panneau').getAnimations().forEach(a => a.finish());
+    mesurer();
+    document.getElementById('ri-tab-avis-btn').click();
+    mesurer();
+    document.getElementById('ri-tab-regle-btn').click();
+    return trop;
+  });
+  ok('panneau de règle : chaque commande ≥ 48×48 (onglets règle et avis)', petites.length === 0, petites.join(' | '));
+  await page.click('#ri-ok');
+  await page.waitForSelector('#ri-panneau.on', { state: 'detached', timeout: 4000 });
 
   for (let i = 0; i < 10; i++) {
-    const done = await page.evaluate(() => !!document.querySelector('.end-wrap'));
-    if (done) break;
-    await page.waitForSelector('.mjk-choice[data-correct="1"]', { timeout: 6000 }).catch(() => {});
-    await page.click('.mjk-choice[data-correct="1"]').catch(() => {});
-    await page.waitForTimeout(1200);
+    // La question suivante n'arrive qu'après la phrase dite (~5-8 s) : on attend l'ÉTAT
+    // (bouton de nouveau actif, ou écran de fin), jamais un délai fixe.
+    await page.waitForSelector('.end-wrap, .mjk-choices:not(.hidden) .mjk-choice[data-correct="1"]:enabled', { timeout: 20000 });
+    if (await page.locator('.end-wrap').count()) break;
+    await page.click('.mjk-choice[data-correct="1"]:enabled', { timeout: 5000 });
   }
   await page.waitForSelector('.end-wrap', { timeout: 8000 });
 

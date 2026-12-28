@@ -139,14 +139,14 @@
       + gagnerHtml
       + '</div>'
       + '<div style="padding:8px 12px 12px">'
-      + '<button class="mp-btn-primary" id="ri-ok" style="height:42px;font-size:13.5px" type="button">' + t('jaiCompris', 'J\'ai compris ! 👍') + '</button>'
+      + '<button class="mp-btn-primary" id="ri-ok" style="height:auto;min-height:48px;font-size:13.5px" type="button">' + t('jaiCompris', 'J\'ai compris ! 👍') + '</button>'
       + '</div></div>'
       // onglet AVIS (violet parent fixe)
       + '<div id="ri-tab-avis" style="display:none;flex-direction:column;flex:1;overflow:hidden">'
       + '<div class="p-corps" style="padding-top:4px">'
       + '<div class="parent-box">'
       + '<b style="font-size:13px">👨‍👦 ' + t('coinDesParents', 'Coin des parents') + '</b>'
-      + '<button class="ri-pin" id="ri-pin" type="button" style="width:100%;height:44px;border:0;border-radius:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;margin-bottom:8px">❤️ ' + t('mettreEnFavori', 'Mettre en favori') + '</button>'
+      + '<button class="ri-pin" id="ri-pin" type="button" style="width:100%;min-height:48px;border:0;border-radius:12px;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;margin-bottom:8px">❤️ ' + t('mettreEnFavori', 'Mettre en favori') + '</button>'
       + '<textarea id="ri-avis-txt" placeholder="' + t('placeholderAvis', 'Un bug ? Une idée ? Trop dur, trop facile ?…') + '"></textarea>'
       + '<div style="display:flex;gap:8px">'
       + '<button class="dicter" id="ri-dicter" type="button" title="' + t('titreDicter', 'dicter au lieu d\'écrire') + '">🎙️</button>'

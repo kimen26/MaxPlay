@@ -149,3 +149,14 @@ Pochettes faites par ChatGPT, une par chanson. Premier essai en jouet neutre arr
 reconnaisse un peu la marque ». Modèle retenu : les bébés dans leur œuf (`site/img/dinos/bebes/`), joints à
 chaque demande. La coquille mouchetée est la signature de la série.
 La liste tourne toujours en boucle ; « Répéter » ne concerne que la chanson en cours (deux états, pas trois).
+
+### D-021 — Une copie du jeu derrière connexion, sur maxplay.maxworld.app (2026-12-30)
+
+Papa Yann veut un code et des fichiers qui ne soient plus accessibles en lien direct, et **garder l'ancien jeu et son lien** :
+Max y joue en ce moment chez sa mamie. Les deux sites vivent donc en parallèle.
+- La copie est publiée à la main depuis la branche `cloudflare` (`node cloudflare/deployer.mjs`). `master` publie toujours l'ancien.
+- Un Worker contrôle chaque fichier ; seuls le manifeste et les icônes restent ouverts. Un parent se connecte une fois par
+  appareil par mot de passe ; jouer prolonge l'accès (90 jours), Max ne tombe jamais sur l'écran de connexion.
+- L'inscription est ouverte sur la base : la liste `acces_site` (migration 014) dit qui entre, pas le simple fait d'avoir un compte.
+- La progression de Max n'est que sur sa tablette (aucune partie en base sur le compte de Papa Yann au 30/12). Rien ne la
+  reprend encore : à faire quand la tablette revient, avant tout arrêt de l'ancien site.

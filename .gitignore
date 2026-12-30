@@ -44,3 +44,4 @@ studio/referentiel/registre.json
 studio/referentiel/plan-generation.json
 studio/referentiel/textes-jeux.json
 studio/referentiel/generer/textes-jeux.json
+.wrangler/

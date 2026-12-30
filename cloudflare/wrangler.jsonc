@@ -1,0 +1,24 @@
+{
+  // Site MaxPlay derrière connexion (D-021). Une seule porte : le domaine, pas de workers.dev.
+  "name": "maxplay",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "maxplay.maxworld.app", "custom_domain": true }],
+  "assets": {
+    "directory": "../site",
+    "binding": "ASSETS",
+    // Le contrôle d'accès passe avant CHAQUE fichier : sans cette ligne, tout est public.
+    "run_worker_first": true,
+    // Pas de redirection de page.html vers /page : le service worker met en cache les .html.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "vars": {
+    "SUPABASE_URL": "https://bfrugwrzpefsaehsvypt.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_njKrpyff3NSIcNsEocRdVw_JAYW8WCx"
+  }
+  // Secret ACCES_SECRET : posé par `wrangler secret put`, jamais écrit ici.
+}

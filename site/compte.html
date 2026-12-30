@@ -208,6 +208,8 @@
       $('account-email').textContent = st.email;
       $('sync-status').textContent = fmtSync(st.lastSync);
       renderChildren();
+    } else if (Cloud.hasGate()) {
+      location.replace('/connexion'); // session perdue : le mot de passe se demande là-bas
     } else {
       show('view-login');
     }

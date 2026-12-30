@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16304a">
+<title>MaxPlay : connexion</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/img/maxplay-icon-192.png">
+<link rel="apple-touch-icon" href="/img/maxplay-icon-180.png">
+<style nonce="__NONCE__">
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: #f5f7fa; color: #1b2733;
+    font: 1.125rem/1.5 system-ui, sans-serif; }
+  main { width: 100%; max-width: 24rem; background: #fff; border: 1px solid #cfd8e3; border-radius: 1rem; padding: 1.5rem; }
+  .marque { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+  .marque img { width: 3rem; height: 3rem; border-radius: .75rem; }
+  h1 { margin: 0; font-size: 1.5rem; color: #16304a; }
+  .aide { margin: 0; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  input { display: block; width: 100%; min-height: 3rem; margin-top: .25rem; padding: .5rem .75rem; font: inherit; color: inherit;
+    background: #fff; border: 1px solid #6b7c8f; border-radius: .5rem; }
+  button { width: 100%; min-height: 3.5rem; margin-top: 1.5rem; font: inherit; font-weight: 700; color: #fff; background: #16304a;
+    border: 0; border-radius: .5rem; }
+  button[disabled] { background: #56697d; }
+  :focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
+  [hidden] { display: none; }
+  #etat { margin: 1rem 0 0; overflow-wrap: anywhere; }
+  #etat.erreur { color: #a11616; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marque"><img src="/img/maxplay-icon-192.png" alt=""><h1>MaxPlay</h1></div>
+  <p class="aide">Un parent se connecte une fois sur cet appareil. Ensuite, le jeu s'ouvre tout seul.</p>
+  <form id="formulaire" hidden>
+    <label>Email<input type="email" name="email" required autocomplete="username"></label>
+    <label>Mot de passe<input type="password" name="motdepasse" required autocomplete="current-password"></label>
+    <button>Se connecter</button>
+  </form>
+  <p id="etat" role="status">Ouverture…</p>
+</main>
+<script nonce="__NONCE__" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+  integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
+<script nonce="__NONCE__">
+  const CLE_ESSAI = "maxplay-acces-essai"; // évite de recharger en boucle si le navigateur refuse les cookies
+  const CLE_PROFIL = "maxplay_active_child";
+  const DELAI_ESSAI_MS = 15000;
+  const formulaire = document.getElementById("formulaire");
+  const etat = document.getElementById("etat");
+  const bouton = formulaire.querySelector("button");
+  const dire = (texte, erreur = false) => { etat.textContent = texte; etat.classList.toggle("erreur", erreur); };
+  const montrerFormulaire = (texte = "", erreur = false) => { formulaire.hidden = false; bouton.disabled = false; dire(texte, erreur); };
+
+  async function entrer(sb, session) {
+    const reponse = await fetch("/acces", { method: "POST", headers: { Authorization: `Bearer ${session.access_token}` } });
+    if (reponse.status === 401 || reponse.status === 403) {
+      await sb.auth.signOut({ scope: "local" });
+      montrerFormulaire("Ce compte n'a pas accès à MaxPlay.", true);
+      return;
+    }
+    if (!reponse.ok) throw new Error(`accès : HTTP ${reponse.status}`);
+    sessionStorage.setItem(CLE_ESSAI, String(Date.now()));
+    if (!localStorage.getItem(CLE_PROFIL)) location.replace("/compte.html"); // appareil neuf : choisir l'enfant
+    else if (location.pathname === "/connexion") location.replace("/");
+    else location.reload();
+  }
+  const enPanne = (erreur) => {
+    console.error("connexion MaxPlay", erreur);
+    montrerFormulaire("Connexion impossible pour l'instant. Vérifie le réseau et réessaie.", true);
+  };
+
+  async function demarrer() {
+    const sb = supabase.createClient("__SUPABASE_URL__", "__SUPABASE_ANON_KEY__");
+    formulaire.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      bouton.disabled = true;
+      dire("Connexion…");
+      try {
+        const f = new FormData(formulaire);
+        const { data, error } = await sb.auth.signInWithPassword({ email: f.get("email").trim(), password: f.get("motdepasse") });
+        if (error?.status === 400) { montrerFormulaire("Email ou mot de passe incorrect.", true); return; }
+        if (error) throw error;
+        await entrer(sb, data.session);
+      } catch (erreur) { enPanne(erreur); }
+    });
+    if (Date.now() - Number(sessionStorage.getItem(CLE_ESSAI)) < DELAI_ESSAI_MS) {
+      montrerFormulaire("Le navigateur refuse les cookies de ce site : autorise-les pour entrer.", true);
+      return;
+    }
+    const { data } = await sb.auth.getSession(); // déjà connecté sur ce téléphone : on entre sans rien demander
+    if (data.session) await entrer(sb, data.session); else montrerFormulaire();
+  }
+  demarrer().catch(enPanne);
+</script>
+</body>
+</html>

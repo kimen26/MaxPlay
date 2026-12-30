@@ -93,6 +93,9 @@
     };
   }
 
+  /** Site derrière connexion (cloudflare/worker.js, D-021) : absent de GitHub Pages et du local. */
+  function hasGate() { return /\.maxworld\.app$/.test(location.hostname || ''); }
+
   // ── Auth ────────────────────────────────────────────────────────────────
   async function init() {
     // Sans trace de session antérieure, ne PAS charger le SDK (mode dégradé
@@ -169,6 +172,10 @@
     _session = null;
     localStorage.removeItem(CHILD_KEY);
     _emit();
+    if (hasGate()) {
+      await fetch('/acces', { method: 'DELETE' }).catch(() => {});
+      location.replace('/connexion');
+    }
   }
 
   // ── Profils enfants ─────────────────────────────────────────────────────
@@ -642,7 +649,7 @@
 
   global.Cloud = {
     init, isConnected, hasActiveChild, status,
-    signIn, verifyCode, signOut,
+    signIn, verifyCode, signOut, hasGate,
     listChildren, createChild, setActiveChild, activeChild,
     syncNow, schedulePush, pushAnnotation, onChange, resetChild, flushNow,
     pendingCommentsCount,

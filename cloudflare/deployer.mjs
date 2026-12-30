@@ -9,6 +9,8 @@ const WRANGLER = "wrangler@4.177.0";
 const lancer = (commande) => execSync(commande, { cwd: RACINE, stdio: "inherit" });
 const lire = (commande) => execSync(commande, { cwd: RACINE, encoding: "utf8" }).trim();
 
+// Version du service worker : sans elle, les appareils gardent l'ancienne coquille. Si elle change, elle se commite d'abord.
+lancer("node studio/minijeux/scripts/gen-sw-version.mjs");
 const brouillons = lire("git status --porcelain -- site cloudflare");
 if (brouillons) { console.error(`Fichiers non commités, rien n'est publié :\n${brouillons.slice(0, 2000)}`); process.exit(1); }
 lancer("node cloudflare/portier.test.mjs");

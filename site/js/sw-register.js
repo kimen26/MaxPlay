@@ -8,6 +8,20 @@
 // silencieusement sur ce protocole) ni si le navigateur ne supporte pas les
 // service workers (échec silencieux, l'appli continue de fonctionner en
 // ligne comme avant) — comportement volontaire, pas une erreur à remonter.
+
+// Site derrière connexion (D-021). Les pages gardées sur l'appareil s'ouvrent même quand l'accès
+// est fini ou retiré, mais images et sons manquent : on renvoie alors vers la connexion, à
+// l'ouverture d'une page et au retour sur l'appli. HEAD : le service worker ne l'intercepte pas.
+// Hors ligne ou site en panne : on ne fait rien, le jeu continue. Absent de GitHub Pages et du local.
+(function checkAccess() {
+  if (!/\.maxworld\.app$/.test(location.hostname)) return;
+  const check = () => fetch('/acces', { method: 'HEAD', cache: 'no-store' })
+    .then((r) => { if (r.status === 401) location.replace('/connexion'); })
+    .catch(() => {});
+  check();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+})();
+
 (function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol === 'file:') return;

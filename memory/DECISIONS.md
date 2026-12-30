@@ -158,5 +158,7 @@ Max y joue en ce moment chez sa mamie. Les deux sites vivent donc en parallèle.
 - Un Worker contrôle chaque fichier ; seuls le manifeste et les icônes restent ouverts. Un parent se connecte une fois par
   appareil par mot de passe ; jouer prolonge l'accès (90 jours), Max ne tombe jamais sur l'écran de connexion.
 - L'inscription est ouverte sur la base : la liste `acces_site` (migration 014) dit qui entre, pas le simple fait d'avoir un compte.
+- Le laissez-passer dit qui entre et se revérifie en base une fois par jour (migration 015) : retirer la ligne d'une personne dans
+  `acces_site` ferme son accès en 24 h au plus, sans toucher aux autres. Base en panne : le jeu continue, choix assumé pour Max.
 - La progression de Max n'est que sur sa tablette (aucune partie en base sur le compte de Papa Yann au 30/12). Rien ne la
   reprend encore : à faire quand la tablette revient, avant tout arrêt de l'ancien site.

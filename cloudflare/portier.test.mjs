@@ -3,17 +3,19 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { registerHooks } from "node:module";
-import { creerLaissezPasser, estValide, estARenouveler, DUREE_S, NOM_COOKIE } from "./acces.js";
+import { creerLaissezPasser, lireLaissezPasser, CONTROLE_S, DUREE_S, NOM_COOKIE } from "./acces.js";
 
 const SECRET = "secret-de-test-assez-long-pour-passer-0123";
 const T = Math.floor(Date.now() / 1000);
-const bon = await creerLaissezPasser(SECRET, T);
-assert.equal(await estValide(bon, SECRET, T), true);
-assert.equal(await estValide(bon, SECRET, T + DUREE_S), false);
-const [v, fin, sig] = bon.split(".");
-for (const faux of [null, "", "v1..", `${v}.${Number(fin) + 9}.${sig}`, `v2.${fin}.${sig}`, `${bon}.x`]) assert.equal(await estValide(faux, SECRET, T), false, String(faux));
-assert.equal(estARenouveler(bon, T), false);
-assert.equal(estARenouveler(bon, T + DUREE_S * 0.6), true);
+const personne = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const [MAMAN, AMI] = [personne(1), personne(2)];
+const bon = await creerLaissezPasser(SECRET, MAMAN, T);
+assert.deepEqual(await lireLaissezPasser(bon, SECRET, T), { personne: MAMAN, aControler: false });
+assert.equal((await lireLaissezPasser(bon, SECRET, T + CONTROLE_S + 1)).aControler, true);
+assert.equal(await lireLaissezPasser(bon, SECRET, T + DUREE_S), null);
+await assert.rejects(creerLaissezPasser(SECRET, undefined, T));
+const [v, qui, fin, sig] = bon.split(".");
+for (const faux of [null, "", "v2...", `${v}.${qui}.${Number(fin) + 9}.${sig}`, `${v}.${AMI}.${fin}.${sig}`, `v1.${qui}.${fin}.${sig}`, `v1.${fin}.${sig}`, `${bon}.x`]) assert.equal(await lireLaissezPasser(faux, SECRET, T), null, String(faux));
 
 registerHooks({ load: (url, ctx, suite) => (url.endsWith(".html")
   ? { format: "module", shortCircuit: true, source: `export default ${JSON.stringify(fs.readFileSync(new URL(url), "utf8"))}` } : suite(url, ctx)) });
@@ -45,15 +47,33 @@ for (const [plage, statut, corps] of [["bytes=0-3", 206, "FICH"], ["bytes=8-", 2
   assert.equal(r.status, statut, plage); assert.equal(await r.text(), corps, plage);
 }
 assert.equal((await appeler("/audio/a.mp3", { headers: { Range: "bytes=0-3" } })).status, 401);
-const vieux = await creerLaissezPasser(SECRET, T - DUREE_S * 0.6);
-assert.match((await appeler("/", avec(vieux))).headers.get("Set-Cookie"), /HttpOnly; Secure/); // prolongé en jouant
-assert.equal((await appeler("/", avec(await creerLaissezPasser(SECRET, T - DUREE_S - 1)))).status, 401);
+assert.equal((await appeler("/", avec(await creerLaissezPasser(SECRET, MAMAN, T - DUREE_S - 1)))).status, 401);
+assert.equal((await appeler("/acces", { method: "HEAD", ...avec(bon) })).status, 204);
+assert.equal((await appeler("/acces", { method: "HEAD" })).status, 401);
 assert.equal((await appeler("/", avec(bon), { ...env, ACCES_SECRET: "" })).status, 503);
 
 const vraiFetch = globalThis.fetch;
+// Contrôle quotidien : [réponse de la base, statut servi, cookie attendu]. Une personne par cas, la réponse étant gardée une minute.
+let n = 10;
+for (const [base, statut, cookie] of [
+  [() => new Response("true"), 200, /v2\..*Max-Age=7776000; HttpOnly; Secure/],
+  [() => new Response("false"), 401, /Max-Age=0/],
+  [() => new Response("{}", { status: 500 }), 200, null],
+  [() => new Response("{}", { status: 404 }), 200, null],
+  [() => { throw new Error("réseau"); }, 200, null],
+]) for (const [chemin, options] of [["/", {}], ["/img/a.webp", {}], ["/acces", { method: "HEAD" }]]) {
+  let appels = 0;
+  globalThis.fetch = async () => { appels++; return base(); };
+  const ancien = avec(await creerLaissezPasser(SECRET, personne(n++), T - CONTROLE_S - 5));
+  const r = await appeler(chemin, { ...options, ...ancien });
+  assert.equal(r.status, chemin === "/acces" && statut === 200 ? 204 : statut, `${chemin} ${base}`);
+  if (cookie) assert.match(r.headers.get("Set-Cookie"), cookie); else assert.equal(r.headers.get("Set-Cookie"), null);
+  await appeler(chemin, { ...options, ...ancien }); assert.equal(appels, 1);
+}
+const jeton = `aaa.${btoa(JSON.stringify({ sub: MAMAN })).replace(/=+$/, "")}.ccc`;
 for (const [statut, corps, attendu] of [[200, true, 204], [200, false, 403], [200, null, 403], [401, {}, 403], [500, {}, 503]]) {
   globalThis.fetch = async () => new Response(JSON.stringify(corps), { status: statut });
-  const r = await appeler("/acces", { method: "POST", headers: { Authorization: "Bearer aaa.bbb.ccc" } });
+  const r = await appeler("/acces", { method: "POST", headers: { Authorization: `Bearer ${jeton}` } });
   assert.equal(r.status, attendu); assert.equal(Boolean(r.headers.get("Set-Cookie")), attendu === 204);
 }
 globalThis.fetch = vraiFetch;

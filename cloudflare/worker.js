@@ -2,8 +2,9 @@
 // les icônes. Refus par défaut. Même principe que MaxHome/cloudflare/worker.js.
 //   GET    /connexion  écran de connexion, même si le service worker garde les pages en mémoire
 //   POST   /acces      jeton Supabase d'un parent autorisé → pose le laissez-passer
+//   HEAD   /acces      la page demande si l'accès tient toujours (site/js/sw-register.js)
 //   DELETE /acces      déconnexion → l'efface
-import { creerLaissezPasser, effacerCookie, estARenouveler, estValide, lireCookie, poserCookie } from "./acces.js";
+import { creerLaissezPasser, effacerCookie, lireCookie, lireLaissezPasser, poserCookie } from "./acces.js";
 import PAGE_CONNEXION from "./connexion.html";
 
 const CHEMIN_ACCES = "/acces";
@@ -11,6 +12,9 @@ const CHEMIN_CONNEXION = "/connexion";
 // Le navigateur demande le manifeste et les icônes sans cookie : fermés, l'app ne s'installe plus.
 const PUBLICS = new Set(["/manifest.json", "/img/maxplay-icon-180.png", "/img/maxplay-icon-192.png",
   "/img/maxplay-icon-512.png", "/img/maxplay-icon-maskable-192.png", "/img/maxplay-icon-maskable-512.png"]);
+const DELAI_BASE_MS = 4000;
+const MEMOIRE_CONTROLE_S = 60;
+const dejaControles = new Map();
 const DUREE_MEDIAS_S = 600; // images et sons : comme sur GitHub Pages
 const MEDIAS = /^\/(img|audio|sounds|video)\//;
 const EN_TETES = {
@@ -26,23 +30,56 @@ function repondre(corps, statut, enTetes = {}) {
   return new Response(corps, { status: statut, headers: { ...EN_TETES, "Cache-Control": "no-store", ...enTetes } });
 }
 
+const appelerBase = (fonction, corps, env, enTetes = {}) => fetch(`${env.SUPABASE_URL}/rest/v1/rpc/${fonction}`, {
+  method: "POST",
+  headers: { apikey: env.SUPABASE_ANON_KEY, "Content-Type": "application/json", ...enTetes },
+  body: JSON.stringify(corps),
+  signal: AbortSignal.timeout(DELAI_BASE_MS),
+});
+
 /** La base décide qui entre : est_autorise() lit le jeton, PostgREST en vérifie la signature. */
 async function estAutorise(jeton, env) {
-  const reponse = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/est_autorise`, {
-    method: "POST",
-    headers: { apikey: env.SUPABASE_ANON_KEY, Authorization: `Bearer ${jeton}`, "Content-Type": "application/json" },
-    body: "{}",
-  });
+  const reponse = await appelerBase("est_autorise", {}, env, { Authorization: `Bearer ${jeton}` });
   if (reponse.status === 401 || reponse.status === 403) return false;
   if (!reponse.ok) throw new Error(`est_autorise : HTTP ${reponse.status}`);
   return (await reponse.json()) === true;
 }
 
+/** Contrôle quotidien : "oui", "non", ou "panne" quand la base ne répond pas clairement.
+ *  Une page demande des dizaines de fichiers d'un coup : la réponse sert une minute à tous. */
+async function controler(personne, env) {
+  const connu = dejaControles.get(personne);
+  if (connu && connu.fin > maintenant()) return connu.reponse;
+  let reponse = "panne";
+  try {
+    const r = await appelerBase("acces_ouvert", { personne }, env);
+    const corps = r.ok ? await r.json() : null;
+    if (typeof corps === "boolean") reponse = corps ? "oui" : "non";
+    else console.error(`acces_ouvert : HTTP ${r.status}`);
+  } catch (erreur) { console.error("acces_ouvert :", erreur?.message ?? erreur); }
+  dejaControles.set(personne, { reponse, fin: maintenant() + MEMOIRE_CONTROLE_S });
+  return reponse;
+}
+
+/** Qui a le droit de passer, et le cookie à reposer s'il y en a un. */
+async function verifierPasse(requete, env) {
+  const passe = await lireLaissezPasser(lireCookie(requete.headers.get("Cookie")), env.ACCES_SECRET, maintenant());
+  if (!passe) return { ouvert: false };
+  if (!passe.aControler) return { ouvert: true };
+  const reponse = await controler(passe.personne, env);
+  if (reponse === "non") return { ouvert: false, cookie: effacerCookie() };
+  // Base en panne : Max continue de jouer, sans prolongation. Sinon jouer suffit à prolonger l'accès.
+  return { ouvert: true, cookie: reponse === "oui" ? poserCookie(await creerLaissezPasser(env.ACCES_SECRET, passe.personne, maintenant())) : undefined };
+}
+
+/** Identifiant porté par un jeton que la base vient d'accepter : la signature est déjà vérifiée. */
+const personneDuJeton = (jeton) => JSON.parse(atob(jeton.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub;
+
 async function ouvrirAcces(requete, env) {
   const jeton = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(requete.headers.get("Authorization") ?? "")?.[1];
   if (!jeton) return repondre("Jeton absent", 401);
   if (!(await estAutorise(jeton, env))) return repondre("Compte sans accès", 403);
-  return repondre(null, 204, { "Set-Cookie": poserCookie(await creerLaissezPasser(env.ACCES_SECRET, maintenant())) });
+  return repondre(null, 204, { "Set-Cookie": poserCookie(await creerLaissezPasser(env.ACCES_SECRET, personneDuJeton(jeton), maintenant())) });
 }
 
 function pageConnexion(env) {
@@ -93,21 +130,26 @@ async function traiter(requete, env) {
   if (url.pathname === CHEMIN_ACCES) {
     if (requete.method === "POST") return ouvrirAcces(requete, env);
     if (requete.method === "DELETE") return repondre(null, 204, { "Set-Cookie": effacerCookie() });
-    return repondre("Méthode refusée", 405, { Allow: "POST, DELETE" });
+    if (requete.method === "HEAD") {
+      const { ouvert, cookie } = await verifierPasse(requete, env);
+      return repondre(null, ouvert ? 204 : 401, cookie ? { "Set-Cookie": cookie } : {});
+    }
+    return repondre("Méthode refusée", 405, { Allow: "HEAD, POST, DELETE" });
   }
   if (url.pathname === CHEMIN_CONNEXION && requete.method === "GET") return pageConnexion(env);
   if (requete.method !== "GET" && requete.method !== "HEAD") return repondre("Méthode refusée", 405, { Allow: "GET, HEAD" });
   if (PUBLICS.has(url.pathname)) return servirFichier(requete, url, env);
-  const passe = lireCookie(requete.headers.get("Cookie"));
-  if (await estValide(passe, env.ACCES_SECRET, maintenant())) {
+  const { ouvert, cookie } = await verifierPasse(requete, env);
+  if (ouvert) {
     const reponse = await servirFichier(requete, url, env);
-    // Max ne doit jamais tomber sur un écran de connexion : jouer suffit à prolonger l'accès.
-    if (estARenouveler(passe, maintenant())) reponse.headers.append("Set-Cookie", poserCookie(await creerLaissezPasser(env.ACCES_SECRET, maintenant())));
+    if (cookie) reponse.headers.append("Set-Cookie", cookie);
     return reponse;
   }
   // Une page demandée au clavier reçoit l'écran de connexion ; un fichier reçoit un refus sec.
   const veutUnePage = requete.headers.get("Sec-Fetch-Mode") === "navigate" || (requete.headers.get("Accept") ?? "").includes("text/html");
-  return veutUnePage ? pageConnexion(env) : repondre("Connexion requise", 401);
+  const refus = veutUnePage ? pageConnexion(env) : repondre("Connexion requise", 401);
+  if (cookie) refus.headers.append("Set-Cookie", cookie);
+  return refus;
 }
 
 export default {

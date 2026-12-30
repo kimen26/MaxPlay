@@ -40,6 +40,11 @@ const accueil = await appeler("/", avec(bon));
 assert.equal(await accueil.text(), "FICHIER /index.html");
 assert.equal(accueil.headers.get("Set-Cookie"), null);
 assert.equal((await appeler("/audio/a.mp3", avec(bon))).headers.get("Cache-Control"), "private, max-age=600");
+for (const [plage, statut, corps] of [["bytes=0-3", 206, "FICH"], ["bytes=8-", 206, "/audio/a.mp3"], ["bytes=-4", 206, ".mp3"], ["bytes=0-9999", 206, "FICHIER /audio/a.mp3"], ["bytes=9999-", 200, "FICHIER /audio/a.mp3"], ["n'importe quoi", 200, "FICHIER /audio/a.mp3"]]) {
+  const r = await appeler("/audio/a.mp3", { headers: { ...avec(bon).headers, Range: plage } });
+  assert.equal(r.status, statut, plage); assert.equal(await r.text(), corps, plage);
+}
+assert.equal((await appeler("/audio/a.mp3", { headers: { Range: "bytes=0-3" } })).status, 401);
 const vieux = await creerLaissezPasser(SECRET, T - DUREE_S * 0.6);
 assert.match((await appeler("/", avec(vieux))).headers.get("Set-Cookie"), /HttpOnly; Secure/); // prolongé en jouant
 assert.equal((await appeler("/", avec(await creerLaissezPasser(SECRET, T - DUREE_S - 1)))).status, 401);

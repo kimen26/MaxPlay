@@ -54,6 +54,28 @@ function pageConnexion(env) {
   return repondre(html, 401, { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": csp });
 }
 
+/** Morceau demandé par « Range: bytes=a-b » (une seule plage) ; null = servir le fichier entier. */
+function lirePlage(entete, total) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(entete ?? "");
+  if (!m || (!m[1] && !m[2]) || total === 0) return null;
+  const debut = m[1] ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+  const fin = m[1] && m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+  return debut <= fin ? { debut, fin } : null;
+}
+
+/** Safari (iPad) refuse un son servi entier quand il en demande un morceau, et le stockage
+ *  Cloudflare ne découpe pas. Le service worker le fait ensuite, mais pas à la première visite. */
+async function decouper(reponse, entete) {
+  const octets = await reponse.arrayBuffer();
+  const plage = lirePlage(entete, octets.byteLength);
+  const enTetes = new Headers(reponse.headers);
+  enTetes.set("Accept-Ranges", "bytes");
+  if (!plage) return new Response(octets, { status: 200, headers: enTetes });
+  enTetes.set("Content-Range", `bytes ${plage.debut}-${plage.fin}/${octets.byteLength}`);
+  enTetes.delete("Content-Length");
+  return new Response(octets.slice(plage.debut, plage.fin + 1), { status: 206, headers: enTetes });
+}
+
 async function servirFichier(requete, url, env) {
   if (url.pathname.endsWith("/")) url.pathname += "index.html";
   const fichier = await env.ASSETS.fetch(new Request(url, requete));
@@ -61,7 +83,9 @@ async function servirFichier(requete, url, env) {
   for (const [nom, valeur] of Object.entries(EN_TETES)) enTetes.set(nom, valeur);
   // "private" : jamais dans un cache partagé. Les pages et le code sont relus à chaque fois (ETag).
   enTetes.set("Cache-Control", MEDIAS.test(url.pathname) && fichier.ok ? `private, max-age=${DUREE_MEDIAS_S}` : "private, no-cache");
-  return new Response(fichier.body, { status: fichier.status, headers: enTetes });
+  const reponse = new Response(fichier.body, { status: fichier.status, headers: enTetes });
+  const plage = requete.headers.get("Range");
+  return plage && fichier.status === 200 && MEDIAS.test(url.pathname) ? decouper(reponse, plage) : reponse;
 }
 
 async function traiter(requete, env) {

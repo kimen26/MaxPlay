@@ -24,6 +24,7 @@
     border: 0; border-radius: .5rem; }
   button[disabled] { background: #56697d; }
   :focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
+  button.secondaire { min-height: 3rem; margin-top: .75rem; font-weight: 600; color: #16304a; background: #fff; border: 1px solid #6b7c8f; }
   [hidden] { display: none; }
   #etat { margin: 1rem 0 0; overflow-wrap: anywhere; }
   #etat.erreur { color: #a11616; font-weight: 600; }
@@ -33,10 +34,13 @@
 <main>
   <div class="marque"><img src="/img/maxplay-icon-192.png" alt=""><h1>MaxPlay</h1></div>
   <p class="aide">Un parent se connecte une fois sur cet appareil. Ensuite, le jeu s'ouvre tout seul.</p>
-  <form id="formulaire" hidden>
-    <label>Email<input type="email" name="email" required autocomplete="username"></label>
-    <label>Mot de passe<input type="password" name="motdepasse" required autocomplete="current-password"></label>
-    <button>Se connecter</button>
+  <!-- Trois étapes dans un seul formulaire : demander un code, taper le code, ou mot de passe. -->
+  <form id="formulaire" data-etape="email" novalidate hidden>
+    <label>Email<input type="email" name="email" autocomplete="username" inputmode="email"></label>
+    <label data-pour="code">Code reçu par email<input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="10"></label>
+    <label data-pour="motdepasse">Mot de passe<input type="password" name="motdepasse" autocomplete="current-password"></label>
+    <button id="valider">Recevoir un code par email</button>
+    <button type="button" class="secondaire" id="autre">J'ai un mot de passe</button>
   </form>
   <p id="etat" role="status">Ouverture…</p>
 </main>
@@ -48,9 +52,23 @@
   const DELAI_ESSAI_MS = 15000;
   const formulaire = document.getElementById("formulaire");
   const etat = document.getElementById("etat");
-  const bouton = formulaire.querySelector("button");
+  const bouton = document.getElementById("valider");
+  const autre = document.getElementById("autre");
+  const ETAPES = {
+    email: { valider: "Recevoir un code par email", autre: "J'ai un mot de passe", suivante: "motdepasse" },
+    code: { valider: "Entrer", autre: "Recevoir un nouveau code", suivante: "email" },
+    motdepasse: { valider: "Se connecter", autre: "Recevoir un code par email", suivante: "email" },
+  };
   const dire = (texte, erreur = false) => { etat.textContent = texte; etat.classList.toggle("erreur", erreur); };
-  const montrerFormulaire = (texte = "", erreur = false) => { formulaire.hidden = false; bouton.disabled = false; dire(texte, erreur); };
+  function montrerFormulaire(texte = "", erreur = false, etape = formulaire.dataset.etape) {
+    formulaire.dataset.etape = etape;
+    for (const champ of formulaire.querySelectorAll("[data-pour]")) champ.hidden = champ.dataset.pour !== etape;
+    bouton.textContent = ETAPES[etape].valider;
+    autre.textContent = ETAPES[etape].autre;
+    bouton.disabled = false;
+    formulaire.hidden = false;
+    dire(texte, erreur);
+  }
 
   async function entrer(sb, session) {
     const reponse = await fetch("/acces", { method: "POST", headers: { Authorization: `Bearer ${session.access_token}` } });
@@ -70,18 +88,37 @@
     montrerFormulaire("Connexion impossible pour l'instant. Vérifie le réseau et réessaie.", true);
   };
 
+  /** Jamais de création de compte ici, et la même réponse que l'email soit connu ou non. */
+  async function demanderCode(sb, email) {
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    if (error?.status === 429) { montrerFormulaire("Trop de demandes. Attends quelques minutes avant de réessayer.", true); return; }
+    if (error && error.status !== 422) throw error; // 422 : email inconnu
+    montrerFormulaire("Si cet email est autorisé, un code arrive. Regarde aussi les indésirables.", false, "code");
+    formulaire.elements.code.focus();
+  }
+
+  async function verifier(sb, demande, messageRefus) {
+    const { data, error } = await demande;
+    if (error && error.status >= 400 && error.status < 429) { montrerFormulaire(messageRefus, true); return; }
+    if (error) throw error;
+    await entrer(sb, data.session);
+  }
+
   async function demarrer() {
     const sb = supabase.createClient("__SUPABASE_URL__", "__SUPABASE_ANON_KEY__");
+    autre.addEventListener("click", () => { formulaire.elements.code.value = ""; montrerFormulaire("", false, ETAPES[formulaire.dataset.etape].suivante); });
     formulaire.addEventListener("submit", async (ev) => {
       ev.preventDefault();
+      const etape = formulaire.dataset.etape;
+      const { email: champEmail, code, motdepasse } = formulaire.elements;
+      const email = champEmail.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { montrerFormulaire("Vérifie l'adresse email.", true); return; }
       bouton.disabled = true;
-      dire("Connexion…");
+      dire(etape === "email" ? "Envoi du code…" : "Connexion…");
       try {
-        const f = new FormData(formulaire);
-        const { data, error } = await sb.auth.signInWithPassword({ email: f.get("email").trim(), password: f.get("motdepasse") });
-        if (error?.status === 400) { montrerFormulaire("Email ou mot de passe incorrect.", true); return; }
-        if (error) throw error;
-        await entrer(sb, data.session);
+        if (etape === "email") await demanderCode(sb, email);
+        else if (etape === "code") await verifier(sb, sb.auth.verifyOtp({ email, token: code.value.replace(/\s/g, ""), type: "email" }), "Code incorrect ou trop ancien.");
+        else await verifier(sb, sb.auth.signInWithPassword({ email, password: motdepasse.value }), "Email ou mot de passe incorrect.");
       } catch (erreur) { enPanne(erreur); }
     });
     if (Date.now() - Number(sessionStorage.getItem(CLE_ESSAI)) < DELAI_ESSAI_MS) {

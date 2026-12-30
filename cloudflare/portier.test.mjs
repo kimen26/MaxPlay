@@ -35,7 +35,7 @@ assert.ok(ouverts.every((f) => f === "/manifest.json" || f.startsWith("/img/maxp
 for (const chemin of JSON.parse(fs.readFileSync("site/manifest.json", "utf8")).icons) assert.ok(ouverts.includes(`/${chemin.src}`), chemin.src);
 
 const connexion = await (await appeler("/connexion", avec(bon))).text();
-assert.ok(connexion.includes("Se connecter") && !/__[A-Z]/.test(connexion));
+assert.ok(connexion.includes("Recevoir un code") && !/__[A-Z]/.test(connexion));
 const accueil = await appeler("/", avec(bon));
 assert.equal(await accueil.text(), "FICHIER /index.html");
 assert.equal(accueil.headers.get("Set-Cookie"), null);

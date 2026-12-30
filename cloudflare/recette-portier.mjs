@@ -1,10 +1,10 @@
 // Recette du portier dans un vrai navigateur, à 360 px, sur une adresse servie par wrangler dev.
-// Usage : node cloudflare/recette-portier.mjs <adresse> <email autorisé> <mot de passe> <email refusé>
+// Usage : node cloudflare/recette-portier.mjs <adresse> <email autorisé> <mot de passe> <email refusé> [code reçu]
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-const [BASE, EMAIL, MDP, REFUSE] = process.argv.slice(2);
+const [BASE, EMAIL, MDP, REFUSE, CODE] = process.argv.slice(2);
 const SORTIE = "temp/portier";
 fs.mkdirSync(SORTIE, { recursive: true });
 const navigateur = await chromium.launch();
@@ -18,7 +18,21 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `débordement à ${largeur} px`);
     await page.screenshot({ path: `${SORTIE}/connexion-${largeur}.png` });
   }
-  const tenter = async (email, mdp) => { await page.fill("[name=email]", email); await page.fill("[name=motdepasse]", mdp); await page.click("#formulaire button"); };
+  if (CODE) {
+    await page.click("#valider"); assert.match(await page.textContent("#etat"), /adresse email/);
+    const demander = async (email) => { await page.fill("[name=email]", email); await page.click("#valider"); await page.waitForSelector("[name=code]:visible"); };
+    await demander("inconnu@test.fr"); await page.screenshot({ path: `${SORTIE}/code-360.png` });
+    const memeReponse = await page.textContent("#etat");
+    await page.click("#autre"); await demander(EMAIL); assert.equal(await page.textContent("#etat"), memeReponse);
+    await page.fill("[name=code]", "000000"); await page.click("#valider"); await page.waitForSelector("#etat.erreur");
+    assert.match(await page.textContent("#etat"), /Code incorrect/);
+    await page.fill("[name=code]", CODE); await page.click("#valider"); await page.waitForURL("**/compte.html");
+    console.log("OK  code par email : inconnu non révélé, mauvais code refusé, bon code accepté");
+    await contexte.clearCookies(); await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+    await page.goto(`${BASE}/connexion`); await page.waitForSelector("#formulaire:not([hidden])");
+  }
+  await page.click("#autre"); await page.screenshot({ path: `${SORTIE}/motdepasse-360.png` });
+  const tenter = async (email, mdp) => { await page.fill("[name=email]", email); await page.fill("[name=motdepasse]", mdp); await page.click("#valider"); };
   await tenter(EMAIL, "mauvais"); await page.waitForSelector("#etat.erreur"); assert.match(await page.textContent("#etat"), /incorrect/);
   await tenter(REFUSE, MDP); await page.waitForFunction(() => /pas accès/.test(document.querySelector("#etat").textContent));
   console.log("OK  mauvais mot de passe et compte non autorisé refusés");

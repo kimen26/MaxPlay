@@ -90,7 +90,7 @@
 
   /** Jamais de création de compte ici, et la même réponse que l'email soit connu ou non. */
   async function demanderCode(sb, email) {
-    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}/` } });
     if (error?.status === 429) { montrerFormulaire("Trop de demandes. Attends quelques minutes avant de réessayer.", true); return; }
     if (error && error.status !== 422) throw error; // 422 : email inconnu
     montrerFormulaire("Si cet email est autorisé, un code arrive. Regarde aussi les indésirables.", false, "code");

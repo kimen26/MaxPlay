@@ -162,3 +162,10 @@ Max y joue en ce moment chez sa mamie. Les deux sites vivent donc en parallèle.
   `acces_site` ferme son accès en 24 h au plus, sans toucher aux autres. Base en panne : le jeu continue, choix assumé pour Max.
 - La progression de Max n'est que sur sa tablette (aucune partie en base sur le compte de Papa Yann au 30/12). Rien ne la
   reprend encore : à faire quand la tablette revient, avant tout arrêt de l'ancien site.
+
+### D-022 — Autoriser quelqu'un par son adresse, depuis admin.maxworld.app (2026-12-31)
+- La liste reste dans cette base : `acces_site` pour les comptes, `prive.invites` pour une adresse qui n'a pas encore de compte (migration 016).
+  L'invité devient autorisé à sa première connexion, si son adresse est confirmée.
+- Le lien de l'email ramène sur maxplay.maxworld.app, plus sur l'ancien site.
+- `prive.visites` note un jour de visite par personne. Aucun détail par enfant.
+- Cette branche ne se fusionne pas dans `master` tant que Max joue sur l'ancien site.
